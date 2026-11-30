@@ -109,13 +109,9 @@ def page_overrides():
 def level_key(p):
     """The published written/inferred key for a page's level (level_source stays the internal step name:
     'written' pages, including "top/upper" ones, are the evidence for the same-unit carry)."""
-    src, why = p['level_source'], p['level_basis']
+    src, key = p['level_source'], p.pop('written_key', '')
     if src == 'written':
-        if 'the upper level written for' in why:
-            return 'inferred_same_unit'
-        if 'every housing footprint at' in why:
-            return 'inferred_heights'
-        return 'written'
+        return key or 'written'
     return {'unit': 'inferred_name', 'building': 'inferred_heights', 'same unit': 'inferred_same_unit',
             'page override': 'researcher_review', '': ''}[src]
 
@@ -204,6 +200,7 @@ def main():
     # written: numbers, then words
     for p in P:
         p['level'], p['level_source'], p['level_basis'] = '', '', ''
+        p['written_key'] = ''  # published key of a 'written' level that is inferred ("top/upper" words)
         w = p['level_word']
         several = sorted(set(levels_in(p['housing_unit_as_written'])))
         if len(several) > 1:  # "1st & 2nd Tier", "T1 & T2": one sheet for several levels
@@ -222,10 +219,10 @@ def main():
             if not p['level'] and p['level_word'].startswith(('top', 'upper')):
                 if up:
                     top = up.most_common(1)[0][0]
-                    p['level'], p['level_source'] = top, 'written'
+                    p['level'], p['level_source'], p['written_key'] = top, 'written', 'inferred_same_unit'
                     p['level_basis'] = f'"{p["level_word"]}" = the upper level written for {u} ({top})'
                 elif code in uniform and uniform[code] >= 2:
-                    p['level'], p['level_source'] = str(uniform[code]), 'written'
+                    p['level'], p['level_source'], p['written_key'] = str(uniform[code]), 'written', 'inferred_heights'
                     p['level_basis'] = f'"{p["level_word"]}" = level {uniform[code]}: every housing footprint at {code} has {uniform[code]} stories'
                 else:
                     p['level_basis'] = f'"{p["level_word"]}" written; no numbered level for {u}'
