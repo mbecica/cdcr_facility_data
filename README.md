@@ -13,7 +13,8 @@ The California Department of Corrections and Rehabilitation (CDCR) releases most
 | [`data/operations/`](data/operations/) | SB 601 reporting, grievances, violent incidents, and restricted housing | 2019–2026 |
 | [`data/staffing/`](data/staffing/) | Active state employees by facility | 2021–2026 |
 | [`data/buildings/`](data/buildings/) | Capital projects, condition ratings, property inventory, and building mentions | 2020–2026 |
-| [`data/heat/`](data/heat/) | Cooling infrastructure, court monitoring of the Heat Plan, and 2024 heat records | 2015–2026 |
+| [`data/heat/`](data/heat/) | Cooling infrastructure and court monitoring of the Heat Plan | 2015–2026 |
+| [`data/heat/heat_plan_2024/`](data/heat/heat_plan_2024/) | CDCR's 2024 Heat Plan monthly summaries, a page index, and indoor temperature logs transcribed from the page images, raw and cleaned | May–Oct 2024 |
 
 Coverage varies by table within each folder; each folder's README provides specifics of the fields and sources. [`data/README.md`](data/README.md) describes the conventions the tables share.
 
