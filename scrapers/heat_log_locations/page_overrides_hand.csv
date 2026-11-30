@@ -1,0 +1,253 @@
+package,page,cdcr_code,housing_unit_as_written,unit_key,section,location_written,place_key,place_type,location_type,basis
+NKSP_MSR_0724,30,NKSP,Podium A side,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0724,30,NKSP,Podium B side,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0724,34,NKSP,A SIDE,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0724,34,NKSP,B SIDE,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0724,35,NKSP,A SIDE,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0724,35,NKSP,B SIDE,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0724,98,NKSP,A SIDE,NKSP-C1,,,,,,written
+NKSP_MSR_0724,98,NKSP,B SIDE,NKSP-C1,,,,,,written
+NKSP_MSR_0724,109,NKSP,A SIDE,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0724,109,NKSP,B SIDE,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0724,113,NKSP,'A' SIDE,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0724,113,NKSP,'B' SIDE,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0724,272,NKSP,A SIDE,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0724,272,NKSP,B SIDE,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0724,275,NKSP,A SIDE,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0724,275,NKSP,B SIDE,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0724,279,NKSP,Podium A side,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0724,279,NKSP,Podium B side,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0824_Redaction,87,NKSP,A SIDE,NKSP-C-WEST,,,,,,written
+NKSP_MSR_0824_Redaction,87,NKSP,B SIDE,NKSP-C-WEST,,,,,,written
+CMC_MSR_0524,178,CMC,?,,,CALPIA / M&R (Machine & Repair),,work/industry,,written
+CMC_MSR_0624,62,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
+CMC_MSR_0624,64,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
+CMC_MSR_0624,83,CMC,?,,,H-E / Gym Corridor East Education - GED Classroom,CMC-spi14932,education,,written
+CMC_MSR_0624,195,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
+CMC_MSR_0624,202,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
+CMC_MSR_0724,52,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
+CMC_MSR_0724,70,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
+CMC_MSR_0724,132,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
+CMC_MSR_0724,185,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
+CMC_MSR_0724,187,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
+CMC_MSR_0724,192,CMC,?,,,H-E / Gym Corridor East Education - GED Classroom,CMC-spi14932,education,,written
+CMC_MSR_0724,249,CMC,?,,,H-E / Gym Corridor East Education - GED Classroom,CMC-spi14932,education,,written
+CMC_MSR_0724,254,CMC,?,,,East Library / D120,CMC-spi14927,education,,written
+CMC_MSR_0724,262,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
+CMC_MSR_0724,263,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
+CMC_MSR_0724,300,CMC,?,,,CALPIA / M&R (Machine & Repair),,work/industry,,written
+CMC_MSR_0824,14,CMC,?,,,H-E / Gym Corridor East Education - GED Classroom,CMC-spi14932,education,,written
+CMC_MSR_0824,49,CMC,?,,,,CMC-spi14963,work/industry,,page_order
+CMC_MSR_0824,64,CMC,?,,,Clothing Dist.,,work/industry,,written
+CMC_MSR_0824,95,CMC,?,,,H-E / Gym Corridor East Education - GED Classroom,CMC-spi14932,education,,written
+CMC_MSR_0824,101,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
+CMC_MSR_0824,102,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
+CMC_MSR_0824,134,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
+CMC_MSR_0824,136,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
+CMC_MSR_0824,147,CMC,?,,,Library D-120,CMC-spi14927,education,,written
+CMC_MSR_0824,152,CMC,?,,,H-E / Gym Corridor East Education - GED Classroom,CMC-spi14932,education,,written
+CMC_MSR_0824,195,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
+CMC_MSR_0824,206,CMC,?,,,Library D-120/129,CMC-spi14927,education,,written
+CMC_MSR_0824,210,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
+CMC_MSR_0824,215,CMC,?,,,H-E / Gym Corridor East Education - GED Classroom,CMC-spi14932,education,,written
+CMC_MSR_0924,25,CMC,?,,,B-1?? (faint),CMC-spi14924,dining,,written
+CMC_MSR_0924,30,CMC,?,,,H-E (Institution box),CMC-spi14932,education,,written
+CMC_MSR_0924,41,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
+CMC_MSR_0924,80,CMC,?,,,Clothing Dist.,,work/industry,,written
+CMC_MSR_0924,94,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
+CMC_MSR_0924,99,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
+CMC_MSR_0924,131,CMC,?,,,CALPIA / M&R (Machine & Repair),,work/industry,,written
+CMC_MSR_0924,140,CMC,?,,,Clothing Dist.,,work/industry,,written
+CMC_MSR_0924,148,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
+CMC_MSR_0924,150,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
+CMC_MSR_0924,276,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
+CMC_MSR_0924,279,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
+CMC_MSR_1024,74,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
+CMC_MSR_1024,86,CMC,?,,,Z-231,CMC-spi14963,work/industry,,written
+CMC_MSR_1024,98,CMC,?,,,H-F (Housing Unit box),CMC-spi14932,education,,written
+CMC_MSR_1024,100,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
+CMC_MSR_1024,105,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
+CMC_MSR_1024,113,CMC,?,,,Clothing Dist.,,work/industry,,written
+CMC_MSR_1024,114,CMC,?,,,Clothing Dist.,,work/industry,,written
+CMC_MSR_1024,115,CMC,?,,,Clothing Dist.,,work/industry,,written
+CRC_MSR_0724,75,CRC,FACILITY-,CRC-DORM-214,,DORM: 214,,,,written
+CRC_MSR_0724,77,CRC,FACILITY-,CRC-DORM-214,,DORM: 214,,,,written
+CRC_MSR_0924,47,CRC,FACILITY-,CRC-DORM-206,,DORM: 206,,,,written
+CRC_MSR_0924,48,CRC,FACILITY-,CRC-DORM-206,,DORM: 206,,,,written
+CAL_MSR_0624,47,CAL,P1 / 2nd tier,CAL-D1,,,,,,page_order
+CMC_MSR_0524,131,CMC,Clothing Dist.,,,Clothing Dist.,CMC-spi14936,work/industry,,page_order
+CMC_MSR_0524,258,CMC,Clothing Dist.,,,Clothing Dist.,CMC-spi14936,work/industry,,page_order
+CMC_MSR_0524,3,CMC,Clothing Dist.,,,Clothing Dist.,CMC-spi14936,work/industry,,page_order
+CMC_MSR_0524,67,CMC,Clothing Dist.,,,Clothing Dist.,CMC-spi14936,work/industry,,page_order
+CMC_MSR_0924,262,CMC,CMC / Clothing / Clothing Dist.,,,Clothing Dist.,CMC-spi14936,work/industry,,page_order
+CMC_MSR_1024,112,CMC,CMC / Clothing / Clothing Dist.,,,Clothing Dist.,CMC-spi14936,work/industry,,page_order
+CMC_MSR_0524,12,CMC,CMC / EAST Lib / 0120,,,CMC / EAST Lib / 0120,CMC-spi14927,education,,page_order
+CMC_MSR_0524,82,CMC,E. Library,,,E. Library,CMC-spi14927,education,,page_order
+CMC_MSR_0524,132,CMC,East Library,,,East Library,CMC-spi14927,education,,page_order
+CMC_MSR_0524,196,CMC,0120 / EAST Library,,,0120 / EAST Library,CMC-spi14927,education,,page_order
+CMC_MSR_0524,264,CMC,East Library,,,East Library,CMC-spi14927,education,,page_order
+CMC_MSR_0624,46,CMC,East Library,,,East Library,CMC-spi14927,education,,page_order
+CMC_MSR_0624,133,CMC,0120,,,0120,CMC-spi14927,education,,page_order
+CMC_MSR_0724,3,CMC,CMC / N/A / East Library,,,CMC / N/A / East Library,CMC-spi14927,education,,page_order
+CMC_MSR_0824,17,CMC,0120,,,0120,CMC-spi14927,education,,page_order
+CMC_MSR_0924,21,CMC,E Library D.120-D.128,,,E Library D.120-D.128,CMC-spi14927,education,,page_order
+CMC_MSR_0924,84,CMC,Library 0120,,,Library 0120,CMC-spi14927,education,,page_order
+CMC_MSR_1024,17,CMC,Library,,,Library,CMC-spi14927,education,,page_order
+CMC_MSR_1024,81,CMC,Library,,,Library,CMC-spi14927,education,,page_order
+CCI_MSR_0724,657,CCI,D / C / C-Section,CCI-B2,C,,,,,page_order
+CCI_MSR_0724,474,CCI,C,CCI-B8,C,,,,,page_order
+CCI_MSR_0924,10,CCI,C HU 1,CCI-A1,C,,,,,written
+CCI_MSR_0624,163,CCI,C,CCI-B2,C,,,,,page_order
+CCI_MSR_0724,565,CCI,B HU5 / A SECTION,CCI-B3,A,,,,,page_order
+CCI_MSR_0724,245,CCI,B A HU6 / A Sec,CCI-A6,A,,,,,written
+CCI_MSR_0924,397,CCI,B / A SEC,CCI-B7,A,,,,,page_order
+CCI_MSR_0524,182,CCI,4B HU:3 C SEC,CCI-B4,C,,,,,page_order
+CCI_MSR_0524,285,CCI,4B HU:4 B SEC.,CCI-B3,B,,,,,page_order
+CCI_MSR_0524,286,CCI,B SEC.,CCI-B3,B,,,,,page_order
+CCI_MSR_0524,290,CCI,4B HU:4 C SEC,CCI-B3,C,,,,,page_order
+CCI_MSR_0524,291,CCI,C SEC.,CCI-B3,C,,,,,page_order
+SAC_MSR_1024,73,SAC,A4,SAC-A6,,,,,,page_order
+SAC_MSR_1024,74,SAC,A4,SAC-A6,,,,,,page_order
+SAC_MSR_1024,75,SAC,A4,SAC-A6,,,,,,page_order
+SAC_MSR_0624,99,SAC,SAC / A2 / 2ND TIER,SAC-A3,,,,,,page_order
+SAC_MSR_0924,129,SAC,CSP-SAC B2,SAC-B1,,,,,,page_order
+SAC_MSR_0724,63,SAC,D1,SAC-B1,,,,,,page_order
+SAC_MSR_0524,106,SAC,SAC / 2nd,SAC-B7,,,,,,page_order
+SAC_MSR_0624,31,SAC,SAC / 2nd,SAC-B7,,,,,,page_order
+SAC_MSR_0724,126,SAC,SAC / 7 Block / 2nd Tier,SAC-C7,,,,,,page_order
+SAC_MSR_0824,12,SAC,CSP-SAC 3,SAC-A3,,,,,,page_order
+SAC_MSR_1024,151,SAC,6 / B section,SAC-C6,B,,,,,page_order
+SAC_MSR_0924,19,SAC,,SAC-C3,,,,,,page_order
+SAC_MSR_0924,128,SAC,,SAC-B1,,,,,,page_order
+SAC_MSR_0524,27,SAC,C2 Dining,,,C2 Dining / Work Area,SAC-C1/C2,dining,,page_order
+SAC_MSR_0524,28,SAC,SAC C2 DINING DESK / WORK AREA,,,C2 Dining / Desk / Work Area,SAC-C1/C2,dining,,page_order
+SAC_MSR_0524,29,SAC,SAC / C2 dining / Desk / Work area,,,C2 Dining / Desk / Work Area,SAC-C1/C2,dining,,page_order
+SAC_MSR_0524,30,SAC,SAC / C2 dining / Desk,,,C2 Dining / Desk,SAC-C1/C2,dining,,page_order
+SAC_MSR_0524,31,SAC,SAC / C2 dining / Desk,,,C2 Dining / Desk,SAC-C1/C2,dining,,page_order
+SAC_MSR_0924,172,SAC,CSP-SAC CTC 2,SAC-CTC-2,,CTC 2 / Nursing Station,,,,page_order
+CCI_MSR_0724,888,CCI,C HU#1 / DAYROOM,CCI-C1,C,,,,,written
+NKSP_MSR_0624,146,NKSP,FCD-4 A-SIDE,NKSP-C4,B,,,,,page_order
+NKSP_MSR_1024,174,NKSP,NKSP / B-6 / TIER 2,NKSP-B6,A,,,,,page_order
+NKSP_MSR_1024,175,NKSP,B-6 / TIER 2,NKSP-B6,B,,,,,page_order
+WSP_MSR_0824,34,WSP,WSP FAB 4 A-side tier 2,WSP-B4,A,,,,,page_order
+WSP_MSR_0824,39,WSP,FAB4 / B-side tier 2,WSP-B4,B,,,,,page_order
+WSP_MSR_0524,208,WSP,WSP B6 B Tier,WSP-D6,B,,,,,page_order
+WSP_MSR_0624,91,WSP,FBB6 / B 2nd TIER,WSP-D6,B,,,,,page_order
+WSP_MSR_0524,160,WSP,WSP / D1 / TIER 2 / A SIDE,WSP-D1,B,,,,,page_order
+WSP_MSR_0924,288,WSP,6001 / Dayroom,WSP-M1,,,,,,page_order
+WSP_MSR_0624,112,WSP,WSP / C2 / tier 2,WSP-C2,A,,,,,page_order
+WSP_MSR_0624,221,WSP,WSP / FAB4-Bside / Tier 2,WSP-A4,B,,,,,page_order
+SQRC_MSR_0624,14,SQRC,San Quentin,SQ-ALPINE,,,,,,page_order
+SQRC_MSR_0624,16,SQRC,San Quentin,SQ-BADGER,,,,,,page_order
+SQRC_MSR_0624,17,SQRC,San Quentin,SQ-BADGER,,,,,,page_order
+SQRC_MSR_0624,18,SQRC,San Quentin,SQ-BADGER,,,,,,page_order
+SQ_MSR_0824,56,SQ,SQ / H-Unit / DESK/PODIUM,SQ-H-DORM-3,,,,,,page_order
+SQ_MSR_1024,47,SQ,,SQ-NORTH,,,,,,page_order
+CTF_MSR_1024,74,CTF,,CTF-O-WING,,,,,,page_order
+CRC_MSR_0924,140,CRC,Facility C / 310 / Dorm 305,CRC-DORM-310,,,,,,page_order
+CRC_MSR_0624,109,CRC,,CRC-DORM-410,,,,,,page_order
+CRC_MSR_0824,75,CRC,FACILITY- / DORM -,CRC-DORM-214,,,,,,page_order
+FOL_MSR_1024,49,FOL,4 RHU,FOL-4,,,,,,page_order
+HDSP_MSR_0624,104,HDSP,RHU,HDSP-Z,,,,,,page_order
+HDSP_MSR_0524,77,HDSP,D5 / 2nd tier,HDSP-D6,,,,,,page_order
+HDSP_MSR_0824,77,HDSP,HDSP / 8 / 2 tier,HDSP-C8,,,,,,page_order
+KVSP_MSR_0524,118,KVSP,7 / 2nd Tier,KVSP-C7,,,,,,page_order
+KVSP_MSR_0524,168,KVSP,M-1 / DAYROOM / 1st tier,KVSP-DORM-1,,,,,,page_order
+KVSP_MSR_0724,27,KVSP,6,KVSP-A6,,,,,,page_order
+KVSP_MSR_0724,56,KVSP,4,KVSP-B4,,,,,,page_order
+KVSP_MSR_0724,134,KVSP,KVSP B / D-2,KVSP-D2,,,,,,page_order
+KVSP_MSR_0724,178,KVSP,ASU-1 RHU,KVSP-RHU-1,,,,,,page_order
+KVSP_MSR_0824,7,KVSP,FB B2,KVSP-B2,,,,,,page_order
+KVSP_MSR_0924,124,KVSP,HU-3,KVSP-C3,,,,,,page_order
+KVSP_MSR_0924,126,KVSP,6,KVSP-C6,,,,,,page_order
+KVSP_MSR_1024,69,KVSP,HU-3,KVSP-C3,,,,,,page_order
+KVSP_MSR_1024,71,KVSP,6,KVSP-C6,,,,,,page_order
+KVSP_MSR_1024,99,KVSP,4,KVSP-C4,,,,,,page_order
+LAC_MSR_0524,170,LAC,2nd Tier,LAC-B2,,,,,,page_order
+LAC_MSR_0624,168,LAC,2nd Tier,LAC-B2,,,,,,page_order
+LAC_MSR_0724,140,LAC,CSP-LAC / 2,LAC-D2,,,,,,page_order
+LAC_MSR_0824,96,LAC,CSP-LAC / 4,LAC-B4,,,,,,page_order
+LAC_MSR_0924,116,LAC,5,LAC-C5,,,,,,page_order
+LAC_MSR_0924,172,LAC,CSP-LAC / 3,LAC-C3,,,,,,page_order
+LAC_MSR_0924,174,LAC,CSP-LAC / 5,LAC-C5,,,,,,page_order
+LAC_MSR_1024,151,LAC,3,LAC-B3,,,,,,page_order
+MCSP_MSR_1024_Redacting,22,MCSP,,MCSP-5,,,,,,page_order
+MCSP_MSR_1024_Redacting,24,MCSP,,MCSP-5,,,,,,page_order
+PBSP_MSR_0524,144,PBSP,PBSP / MSF 2 / 2nd Tier,PBSP-MSF-B,,,,,,page_order
+PBSP_MSR_0524,146,PBSP,PBSP / M-2 B Dorm / 2nd Tier,PBSP-MSF-B,,,,,,page_order
+PBSP_MSR_0624,89,PBSP,3,PBSP-D3,,,,,,page_order
+PBSP_MSR_0624,109,PBSP,3,PBSP-D3,,,,,,page_order
+PBSP_MSR_0924,102,PBSP,5,PBSP-D5,,,,,,page_order
+PBSP_MSR_0924,107,PBSP,10,PBSP-D10,,,,,,page_order
+PVSP_MSR_0724,95,PVSP,FD B2,PVSP-D2,,,,,,page_order
+PVSP_MSR_1024,105,PVSP,A4,PVSP-A3,,,,,,page_order
+PVSP_MSR_0524,52,PVSP,B4,PVSP-B5,,,,,,page_order
+PVSP_MSR_0924,107,PVSP,C5,PVSP-C4,,,,,,page_order
+PVSP_MSR_0524,34,PVSP,B5B2,PVSP-B2,,,,,,page_order
+PVSP_MSR_0524,80,PVSP,D7,PVSP-D2,,,,,,page_order
+PVSP_MSR_0624,39,PVSP,Building 3,PVSP-B3,,,,,,page_order
+PVSP_MSR_0924,42,PVSP,2,PVSP-A2,,,,,,page_order
+PVSP_MSR_0924,43,PVSP,2,PVSP-A2,,,,,,page_order
+PVSP_MSR_1024,97,PVSP,2,PVSP-A2,,,,,,page_order
+SOL_MSR_0924,93,SOL,Blg 10 / RHU,SOL-10,,,,,,page_order
+SOL_MSR_0924,94,SOL,Blg 10 / RHU,SOL-10,,,,,,page_order
+SOL_MSR_0924,164,SOL,Bld 23 / BUILDING,SOL-23,,,,,,page_order
+SOL_MSR_1024,29,SOL,SOL / B5 / tier 2nd,SOL-5,,,,,,page_order
+SOL_MSR_1024,35,SOL,SOL / B6 / tier 2nd,SOL-6,,,,,,page_order
+SOL_MSR_1024,42,SOL,B7,SOL-7,,,,,,page_order
+SVSP_MSR_0524,60,SVSP,"SVSP / ""C"" Yard / Upper ""B"" Pod",SVSP-C3,,,,,,page_order
+SVSP_MSR_0624,30,SVSP,1,SVSP-A1,,,,,,page_order
+SVSP_MSR_0924,84,SVSP,SVSP / C6 C-7 / B POD,SVSP-C7,,,,,,page_order
+VSP_MSR_0724,80,VSP,Delta 103,VSP-D3,,,,,,page_order
+LAC_MSR_0524,7,LAC,MSF DORM,LAC-MSF-DORM-1,,,,,,page_order
+LAC_MSR_0724,4,LAC,MSF,LAC-MSF-DORM-1,,,,,,page_order
+LAC_MSR_0724,42,LAC,CSP-LAC / MSF,LAC-MSF-DORM-1,,,,,,page_order
+LAC_MSR_0724,109,LAC,MSP DORM 1,LAC-MSF-DORM-1,,,,,,page_order
+LAC_MSR_0824,73,LAC,CSP-LAC / MSF-DORM / DAYROOM,LAC-MSF-DORM-1,,,,,,page_order
+LAC_MSR_0824,152,LAC,CSP-LAC / MSF-DORM,LAC-MSF-DORM-1,,,,,,page_order
+LAC_MSR_1024,115,LAC,CSP-LAC / MSF,LAC-MSF-DORM-1,,,,,,page_order
+CIM_MSR_0924,117,CIM,C2-2,CIM-CB,,,,,,page_order
+SCC_MSR_0824,142,SCC,FORE,SCC-C4,,,,,,page_order
+SCC_MSR_0924,126,SCC,FOR,SCC-C4,,,,,,page_order
+SCC_MSR_0924,125,SCC,?,SCC-C3,,,,,,page_order
+SCC_MSR_0524,142,SCC,? / Dayroom,SCC-C2,,,,,,page_order
+CCI_MSR_1024,78,CCI,HU7 / HU7 A,CCI-A7,A,,,,,written
+CCI_MSR_1024,79,CCI,HU7 / HU7 A,CCI-A7,A,,,,,written
+CCI_MSR_1024,81,CCI,HU7 A,CCI-A7,A,,,,,written
+CCI_MSR_1024,84,CCI,HU7,CCI-A7,B,,,,,written
+CCI_MSR_1024,85,CCI,HU7,CCI-A7,B,,,,,written
+CCI_MSR_1024,87,CCI,HU7 A,CCI-A7,B,,,,,written
+CCI_MSR_1024,93,CCI,HU7 A C,CCI-A7,C,,,,,written
+CCI_MSR_1024,80,CCI,A HU7,CCI-A7,A,,,,,page_order
+CCI_MSR_1024,82,CCI,A HU7,CCI-A7,A,,,,,page_order
+CCI_MSR_1024,83,CCI,A HU7,CCI-A7,B,,,,,page_order
+CCI_MSR_1024,86,CCI,A HU7,CCI-A7,B,,,,,page_order
+CCI_MSR_1024,88,CCI,A HU7,CCI-A7,B,,,,,page_order
+CCI_MSR_1024,89,CCI,A HU7,CCI-A7,C,,,,,page_order
+CCI_MSR_0824,285,CCI,B-HU 1 / Roof,CCI-B1,A,,,,,written
+CCI_MSR_0824,286,CCI,B-HU 1 / Roof,CCI-B1,B,,,,,written
+CCI_MSR_0824,353,CCI,HU 3 / Dayroom,CCI-B3,A,,,,,written
+CCI_MSR_0824,354,CCI,HU 3 / Dayroom,CCI-B3,B,,,,,written
+CCI_MSR_0824,355,CCI,HU 3 / Dayroom,CCI-B3,C,,,,,written
+CCI_MSR_0924,358,CCI,4B HU 1 / A SECTION B,CCI-B1,B,,,,,written
+CCI_MSR_0924,359,CCI,4B HU 1 / A SECTION C,CCI-B1,C,,,,,written
+CCI_MSR_0724,409,CCI,B,CCI-B2,B,,,,,written
+CCI_MSR_0724,410,CCI,B HU2,CCI-B2,A,,,,,written
+CCI_MSR_0724,559,CCI,B HU3 / Dayroom,CCI-B3,A,,,,,written
+CCI_MSR_0724,560,CCI,B HU3 / Dayroom,CCI-B3,B,,,,,written
+CCI_MSR_0724,561,CCI,B HU3 / Dayroom,CCI-B3,C,,,,,written
+CCI_MSR_0824,340,CCI,B,CCI-B2,A,,,,,written
+CCI_MSR_0824,341,CCI,B / B / B,CCI-B2,B,,,,,written
+CCI_MSR_0824,342,CCI,B,CCI-B2,C,,,,,written
+CCI_MSR_0824,343,CCI,B HU-2,CCI-B2,A,,,,,written
+CCI_MSR_0824,344,CCI,B HU-2,CCI-B2,B,,,,,written
+CCI_MSR_0824,345,CCI,B HU-2,CCI-B2,C,,,,,written
+CCI_MSR_0624,162,CCI,B,CCI-B2,B,,,,,written
+CCI_MSR_0624,155,CCI,B / C,CCI-B2,A,,,,,written
+CCI_MSR_0624,156,CCI,?,CCI-B2,B,,,,,page_order
+CCI_MSR_0624,157,CCI,? / C,CCI-B2,C,,,,,page_order
+CCI_MSR_0924,119,CCI,?,CCI-A5,B,,,,,page_order
+CCI_MSR_0924,121,CCI,?,CCI-A5,B,,,,,page_order
+CCI_MSR_0924,122,CCI,?,CCI-A5,B,,,,,page_order
+CCI_MSR_0924,127,CCI,?,CCI-A5,C,,,,,page_order
+FOL_MSR_0524,66,FOL,FMSF,,,,,housing,dayroom/common area,page_order
