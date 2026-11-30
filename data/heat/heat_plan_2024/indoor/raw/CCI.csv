@@ -7010,62 +7010,62 @@ CCI_MSR_0524,183,CCI,FAC.B.H.U.4 C SEC,cdcr_2031,Sun,5/19/24,2024-05-19,written,
 CCI_MSR_0524,183,CCI,FAC.B.H.U.4 C SEC,cdcr_2031,Sun,5/19/24,2024-05-19,written,1800,,74,74,clear,,two_reads_agree
 CCI_MSR_0524,183,CCI,FAC.B.H.U.4 C SEC,cdcr_2031,Sun,5/19/24,2024-05-19,written,2100,,73,73,clear,,two_reads_agree
 CCI_MSR_0524,183,CCI,FAC.B.H.U.4 C SEC,cdcr_2031,Sun,5/19/24,2024-05-19,written,2400,,69|89,69,ambiguous,89,adjudicated
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Mon,05/20/24,2024-05-20,written,0300,,70,70,clear,,researcher_review
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Mon,05/20/24,2024-05-20,written,0600,,69,69,clear,,two_reads_agree
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Mon,05/20/24,2024-05-20,written,0900,,76|70,76,ambiguous,70,adjudicated
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Mon,05/20/24,2024-05-20,written,1200,,72,72,clear,,two_reads_agree
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Mon,05/20/24,2024-05-20,written,1500,,75,75,clear,,two_reads_agree
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Mon,05/20/24,2024-05-20,written,1800,,75,75,clear,,two_reads_agree
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Mon,05/20/24,2024-05-20,written,2100,,74,74,clear,,two_reads_agree
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Mon,05/20/24,2024-05-20,written,2400,,72,72,clear,,two_reads_agree
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Tue,05/21/24,2024-05-21,written,0300,,71,71,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Tue,05/21/24,2024-05-21,written,0600,,69,69,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Tue,05/21/24,2024-05-21,written,0900,,70,70,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Tue,05/21/24,2024-05-21,written,1200,,72,72,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Tue,05/21/24,2024-05-21,written,1500,,71,71,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Tue,05/21/24,2024-05-21,written,1800,,70?,70,unsure,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Tue,05/21/24,2024-05-21,written,2100,,69,69,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Tue,05/21/24,2024-05-21,written,2400,,71?,71,unsure,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Wed,05/22/24,2024-05-22,written,0300,,70,70,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Wed,05/22/24,2024-05-22,written,0600,,71,71,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Wed,05/22/24,2024-05-22,written,0900,,72?,72,unsure,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Wed,05/22/24,2024-05-22,written,1200,,71?,71,unsure,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Wed,05/22/24,2024-05-22,written,1500,,70,70,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Wed,05/22/24,2024-05-22,written,1800,,68,68,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Wed,05/22/24,2024-05-22,written,2100,,69,69,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Wed,05/22/24,2024-05-22,written,2400,,71,71,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Thu,05/23/24,2024-05-23,written,0300,,70,70,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Thu,05/23/24,2024-05-23,written,0600,,71,71,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Thu,05/23/24,2024-05-23,written,0900,,72?,72,unsure,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Thu,05/23/24,2024-05-23,written,1200,,74?,74,unsure,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Thu,05/23/24,2024-05-23,written,1500,,75,75,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Thu,05/23/24,2024-05-23,written,1800,,74,74,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Thu,05/23/24,2024-05-23,written,2100,,73,73,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Thu,05/23/24,2024-05-23,written,2400,,73,73,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Fri,05/24/24,2024-05-24,written,0300,,72,72,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Fri,05/24/24,2024-05-24,written,0600,,72,72,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Fri,05/24/24,2024-05-24,written,0900,,72,72,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Fri,05/24/24,2024-05-24,written,1200,,72?,72,unsure,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Fri,05/24/24,2024-05-24,written,1500,,70,70,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Fri,05/24/24,2024-05-24,written,1800,,69?,69,unsure,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Fri,05/24/24,2024-05-24,written,2100,,70,70,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Fri,05/24/24,2024-05-24,written,2400,,71,71,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Sat,05/25/24,2024-05-25,written,0300,,73,73,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Sat,05/25/24,2024-05-25,written,0600,,74?,74,unsure,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Sat,05/25/24,2024-05-25,written,0900,,73,73,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Sat,05/25/24,2024-05-25,written,1200,,72,72,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Sat,05/25/24,2024-05-25,written,1500,,71,71,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Sat,05/25/24,2024-05-25,written,1800,,70,70,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Sat,05/25/24,2024-05-25,written,2100,,72,72,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Sat,05/25/24,2024-05-25,written,2400,,73,73,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Sun,05/26/24,2024-05-26,written,0300,,72,72,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Sun,05/26/24,2024-05-26,written,0600,,70,70,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Sun,05/26/24,2024-05-26,written,0900,,72,72,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Sun,05/26/24,2024-05-26,written,1200,,72,72,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Sun,05/26/24,2024-05-26,written,1500,,75,75,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Sun,05/26/24,2024-05-26,written,1800,,74,74,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Sun,05/26/24,2024-05-26,written,2100,,74,74,clear,,single_read
-CCI_MSR_0524,184,CCI,FAC B HU4 C SEC,cdcr_2031,Sun,05/26/24,2024-05-26,written,2400,,71,71,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Mon,05/20/24,2024-05-20,written,0300,,70,70,clear,,researcher_review
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Mon,05/20/24,2024-05-20,written,0600,,69,69,clear,,two_reads_agree
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Mon,05/20/24,2024-05-20,written,0900,,76|70,76,ambiguous,70,adjudicated
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Mon,05/20/24,2024-05-20,written,1200,,72,72,clear,,two_reads_agree
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Mon,05/20/24,2024-05-20,written,1500,,75,75,clear,,two_reads_agree
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Mon,05/20/24,2024-05-20,written,1800,,75,75,clear,,two_reads_agree
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Mon,05/20/24,2024-05-20,written,2100,,74,74,clear,,two_reads_agree
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Mon,05/20/24,2024-05-20,written,2400,,72,72,clear,,two_reads_agree
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Tue,05/21/24,2024-05-21,written,0300,,71,71,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Tue,05/21/24,2024-05-21,written,0600,,69,69,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Tue,05/21/24,2024-05-21,written,0900,,70,70,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Tue,05/21/24,2024-05-21,written,1200,,72,72,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Tue,05/21/24,2024-05-21,written,1500,,71,71,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Tue,05/21/24,2024-05-21,written,1800,,70?,70,unsure,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Tue,05/21/24,2024-05-21,written,2100,,69,69,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Tue,05/21/24,2024-05-21,written,2400,,71?,71,unsure,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Wed,05/22/24,2024-05-22,written,0300,,70,70,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Wed,05/22/24,2024-05-22,written,0600,,71,71,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Wed,05/22/24,2024-05-22,written,0900,,72?,72,unsure,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Wed,05/22/24,2024-05-22,written,1200,,71?,71,unsure,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Wed,05/22/24,2024-05-22,written,1500,,70,70,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Wed,05/22/24,2024-05-22,written,1800,,68,68,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Wed,05/22/24,2024-05-22,written,2100,,69,69,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Wed,05/22/24,2024-05-22,written,2400,,71,71,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Thu,05/23/24,2024-05-23,written,0300,,70,70,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Thu,05/23/24,2024-05-23,written,0600,,71,71,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Thu,05/23/24,2024-05-23,written,0900,,72?,72,unsure,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Thu,05/23/24,2024-05-23,written,1200,,74?,74,unsure,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Thu,05/23/24,2024-05-23,written,1500,,75,75,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Thu,05/23/24,2024-05-23,written,1800,,74,74,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Thu,05/23/24,2024-05-23,written,2100,,73,73,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Thu,05/23/24,2024-05-23,written,2400,,73,73,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Fri,05/24/24,2024-05-24,written,0300,,72,72,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Fri,05/24/24,2024-05-24,written,0600,,72,72,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Fri,05/24/24,2024-05-24,written,0900,,72,72,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Fri,05/24/24,2024-05-24,written,1200,,72?,72,unsure,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Fri,05/24/24,2024-05-24,written,1500,,70,70,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Fri,05/24/24,2024-05-24,written,1800,,69?,69,unsure,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Fri,05/24/24,2024-05-24,written,2100,,70,70,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Fri,05/24/24,2024-05-24,written,2400,,71,71,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Sat,05/25/24,2024-05-25,written,0300,,73,73,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Sat,05/25/24,2024-05-25,written,0600,,74?,74,unsure,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Sat,05/25/24,2024-05-25,written,0900,,73,73,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Sat,05/25/24,2024-05-25,written,1200,,72,72,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Sat,05/25/24,2024-05-25,written,1500,,71,71,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Sat,05/25/24,2024-05-25,written,1800,,70,70,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Sat,05/25/24,2024-05-25,written,2100,,72,72,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Sat,05/25/24,2024-05-25,written,2400,,73,73,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Sun,05/26/24,2024-05-26,written,0300,,72,72,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Sun,05/26/24,2024-05-26,written,0600,,70,70,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Sun,05/26/24,2024-05-26,written,0900,,72,72,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Sun,05/26/24,2024-05-26,written,1200,,72,72,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Sun,05/26/24,2024-05-26,written,1500,,75,75,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Sun,05/26/24,2024-05-26,written,1800,,74,74,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Sun,05/26/24,2024-05-26,written,2100,,74,74,clear,,single_read
+CCI_MSR_0524,184,CCI,FAC B HU4 C SEC / C SEC,cdcr_2031,Sun,05/26/24,2024-05-26,written,2400,,71,71,clear,,single_read
 CCI_MSR_0524,185,CCI,4B HU:4 C SEC,cdcr_2031,Mon,5/27,2024-05-27,written,0300,,70,70,clear,,single_read
 CCI_MSR_0524,185,CCI,4B HU:4 C SEC,cdcr_2031,Mon,5/27,2024-05-27,written,0600,,70,70,clear,,single_read
 CCI_MSR_0524,185,CCI,4B HU:4 C SEC,cdcr_2031,Mon,5/27,2024-05-27,written,0900,,71,71,clear,,single_read
@@ -19694,14 +19694,14 @@ CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Fri,6/28/24,2024-06-28,written,1500
 CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Fri,6/28/24,2024-06-28,written,1800,,72,72,clear,,two_reads_agree
 CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Fri,6/28/24,2024-06-28,written,2100,,72,72,clear,,two_reads_agree
 CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Fri,6/28/24,2024-06-28,written,2400,,72,72,clear,,two_reads_agree
-CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sat,6/28/24,2024-06-29,rule,0300,,75,75,clear,,two_reads_agree
-CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sat,6/28/24,2024-06-29,rule,0600,,77,77,clear,,two_reads_agree
-CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sat,6/28/24,2024-06-29,rule,0900,,75,75,clear,,two_reads_agree
-CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sat,6/28/24,2024-06-29,rule,1200,,54,54,clear,,two_reads_agree_after_doubt
-CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sat,6/28/24,2024-06-29,rule,1500,,75,75,clear,,two_reads_agree
-CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sat,6/28/24,2024-06-29,rule,1800,,74,74,clear,,two_reads_agree
-CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sat,6/28/24,2024-06-29,rule,2100,,74,74,clear,,two_reads_agree
-CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sat,6/28/24,2024-06-29,rule,2400,,71,71,clear,,single_read
+CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sat,6/29/24,2024-06-29,written,0300,,75,75,clear,,two_reads_agree
+CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sat,6/29/24,2024-06-29,written,0600,,77,77,clear,,two_reads_agree
+CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sat,6/29/24,2024-06-29,written,0900,,75,75,clear,,two_reads_agree
+CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sat,6/29/24,2024-06-29,written,1200,,54,54,clear,,two_reads_agree_after_doubt
+CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sat,6/29/24,2024-06-29,written,1500,,75,75,clear,,two_reads_agree
+CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sat,6/29/24,2024-06-29,written,1800,,74,74,clear,,two_reads_agree
+CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sat,6/29/24,2024-06-29,written,2100,,74,74,clear,,two_reads_agree
+CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sat,6/29/24,2024-06-29,written,2400,,71,71,clear,,single_read
 CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sun,6/30/24,2024-06-30,written,0300,,72,72,clear,,two_reads_agree
 CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sun,6/30/24,2024-06-30,written,0600,,72,72,clear,,two_reads_agree
 CCI_MSR_0624,304,CCI,4A HU 6 A SEC,cdcr_2031,Sun,6/30/24,2024-06-30,written,0900,,73,73,clear,,two_reads_agree
@@ -66950,14 +66950,14 @@ CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Fri,9/06/24,2024-09-06,written,15
 CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Fri,9/06/24,2024-09-06,written,1800,,77,77,clear,,two_reads_agree
 CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Fri,9/06/24,2024-09-06,written,2100,,77,77,clear,,two_reads_agree
 CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Fri,9/06/24,2024-09-06,written,2400,,71,71,clear,,two_reads_agree
-CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sat,9/06/24,2024-09-07,rule,0300,,70,70,clear,,two_reads_agree
-CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sat,9/06/24,2024-09-07,rule,0600,,70,70,clear,,two_reads_agree
-CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sat,9/06/24,2024-09-07,rule,0900,,80,80,clear,,two_reads_agree_after_doubt
-CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sat,9/06/24,2024-09-07,rule,1200,,80,80,clear,,two_reads_agree
-CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sat,9/06/24,2024-09-07,rule,1500,,80,80,clear,,two_reads_agree
-CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sat,9/06/24,2024-09-07,rule,1800,,79,79,clear,,two_reads_agree
-CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sat,9/06/24,2024-09-07,rule,2100,,79,79,clear,,two_reads_agree
-CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sat,9/06/24,2024-09-07,rule,2400,,79?,79,unsure,,single_read
+CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sat,9/07/24,2024-09-07,written,0300,,70,70,clear,,two_reads_agree
+CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sat,9/07/24,2024-09-07,written,0600,,70,70,clear,,two_reads_agree
+CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sat,9/07/24,2024-09-07,written,0900,,80,80,clear,,two_reads_agree_after_doubt
+CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sat,9/07/24,2024-09-07,written,1200,,80,80,clear,,two_reads_agree
+CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sat,9/07/24,2024-09-07,written,1500,,80,80,clear,,two_reads_agree
+CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sat,9/07/24,2024-09-07,written,1800,,79,79,clear,,two_reads_agree
+CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sat,9/07/24,2024-09-07,written,2100,,79,79,clear,,two_reads_agree
+CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sat,9/07/24,2024-09-07,written,2400,,79?,79,unsure,,single_read
 CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sun,9/08/24,2024-09-08,written,0300,,78,78,clear,,two_reads_agree
 CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sun,9/08/24,2024-09-08,written,0600,,69,69,clear,,two_reads_agree
 CCI_MSR_0924,385,CCI,B HU2 A Section,cdcr_2031,Sun,9/08/24,2024-09-08,written,0900,,80,80,clear,,two_reads_agree
@@ -72118,14 +72118,14 @@ CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sat,9/7/24,2024-09-07,written,1500,,8
 CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sat,9/7/24,2024-09-07,written,1800,,83,83,clear,,two_reads_agree
 CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sat,9/7/24,2024-09-07,written,2100,,82,82,clear,,two_reads_agree
 CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sat,9/7/24,2024-09-07,written,2400,,80,80,clear,,two_reads_agree
-CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sun,9/6/24,2024-09-08,rule,0300,,78,78,clear,,single_read
-CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sun,9/6/24,2024-09-08,rule,0600,,79,79,clear,,two_reads_agree
-CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sun,9/6/24,2024-09-08,rule,0900,,81,81,clear,,two_reads_agree
-CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sun,9/6/24,2024-09-08,rule,1200,,80,80,clear,,two_reads_agree
-CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sun,9/6/24,2024-09-08,rule,1500,,89,89,clear,,single_read
-CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sun,9/6/24,2024-09-08,rule,1800,,83,83,clear,,two_reads_agree
-CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sun,9/6/24,2024-09-08,rule,2100,,82,82,clear,,two_reads_agree
-CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sun,9/6/24,2024-09-08,rule,2400,,70,70,clear,,adjudicated
+CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sun,9/8/24,2024-09-08,written,0300,,78,78,clear,,single_read
+CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sun,9/8/24,2024-09-08,written,0600,,79,79,clear,,two_reads_agree
+CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sun,9/8/24,2024-09-08,written,0900,,81,81,clear,,two_reads_agree
+CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sun,9/8/24,2024-09-08,written,1200,,80,80,clear,,two_reads_agree
+CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sun,9/8/24,2024-09-08,written,1500,,89,89,clear,,single_read
+CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sun,9/8/24,2024-09-08,written,1800,,83,83,clear,,two_reads_agree
+CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sun,9/8/24,2024-09-08,written,2100,,82,82,clear,,two_reads_agree
+CCI_MSR_0924,536,CCI,B HU5 C-SEC,cdcr_2031,Sun,9/8/24,2024-09-08,written,2400,,70,70,clear,,adjudicated
 CCI_MSR_0924,537,CCI,B.H.U.5 C-SEC,cdcr_2031,Mon,9/9/24,2024-09-09,written,0300,,78,78,clear,,two_reads_agree
 CCI_MSR_0924,537,CCI,B.H.U.5 C-SEC,cdcr_2031,Mon,9/9/24,2024-09-09,written,0600,,79,79,clear,,two_reads_agree
 CCI_MSR_0924,537,CCI,B.H.U.5 C-SEC,cdcr_2031,Mon,9/9/24,2024-09-09,written,0900,,80,80,clear,,two_reads_agree
@@ -81069,14 +81069,14 @@ CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Fri,10/4/24,2024-10-04,w
 CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Fri,10/4/24,2024-10-04,written,1800,,76,76,clear,,two_reads_agree
 CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Fri,10/4/24,2024-10-04,written,2100,,75,75,clear,,two_reads_agree
 CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Fri,10/4/24,2024-10-04,written,2400,,74,74,clear,,two_reads_agree
-CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sat,10/6/24,2024-10-05,rule,0300,,73,73,clear,,two_reads_agree
-CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sat,10/6/24,2024-10-05,rule,0600,,75,75,clear,,two_reads_agree
-CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sat,10/6/24,2024-10-05,rule,0900,,76,76,clear,,two_reads_agree
-CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sat,10/6/24,2024-10-05,rule,1200,,75,75,clear,,two_reads_agree
-CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sat,10/6/24,2024-10-05,rule,1500,,76,76,clear,,two_reads_agree
-CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sat,10/6/24,2024-10-05,rule,1800,,75,75,clear,,two_reads_agree
-CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sat,10/6/24,2024-10-05,rule,2100,,74,74,clear,,two_reads_agree
-CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sat,10/6/24,2024-10-05,rule,2400,,74,74,clear,,two_reads_agree
+CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sat,10/5/24,2024-10-05,written,0300,,73,73,clear,,two_reads_agree
+CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sat,10/5/24,2024-10-05,written,0600,,75,75,clear,,two_reads_agree
+CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sat,10/5/24,2024-10-05,written,0900,,76,76,clear,,two_reads_agree
+CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sat,10/5/24,2024-10-05,written,1200,,75,75,clear,,two_reads_agree
+CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sat,10/5/24,2024-10-05,written,1500,,76,76,clear,,two_reads_agree
+CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sat,10/5/24,2024-10-05,written,1800,,75,75,clear,,two_reads_agree
+CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sat,10/5/24,2024-10-05,written,2100,,74,74,clear,,two_reads_agree
+CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sat,10/5/24,2024-10-05,written,2400,,74,74,clear,,two_reads_agree
 CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sun,10/6/24,2024-10-06,written,0300,,74,74,clear,,two_reads_agree
 CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sun,10/6/24,2024-10-06,written,0600,,73,73,clear,,two_reads_agree
 CCI_MSR_1024,209,CCI,B H.U 4 BSEC / B Section,cdcr_2031,Sun,10/6/24,2024-10-06,written,0900,,74,74,clear,,two_reads_agree

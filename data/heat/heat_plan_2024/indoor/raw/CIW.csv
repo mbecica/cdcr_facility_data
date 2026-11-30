@@ -615,62 +615,62 @@ CIW_MSR_0524,18,CIW,CIW / Latham A / Tier 1st,cdcr_2031,Sun,5/12/24,2024-05-12,w
 CIW_MSR_0524,18,CIW,CIW / Latham A / Tier 1st,cdcr_2031,Sun,5/12/24,2024-05-12,written,1800,,74,74,clear,,two_reads_agree
 CIW_MSR_0524,18,CIW,CIW / Latham A / Tier 1st,cdcr_2031,Sun,5/12/24,2024-05-12,written,2100,,73,73,clear,,two_reads_agree
 CIW_MSR_0524,18,CIW,CIW / Latham A / Tier 1st,cdcr_2031,Sun,5/12/24,2024-05-12,written,2400,,72,72,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Mon,5/13,2024-05-13,written,0300,,72,72,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Mon,5/13,2024-05-13,written,0600,,72,72,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Mon,5/13,2024-05-13,written,0900,,72,72,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Mon,5/13,2024-05-13,written,1200,,73,73,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Mon,5/13,2024-05-13,written,1500,,72,72,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Mon,5/13,2024-05-13,written,1800,,72,72,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Mon,5/13,2024-05-13,written,2100,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Mon,5/13,2024-05-13,written,2400,,72,72,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Tue,5/14,2024-05-14,written,0300,,72,72,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Tue,5/14,2024-05-14,written,0600,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Tue,5/14,2024-05-14,written,0900,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Tue,5/14,2024-05-14,written,1200,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Tue,5/14,2024-05-14,written,1500,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Tue,5/14,2024-05-14,written,1800,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Tue,5/14,2024-05-14,written,2100,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Tue,5/14,2024-05-14,written,2400,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Wed,5/15,2024-05-15,written,0300,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Wed,5/15,2024-05-15,written,0600,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Wed,5/15,2024-05-15,written,0900,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Wed,5/15,2024-05-15,written,1200,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Wed,5/15,2024-05-15,written,1500,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Wed,5/15,2024-05-15,written,1800,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Wed,5/15,2024-05-15,written,2100,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Wed,5/15,2024-05-15,written,2400,,70,70,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Thu,5/16,2024-05-16,written,0300,,70,70,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Thu,5/16,2024-05-16,written,0600,,70,70,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Thu,5/16,2024-05-16,written,0900,,73,73,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Thu,5/16,2024-05-16,written,1200,,75,75,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Thu,5/16,2024-05-16,written,1500,,73,73,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Thu,5/16,2024-05-16,written,1800,,72,72,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Thu,5/16,2024-05-16,written,2100,,70,70,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Thu,5/16,2024-05-16,written,2400,,69,69,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Fri,5/17,2024-05-17,written,0300,,69,69,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Fri,5/17,2024-05-17,written,0600,,69,69,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Fri,5/17,2024-05-17,written,0900,,69,69,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Fri,5/17,2024-05-17,written,1200,,70,70,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Fri,5/17,2024-05-17,written,1500,,70,70,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Fri,5/17,2024-05-17,written,1800,,70,70,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Fri,5/17,2024-05-17,written,2100,,70,70,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Fri,5/17,2024-05-17,written,2400,,70,70,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Sat,5/18,2024-05-18,written,0300,,69,69,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Sat,5/18,2024-05-18,written,0600,,69,69,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Sat,5/18,2024-05-18,written,0900,,69,69,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Sat,5/18,2024-05-18,written,1200,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Sat,5/18,2024-05-18,written,1500,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Sat,5/18,2024-05-18,written,1800,,70,70,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Sat,5/18,2024-05-18,written,2100,,70,70,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Sat,5/18,2024-05-18,written,2400,,70,70,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Sun,5/19,2024-05-19,written,0300,,70,70,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Sun,5/19,2024-05-19,written,0600,,70,70,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Sun,5/19,2024-05-19,written,0900,,70,70,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Sun,5/19,2024-05-19,written,1200,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Sun,5/19,2024-05-19,written,1500,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Sun,5/19,2024-05-19,written,1800,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Sun,5/19,2024-05-19,written,2100,,70,70,clear,,two_reads_agree
-CIW_MSR_0524,19,CIW,L/A / L/A,cdcr_2031,Sun,5/19,2024-05-19,written,2400,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Mon,5/13,2024-05-13,written,0300,,72,72,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Mon,5/13,2024-05-13,written,0600,,72,72,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Mon,5/13,2024-05-13,written,0900,,72,72,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Mon,5/13,2024-05-13,written,1200,,73,73,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Mon,5/13,2024-05-13,written,1500,,72,72,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Mon,5/13,2024-05-13,written,1800,,72,72,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Mon,5/13,2024-05-13,written,2100,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Mon,5/13,2024-05-13,written,2400,,72,72,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Tue,5/14,2024-05-14,written,0300,,72,72,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Tue,5/14,2024-05-14,written,0600,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Tue,5/14,2024-05-14,written,0900,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Tue,5/14,2024-05-14,written,1200,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Tue,5/14,2024-05-14,written,1500,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Tue,5/14,2024-05-14,written,1800,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Tue,5/14,2024-05-14,written,2100,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Tue,5/14,2024-05-14,written,2400,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Wed,5/15,2024-05-15,written,0300,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Wed,5/15,2024-05-15,written,0600,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Wed,5/15,2024-05-15,written,0900,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Wed,5/15,2024-05-15,written,1200,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Wed,5/15,2024-05-15,written,1500,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Wed,5/15,2024-05-15,written,1800,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Wed,5/15,2024-05-15,written,2100,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Wed,5/15,2024-05-15,written,2400,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Thu,5/16,2024-05-16,written,0300,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Thu,5/16,2024-05-16,written,0600,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Thu,5/16,2024-05-16,written,0900,,73,73,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Thu,5/16,2024-05-16,written,1200,,75,75,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Thu,5/16,2024-05-16,written,1500,,73,73,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Thu,5/16,2024-05-16,written,1800,,72,72,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Thu,5/16,2024-05-16,written,2100,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Thu,5/16,2024-05-16,written,2400,,69,69,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Fri,5/17,2024-05-17,written,0300,,69,69,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Fri,5/17,2024-05-17,written,0600,,69,69,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Fri,5/17,2024-05-17,written,0900,,69,69,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Fri,5/17,2024-05-17,written,1200,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Fri,5/17,2024-05-17,written,1500,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Fri,5/17,2024-05-17,written,1800,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Fri,5/17,2024-05-17,written,2100,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Fri,5/17,2024-05-17,written,2400,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Sat,5/18,2024-05-18,written,0300,,69,69,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Sat,5/18,2024-05-18,written,0600,,69,69,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Sat,5/18,2024-05-18,written,0900,,69,69,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Sat,5/18,2024-05-18,written,1200,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Sat,5/18,2024-05-18,written,1500,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Sat,5/18,2024-05-18,written,1800,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Sat,5/18,2024-05-18,written,2100,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Sat,5/18,2024-05-18,written,2400,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Sun,5/19,2024-05-19,written,0300,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Sun,5/19,2024-05-19,written,0600,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Sun,5/19,2024-05-19,written,0900,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Sun,5/19,2024-05-19,written,1200,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Sun,5/19,2024-05-19,written,1500,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Sun,5/19,2024-05-19,written,1800,,71,71,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Sun,5/19,2024-05-19,written,2100,,70,70,clear,,two_reads_agree
+CIW_MSR_0524,19,CIW,L/A / L/A / 1st tier,cdcr_2031,Sun,5/19,2024-05-19,written,2400,,70,70,clear,,two_reads_agree
 CIW_MSR_0524,20,CIW,Latham A / 1st tier,cdcr_2031,Mon,5/20/24,2024-05-20,written,0300,,70,70,clear,,two_reads_agree
 CIW_MSR_0524,20,CIW,Latham A / 1st tier,cdcr_2031,Mon,5/20/24,2024-05-20,written,0600,,70,70,clear,,two_reads_agree
 CIW_MSR_0524,20,CIW,Latham A / 1st tier,cdcr_2031,Mon,5/20/24,2024-05-20,written,0900,,70,70,clear,,two_reads_agree
@@ -5287,62 +5287,62 @@ CIW_MSR_0724,14,CIW,LATHAM A / 1st TIER,cdcr_2031,Sun,7/21/24,2024-07-21,written
 CIW_MSR_0724,14,CIW,LATHAM A / 1st TIER,cdcr_2031,Sun,7/21/24,2024-07-21,written,1800,,84,84,clear,,two_reads_agree
 CIW_MSR_0724,14,CIW,LATHAM A / 1st TIER,cdcr_2031,Sun,7/21/24,2024-07-21,written,2100,,82,82,clear,,two_reads_agree
 CIW_MSR_0724,14,CIW,LATHAM A / 1st TIER,cdcr_2031,Sun,7/21/24,2024-07-21,written,2400,,82,82,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Mon,7/22/24,2024-07-22,written,0300,,81,81,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Mon,7/22/24,2024-07-22,written,0600,,77,77,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Mon,7/22/24,2024-07-22,written,0900,,74,74,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Mon,7/22/24,2024-07-22,written,1200,,81,81,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Mon,7/22/24,2024-07-22,written,1500,,81,81,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Mon,7/22/24,2024-07-22,written,1800,,81,81,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Mon,7/22/24,2024-07-22,written,2100,,78,78,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Mon,7/22/24,2024-07-22,written,2400,,79,79,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Tue,7/23/24,2024-07-23,written,0300,,79,79,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Tue,7/23/24,2024-07-23,written,0600,,78,78,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Tue,7/23/24,2024-07-23,written,0900,,76,76,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Tue,7/23/24,2024-07-23,written,1200,,78,78,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Tue,7/23/24,2024-07-23,written,1500,,80,80,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Tue,7/23/24,2024-07-23,written,1800,,80,80,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Tue,7/23/24,2024-07-23,written,2100,,78,78,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Tue,7/23/24,2024-07-23,written,2400,,79,79,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Wed,7/24/24,2024-07-24,written,0300,,79,79,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Wed,7/24/24,2024-07-24,written,0600,,78,78,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Wed,7/24/24,2024-07-24,written,0900,,79,79,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Wed,7/24/24,2024-07-24,written,1200,,80,80,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Wed,7/24/24,2024-07-24,written,1500,,80,80,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Wed,7/24/24,2024-07-24,written,1800,,81,81,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Wed,7/24/24,2024-07-24,written,2100,,78,78,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Wed,7/24/24,2024-07-24,written,2400,,81,81,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Thu,7/25/24,2024-07-25,written,0300,,84?,84,unsure,,adjudicated
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Thu,7/25/24,2024-07-25,written,0600,,77,77,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Thu,7/25/24,2024-07-25,written,0900,,78,78,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Thu,7/25/24,2024-07-25,written,1200,,80,80,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Thu,7/25/24,2024-07-25,written,1500,,80,80,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Thu,7/25/24,2024-07-25,written,1800,,81,81,clear,,two_reads_agree_after_doubt
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Thu,7/25/24,2024-07-25,written,2100,,80,80,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Thu,7/25/24,2024-07-25,written,2400,,81,81,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Fri,7/26/24,2024-07-26,written,0300,,81,81,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Fri,7/26/24,2024-07-26,written,0600,,81,81,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Fri,7/26/24,2024-07-26,written,0900,,82,82,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Fri,7/26/24,2024-07-26,written,1200,,83,83,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Fri,7/26/24,2024-07-26,written,1500,,83,83,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Fri,7/26/24,2024-07-26,written,1800,,83,83,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Fri,7/26/24,2024-07-26,written,2100,,82,82,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Fri,7/26/24,2024-07-26,written,2400,,76,76,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Sat,7/27/24,2024-07-27,written,0300,,74,74,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Sat,7/27/24,2024-07-27,written,0600,,78,78,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Sat,7/27/24,2024-07-27,written,0900,,77,77,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Sat,7/27/24,2024-07-27,written,1200,,81,81,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Sat,7/27/24,2024-07-27,written,1500,,81,81,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Sat,7/27/24,2024-07-27,written,1800,,81,81,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Sat,7/27/24,2024-07-27,written,2100,,80,80,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Sat,7/27/24,2024-07-27,written,2400,,80,80,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Sun,7/28/24,2024-07-28,written,0300,,80,80,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Sun,7/28/24,2024-07-28,written,0600,,70,70,clear,,adjudicated
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Sun,7/28/24,2024-07-28,written,0900,,76,76,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Sun,7/28/24,2024-07-28,written,1200,,75,75,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Sun,7/28/24,2024-07-28,written,1500,,75,75,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Sun,7/28/24,2024-07-28,written,1800,,75,75,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Sun,7/28/24,2024-07-28,written,2100,,74,74,clear,,two_reads_agree
-CIW_MSR_0724,15,CIW,LATHAM A / Latham A,cdcr_2031,Sun,7/28/24,2024-07-28,written,2400,,77,77,clear,,adjudicated
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Mon,7/22/24,2024-07-22,written,0300,,81,81,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Mon,7/22/24,2024-07-22,written,0600,,77,77,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Mon,7/22/24,2024-07-22,written,0900,,74,74,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Mon,7/22/24,2024-07-22,written,1200,,81,81,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Mon,7/22/24,2024-07-22,written,1500,,81,81,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Mon,7/22/24,2024-07-22,written,1800,,81,81,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Mon,7/22/24,2024-07-22,written,2100,,78,78,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Mon,7/22/24,2024-07-22,written,2400,,79,79,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Tue,7/23/24,2024-07-23,written,0300,,79,79,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Tue,7/23/24,2024-07-23,written,0600,,78,78,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Tue,7/23/24,2024-07-23,written,0900,,76,76,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Tue,7/23/24,2024-07-23,written,1200,,78,78,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Tue,7/23/24,2024-07-23,written,1500,,80,80,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Tue,7/23/24,2024-07-23,written,1800,,80,80,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Tue,7/23/24,2024-07-23,written,2100,,78,78,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Tue,7/23/24,2024-07-23,written,2400,,79,79,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Wed,7/24/24,2024-07-24,written,0300,,79,79,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Wed,7/24/24,2024-07-24,written,0600,,78,78,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Wed,7/24/24,2024-07-24,written,0900,,79,79,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Wed,7/24/24,2024-07-24,written,1200,,80,80,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Wed,7/24/24,2024-07-24,written,1500,,80,80,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Wed,7/24/24,2024-07-24,written,1800,,81,81,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Wed,7/24/24,2024-07-24,written,2100,,78,78,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Wed,7/24/24,2024-07-24,written,2400,,81,81,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Thu,7/25/24,2024-07-25,written,0300,,84?,84,unsure,,adjudicated
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Thu,7/25/24,2024-07-25,written,0600,,77,77,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Thu,7/25/24,2024-07-25,written,0900,,78,78,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Thu,7/25/24,2024-07-25,written,1200,,80,80,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Thu,7/25/24,2024-07-25,written,1500,,80,80,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Thu,7/25/24,2024-07-25,written,1800,,81,81,clear,,two_reads_agree_after_doubt
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Thu,7/25/24,2024-07-25,written,2100,,80,80,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Thu,7/25/24,2024-07-25,written,2400,,81,81,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Fri,7/26/24,2024-07-26,written,0300,,81,81,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Fri,7/26/24,2024-07-26,written,0600,,81,81,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Fri,7/26/24,2024-07-26,written,0900,,82,82,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Fri,7/26/24,2024-07-26,written,1200,,83,83,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Fri,7/26/24,2024-07-26,written,1500,,83,83,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Fri,7/26/24,2024-07-26,written,1800,,83,83,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Fri,7/26/24,2024-07-26,written,2100,,82,82,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Fri,7/26/24,2024-07-26,written,2400,,76,76,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Sat,7/27/24,2024-07-27,written,0300,,74,74,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Sat,7/27/24,2024-07-27,written,0600,,78,78,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Sat,7/27/24,2024-07-27,written,0900,,77,77,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Sat,7/27/24,2024-07-27,written,1200,,81,81,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Sat,7/27/24,2024-07-27,written,1500,,81,81,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Sat,7/27/24,2024-07-27,written,1800,,81,81,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Sat,7/27/24,2024-07-27,written,2100,,80,80,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Sat,7/27/24,2024-07-27,written,2400,,80,80,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Sun,7/28/24,2024-07-28,written,0300,,80,80,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Sun,7/28/24,2024-07-28,written,0600,,70,70,clear,,adjudicated
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Sun,7/28/24,2024-07-28,written,0900,,76,76,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Sun,7/28/24,2024-07-28,written,1200,,75,75,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Sun,7/28/24,2024-07-28,written,1500,,75,75,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Sun,7/28/24,2024-07-28,written,1800,,75,75,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Sun,7/28/24,2024-07-28,written,2100,,74,74,clear,,two_reads_agree
+CIW_MSR_0724,15,CIW,LATHAM A / Latham A / 1st tier,cdcr_2031,Sun,7/28/24,2024-07-28,written,2400,,77,77,clear,,adjudicated
 CIW_MSR_0724,16,CIW,LA-A / LONG/SHORT HALL,cdcr_2031,Mon,7/29/24,2024-07-29,written,0300,,78,78,clear,,two_reads_agree
 CIW_MSR_0724,16,CIW,LA-A / LONG/SHORT HALL,cdcr_2031,Mon,7/29/24,2024-07-29,written,0600,,77,77,clear,,two_reads_agree
 CIW_MSR_0724,16,CIW,LA-A / LONG/SHORT HALL,cdcr_2031,Mon,7/29/24,2024-07-29,written,0900,,74,74,clear,,two_reads_agree
@@ -13864,62 +13864,62 @@ CIW_MSR_0924,25,CIW,Latham B / SHORT/Long Hall,cdcr_2031,Mon,9/30,2024-09-30,wri
 CIW_MSR_0924,25,CIW,Latham B / SHORT/Long Hall,cdcr_2031,Mon,9/30,2024-09-30,written,1800,,72,72,clear,,dispute_decided
 CIW_MSR_0924,25,CIW,Latham B / SHORT/Long Hall,cdcr_2031,Mon,9/30,2024-09-30,written,2100,,76,76,clear,,two_reads_agree
 CIW_MSR_0924,25,CIW,Latham B / SHORT/Long Hall,cdcr_2031,Mon,9/30,2024-09-30,written,2400,,76?,76,unsure,,dispute_decided
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Mon,?,,,0300,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Tue,?,,,0300,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Wed,?,,,0300,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Thu,?,,,0300,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Fri,?,,,0300,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Sat,?,,,0300,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Sun,?,,,0300,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Mon,?,,,0600,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Tue,?,,,0600,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Wed,?,,,0600,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Thu,?,,,0600,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Fri,?,,,0600,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Sat,?,,,0600,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Sun,?,,,0600,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Mon,?,,,0900,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Tue,?,,,0900,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Wed,?,,,0900,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Thu,?,,,0900,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Fri,?,,,0900,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Sat,?,,,0900,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Sun,?,,,0900,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Mon,?,,,1200,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Tue,?,,,1200,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Wed,?,,,1200,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Thu,?,,,1200,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Fri,?,,,1200,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Sat,?,,,1200,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Sun,?,,,1200,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Mon,?,,,1500,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Tue,?,,,1500,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Wed,?,,,1500,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Thu,?,,,1500,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Fri,?,,,1500,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Sat,?,,,1500,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Sun,?,,,1500,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Mon,?,,,1800,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Tue,?,,,1800,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Wed,?,,,1800,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Thu,?,,,1800,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Fri,?,,,1800,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Sat,?,,,1800,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Sun,?,,,1800,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Mon,?,,,2100,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Tue,?,,,2100,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Wed,?,,,2100,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Thu,?,,,2100,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Fri,?,,,2100,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Sat,?,,,2100,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Sun,?,,,2100,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Mon,?,,,2400,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Tue,?,,,2400,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Wed,?,,,2400,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Thu,?,,,2400,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Fri,?,,,2400,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Sat,?,,,2400,,-,,blank,,
-CIW_MSR_0924,26,CIW,EA,cdcr_2031,Sun,?,,,2400,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Mon,?,,,0300,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Tue,?,,,0300,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Wed,?,,,0300,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Thu,?,,,0300,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Fri,?,,,0300,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Sat,?,,,0300,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Sun,?,,,0300,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Mon,?,,,0600,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Tue,?,,,0600,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Wed,?,,,0600,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Thu,?,,,0600,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Fri,?,,,0600,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Sat,?,,,0600,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Sun,?,,,0600,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Mon,?,,,0900,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Tue,?,,,0900,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Wed,?,,,0900,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Thu,?,,,0900,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Fri,?,,,0900,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Sat,?,,,0900,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Sun,?,,,0900,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Mon,?,,,1200,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Tue,?,,,1200,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Wed,?,,,1200,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Thu,?,,,1200,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Fri,?,,,1200,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Sat,?,,,1200,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Sun,?,,,1200,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Mon,?,,,1500,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Tue,?,,,1500,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Wed,?,,,1500,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Thu,?,,,1500,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Fri,?,,,1500,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Sat,?,,,1500,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Sun,?,,,1500,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Mon,?,,,1800,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Tue,?,,,1800,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Wed,?,,,1800,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Thu,?,,,1800,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Fri,?,,,1800,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Sat,?,,,1800,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Sun,?,,,1800,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Mon,?,,,2100,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Tue,?,,,2100,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Wed,?,,,2100,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Thu,?,,,2100,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Fri,?,,,2100,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Sat,?,,,2100,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Sun,?,,,2100,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Mon,?,,,2400,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Tue,?,,,2400,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Wed,?,,,2400,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Thu,?,,,2400,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Fri,?,,,2400,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Sat,?,,,2400,,-,,blank,,
+CIW_MSR_0924,26,CIW,EA / N/A,cdcr_2031,Sun,?,,,2400,,-,,blank,,
 CIW_MSR_0924,27,CIW,"Emmons B / LONG HALL, SHORT HALL",cdcr_2031,Sun,9/1/24,2024-09-01,written,0300,,81,81,clear,,two_reads_agree
 CIW_MSR_0924,27,CIW,"Emmons B / LONG HALL, SHORT HALL",cdcr_2031,Sun,9/1/24,2024-09-01,written,0600,,80,80,clear,,two_reads_agree
 CIW_MSR_0924,27,CIW,"Emmons B / LONG HALL, SHORT HALL",cdcr_2031,Sun,9/1/24,2024-09-01,written,0900,,82,82,clear,,two_reads_agree
@@ -14256,118 +14256,118 @@ CIW_MSR_0924,34,CIW,Harrison A / Long/Short hall,cdcr_2031,Sun,9/8/24,2024-09-08
 CIW_MSR_0924,34,CIW,Harrison A / Long/Short hall,cdcr_2031,Sun,9/8/24,2024-09-08,written,1800,,-,,blank,,
 CIW_MSR_0924,34,CIW,Harrison A / Long/Short hall,cdcr_2031,Sun,9/8/24,2024-09-08,written,2100,,-,,blank,,
 CIW_MSR_0924,34,CIW,Harrison A / Long/Short hall,cdcr_2031,Sun,9/8/24,2024-09-08,written,2400,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Mon,9/9/24,2024-09-09,written,0300,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Mon,9/9/24,2024-09-09,written,0600,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Mon,9/9/24,2024-09-09,written,0900,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Mon,9/9/24,2024-09-09,written,1200,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Mon,9/9/24,2024-09-09,written,1500,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Mon,9/9/24,2024-09-09,written,1800,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Mon,9/9/24,2024-09-09,written,2100,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Mon,9/9/24,2024-09-09,written,2400,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Tue,9/10/24,2024-09-10,written,0300,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Tue,9/10/24,2024-09-10,written,0600,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Tue,9/10/24,2024-09-10,written,0900,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Tue,9/10/24,2024-09-10,written,1200,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Tue,9/10/24,2024-09-10,written,1500,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Tue,9/10/24,2024-09-10,written,1800,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Tue,9/10/24,2024-09-10,written,2100,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Tue,9/10/24,2024-09-10,written,2400,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Wed,9/11/24,2024-09-11,written,0300,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Wed,9/11/24,2024-09-11,written,0600,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Wed,9/11/24,2024-09-11,written,0900,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Wed,9/11/24,2024-09-11,written,1200,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Wed,9/11/24,2024-09-11,written,1500,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Wed,9/11/24,2024-09-11,written,1800,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Wed,9/11/24,2024-09-11,written,2100,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Wed,9/11/24,2024-09-11,written,2400,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Thu,9/12/24,2024-09-12,written,0300,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Thu,9/12/24,2024-09-12,written,0600,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Thu,9/12/24,2024-09-12,written,0900,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Thu,9/12/24,2024-09-12,written,1200,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Thu,9/12/24,2024-09-12,written,1500,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Thu,9/12/24,2024-09-12,written,1800,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Thu,9/12/24,2024-09-12,written,2100,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Thu,9/12/24,2024-09-12,written,2400,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Fri,9/13/24,2024-09-13,written,0300,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Fri,9/13/24,2024-09-13,written,0600,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Fri,9/13/24,2024-09-13,written,0900,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Fri,9/13/24,2024-09-13,written,1200,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Fri,9/13/24,2024-09-13,written,1500,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Fri,9/13/24,2024-09-13,written,1800,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Fri,9/13/24,2024-09-13,written,2100,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Fri,9/13/24,2024-09-13,written,2400,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Sat,9/14/24,2024-09-14,written,0300,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Sat,9/14/24,2024-09-14,written,0600,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Sat,9/14/24,2024-09-14,written,0900,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Sat,9/14/24,2024-09-14,written,1200,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Sat,9/14/24,2024-09-14,written,1500,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Sat,9/14/24,2024-09-14,written,1800,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Sat,9/14/24,2024-09-14,written,2100,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Sat,9/14/24,2024-09-14,written,2400,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Sun,9/15/24,2024-09-15,written,0300,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Sun,9/15/24,2024-09-15,written,0600,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Sun,9/15/24,2024-09-15,written,0900,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Sun,9/15/24,2024-09-15,written,1200,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Sun,9/15/24,2024-09-15,written,1500,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Sun,9/15/24,2024-09-15,written,1800,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Sun,9/15/24,2024-09-15,written,2100,,-,,blank,,
-CIW_MSR_0924,35,CIW,HA,cdcr_2031,Sun,9/15/24,2024-09-15,written,2400,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Mon,9/16/24,2024-09-16,written,0300,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Mon,9/16/24,2024-09-16,written,0600,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Mon,9/16/24,2024-09-16,written,0900,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Mon,9/16/24,2024-09-16,written,1200,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Mon,9/16/24,2024-09-16,written,1500,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Mon,9/16/24,2024-09-16,written,1800,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Mon,9/16/24,2024-09-16,written,2100,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Mon,9/16/24,2024-09-16,written,2400,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Tue,9/17/24,2024-09-17,written,0300,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Tue,9/17/24,2024-09-17,written,0600,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Tue,9/17/24,2024-09-17,written,0900,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Tue,9/17/24,2024-09-17,written,1200,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Tue,9/17/24,2024-09-17,written,1500,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Tue,9/17/24,2024-09-17,written,1800,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Tue,9/17/24,2024-09-17,written,2100,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Tue,9/17/24,2024-09-17,written,2400,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Wed,9/18/24,2024-09-18,written,0300,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Wed,9/18/24,2024-09-18,written,0600,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Wed,9/18/24,2024-09-18,written,0900,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Wed,9/18/24,2024-09-18,written,1200,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Wed,9/18/24,2024-09-18,written,1500,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Wed,9/18/24,2024-09-18,written,1800,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Wed,9/18/24,2024-09-18,written,2100,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Wed,9/18/24,2024-09-18,written,2400,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Thu,9/19/24,2024-09-19,written,0300,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Thu,9/19/24,2024-09-19,written,0600,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Thu,9/19/24,2024-09-19,written,0900,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Thu,9/19/24,2024-09-19,written,1200,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Thu,9/19/24,2024-09-19,written,1500,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Thu,9/19/24,2024-09-19,written,1800,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Thu,9/19/24,2024-09-19,written,2100,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Thu,9/19/24,2024-09-19,written,2400,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Fri,9/20/24,2024-09-20,written,0300,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Fri,9/20/24,2024-09-20,written,0600,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Fri,9/20/24,2024-09-20,written,0900,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Fri,9/20/24,2024-09-20,written,1200,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Fri,9/20/24,2024-09-20,written,1500,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Fri,9/20/24,2024-09-20,written,1800,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Fri,9/20/24,2024-09-20,written,2100,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Fri,9/20/24,2024-09-20,written,2400,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Sat,?,,,0300,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Sun,?,,,0300,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Sat,?,,,0600,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Sun,?,,,0600,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Sat,?,,,0900,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Sun,?,,,0900,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Sat,?,,,1200,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Sun,?,,,1200,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Sat,?,,,1500,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Sun,?,,,1500,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Sat,?,,,1800,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Sun,?,,,1800,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Sat,?,,,2100,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Sun,?,,,2100,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Sat,?,,,2400,,-,,blank,,
-CIW_MSR_0924,36,CIW,HA,cdcr_2031,Sun,?,,,2400,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Mon,9/9/24,2024-09-09,written,0300,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Mon,9/9/24,2024-09-09,written,0600,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Mon,9/9/24,2024-09-09,written,0900,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Mon,9/9/24,2024-09-09,written,1200,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Mon,9/9/24,2024-09-09,written,1500,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Mon,9/9/24,2024-09-09,written,1800,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Mon,9/9/24,2024-09-09,written,2100,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Mon,9/9/24,2024-09-09,written,2400,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Tue,9/10/24,2024-09-10,written,0300,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Tue,9/10/24,2024-09-10,written,0600,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Tue,9/10/24,2024-09-10,written,0900,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Tue,9/10/24,2024-09-10,written,1200,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Tue,9/10/24,2024-09-10,written,1500,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Tue,9/10/24,2024-09-10,written,1800,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Tue,9/10/24,2024-09-10,written,2100,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Tue,9/10/24,2024-09-10,written,2400,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Wed,9/11/24,2024-09-11,written,0300,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Wed,9/11/24,2024-09-11,written,0600,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Wed,9/11/24,2024-09-11,written,0900,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Wed,9/11/24,2024-09-11,written,1200,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Wed,9/11/24,2024-09-11,written,1500,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Wed,9/11/24,2024-09-11,written,1800,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Wed,9/11/24,2024-09-11,written,2100,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Wed,9/11/24,2024-09-11,written,2400,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Thu,9/12/24,2024-09-12,written,0300,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Thu,9/12/24,2024-09-12,written,0600,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Thu,9/12/24,2024-09-12,written,0900,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Thu,9/12/24,2024-09-12,written,1200,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Thu,9/12/24,2024-09-12,written,1500,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Thu,9/12/24,2024-09-12,written,1800,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Thu,9/12/24,2024-09-12,written,2100,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Thu,9/12/24,2024-09-12,written,2400,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Fri,9/13/24,2024-09-13,written,0300,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Fri,9/13/24,2024-09-13,written,0600,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Fri,9/13/24,2024-09-13,written,0900,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Fri,9/13/24,2024-09-13,written,1200,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Fri,9/13/24,2024-09-13,written,1500,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Fri,9/13/24,2024-09-13,written,1800,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Fri,9/13/24,2024-09-13,written,2100,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Fri,9/13/24,2024-09-13,written,2400,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Sat,9/14/24,2024-09-14,written,0300,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Sat,9/14/24,2024-09-14,written,0600,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Sat,9/14/24,2024-09-14,written,0900,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Sat,9/14/24,2024-09-14,written,1200,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Sat,9/14/24,2024-09-14,written,1500,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Sat,9/14/24,2024-09-14,written,1800,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Sat,9/14/24,2024-09-14,written,2100,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Sat,9/14/24,2024-09-14,written,2400,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Sun,9/15/24,2024-09-15,written,0300,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Sun,9/15/24,2024-09-15,written,0600,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Sun,9/15/24,2024-09-15,written,0900,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Sun,9/15/24,2024-09-15,written,1200,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Sun,9/15/24,2024-09-15,written,1500,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Sun,9/15/24,2024-09-15,written,1800,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Sun,9/15/24,2024-09-15,written,2100,,-,,blank,,
+CIW_MSR_0924,35,CIW,HA / N/A,cdcr_2031,Sun,9/15/24,2024-09-15,written,2400,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Mon,9/16/24,2024-09-16,written,0300,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Mon,9/16/24,2024-09-16,written,0600,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Mon,9/16/24,2024-09-16,written,0900,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Mon,9/16/24,2024-09-16,written,1200,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Mon,9/16/24,2024-09-16,written,1500,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Mon,9/16/24,2024-09-16,written,1800,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Mon,9/16/24,2024-09-16,written,2100,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Mon,9/16/24,2024-09-16,written,2400,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Tue,9/17/24,2024-09-17,written,0300,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Tue,9/17/24,2024-09-17,written,0600,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Tue,9/17/24,2024-09-17,written,0900,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Tue,9/17/24,2024-09-17,written,1200,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Tue,9/17/24,2024-09-17,written,1500,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Tue,9/17/24,2024-09-17,written,1800,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Tue,9/17/24,2024-09-17,written,2100,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Tue,9/17/24,2024-09-17,written,2400,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Wed,9/18/24,2024-09-18,written,0300,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Wed,9/18/24,2024-09-18,written,0600,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Wed,9/18/24,2024-09-18,written,0900,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Wed,9/18/24,2024-09-18,written,1200,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Wed,9/18/24,2024-09-18,written,1500,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Wed,9/18/24,2024-09-18,written,1800,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Wed,9/18/24,2024-09-18,written,2100,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Wed,9/18/24,2024-09-18,written,2400,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Thu,9/19/24,2024-09-19,written,0300,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Thu,9/19/24,2024-09-19,written,0600,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Thu,9/19/24,2024-09-19,written,0900,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Thu,9/19/24,2024-09-19,written,1200,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Thu,9/19/24,2024-09-19,written,1500,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Thu,9/19/24,2024-09-19,written,1800,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Thu,9/19/24,2024-09-19,written,2100,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Thu,9/19/24,2024-09-19,written,2400,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Fri,9/20/24,2024-09-20,written,0300,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Fri,9/20/24,2024-09-20,written,0600,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Fri,9/20/24,2024-09-20,written,0900,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Fri,9/20/24,2024-09-20,written,1200,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Fri,9/20/24,2024-09-20,written,1500,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Fri,9/20/24,2024-09-20,written,1800,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Fri,9/20/24,2024-09-20,written,2100,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Fri,9/20/24,2024-09-20,written,2400,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Sat,?,,,0300,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Sun,?,,,0300,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Sat,?,,,0600,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Sun,?,,,0600,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Sat,?,,,0900,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Sun,?,,,0900,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Sat,?,,,1200,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Sun,?,,,1200,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Sat,?,,,1500,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Sun,?,,,1500,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Sat,?,,,1800,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Sun,?,,,1800,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Sat,?,,,2100,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Sun,?,,,2100,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Sat,?,,,2400,,-,,blank,,
+CIW_MSR_0924,36,CIW,HA / N/A,cdcr_2031,Sun,?,,,2400,,-,,blank,,
 CIW_MSR_0924,37,CIW,Harrison A / Long/Short Hall,cdcr_2031,Wed,9-25-24,2024-09-25,written,0900,,-,,blank,,
 CIW_MSR_0924,37,CIW,Harrison A / Long/Short Hall,cdcr_2031,Wed,9-25-24,2024-09-25,written,1200,,-,,blank,,
 CIW_MSR_0924,37,CIW,Harrison A / Long/Short Hall,cdcr_2031,Wed,9-25-24,2024-09-25,written,1500,,78,78,clear,,two_reads_agree
