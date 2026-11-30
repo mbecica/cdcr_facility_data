@@ -110,7 +110,7 @@ Keys in `locations/`: `facility_key` is `{cdcr_code}-{facility}`, `unit_key` is 
 | `target_key`, `target_table` | The place, part or set the unit links to, and its table (`places`, `place_parts`, `place_sets`). |
 | `level` | The floor of the building the unit occupies, where a source gives it. |
 | `relation` | `same as building` (the unit is the building), `part of building` (a wing, side or floor of it), `part of group` (the target record covers several buildings, the unit's among them), `one of these buildings` (the unit is in one building of the set), or `one of several buildings` (one of several places). |
-| `basis` | How the link is known, e.g. `source pairs them`, `group record`, `unit name`, `name match`, `number match`, `unit count matches the design`, `identical records of the unit's design`, `by elimination`. |
+| `basis` | How the link is known. Written: `written` (a source names the unit with the building, group, yard or design). Inferred: `inferred_name` (the unit's name, abbreviation or number matches the record's; no source writes them together), `inferred_count` (each yard's unit count fits only one design), `inferred_only_record` (the only record that could hold the unit). `researcher_review`: the sources conflict and the researcher decided; see `note`. |
 
 `locations/footprint_places.csv`:
 

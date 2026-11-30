@@ -282,10 +282,10 @@ def read(path):
 
 
 def link_status(l):
-    """paired / reviewed from unit_links.basis (the crosswalk's plain evidence label).
-    Every link whose basis is an inference was checked by the researcher; dropped links are
-    gone from unit_links.csv, so the rest are "reviewed"."""
-    return 'paired' if l['basis'] == 'source pairs them' else 'reviewed'
+    """paired / reviewed from unit_links.basis: 'written' (a source names the unit with the
+    building, group, yard or design) is paired. Every inferred link was checked by the researcher;
+    dropped links are gone from unit_links.csv, so the rest are "reviewed"."""
+    return 'paired' if l['basis'] == 'written' else 'reviewed'
 
 
 def load_crosswalk():
