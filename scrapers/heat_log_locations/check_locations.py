@@ -1,0 +1,128 @@
+"""Checks to run after every lookup / levels / locations rebuild.
+
+python3 scrapers/heat_log_locations/check_locations.py   -> prints each check; exit 1 if any fails.
+1. keys: every key in the place tables, indoor/locations.csv, footprint_places.csv and the cooling table points at a row that exists.
+2. rows: locations.csv has exactly one row per indoor/raw page string, none with 0 readings, same reading total.
+3. lookup parity: a string the lookup links to a unit is never published without a unit (the SQRC bug).
+4. golden strings: known cases keep their known answer.
+"""
+import collections
+import csv
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+XW = os.path.join(REPO, 'data', 'buildings', 'locations')
+OUT = os.path.join(REPO, '.cache', 'heat_log_locations')
+IND = os.path.join(REPO, 'data', 'heat', 'heat_plan_2024', 'indoor')
+FAIL = []
+
+
+def rd(p):
+    return list(csv.DictReader(open(p, newline='', encoding='utf-8')))
+
+
+def check(name, bad, show=5):
+    print(('ok   ' if not bad else 'FAIL ') + name + ('' if not bad else f': {len(bad)}, e.g. {bad[:show]}'))
+    if bad:
+        FAIL.append(name)
+
+
+fac = {r['facility_key'] for r in rd(os.path.join(XW, 'facilities.csv'))}
+units = {r['unit_key'] for r in rd(os.path.join(XW, 'housing_units.csv'))}
+places = {r['place_key'] for r in rd(os.path.join(XW, 'places.csv'))}
+parts = rd(os.path.join(XW, 'place_parts.csv'))
+sets = rd(os.path.join(XW, 'place_sets.csv'))
+links = rd(os.path.join(XW, 'unit_links.csv'))
+setkeys = {r['set_key'] for r in sets}
+partkeys = {r['part_key'] for r in parts}
+targets = places | setkeys | partkeys
+
+# 1. keys
+check('housing_units.facility_key in facilities', [r['unit_key'] for r in rd(os.path.join(XW, 'housing_units.csv'))
+                                                   if r['facility_key'] and r['facility_key'] not in fac])
+check('places.facility_key in facilities', [r['place_key'] for r in rd(os.path.join(XW, 'places.csv'))
+                                            if r['facility_key'] and r['facility_key'] not in fac])
+check('place_parts.place_key in places', [r['part_key'] for r in parts if r['place_key'] not in places])
+check('place_sets.place_key in places', [(r['set_key'], r['place_key']) for r in sets if r['place_key'] not in places])
+check('unit_links.unit_key in housing_units', [r['unit_key'] for r in links if r['unit_key'] not in units])
+check('unit_links.target_key exists', [(r['unit_key'], r['target_key']) for r in links if r['target_key'] not in targets])
+
+fpp = os.path.join(XW, 'footprint_places.csv')  # (scrapers/building_heights/build_footprint_places.py)
+fps_ = os.path.join(XW, 'footprint_sets.csv')     # same builder: one row per place set, candidate footprints ';'-separated
+if os.path.exists(fpp):
+    fps = {r['footprint_id'] for r in rd(os.path.join(REPO, 'data', 'buildings', 'building_heights.csv'))}
+    fp = rd(fpp)
+    check('footprint_places keys exist (rerun build_footprint_places.py if not)',
+          [(r['footprint_id'], r['place_key']) for r in fp if r['footprint_id'] not in fps or r['place_key'] not in places])
+    check('footprint_places: one row per place_key', [k for k, n in collections.Counter(r['place_key'] for r in fp).items() if n > 1])
+    if os.path.exists(fps_):
+        fs = rd(fps_)
+        check('footprint_sets keys exist', [(r['set_key'], f) for r in fs for f in [''] + r['footprint_ids'].split(';')
+                                            if (not f and r['set_key'] not in setkeys) or (f and f not in fps)])
+        check('footprint_sets: one row per set_key', [k for k, n in collections.Counter(r['set_key'] for r in fs).items() if n > 1])
+
+cool = rd(os.path.join(REPO, 'data', 'heat', 'cooling', 'housing_cooling_equipment_2024.csv'))  # scrapers/link_cooling_places.py
+check('cooling place_key in places (rerun link_cooling_places.py if not)',
+      [(r['cdcr_code'], r['building'], r.get('place_key')) for r in cool if r.get('place_key') not in places])
+
+loc = rd(os.path.join(IND, 'locations.csv'))
+check('locations.facility_key in facilities', [(r['package'], r['page']) for r in loc if r['facility_key'] and r['facility_key'] not in fac])
+check('locations.unit_key in housing_units', [(r['package'], r['page'], r['unit_key']) for r in loc if r['unit_key'] and r['unit_key'] not in units])
+check('locations.place_key parts exist', [(r['package'], r['page'], k) for r in loc for k in r['place_key'].split(';')
+                                          if k and k not in targets])
+
+check('locations.part_key in place_parts, on its place', [(r['package'], r['page'], r['part_key']) for r in loc for pk, pt in
+      zip(r['place_key'].split(';'), r['part_key'].split(';')) if r['part_key'] and (pt not in partkeys or not pt.startswith(pk + ':'))])
+
+# 2. rows
+raw = collections.Counter()
+rawcode = {}  # the code in raw (SQ for SQRC packages)
+for f in sorted(os.listdir(os.path.join(IND, 'raw'))):
+    if f.endswith('.csv'):
+        for r in rd(os.path.join(IND, 'raw', f)):
+            raw[(r['package'], r['page'], r['housing_unit_as_written'])] += 1
+            rawcode[(r['package'], r['page'], r['housing_unit_as_written'])] = r['cdcr_code']
+keys = collections.Counter((r['package'], r['page'], r['housing_unit_as_written']) for r in loc)
+check('locations: one row per key', [k for k, n in keys.items() if n > 1])
+check('locations: every raw page string has a row', [k for k in raw if k not in keys])
+check('locations: no row without raw readings', [k for k in keys if k not in raw])
+check('locations: readings match raw', [(k, r['readings'], raw[k]) for r in loc
+                                         for k in [(r['package'], r['page'], r['housing_unit_as_written'])]
+                                         if int(r['readings']) != raw.get(k, 0)])
+
+# 3. lookup parity
+lk = {(r['cdcr_code'], r['form'], r['housing_unit_as_written']): r for r in rd(os.path.join(OUT, 'location_lookup.csv'))}
+check('locations.cdcr_code = raw cdcr_code', [k for r in loc for k in [(r['package'], r['page'], r['housing_unit_as_written'])]
+                                              if k in rawcode and rawcode[k] != r['cdcr_code']])
+check('lookup unit -> published unit', [(r['package'], r['page'], r['housing_unit_as_written']) for r in loc
+                                        if not r['unit_key'] and lk.get((rawcode.get((r['package'], r['page'], r['housing_unit_as_written']), r['cdcr_code']),
+                                                                         r['form'],
+                                                                         r['housing_unit_as_written']), {}).get('unit_key')])
+
+# 4. golden strings: (package, page, string) -> {column: value}
+GOLD = [
+    (('SQRC_MSR_0524', '26', 'San Quentin / ALPINE'), dict(cdcr_code='SQ', unit_key='SQ-ALPINE')),
+    (('SOL_MSR_0624', '165', 'CSP-SOL / BUILDING 6 / 2ND TIER NEAR CELL#216'), dict(location_type='tier', room_kind='')),
+    (('CCI_MSR_0624', '514', 'A H.U.#3 / B section'), dict(unit_key='CCI-A3', section='B')),
+    (('FOL_MSR_0726', '26', 'FSP / FMSF / Dayroom'), dict(facility_key='FOL-MSF', place_type='housing')),
+]
+by = {(r['package'], r['page'], r['housing_unit_as_written']): r for r in loc}
+bad = []
+for k, want in GOLD:
+    got = by.get(k)
+    if got is None:
+        bad.append((k, 'missing'))
+    else:
+        bad += [(k, c, got[c], v) for c, v in want.items() if got[c] != v]
+lt = collections.Counter(r['location_type'] for r in loc)
+for t in ('swamp cooler', 'varies', 'tier'):
+    if not lt[t]:
+        bad.append(('location_type unused', t))
+if not any(r['level'] == '2' and r['housing_unit_as_written'].upper().startswith('C4 FLR 2') for r in loc if r['cdcr_code'] == 'WSP'):
+    bad.append(('WSP "C4 FLR 2 ..." has no level 2',))
+check('golden strings', bad)
+
+print(f'{len(loc)} rows, {sum(int(r["readings"]) for r in loc)} readings')
+sys.exit(1 if FAIL else 0)
