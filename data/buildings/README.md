@@ -101,7 +101,7 @@ Keys in `locations/`: `facility_key` is `{cdcr_code}-{facility}`, `unit_key` is 
 | `basis` | How the part is known. Written: `written` (a source names the part). Inferred: `inferred_name` (read from unit names, e.g. COR 4A1L and 4A1R), `inferred_only_record` (the wing is written, and the one large SPI record is the only one that could hold it). `researcher_review`: decided by the researcher; see `note`. |
 | `from_building_key` | Key of a building-inventory record that is this part. |
 
-`locations/place_sets.csv`: one row per place in a set of buildings SPI describes identically. `basis` is `SPI name writes the design` or `SPI name writes the yard`.
+`locations/place_sets.csv`: one row per place in a set of buildings SPI describes identically. `basis` is `written`: the SPI name gives the yard or design.
 
 `locations/unit_links.csv`:
 
@@ -118,7 +118,7 @@ Keys in `locations/`: `facility_key` is `{cdcr_code}-{facility}`, `unit_key` is 
 | :--- | :--- |
 | `footprint_id` | The footprint in `building_heights.csv`. |
 | `relation` | `same as building` or `footprint holds several places`. |
-| `basis` | `OSM name carries the SPI building letter or number`, `OSM name is the SPI building code`, or `OSM name and SPI name match`. |
+| `basis` | `written` (the OSM name is the SPI building code, e.g. 3A01) or `inferred_name` (the OSM name carries the SPI building letter or number, or matches the SPI name). |
 | `source`, `source_name`, `place_name` | The OpenStreetMap way, its name, and the place's name. |
 
 `locations/footprint_sets.csv`:
@@ -130,7 +130,7 @@ Keys in `locations/`: `facility_key` is `{cdcr_code}-{facility}`, `unit_key` is 
 | `housing_prototype`, `stories`, `stories_range` | As in `building_heights.csv`, shared by the candidates. |
 | `roof_p50_ft_min`, `roof_p50_ft_max`, `footprint_sqft_min`, `footprint_sqft_max` | Range across the candidates. |
 | `footprint_ids` | The candidate footprints. |
-| `basis` | The count match between footprints and places. |
+| `basis` | `inferred_count`: the prison has as many footprints of this housing design as places in the set(s); see `n_candidate_footprints`, `n_places`, `shared_with_sets`. |
 
 ## Provenance
 

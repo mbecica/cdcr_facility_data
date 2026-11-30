@@ -30,10 +30,10 @@ for o in rd('sources/openstreetmap/osm_cdcr_buildings.csv'):
     if c=='CMC':
         m=re.search(r'\(([^()]+)\)\s*$',n); code=(m.group(1) if m else n if re.fullmatch('[A-Z]{1,2}',n) else '').replace('-','').replace(' ','')
         key={'M':{'CMC-5'},'N':{'CMC-6'}}.get(code) or CM.get(code,set());  # SPI number and name disagree; use the name
-        basis='OSM name carries the SPI building letter or number'
+        basis='inferred_name'  # OSM name carries the SPI building letter or number
     elif c=='COR':
-        m=re.fullmatch(r'(\d[ABC])0?(\d)',n); k=m and f'COR-{m.group(1)}0{m.group(2)}'; key={k} if k in PL else set(); basis='OSM name is the SPI building code'
-    else: k=SQ.get(n); key={k} if k else set(); basis='OSM name and SPI name match'
+        m=re.fullmatch(r'(\d[ABC])0?(\d)',n); k=m and f'COR-{m.group(1)}0{m.group(2)}'; key={k} if k in PL else set(); basis='written'  # OSM name is the SPI building code
+    else: k=SQ.get(n); key={k} if k else set(); basis='inferred_name'  # OSM name and SPI name match
     p=Point(float(o['lon']),float(o['lat'])); hit=[d for d,g in FP if d['cdcr_code']==c and g.contains(p)]
     note='SPI agency number and name disagree on M/N; linked by the SPI name' if c=='CMC' and code in 'MN' and code else ''
     if c=='COR' and len(key)==1 and not hit:  # V-shaped 180 units: the OSM point falls in the notch
@@ -61,7 +61,7 @@ for c,keys,proto in(('HDSP',['HDSP-set-A','HDSP-set-B'],'270_housing_unit'),('HD
         others=';'.join(x for x in keys if x!=k)
         (r0,r1),(q0,q1)=rng('roof_p50_ft'),rng('footprint_sqft')
         rngs={d['stories_range'] for d in ds}
-        sets_out.append(dict(cdcr_code=c,set_key=k,n_places=len(sets[k]),n_candidate_footprints=len(f),shared_with_sets=others,housing_prototype=only('housing_prototype'),stories=only('stories'),stories_range=rngs.pop() if len(rngs)==1 else '',roof_p50_ft_min=r0,roof_p50_ft_max=r1,footprint_sqft_min=q0,footprint_sqft_max=q1,footprint_ids=';'.join(sorted(f)),basis=f'count match: {len(f)} {proto} footprints = {len(ps)} places'+(' ('+' + '.join(keys)+')' if others else ''),source='building_heights.csv + place_sets.csv'))
+        sets_out.append(dict(cdcr_code=c,set_key=k,n_places=len(sets[k]),n_candidate_footprints=len(f),shared_with_sets=others,housing_prototype=only('housing_prototype'),stories=only('stories'),stories_range=rngs.pop() if len(rngs)==1 else '',roof_p50_ft_min=r0,roof_p50_ft_max=r1,footprint_sqft_min=q0,footprint_sqft_max=q1,footprint_ids=';'.join(sorted(f)),basis='inferred_count',source='building_heights.csv + place_sets.csv'))
 def w(p,rows):
     with open(p,'w',newline='') as f: x=csv.DictWriter(f,fieldnames=rows[0].keys(),lineterminator='\n'); x.writeheader(); x.writerows(rows)
 D='.cache/building_heights/osm_bridge/'; os.makedirs(D,exist_ok=True); w('data/buildings/locations/footprint_places.csv',out); w('data/buildings/locations/footprint_sets.csv',sets_out); w(D+'osm_unmatched.csv',miss)
