@@ -137,10 +137,10 @@ WSP_MSR_0524,160,WSP,WSP / D1 / TIER 2 / A SIDE,WSP-D1,B,,,,,inferred_page_order
 WSP_MSR_0924,288,WSP,6001 / Dayroom,WSP-M1,,,,,,inferred_page_order
 WSP_MSR_0624,112,WSP,WSP / C2 / tier 2,WSP-C2,A,,,,,inferred_page_order
 WSP_MSR_0624,221,WSP,WSP / FAB4-Bside / Tier 2,WSP-A4,B,,,,,inferred_page_order
-SQRC_MSR_0624,14,SQRC,San Quentin,SQ-ALPINE,,,,,,inferred_page_order
-SQRC_MSR_0624,16,SQRC,San Quentin,SQ-BADGER,,,,,,inferred_page_order
-SQRC_MSR_0624,17,SQRC,San Quentin,SQ-BADGER,,,,,,inferred_page_order
-SQRC_MSR_0624,18,SQRC,San Quentin,SQ-BADGER,,,,,,inferred_page_order
+SQRC_MSR_0624,14,SQ,San Quentin,SQ-ALPINE,,,,,,inferred_page_order
+SQRC_MSR_0624,16,SQ,San Quentin,SQ-BADGER,,,,,,inferred_page_order
+SQRC_MSR_0624,17,SQ,San Quentin,SQ-BADGER,,,,,,inferred_page_order
+SQRC_MSR_0624,18,SQ,San Quentin,SQ-BADGER,,,,,,inferred_page_order
 SQ_MSR_0824,56,SQ,SQ / H-Unit / DESK/PODIUM,SQ-H-DORM-3,,,,,,inferred_page_order
 SQ_MSR_1024,47,SQ,,SQ-NORTH,,,,,,inferred_page_order
 CTF_MSR_1024,74,CTF,,CTF-O-WING,,,,,,inferred_page_order

@@ -39,7 +39,6 @@ import collections
 import csv
 import os
 import re
-import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -96,11 +95,10 @@ def _written_section(s, facility_key):
     return (m.group(1), False) if m else ('', False)
 
 # (place_key, part as named) -> part_key; the lookup's link targets carry the part's name, not its key
-PART_KEY = {(r['place_key'], r['part']): r['part_key'] for r in csv.DictReader(open(
-    os.path.join(REPO, 'data', 'buildings', 'locations', 'place_parts.csv'), newline='', encoding='utf-8'))}
+PART_KEY = {(r['place_key'], r['part']): r['part_key']
+            for r in B.read(os.path.join(REPO, 'data', 'buildings', 'locations', 'place_parts.csv'))}
 
 OUT = B.OUT
-RAW = os.path.join(REPO, 'data', 'heat', 'heat_plan_2024', 'indoor', 'raw')
 PUB = os.path.join(REPO, 'data', 'heat', 'heat_plan_2024', 'indoor', 'locations.csv')
 
 COLS = ['package', 'page', 'cdcr_code', 'form', 'housing_unit_as_written', 'readings',
@@ -126,8 +124,7 @@ def nonhousing_basis(h, lk):
 
 
 def main():
-    subprocess.run([sys.executable, os.path.join(HERE, 'build_levels.py')], check=True, stdout=subprocess.DEVNULL)
-    lv = {(r['package'], int(r['page']), r['housing_unit_as_written']): r for r in LV.rd(os.path.join(OUT, 'levels_by_page.csv'))}
+    pages = LV.main()  # also writes levels_by_page.csv and level_report.md
     _, targets, _, _ = B.load_crosswalk()
     notes = {(r['package'], int(r['page'])): r['location_note'] for r in LV.rd(os.path.join(HERE, 'page_notes.csv'))}
     unit_fac = {u['unit_key']: u['facility_key'] for u in LV.rd(os.path.join(B.XW, 'housing_units.csv'))}
@@ -135,23 +132,16 @@ def main():
     for l in LV.rd(os.path.join(B.XW, 'unit_links.csv')):
         link_basis[l['unit_key']].append(l['basis'])
 
-    raw = collections.Counter()  # published rows (raw CSVs), the base for every share
-    for f in sorted(os.listdir(RAW)):
-        if f.endswith('.csv'):
-            for r in csv.DictReader(open(os.path.join(RAW, f), newline='', encoding='utf-8')):
-                raw[(r['package'], int(r['page']), r['housing_unit_as_written'])] += 1
     out, mism = [], collections.Counter()
-    for p in LV.pages():
-        k = (p['package'], p['page'], p['housing_unit_as_written'])
+    for p in pages:  # one per indoor/raw page string; readings = its raw rows
         lk, h, u = p['lookup'], p['hand'] or {}, p['unit_key']
-        row = dict(package=p['package'], page=p['page'], cdcr_code=B.CODE_MAP.get(p['code_as_entered'], p['code_as_entered']), form=p['form'],
-                   housing_unit_as_written=p['housing_unit_as_written'],
-                   readings=raw.pop((p['package'], p['page'], p['housing_unit_as_written']), 0),
+        row = dict(package=p['package'], page=p['page'], cdcr_code=p['cdcr_code'], form=p['form'],
+                   housing_unit_as_written=p['housing_unit_as_written'], readings=p['readings'],
                    unit_key=u, unit_source=p['unit_basis'], section=p['section'], place_type=p['place_type'],
                    place_written=lk.get('place_written', ''), location_type=p['location_type'],
                    room_written=lk.get('room_written', ''), room_kind=lk.get('room_kind', ''),
                    room_kind_source=lk.get('room_kind_source', ''),
-                   level=lv[k]['level'], level_source=lv[k]['level_key'],
+                   level=p['level'], level_source=p['level_key'],
                    location_note=notes.get((p['package'], p['page']), ''))
         if u:
             row['facility_key'] = unit_fac.get(u, '')
@@ -188,8 +178,6 @@ def main():
     unused = set(notes) - {(r['package'], r['page']) for r in out}
     if unused:
         sys.exit(f'page_notes.csv rows match no page: {sorted(unused)}')
-    if raw:
-        sys.exit(f'{len(raw)} raw page strings found no location row, e.g. {next(iter(raw))}')
     out.sort(key=lambda r: (r['cdcr_code'], r['package'], r['page'], r['housing_unit_as_written']))
     for path in (os.path.join(OUT, 'locations_by_page.csv'), PUB):  # PUB: published copy
         with open(path, 'w', newline='', encoding='utf-8') as f:
@@ -240,7 +228,8 @@ def report(rows, mism):
         out.append(f'| {c} | {x["all"]:,} | ' + ' | '.join(pct(x[k], x['all']) for k in cols) + ' |')
     out += ['', f'## Own-string rows whose place differs from location_lookup.csv ({len(mism)}; should be 0)', '']
     out += [f'- {u}: here {a or "(blank)"}, lookup {b or "(blank)"} ({n:,} readings)' for (u, a, b), n in mism.most_common()]
-    open(os.path.join(OUT, 'locations_report.md'), 'w').write('\n'.join(out) + '\n')
+    with open(os.path.join(OUT, 'locations_report.md'), 'w') as f:
+        f.write('\n'.join(out) + '\n')
     print(f'{len(rows)} page strings, {total} readings; housing {hn} ({pct(hn, total)}); place mismatches {len(mism)}')
 
 

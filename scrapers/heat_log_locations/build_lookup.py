@@ -53,8 +53,6 @@ def read_readings():
 REPO_XW = os.path.join(REPO, 'data', 'buildings', 'locations')
 XW = os.environ.get('CROSSWALK', REPO_XW)
 
-CODE_MAP = {'SQRC': 'SQ'}  # SQ's May/June packages use the SQRC code
-
 PREFIXES = {  # institution names written ahead of the unit, beyond the code
     'SAC': ['CSP-SAC', 'CSP SAC', 'CSPSAC', 'CSPSA', 'CSP-SACRAMENTO', 'CSP'],  # CSPSA: 0624 p81
     'WSP': ['WSP-RC', 'WSP RC', 'WSPRC', 'WSP-R/C', 'WSP/RC'], 'LAC': ['CSP-LAC', 'CSP LAC', 'CSPLAC', 'CSP'],
@@ -663,7 +661,7 @@ def split(code, raw):
         s = ciw_norm(strip_prefix(code, s))
     if code == 'WSP':
         s = wsp_norm(strip_prefix(code, s))
-    if code in ('SQ', 'SQRC'):
+    if code == 'SQ':
         s = sq_norm(strip_prefix('SQ', s))
     if code == 'CTF':
         s = ctf_norm(strip_prefix(code, s))
@@ -725,7 +723,7 @@ def _room_rules():
     p = os.path.join(HERE, 'room_kind_rules.csv')
     out = collections.defaultdict(list)
     if os.path.exists(p):
-        for r in csv.DictReader(open(p, newline='', encoding='utf-8')):
+        for r in read(p):
             out[r['cdcr_code']].append(r)
     return out
 
@@ -911,7 +909,7 @@ def main():
 
     rows = []
     for (code, form, raw), pg in pages.items():
-        xc = CODE_MAP.get(code, code)
+        xc = code
         unit_key, source, rule, note = '', '', '', ''
         token, rest, facility, before = split(xc, raw)
         section, level, level_word, loctype = parse_rest(rest)
@@ -1118,7 +1116,7 @@ def page_breakdown(pg, byrow, po):
     out = []
     for k, ks in sorted(pg.items()):
         c = page_category(ks, byrow, k[1:] in po, hand.get(k[1:]))
-        by[CODE_MAP.get(k[0], k[0])][c] += 1
+        by[k[0]][c] += 1
         by['ALL'][c] += 1
         out.append(dict(cdcr_code=k[0], package=k[1], page=k[2], category=c,
                         strings=' | '.join(sorted(x[2] for x in ks))))
@@ -1130,7 +1128,7 @@ def page_breakdown(pg, byrow, po):
              'One category per page, first that applies: housing unit (own string or page override); '
              'non-housing place with a building; non-housing type without a building; facility only; '
              'no structured location (blank or "?" string, or a string nothing matched). '
-             'Pages are counted once even when they carry several strings. SQRC is counted under SQ.', '',
+             'Pages are counted once even when they carry several strings.', '',
              '| prison | pages | ' + ' | '.join(short) + ' |',
              '| :--- | ---: | ' + ' | '.join('---:' for _ in short) + ' |']
     for code in sorted(by, key=lambda c: (c == 'ALL', c)):
@@ -1602,7 +1600,7 @@ def cci_page_overrides(rows, pages, names):
     cp = os.path.join(HERE, 'cci_cover_sheets.csv')
     if os.path.exists(cp):
         cov = collections.defaultdict(list)
-        for r in csv.DictReader(open(cp, newline='', encoding='utf-8')):
+        for r in read(cp):
             cov[r['package']].append((int(r['page']), r['unit_key']))
         for v in cov.values():
             v.sort()
@@ -1671,7 +1669,7 @@ def cci_page_overrides(rows, pages, names):
     own = sum(1 for d in info.values() if any(row_of[k]['unit_key'] for k in d['keys']))
     linked = {(r['package'], r['page']) for r in out if r['unit_key']}
     hp = os.path.join(HERE, 'page_overrides_hand.csv')  # hand rows
-    hand = {(r['package'], int(r['page'])) for r in csv.DictReader(open(hp, newline='', encoding='utf-8'))
+    hand = {(r['package'], int(r['page'])) for r in read(hp)
             if r['cdcr_code'] == 'CCI' and r['unit_key']} if os.path.exists(hp) else set()
     hand -= linked
     nkl = sum(1 for r in nk if r['unit_key'])

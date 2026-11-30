@@ -17,10 +17,13 @@ XW = os.path.join(REPO, 'data', 'buildings', 'locations')
 OUT = os.path.join(REPO, '.cache', 'heat_log_locations')
 IND = os.path.join(REPO, 'data', 'heat', 'heat_plan_2024', 'indoor')
 FAIL = []
+if not os.path.exists(os.path.join(OUT, 'location_lookup.csv')):
+    sys.exit(f'No lookup in {os.path.relpath(OUT, REPO)}. Run build_lookup.py, then build_locations.py, first.')
 
 
 def rd(p):
-    return list(csv.DictReader(open(p, newline='', encoding='utf-8')))
+    with open(p, newline='', encoding='utf-8') as f:
+        return list(csv.DictReader(f))
 
 
 def check(name, bad, show=5):

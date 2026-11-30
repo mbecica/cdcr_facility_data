@@ -81,8 +81,7 @@ def cci_written_section(s, section, unit):
     return section
 
 
-def rd(p):
-    return list(csv.DictReader(open(p, newline='', encoding='utf-8')))
+rd = B.read
 
 
 def page_overrides():
@@ -107,19 +106,6 @@ def page_overrides():
     return hand, review, rule, pick
 
 
-RAW = os.path.join(REPO, 'data', 'heat', 'heat_plan_2024', 'indoor', 'raw')
-
-
-def active_indoor():
-    """(package, page, housing_unit_as_written) of every row in indoor/raw/*.csv."""
-    keys = set()
-    for f in sorted(os.listdir(RAW)):
-        if f.endswith('.csv'):
-            for r in csv.DictReader(open(os.path.join(RAW, f), newline='', encoding='utf-8')):
-                keys.add((r['package'], int(r['page']), r['housing_unit_as_written']))
-    return keys
-
-
 def level_key(p):
     """The published written/inferred key for a page's level (level_source stays the internal step name:
     'written' pages, including "top/upper" ones, are the evidence for the same-unit carry)."""
@@ -139,18 +125,14 @@ def pages():
     487 carry several (PVSP/LAC/CMF row sheets, CCI one-section-per-reading sheets, NKSP A/B sides)."""
     L = {(r['cdcr_code'], r['form'], r['housing_unit_as_written']): r for r in rd(os.path.join(OUT, 'location_lookup.csv'))}
     hand, review, rule, pick = page_overrides()
-    active = active_indoor()  # published indoor page strings: no set-aside, outdoor or A/C-outage pages
     P = {}
     for r in B.read_readings():
         k = (r['package'], int(r['page']), r['housing_unit_as_written'])
-        if (re.sub(r'(_Redacted)?(_R)?\.pdf$', '', k[0]), k[1], k[2]) not in active:
-            continue
-        p = P.setdefault(k, dict(package=k[0], page=k[1], cdcr_code=B.CODE_MAP.get(r['cdcr_code'], r['cdcr_code']),
-                                 code_as_entered=r['cdcr_code'], form=r['form'], housing_unit_as_written=k[2], readings=0))
+        p = P.setdefault(k, dict(package=k[0], page=k[1], cdcr_code=r['cdcr_code'], form=r['form'],
+                                 housing_unit_as_written=k[2], readings=0))
         p['readings'] += 1
     for k, p in P.items():
-        # the lookup keys strings on the code as entered (SQRC for SQ's May/June packages), not the mapped code
-        lk = L.get((p['code_as_entered'], p['form'], p['housing_unit_as_written'])) or {}
+        lk = L.get((p['cdcr_code'], p['form'], p['housing_unit_as_written'])) or {}
         pk = k[:2]
         unit, usrc = lk.get('unit_key', ''), 'string' if lk.get('unit_key') else ''
         ptype = lk.get('place_type', '')
@@ -213,6 +195,7 @@ def housing_stories():
 
 
 def main():
+    """Write levels_by_page.csv and level_report.md; return the pages (pages() rows with their level)."""
     P = pages()
     single, unit_level = building_rules()
     maxst, uniform = housing_stories()
@@ -331,7 +314,7 @@ def main():
         w.writerows(P)
 
     # report
-    srcs = ['written', 'unit', 'building', 'same unit']
+    srcs = ['written', 'unit', 'building', 'same unit', 'page override']
     t = collections.defaultdict(collections.Counter)
     for p in housing:
         t[p['cdcr_code']]['all'] += p['readings']
@@ -364,10 +347,12 @@ def main():
     out += ['', f'## Written level above the building data ({len(above)} pages; kept as written)', '',
             '| unit | level written | pages | readings | why flagged |', '| --- | --- | --- | --- | --- |']
     out += [f'| {u} | {l} | {a[0]} | {a[1]:,} | {a[2]} |' for (u, l), a in sorted(agg.items())]
-    open(os.path.join(OUT, 'level_report.md'), 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+    with open(os.path.join(OUT, 'level_report.md'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(out) + '\n')
     print(f'pages {len(P)}, housing {len(housing)}; same-unit fills {carry}; carry-over test {pct(ok, ok + bad)} '
           f'({bad:,} of {ok + bad:,} readings wrong); minority pages {len(minority)}; above-building pages {len(above)}')
     print('ALL', {s: pct(t['ALL'][s], t['ALL']['all']) for s in srcs + ['none']})
+    return P
 
 
 if __name__ == '__main__':
