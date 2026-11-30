@@ -16,9 +16,9 @@ Reads:
                                 mapper names, so links to them are candidates)
 
 Output: data/buildings/locations/places.csv
-        notes/crosswalk_archive/places_non_prison.csv (gitignored)
-          rows for NON_PRISON codes (sites that aren't prisons, kept but not
-          published), same columns
+        .cache/places/places_non_prison.csv (gitignored)
+          rows for NON_PRISON codes (sites that aren't prisons, kept for
+          checking but not published), same columns
   One row per building, outdoor area or other structure. Columns are the
   inventory's, renamed (building_key -> place_key, building -> place,
   building_name -> place_name), plus:
@@ -184,8 +184,8 @@ def main():
             'spi_structure_number', 'spi_agency_structure_no', 'spi_real_property_number',
             'conflicts', 'n_sources', 'sources']
     arch = b['cdcr_code'].isin(NON_PRISON)
-    (ROOT / 'notes' / 'crosswalk_archive').mkdir(parents=True, exist_ok=True)
-    b.loc[arch, cols].to_csv(ROOT / 'notes' / 'crosswalk_archive' / 'places_non_prison.csv', index=False)
+    (ROOT / '.cache' / 'places').mkdir(parents=True, exist_ok=True)
+    b.loc[arch, cols].to_csv(ROOT / '.cache' / 'places' / 'places_non_prison.csv', index=False)
     b = b[~arch]
     b[cols].to_csv(CW / 'places.csv', index=False)
     print(f'places.csv: {len(b)} rows ({len(moved)} inventory rows moved to units/parts); '
