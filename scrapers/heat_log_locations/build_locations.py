@@ -23,6 +23,11 @@ Columns:
   place_relation          same as building | part of building | part of group | one of these buildings |
                           one of several buildings | several places (links with different relations) |
                           unit not linked to a place | non-housing place
+  place_basis             how the place link is known, the same keys as unit_source: housing units take
+                          unit_links.csv basis (';'-separated like place_key when the links differ); non-housing
+                          places: written (the place's name or building letter is written) | inferred_name
+                          (part of the name, or a record whose name names the use) | inferred_numbering (a CMC
+                          room code names the building) | inferred_only_record | inferred_page_order
   section, place_type, place_written, location_type, room_written, room_kind, room_kind_source
                           as in location_lookup.csv (section from a page override when it gives one);
                           room_kind_source: written | inferred_numbering (how the prison numbers its rooms)
@@ -99,9 +104,25 @@ RAW = os.path.join(REPO, 'data', 'heat', 'heat_plan_2024', 'indoor', 'raw')
 PUB = os.path.join(REPO, 'data', 'heat', 'heat_plan_2024', 'indoor', 'locations.csv')
 
 COLS = ['package', 'page', 'cdcr_code', 'form', 'housing_unit_as_written', 'readings',
-        'facility_key', 'unit_key', 'unit_source', 'place_key', 'part_key', 'place_relation',
+        'facility_key', 'unit_key', 'unit_source', 'place_key', 'part_key', 'place_relation', 'place_basis',
         'section', 'place_type', 'place_written', 'location_type', 'room_written', 'room_kind', 'room_kind_source',
         'level', 'level_source', 'location_note']
+
+
+def nonhousing_basis(h, lk):
+    """Basis of a non-housing place link: the hand page row's, the string override's, or the lookup stage's."""
+    if h.get('place_key'):
+        return h.get('basis', '')
+    src, rule = lk.get('link_source', ''), lk.get('rule', '')
+    if src == 'override':
+        return lk.get('note', '')
+    if src == 'place name':
+        return 'written'
+    if src == 'inference':  # CMC: a room code names its building by letter; a building letter is the building's own ID
+        return 'inferred_numbering' if rule.startswith('room') else 'written'
+    if src == 'place name (fuzzy)':
+        return 'inferred_name'
+    return ''
 
 
 def main():
@@ -110,6 +131,9 @@ def main():
     _, targets, _, _ = B.load_crosswalk()
     notes = {(r['package'], int(r['page'])): r['location_note'] for r in LV.rd(os.path.join(HERE, 'page_notes.csv'))}
     unit_fac = {u['unit_key']: u['facility_key'] for u in LV.rd(os.path.join(B.XW, 'housing_units.csv'))}
+    link_basis = collections.defaultdict(list)  # same order as targets (one entry per unit_links row)
+    for l in LV.rd(os.path.join(B.XW, 'unit_links.csv')):
+        link_basis[l['unit_key']].append(l['basis'])
 
     raw = collections.Counter()  # published rows (raw CSVs), the base for every share
     for f in sorted(os.listdir(RAW)):
@@ -132,6 +156,8 @@ def main():
         if u:
             row['facility_key'] = unit_fac.get(u, '')
             t = targets.get(u, [])
+            lb = link_basis.get(u, [])
+            row['place_basis'] = lb[0] if len(set(lb)) == 1 else ';'.join(lb)
             if len(t) == 1:
                 row['place_key'], row['part_key'], row['place_relation'] = t[0][0], PART_KEY.get(t[0][:2], ''), t[0][2]
             else:
@@ -145,7 +171,8 @@ def main():
         else:
             pk = h.get('place_key') or lk.get('place_key', '')
             row.update(facility_key=lk.get('facility_key', ''), place_key=pk, part_key='',
-                       place_relation='non-housing place' if pk else '')
+                       place_relation='non-housing place' if pk else '',
+                       place_basis=nonhousing_basis(h, lk) if pk else '')
             if h.get('place_type'):
                 row['place_type'] = h['place_type']
             if h.get('location_written') and not row['place_written']:

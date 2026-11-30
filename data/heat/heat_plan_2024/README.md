@@ -94,7 +94,7 @@ The cleaned tables in `indoor/clean/` keep 961,392 of the 971,854 raw readings, 
 
 Values are the raw values except where the written value is a clear writing slip, such as digits written in reverse order; each fix is listed in `scrapers/heat_log_clean/value_fixes.csv` (one reading so far). Readings a reader marked unsure, or that could be read two ways, keep their value and are marked `doubtful` = `yes` (28,650 readings, 3.0%); their `status`, `alt_f` and `read_basis` stay in `indoor/raw/`.
 
-Of the cleaned readings, 934,956 (97.3%) are linked to a housing unit and 854,453 (88.9%) to a building or a set of identical buildings. Three columns record how each link was made: `unit_source` and `level_source` say whether the unit and the floor or tier are `written` or inferred, and from what (each inferred value starts with `inferred_`); `place_relation` says how the unit maps to a building. Some places have two records for the same hour, such as a weekly CDCR 2031 sheet and an hourly sheet for the same section, or two logs kept for one section on the same day; both are kept. How housing units, buildings and levels were identified and linked is described in the README for `data/buildings/locations/`.
+Of the cleaned readings, 934,956 (97.3%) are linked to a housing unit and 854,453 (88.9%) to a building or a set of identical buildings. Four columns record how each link was made: `unit_source`, `place_basis` and `level_source` say whether the unit, the building and the floor or tier are `written` or inferred, and from what (each inferred value starts with `inferred_`); `place_relation` says how the unit maps to a building. Some places have two records for the same hour, such as a weekly CDCR 2031 sheet and an hourly sheet for the same section, or two logs kept for one section on the same day; both are kept. How housing units, buildings and levels were identified and linked is described in the README for `data/buildings/locations/`.
 
 ## Files
 
@@ -150,7 +150,7 @@ In `indoor/pages.csv`, `set_aside` is `duplicate_scan` (with `duplicate_of_page`
 | `package`, `page`, `cdcr_code`, `form`, `housing_unit_as_written`, `day`, `date`, `time`, `value_label` | As in `indoor/raw/`. |
 | `temp_f` | The reading in °F, with the fixes in `scrapers/heat_log_clean/value_fixes.csv`. |
 | `doubtful` | `yes` where the raw `status` is `unsure` or `ambiguous`, else `no`. |
-| `facility_key`, `unit_key`, `unit_source`, `place_key`, `place_relation`, `place_type`, `section`, `level`, `level_source`, `part_key`, `location_type`, `room_kind`, `location_note` | As in `indoor/locations.csv`, below. |
+| `facility_key`, `unit_key`, `unit_source`, `place_key`, `place_relation`, `place_basis`, `place_type`, `section`, `level`, `level_source`, `part_key`, `location_type`, `room_kind`, `location_note` | As in `indoor/locations.csv`, below. |
 
 ## Location fields
 
@@ -167,6 +167,7 @@ In `indoor/pages.csv`, `set_aside` is `duplicate_scan` (with `duplicate_of_page`
 | `place_key` | The building (`places.csv`) or set of identical buildings (`place_sets.csv`); `;` separates several. |
 | `part_key` | The part of the building the unit is (`place_parts.csv`); `;` separates several, in the order of `place_key`. |
 | `place_relation` | The unit's link to the place, as `relation` in `unit_links.csv`; `several places` when its links differ, `unit not linked to a place`, or `non-housing place`. |
+| `place_basis` | How the place link is known. For a housing unit, `basis` in `unit_links.csv` (`;`-separated in `place_key` order when its links differ). For a non-housing place: `written` (the place's name or building letter is on the page), `inferred_name` (part of the place's name, or a record whose name names the use), `inferred_numbering` (a CMC room code names the building), `inferred_only_record` (the only record left) or `inferred_page_order`. |
 | `section` | Section, side, wing or zone (`A`–`H`, `EAST`, `WEST`, `ZONE 1`, `ZONE 2`). |
 | `place_type` | `housing`, or a non-housing type: `work/industry`, `education`, `dining`, `program office/admin`, `kitchen`, `chapel`, `canteen`, `health care`, `gym/recreation`, `visiting`, `other non-housing`. |
 | `place_written` | The place as written when the string names no housing unit. |
