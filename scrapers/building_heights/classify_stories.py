@@ -22,7 +22,8 @@ from pyproj import Transformer
 from shapely.geometry import shape
 
 from common import (
-    ALL34_DIR,
+    FEATURES_CSV,
+    SUMMARY_CSV,
     DATA_BUILDINGS,
     FP_DIR,
     HOUSING_OVERRIDES_PATH,
@@ -345,11 +346,11 @@ def render_housing_qa(
 def run_classify(qa_png: bool = False, codes: list[str] | None = None) -> None:
     """Classify housing/stories across all 34 institutions and write {CODE}_classified.csv."""
     HOUSING_QA_DIR.mkdir(parents=True, exist_ok=True)
-    with open(ALL34_DIR / "all_34_summary.csv") as f:
+    with open(SUMMARY_CSV) as f:
         summary_rows = {r["cdcr_code"]: r for r in csv.DictReader(f)}
     with open(ROOT / "data" / "institutions.csv") as f:
         inst_names = {r["cdcr_code"]: r["institution_name"] for r in csv.DictReader(f)}
-    with open(HOUSING_QA_DIR / "building_features.csv") as f:
+    with open(FEATURES_CSV) as f:
         feat_rows = {r["footprint_id"]: r for r in csv.DictReader(f)}
 
     overrides: dict[str, Any] = {}
@@ -464,7 +465,7 @@ def run_classify(qa_png: bool = False, codes: list[str] | None = None) -> None:
         w = csv.DictWriter(f, fieldnames=list(audit_rows[0].keys()))
         w.writeheader()
         w.writerows(audit_rows)
-    print(f"Classified {len(audit_rows)} institutions into {HT_DIR.relative_to(ROOT)}/*_classified.csv")
+    print(f"Classified {len(audit_rows)} institutions into {HT_DIR}/*_classified.csv")
 
 
 def main() -> None:
