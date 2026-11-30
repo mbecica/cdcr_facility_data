@@ -182,7 +182,7 @@ In `indoor/pages.csv`, `set_aside` is `duplicate_scan` (with `duplicate_of_page`
 | `heat_plan_monthly_summaries_2024` | [Reuters prison-heat-records](https://github.com/reuters-graphics/prison-heat-records) | `extract_reuters_msr.py`, needs `tesseract`; PDFs in `sources/reuters_heat_records/california/responses/` | Oct 2024 |
 | `heat_plan_log_pages_2024` | Same | `index_reuters_heat_pages.py`, needs `tesseract`; units read from page images | Oct 2024 |
 | `indoor/raw/`, `indoor/pages`, `indoor/coverage`, `ac_outage/`, `outdoor/` | Same | `build_heat_log_raw.py`, from the transcription's working files (not in the repo) | Oct 2024 |
-| `indoor/locations` | Same, and `data/buildings/locations/` | Built from the page strings and the location tables | Oct 2024 |
+| `indoor/locations` | `indoor/raw/` and `data/buildings/locations/` | `scrapers/heat_log_locations/` (`build_lookup.py`, `build_locations.py`); rule files in the same folder | Oct 2024 |
 | `indoor/clean/` | `indoor/raw/` and `indoor/locations` | `build_heat_log_clean.py`; `scrapers/heat_log_clean/drops.csv` and `value_fixes.csv` | Oct 2024 |
 
 ## References

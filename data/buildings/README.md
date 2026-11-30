@@ -136,7 +136,7 @@ Keys in `locations/`: `facility_key` is `{cdcr_code}-{facility}`, `unit_key` is 
 
 | Table | Source | Script and inputs | Covered through |
 | :--- | :--- | :--- | :--- |
-| `building_heights`, `building_footprints` | [USGS 3DEP EPT](https://registry.opendata.aws/usgs-lidar/), [FEMA USA Structures](https://disasters.geoplatform.gov/), [Overture Maps](https://overturemaps.org/), [USDA NAIP](https://naip-usdaonline.hub.arcgis.com/) | `scrapers/building_heights/`; RAPT prison boundaries, SPI cross-checks | 2023 LiDAR / 2024 NAIP |
+| `building_heights`, `building_footprints` | [USGS 3DEP EPT](https://registry.opendata.aws/usgs-lidar/), [FEMA USA Structures](https://disasters.geoplatform.gov/), [Overture Maps](https://overturemaps.org/), [USDA NAIP](https://naip-usdaonline.hub.arcgis.com/) | `scrapers/building_heights/`, with the hand decisions in the same folder; RAPT prison boundaries, SPI cross-checks; downloads (about 2 GB) go to `.cache/building_heights/` | 2023 LiDAR / 2024 NAIP |
 | `mpar_projects` | [Master Plan Annual Reports](https://www.cdcr.ca.gov/fpcm/) | `extract_mpar_projects.py`; PDFs in `sources/cdcr_facilities_planning/` | 2025 report |
 | `mpar_envelope_last_completed` | Same | Transcribed by hand | 2025 report |
 | `infrastructure_plan_profiles_2026`, `condition_assessment_2026`, `condition_assessment_rank_2026` | [Infrastructure Master Plan](https://www.cdcr.ca.gov/fpcm/cdcr-infrastructure-master-plan/) | Transcribed by hand | May 2026 |
