@@ -6,7 +6,7 @@ Stages, in order:
   --fetch      download the public sources into .cache/building_heights/downloads/ (prison boundaries, USGS
                LiDAR index and tiles, FEMA USA Structures, NAIP) and measure roof heights per footprint
   --reconcile  add Overture outlines, scan LiDAR + NAIP for buildings with no outline, and add the ones listed
-               in accepted_candidates.json
+               in footprint_ids.csv (which pins every footprint ID to its source record)
   --triage     sort footprints with no roof returns using NAIP and triage_overrides.json
   (always)     apply footprint_merges.json and footprint_redraws.geojson, rebuild building_features.csv when
                its inputs changed, classify buildings and stories (housing_overrides.json), and export:
@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import collections
 import csv
+import io
 import json
 import math
 from pathlib import Path
@@ -33,8 +34,8 @@ from shapely.ops import transform as shp_transform, unary_union
 from building_features import build_features, features_stale
 from classify_stories import run_classify
 from common import (
-    ACCEPTED_CANDIDATES_PATH, DATA_BUILDINGS, FP_DIR, HT_DIR, ROOT, SUMMARY_CSV, TO_3857,
-    compute_footprint_height_rows, load_local_laz_points, require_cache,
+    DATA_BUILDINGS, FP_DIR, HT_DIR, ROOT, SUMMARY_CSV, TO_3857,
+    compute_footprint_height_rows, edited_csv, edited_geojson, load_local_laz_points, require_cache,
 )
 from fetch_sources import run_fetch
 from reconcile_footprints import commit_lidar_candidates, reconcile_overture, scan_lidar_residuals, triage_zero_roof
@@ -109,99 +110,107 @@ def typed_geojson_props(row: dict[str, str]) -> dict[str, Any]:
     return props
 
 
-def apply_footprint_merges() -> None:
-    """Fold pieces listed in footprint_merges.json into their main footprint in the cached tables (idempotent).
+def apply_footprint_merges(code: str, gj: dict[str, Any], cols: list[str], rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Fold pieces listed in footprint_merges.json into their main footprint; return the remaining rows.
 
     merge: union the two outlines, close the gap, and recompute roof heights from cached LiDAR.
     sliver: drop the piece; the main outline stays as it is.
     """
     specs = json.loads(MERGES_PATH.read_text())
-    for code in sorted({k.split("-")[0] for k in specs}):
-        gj_path, tri_path = FP_DIR / f"{code}_reconciled.geojson", HT_DIR / f"{code}_triaged.csv"
-        gj = json.loads(gj_path.read_text())
-        geo = {ft["properties"]["footprint_id"]: ft for ft in gj["features"]}
-        with open(tri_path) as f:
-            reader = csv.DictReader(f)
-            cols, rows = list(reader.fieldnames or []), list(reader)
-        by_id = {r["footprint_id"]: r for r in rows}
-        changed = False
-        for piece, spec in specs.items():
-            if not piece.startswith(f"{code}-") or piece not in by_id:
-                continue
-            into = spec["into"]
-            if spec["mode"] == "merge":
-                ft, row = geo[into], by_id[into]
-                k = 1.0 / math.cos(math.radians(float(row["lat"])))
-                g = unary_union([shp_transform(TO_3857, shape(geo[i]["geometry"])) for i in (into, piece)])
-                g = g.buffer(3 * k, join_style=2).buffer(-3 * k, join_style=2)
-                wgs = shp_transform(Transformer.from_crs(3857, 4326, always_xy=True).transform, g)
-                c = wgs.centroid
-                ft["geometry"] = mapping(wgs)
-                ft["properties"].update(
-                    SQFEET=g.area / k**2 * 10.7639, centroid_lat=round(c.y, 7), centroid_lon=round(c.x, 7)
-                )
-                ring = g.buffer(20 * k).bounds
-                px, py, pz, pc = load_local_laz_points(code, row["lidar_project"], ring)
-                new = compute_footprint_height_rows(code, row["lidar_project"], [ft], px, py, pz, pc, row["ept_depth"])[0]
-                keep = {"usa_structures_build_id", "occ_cls", "prim_occ", "footprint_source"}
-                row.update({c: str(v) for c, v in new.items() if c in cols and c not in keep})
-            rows = [r for r in rows if r["footprint_id"] != piece]
-            gj["features"] = [ft for ft in gj["features"] if ft["properties"]["footprint_id"] != piece]
-            changed = True
-            print(f"{spec['mode']:6s} {piece} -> {into}")
-        if not changed:
+    geo = {ft["properties"]["footprint_id"]: ft for ft in gj["features"]}
+    by_id = {r["footprint_id"]: r for r in rows}
+    for piece, spec in specs.items():
+        if not piece.startswith(f"{code}-"):
             continue
-        with open(tri_path, "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=cols)
-            w.writeheader()
-            w.writerows(rows)
-        gj_path.write_text(json.dumps(gj))
+        into = spec["into"]
+        missing = [i for i in (piece, into) if i not in by_id or i not in geo]
+        if missing:
+            raise SystemExit(f"footprint_merges.json: {', '.join(missing)} not in the {code} reconciled tables")
+        if spec["mode"] == "merge":
+            ft, row = geo[into], by_id[into]
+            k = 1.0 / math.cos(math.radians(float(row["lat"])))
+            g = unary_union([shp_transform(TO_3857, shape(geo[i]["geometry"])) for i in (into, piece)])
+            g = g.buffer(3 * k, join_style=2).buffer(-3 * k, join_style=2)
+            wgs = shp_transform(Transformer.from_crs(3857, 4326, always_xy=True).transform, g)
+            c = wgs.centroid
+            ft["geometry"] = mapping(wgs)
+            ft["properties"].update(
+                SQFEET=g.area / k**2 * 10.7639, centroid_lat=round(c.y, 7), centroid_lon=round(c.x, 7)
+            )
+            ring = g.buffer(20 * k).bounds
+            px, py, pz, pc = load_local_laz_points(code, row["lidar_project"], ring)
+            new = compute_footprint_height_rows(code, row["lidar_project"], [ft], px, py, pz, pc, row["ept_depth"])[0]
+            keep = {"usa_structures_build_id", "occ_cls", "prim_occ", "footprint_source"}
+            row.update({c: str(v) for c, v in new.items() if c in cols and c not in keep})
+        rows = [r for r in rows if r["footprint_id"] != piece]
+        gj["features"] = [ft for ft in gj["features"] if ft["properties"]["footprint_id"] != piece]
+        del by_id[piece], geo[piece]
+        print(f"{spec['mode']:6s} {piece} -> {into}")
+    return rows
 
 
-def apply_footprint_redraws() -> None:
-    """Replace outlines listed in footprint_redraws.geojson with LiDAR-traced ones in the cached tables (idempotent)."""
+def apply_footprint_redraws(code: str, gj: dict[str, Any], cols: list[str], rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Replace outlines listed in footprint_redraws.geojson with LiDAR-traced ones; return the new rows."""
     spec = json.loads(REDRAWS_PATH.read_text())
-    for code in sorted({ft["properties"]["cdcr_code"] for ft in spec["features"]}):
-        gj_path, tri_path = FP_DIR / f"{code}_reconciled.geojson", HT_DIR / f"{code}_triaged.csv"
-        gj = json.loads(gj_path.read_text())
+    new = [ft for ft in spec["features"] if ft["properties"]["cdcr_code"] == code]
+    drop = {i for i in spec["drop"] if i.startswith(f"{code}-")}
+    if not new and not drop:
+        return rows
+    new_ids = {ft["properties"]["footprint_id"] for ft in new}
+    have = {r["footprint_id"] for r in rows}
+    if drop - have:
+        raise SystemExit(f"footprint_redraws.geojson drops {', '.join(sorted(drop - have))}, not in the {code} reconciled tables")
+    if new_ids & have:
+        raise SystemExit(f"footprint_redraws.geojson adds {', '.join(sorted(new_ids & have))}, already in the {code} reconciled tables")
+    base = next(r for r in rows if r["triage_status"] == "valid_standing" and r["in_rapt_boundary"] == "yes")
+    rows = [r for r in rows if r["footprint_id"] not in drop]
+    gj["features"] = [f for f in gj["features"] if f["properties"]["footprint_id"] not in drop]
+    for ft in new:
+        fid = ft["properties"]["footprint_id"]
+        g = shp_transform(TO_3857, shape(ft["geometry"]))
+        c = shape(ft["geometry"]).centroid
+        k = 1.0 / math.cos(math.radians(c.y))
+        props = {
+            "footprint_id": fid, "in_rapt_boundary": "yes", "other_rapt_code": "", "dist_to_rapt_m": 0.0,
+            "BUILD_ID": "", "OCC_CLS": "", "PRIM_OCC": "", "SQFEET": g.area / k**2 * 10.7639,
+            "centroid_lon": round(c.x, 7), "centroid_lat": round(c.y, 7), "footprint_source": "lidar_naip_patch",
+        }
+        feat = {"type": "Feature", "properties": props, "geometry": ft["geometry"]}
+        pts = load_local_laz_points(code, base["lidar_project"], g.buffer(20 * k).bounds)
+        hr = compute_footprint_height_rows(code, base["lidar_project"], [feat], *pts, base["ept_depth"], "lidar_naip_patch")[0]
+        row = {c: "" for c in cols}
+        row.update({c: base[c] for c in ("perimeter_status", "is_closed_facility", "cond_roofs_2026",
+                                         "mpar_last_roof_year", "post_lidar_roof_project_flag") if c in cols})
+        row.update({c: str(v) for c, v in hr.items() if c in cols})
+        row.update(triage_status="valid_standing", building_category="standing_unclassified")
+        rows.append(row)
+        gj["features"].append(feat)
+    print(f"redraw {code}: dropped {len(drop)}, added {len(new)}")
+    return rows
+
+
+def apply_footprint_edits() -> None:
+    """Write {CODE}_edited.geojson/.csv: the reconciled outlines and triaged rows with the hand merges and redraws.
+
+    The reconciled and triaged tables are never changed here, so any stage can be rerun on its own.
+    """
+    for tri_path in sorted(HT_DIR.glob("*_triaged.csv")):
+        code = tri_path.name.split("_")[0]
+        gj = json.loads((FP_DIR / f"{code}_reconciled.geojson").read_text())
         with open(tri_path) as f:
             reader = csv.DictReader(f)
             cols, rows = list(reader.fieldnames or []), list(reader)
-        new = [ft for ft in spec["features"] if ft["properties"]["cdcr_code"] == code]
-        new_ids = {ft["properties"]["footprint_id"] for ft in new}
-        drop = {i for i in spec["drop"] if i.startswith(f"{code}-")}
-        have = {r["footprint_id"] for r in rows}
-        if new_ids <= have and not drop & have:
-            continue
-        base = next(r for r in rows if r["triage_status"] == "valid_standing" and r["in_rapt_boundary"] == "yes")
-        rows = [r for r in rows if r["footprint_id"] not in drop | new_ids]
-        gj["features"] = [f for f in gj["features"] if f["properties"]["footprint_id"] not in drop | new_ids]
-        for ft in new:
-            fid = ft["properties"]["footprint_id"]
-            g = shp_transform(TO_3857, shape(ft["geometry"]))
-            c = shape(ft["geometry"]).centroid
-            k = 1.0 / math.cos(math.radians(c.y))
-            props = {
-                "footprint_id": fid, "in_rapt_boundary": "yes", "other_rapt_code": "", "dist_to_rapt_m": 0.0,
-                "BUILD_ID": "", "OCC_CLS": "", "PRIM_OCC": "", "SQFEET": g.area / k**2 * 10.7639,
-                "centroid_lon": round(c.x, 7), "centroid_lat": round(c.y, 7), "footprint_source": "lidar_naip_patch",
-            }
-            feat = {"type": "Feature", "properties": props, "geometry": ft["geometry"]}
-            pts = load_local_laz_points(code, base["lidar_project"], g.buffer(20 * k).bounds)
-            hr = compute_footprint_height_rows(code, base["lidar_project"], [feat], *pts, base["ept_depth"], "lidar_naip_patch")[0]
-            row = {c: "" for c in cols}
-            row.update({c: base[c] for c in ("perimeter_status", "is_closed_facility", "cond_roofs_2026",
-                                             "mpar_last_roof_year", "post_lidar_roof_project_flag") if c in cols})
-            row.update({c: str(v) for c, v in hr.items() if c in cols})
-            row.update(triage_status="valid_standing", building_category="standing_unclassified")
-            rows.append(row)
-            gj["features"].append(feat)
-        print(f"redraw {code}: dropped {len(drop)}, added {len(new)}")
-        with open(tri_path, "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=cols)
-            w.writeheader()
-            w.writerows(rows)
-        gj_path.write_text(json.dumps(gj))
+        rows = apply_footprint_merges(code, gj, cols, rows)
+        rows = apply_footprint_redraws(code, gj, cols, rows)
+        buf = io.StringIO(newline="")
+        w = csv.DictWriter(buf, fieldnames=cols)
+        w.writeheader()
+        w.writerows(rows)
+        # Rewrite only on a change, so building_features.csv is rebuilt only when its inputs changed.
+        for path, text in ((edited_csv(code), buf.getvalue()), (edited_geojson(code), json.dumps(gj))):
+            data = text.encode()
+            if not path.exists() or path.read_bytes() != data:
+                path.write_bytes(data)
 
 
 def export_deliverables() -> None:
@@ -216,9 +225,7 @@ def export_deliverables() -> None:
 
     for code in codes:
         classified_csv = HT_DIR / f"{code}_classified.csv"
-        if not classified_csv.exists():
-            classified_csv = HT_DIR / f"{code}_step2d.csv"
-        reconciled_gj = FP_DIR / f"{code}_reconciled.geojson"
+        reconciled_gj = edited_geojson(code)
 
         with open(classified_csv) as f:
             standing_rows = [
@@ -274,7 +281,8 @@ def main() -> None:
     parser.add_argument("--reconcile", action="store_true", help="Re-run Overture reconciliation & residual LiDAR scan")
     parser.add_argument("--triage", action="store_true", help="Re-run zero-roof triage before classification")
     parser.add_argument("--qa-png", action="store_true", help="Render housing QA overlay PNGs during classification")
-    parser.add_argument("--only", nargs="*", help="Limit upstream --fetch/--reconcile/--qa-png stages to specific codes")
+    parser.add_argument("--only", nargs="*", help="Limit --fetch, --reconcile, --triage and --qa-png to these codes; "
+                        "the merges, classification and export always cover every prison")
     args = parser.parse_args()
 
     if args.fetch:
@@ -282,13 +290,12 @@ def main() -> None:
     if args.reconcile:
         reconcile_overture(only=args.only)
         scan_lidar_residuals(only=args.only)
-        commit_lidar_candidates(str(ACCEPTED_CANDIDATES_PATH))
+        commit_lidar_candidates(only=args.only)
     if args.triage:
-        triage_zero_roof(render_sheets=args.qa_png)
+        triage_zero_roof(render_sheets=args.qa_png, only=args.only)
 
     require_cache()
-    apply_footprint_merges()
-    apply_footprint_redraws()
+    apply_footprint_edits()
     if features_stale():
         build_features()
     run_classify(qa_png=args.qa_png, codes=args.only)

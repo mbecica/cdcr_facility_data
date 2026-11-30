@@ -34,17 +34,18 @@ RAW_DIR = DOWNLOAD_DIR                                 # Prison_Boundaries_RAPT.
 EPT_CACHE = DOWNLOAD_DIR / "lidar"                     # USGS 3DEP EPT LAZ tiles, one folder per collection
 USA_DIR = DOWNLOAD_DIR / "usa_structures"              # FEMA USA Structures footprints
 OVT_DIR = DOWNLOAD_DIR / "overture"                    # Overture Maps buildings
-NAIP_DIR = DOWNLOAD_DIR / "naip_2024"                  # 4-band NAIP GeoTIFFs
+NAIP_YEAR = "2024"                                     # NAIP year used for every prison
+NAIP_DIR = DOWNLOAD_DIR / f"naip_{NAIP_YEAR}"          # 4-band NAIP GeoTIFFs, {CODE}_naip_{NAIP_YEAR}.tif
 WORK_DIR = CACHE_DIR / "intermediate"
-FP_DIR = WORK_DIR / "footprints"                       # {CODE}_reconciled.geojson
-HT_DIR = WORK_DIR / "heights"                          # {CODE}_heights / _reconciled / _triaged / _classified.csv
+FP_DIR = WORK_DIR / "footprints"                       # {CODE}_reconciled / _edited.geojson
+HT_DIR = WORK_DIR / "heights"                          # {CODE}_heights / _reconciled / _triaged / _edited / _classified.csv
 QA_DIR = WORK_DIR / "qa_overlays"
 CAND_DIR = WORK_DIR / "lidar_candidates"
 TRIAGE_DIR = WORK_DIR / "triage"
 HOUSING_QA_DIR = WORK_DIR / "housing"
 SUMMARY_CSV = WORK_DIR / "institution_summary.csv"
 FEATURES_CSV = HOUSING_QA_DIR / "building_features.csv"
-NAIP_RGB_DIR = ROOT / "sources" / "imagery" / "naip_2024_rgb"
+NAIP_RGB_DIR = ROOT / "sources" / "imagery" / f"naip_{NAIP_YEAR}_rgb"
 QA_IMAGES_DIR = SCRIPTS_DIR / "qa_images"
 
 TO_3857 = Transformer.from_crs("EPSG:4326", "EPSG:3857", always_xy=True).transform
@@ -55,7 +56,6 @@ CLOSED_CODES = {"CAC", "CVSP", "FWF"}
 
 TRIAGE_OVERRIDES_PATH = SCRIPTS_DIR / "triage_overrides.json"
 HOUSING_OVERRIDES_PATH = SCRIPTS_DIR / "housing_overrides.json"
-ACCEPTED_CANDIDATES_PATH = SCRIPTS_DIR / "accepted_candidates.json"
 
 # PBSP's LiDAR collection (CA_NorthernCA_6_B22) is not in the USGS EPT index and has no ept.json on S3,
 # so its tiles are fetched from a fixed list of octree keys.
@@ -68,6 +68,45 @@ EPT_BUCKET_URL = "https://s3-us-west-2.amazonaws.com/usgs-lidar-public"
 LIDAR_COLLECTIONS_PATH = SCRIPTS_DIR / "lidar_collections.csv"
 # Overture release the footprints were reconciled against.
 OVERTURE_RELEASE = "2026-10-21.0"
+
+
+def edited_geojson(code: str) -> Path:
+    """Outlines after the hand merges and redraws (written by apply_footprint_edits)."""
+    return FP_DIR / f"{code}_edited.geojson"
+
+
+def edited_csv(code: str) -> Path:
+    """Triaged rows after the hand merges and redraws (written by apply_footprint_edits)."""
+    return HT_DIR / f"{code}_edited.csv"
+
+
+def read_csv(path: Path) -> list[dict[str, str]]:
+    with open(path, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def write_rows_by_code(path: Path, rows: list[dict[str, Any]], only: list[str] | None = None) -> None:
+    """Write a per-prison table. With --only, keep the rows of the other prisons already in the file."""
+    if only and path.exists():
+        with open(path, newline="") as f:
+            old = list(csv.DictReader(f))
+        new_by_code: dict[str, list[dict[str, Any]]] = {}
+        for r in rows:
+            new_by_code.setdefault(r.get("cdcr_code", ""), []).append(r)
+        merged: list[dict[str, Any]] = []
+        for r in old:
+            code = r.get("cdcr_code", "")
+            if code in only:
+                merged.extend(new_by_code.pop(code, []))
+            else:
+                merged.append(r)
+        rows = merged + [r for rs in new_by_code.values() for r in rs]
+    if not rows:
+        return
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
 
 
 def ensure_work_dirs() -> None:
@@ -168,7 +207,7 @@ def load_institutions_and_rapt() -> tuple[list[dict[str, str]], dict[str, Any]]:
         for f in rapt_raw
         if f["properties"].get("FACILITYID")
     }
-    insts = list(csv.DictReader(open(ROOT / "data" / "institutions.csv")))
+    insts = read_csv(ROOT / "data" / "institutions.csv")
     rapt_by_code = {r["cdcr_code"]: rapt_by_fid[r["fema_facilityid"].strip()] for r in insts}
     return insts, rapt_by_code
 
@@ -368,6 +407,51 @@ def load_ept_points_for_features(
     return np.concatenate(xs), np.concatenate(ys), np.concatenate(zs), np.concatenate(cs), used_depth
 
 
+GROUND_RING_M = (3.0, 15.0)   # ground calibration ring around the outline
+ROOF_ERODE_M = 1.0             # roof returns come from the outline eroded by this much
+ROOF_WINDOW_M = (1.8, 45.0)    # returns this far above ground count as roof
+
+
+def ground_and_roof(
+    poly: Any, lx: np.ndarray, ly: np.ndarray, lz: np.ndarray, lcls: np.ndarray, m_to_3857: float
+) -> tuple[np.ndarray, str, np.ndarray, np.ndarray]:
+    """Ground and roof returns of one footprint (EPSG:3857 polygon and points near it).
+
+    Ground: class-2 returns in a 3-15 m ring outside the outline (8 or more), else the lowest 15% of all ring returns.
+    Roof: returns inside the outline eroded 1 m (the whole outline when the eroded one is small or nearly empty),
+    1.8-45 m above the ground median.
+    -> (ground z, ground method, inside-outline mask, roof heights in m above ground)
+    """
+    if not len(lx):
+        return np.array([]), "none", np.array([], dtype=bool), np.array([])
+    ring = poly.buffer(GROUND_RING_M[1] * m_to_3857).difference(poly.buffer(GROUND_RING_M[0] * m_to_3857))
+    in_ring = contains_xy(ring, lx, ly)
+    ring_gnd = lz[in_ring & (lcls == 2)]
+    gnd_method = "ring_class2"
+    if len(ring_gnd) < 8:
+        ring_all = lz[in_ring]
+        if len(ring_all) >= 8:
+            ring_gnd = ring_all[ring_all <= np.percentile(ring_all, 15)]
+            gnd_method = "ring_p15"
+        else:
+            ring_gnd = np.array([])
+            gnd_method = "none"
+
+    core = poly.buffer(-ROOF_ERODE_M * m_to_3857)
+    if not core.is_empty and core.area > 0.25 * poly.area:
+        in_bldg = contains_xy(core, lx, ly)
+        if in_bldg.sum() < 12:
+            in_bldg = contains_xy(poly, lx, ly)
+    else:
+        in_bldg = contains_xy(poly, lx, ly)
+
+    roof = np.array([])
+    if len(ring_gnd) and in_bldg.any():
+        rel_z = lz[in_bldg] - float(np.median(ring_gnd))
+        roof = rel_z[(rel_z >= ROOF_WINDOW_M[0]) & (rel_z <= ROOF_WINDOW_M[1])]
+    return ring_gnd, gnd_method, in_bldg, roof
+
+
 def compute_footprint_height_rows(
     code: str,
     proj: str | None,
@@ -380,16 +464,13 @@ def compute_footprint_height_rows(
     footprint_source: str = "usa_structures",
 ) -> list[dict[str, Any]]:
     """
-    Compute per-footprint roof percentiles (ft AGL) from LiDAR arrays using a 3-15 m
-    surrounding ground calibration ring and a 1 m eroded roof interior.
+    Compute per-footprint roof percentiles (ft AGL) from LiDAR arrays (ground_and_roof).
     """
     if not feats:
         return []
     mean_lat = sum(f["properties"]["centroid_lat"] for f in feats) / len(feats)
     m_to_3857 = 1.0 / math.cos(math.radians(mean_lat))
-    ring_15 = 15.0 * m_to_3857
-    ring_3 = 3.0 * m_to_3857
-    erode_1 = 1.0 * m_to_3857
+    ring_15 = GROUND_RING_M[1] * m_to_3857
 
     rows: list[dict[str, Any]] = []
     for feat in feats:
@@ -437,40 +518,10 @@ def compute_footprint_height_rows(
         else:
             lx = ly = lz = lcls = np.array([])
 
-        ring = poly.buffer(ring_15).difference(poly.buffer(ring_3))
-        in_ring = contains_xy(ring, lx, ly) if len(lx) else np.array([], dtype=bool)
-        ring_gnd = lz[in_ring & (lcls == 2)] if len(lx) else np.array([])
-        gnd_method = "ring_class2"
-        if len(ring_gnd) < 8 and len(lx):
-            ring_all = lz[in_ring]
-            if len(ring_all) >= 8:
-                ring_gnd = ring_all[ring_all <= np.percentile(ring_all, 15)]
-                gnd_method = "ring_p15"
-            else:
-                ring_gnd = np.array([])
-                gnd_method = "none"
-
-        core = poly.buffer(-erode_1)
-        if not core.is_empty and core.area > 0.25 * poly.area and len(lx):
-            in_bldg = contains_xy(core, lx, ly)
-            if in_bldg.sum() < 12:
-                in_bldg = contains_xy(poly, lx, ly)
-        elif len(lx):
-            in_bldg = contains_xy(poly, lx, ly)
-        else:
-            in_bldg = np.array([], dtype=bool)
-
-        bz = lz[in_bldg] if len(lx) else np.array([])
+        ring_gnd, gnd_method, in_bldg, roof = ground_and_roof(poly, lx, ly, lz, lcls, m_to_3857)
         bcls = lcls[in_bldg] if len(lx) else np.array([])
-
-        if len(ring_gnd) > 0 and len(bz) > 0:
-            gz = float(np.median(ring_gnd))
-            gslope_ft = float((np.percentile(ring_gnd, 90) - np.percentile(ring_gnd, 10)) * M_TO_FT)
-            rel_z = bz - gz
-            roof = rel_z[(rel_z >= 1.8) & (rel_z <= 45.0)]
-        else:
-            gslope_ft = None
-            roof = np.array([])
+        gslope_ft = (float((np.percentile(ring_gnd, 90) - np.percentile(ring_gnd, 10)) * M_TO_FT)
+                     if len(ring_gnd) and in_bldg.any() else None)
 
         cls_counts = {int(k): int(v) for k, v in zip(*np.unique(bcls, return_counts=True))} if len(bcls) else {}
         has_roof = len(roof) >= 5

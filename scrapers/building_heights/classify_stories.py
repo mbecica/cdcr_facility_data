@@ -3,7 +3,7 @@
 Housing identification, building category refinement, and verified story-count
 classification across all 34 CDCR institutions.
 
-Reads per-building triaged height tables ({CODE}_triaged.csv), precomputed geometric/
+Reads per-building triaged height tables after the hand merges and redraws ({CODE}_edited.csv), precomputed geometric/
 sub-tier features (building_features.csv), and visual QA overrides (housing_overrides.json),
 and writes {CODE}_classified.csv plus housing_audit_summary.csv and optional QA overlays.
 """
@@ -25,11 +25,13 @@ from common import (
     FEATURES_CSV,
     SUMMARY_CSV,
     DATA_BUILDINGS,
-    FP_DIR,
     HOUSING_OVERRIDES_PATH,
     HOUSING_QA_DIR,
     HT_DIR,
     NAIP_DIR,
+    NAIP_YEAR,
+    edited_csv,
+    edited_geojson,
     NAIP_RGB_DIR,
     QA_IMAGES_DIR,
     ROOT,
@@ -377,7 +379,7 @@ def run_classify(qa_png: bool = False, codes: list[str] | None = None) -> None:
     audit_rows: list[dict[str, Any]] = []
 
     for code in sorted(summary_rows):
-        with open(HT_DIR / f"{code}_triaged.csv") as f:
+        with open(edited_csv(code)) as f:
             reader = csv.DictReader(f)
             base_cols = list(reader.fieldnames or [])
             rows = list(reader)
@@ -430,9 +432,9 @@ def run_classify(qa_png: bool = False, codes: list[str] | None = None) -> None:
             w.writerows(out_rows)
 
         if qa_png and (not codes or code in codes):
-            feats = json.loads((FP_DIR / f"{code}_reconciled.geojson").read_text())["features"]
-            raw_tif = NAIP_DIR / f"{code}_naip_2024.tif"
-            rgb_tif = NAIP_RGB_DIR / f"{code}_naip_2024_rgb.tif"
+            feats = json.loads(edited_geojson(code).read_text())["features"]
+            raw_tif = NAIP_DIR / f"{code}_naip_{NAIP_YEAR}.tif"
+            rgb_tif = NAIP_RGB_DIR / f"{code}_naip_{NAIP_YEAR}_rgb.tif"
             tif_candidate = raw_tif if raw_tif.exists() else rgb_tif
             render_housing_qa(
                 code, inst_names.get(code, code),

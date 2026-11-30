@@ -44,10 +44,10 @@ In `building_heights.csv` (and `building_footprints.geojson` feature properties)
 | `is_housing`, `housing_prototype` | Whether the structure houses incarcerated people (`yes`/`no`) and architectural prototype tag (e.g., `270_housing_unit`, `180_housing_unit`, `level1_dorm_standard`, `cross_pod_dorm_1story`, or `non_housing`). |
 | `stories`, `stories_range` | Point story count and plausible min–max tier range (`1`, `1-2`, `2`, `2-3`, `3`, `1-3`, `3-6`, `5`, `6`); blank when indeterminate (`canopy`, or built after the LiDAR). Counts occupied levels: interior cell tiers count as stories where a source or the heat logs document them, because tiers of 9–10 ft can fit three under a 26–30 ft roof. LiDAR measures only the exterior roof. |
 | `story_confidence`, `story_method` | Story confidence (`high`, `medium`, `indeterminate`) and derivation method. |
-| `roof_p10_ft`–`roof_p98_ft`, `roof_spread_ft` | LiDAR roof height percentiles above ground (`ft`) and `p90 - p10` spread; blank where LiDAR height is unavailable. |
-| `multi_tier_flag`, `sub_tier_heights_ft` | Whether distinct multi-tier roof modes appear (`yes`/`no`) and peak height modes with point shares. |
-| `ground_slope_ft` | Elevation spread (`p90 - p10`, ft) across the surrounding ground calibration ring. |
-| `height_source`, `lidar_project`, `lidar_year` | LiDAR classification tier used (`ept_laz_cls6`, `ept_laz_cls1_fallback`, `none`), USGS 3DEP EPT collection, and LiDAR collection year (`2014–2023`). |
+| `roof_p10_ft`–`roof_p98_ft`, `roof_spread_ft` | LiDAR roof height percentiles above ground (`ft`) and the `p90 - p25` spread; blank where LiDAR height is unavailable. Ground is the median of ground returns 3–15 m outside the outline; roof returns are those inside the outline eroded 1 m, 1.8–45 m above ground. |
+| `multi_tier_flag`, `sub_tier_heights_ft` | Whether the roof spread is 4.5 ft or more (`yes`/`no`), and the roof levels found in the same roof returns, each with its share of returns (e.g. `16.8ft(77%);27.6ft(17%)`). |
+| `ground_slope_ft` | Elevation spread (`p90 - p10`, ft) of the ground returns 3–15 m outside the outline. |
+| `height_source`, `lidar_project`, `lidar_year` | `usgs_3dep_ept:<collection>`, or `none` with no LiDAR height; the USGS 3DEP collection; and its year (`2014–2023`). |
 
 `condition_assessment_2026.csv`: `institution` is the code as printed (`FSP`, `SQRC`); `cdcr_code` is the code in `data/institutions.csv` (`FOL`, `SQ`), blank for `CTC`.
 

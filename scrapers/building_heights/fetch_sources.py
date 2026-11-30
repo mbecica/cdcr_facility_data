@@ -35,6 +35,7 @@ from common import (
     FP_DIR,
     HT_DIR,
     NAIP_DIR,
+    NAIP_YEAR,
     QA_DIR,
     RAW_DIR,
     TO_3857,
@@ -49,7 +50,9 @@ from common import (
     make_wgs_to_px,
     open_naip_rgb_canvas,
     choose_lidar_collection,
+    write_rows_by_code,
 )
+from footprint_ids import assign_ids
 
 USA_STRUCTURES_QUERY_URL = (
     "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/"
@@ -58,11 +61,12 @@ USA_STRUCTURES_QUERY_URL = (
 PC_STAC_SEARCH_URL = "https://planetarycomputer.microsoft.com/api/stac/v1/search"
 
 
+# Raw files pinned to commits, so a fresh download matches the cached copy.
 REFERENCE_URLS = {
     "Prison_Boundaries_RAPT.geojson":
-        "https://raw.githubusercontent.com/mbecica/ca_prison_climate_justice/main/data_sources/facilities/Prison_Boundaries_RAPT.geojson",
+        "https://raw.githubusercontent.com/mbecica/ca_prison_climate_justice/578bf422faaaba430c467453b095d6f8345b101e/data_sources/facilities/Prison_Boundaries_RAPT.geojson",
     "usgs_lidar_resources.geojson":
-        "https://raw.githubusercontent.com/hobuinc/usgs-lidar/master/boundaries/resources.geojson",
+        "https://raw.githubusercontent.com/hobuinc/usgs-lidar/707261d99f0914b94022f541649f3631137d93d6/boundaries/resources.geojson",
 }
 
 
@@ -75,6 +79,13 @@ def fetch_reference_files() -> None:
             path.write_bytes(curl_bytes(url, timeout=120))
 
 
+def pin_fp_ids(code: str, in_rapt: list[dict[str, Any]]) -> None:
+    """Give in-boundary USA Structures footprints their pinned {CODE}-fp-NNN IDs (footprint_ids.csv)."""
+    ids = assign_ids(code, "usa_structures", [str(f["properties"]["BUILD_ID"]) for f in in_rapt])
+    for f in in_rapt:
+        f["properties"]["footprint_id"] = ids[str(f["properties"]["BUILD_ID"])]
+
+
 def query_usa_structures(
     code: str,
     rapt_wgs: Any,
@@ -85,7 +96,9 @@ def query_usa_structures(
     """Fetch and cache USA Structures footprints inside the 300 m institutional buffer."""
     out_gj_path = USA_DIR / f"{code}_footprints.geojson"
     if out_gj_path.exists() and not force:
-        return json.loads(out_gj_path.read_text())["features"]
+        feats = json.loads(out_gj_path.read_text())["features"]
+        pin_fp_ids(code, [f for f in feats if f["properties"]["in_rapt_boundary"] == "yes"])
+        return feats
 
     minx, miny, maxx, maxy = buf_wgs.bounds
     features: list[dict[str, Any]] = []
@@ -140,8 +153,7 @@ def query_usa_structures(
 
     in_list.sort(key=lambda x: (x["properties"]["centroid_lat"], x["properties"]["centroid_lon"]))
     buf_list.sort(key=lambda x: (x["properties"]["dist_to_rapt_m"], x["properties"]["centroid_lat"], x["properties"]["centroid_lon"]))
-    for i, feat in enumerate(in_list, 1):
-        feat["properties"]["footprint_id"] = f"{code}-fp-{i:03d}"
+    pin_fp_ids(code, in_list)
     for i, feat in enumerate(buf_list, 1):
         feat["properties"]["footprint_id"] = f"{code}-buf-{i:03d}"
 
@@ -153,31 +165,29 @@ def query_usa_structures(
 def fetch_and_save_naip_geotiff(
     code: str, buf_wgs: Any, force: bool = False
 ) -> tuple[Path | None, str, str, float]:
-    """Download and mosaic newest NAIP 4-band RGB+NIR GeoTIFF clipped to the 300 m buffer."""
-    existing = sorted(NAIP_DIR.glob(f"{code}_naip_*.tif"))
-    if existing and not force:
-        tif_path = existing[-1]
-        year = tif_path.stem.split("_")[-1]
+    """Download and mosaic the NAIP_YEAR 4-band RGB+NIR GeoTIFF clipped to the 300 m buffer."""
+    tif_path = NAIP_DIR / f"{code}_naip_{NAIP_YEAR}.tif"
+    if tif_path.exists() and not force:
         with rasterio.open(tif_path) as src:
             tags = src.tags()
-        return tif_path, tags.get("naip_date", year), tags.get("naip_items", ""), round(tif_path.stat().st_size / (1024 * 1024), 2)
+        return tif_path, tags.get("naip_date", NAIP_YEAR), tags.get("naip_items", ""), round(tif_path.stat().st_size / (1024 * 1024), 2)
 
     minx, miny, maxx, maxy = buf_wgs.bounds
     items = curl_json(
         PC_STAC_SEARCH_URL,
         headers=["Content-Type: application/json"],
-        data=json.dumps({"collections": ["naip"], "bbox": [minx, miny, maxx, maxy], "limit": 30}),
+        data=json.dumps({"collections": ["naip"], "bbox": [minx, miny, maxx, maxy],
+                         "datetime": f"{NAIP_YEAR}-01-01T00:00:00Z/{NAIP_YEAR}-12-31T23:59:59Z", "limit": 30}),
         timeout=45,
     ).get("features", [])
     if not items:
         return None, "", "", 0.0
 
-    by_year: dict[str, list[dict[str, Any]]] = {}
-    for item in items:
-        yr = (item["properties"].get("datetime") or "")[:4]
-        by_year.setdefault(yr, []).append(item)
-    best_yr = sorted(by_year.keys(), reverse=True)[0]
-    pool = sorted(by_year[best_yr], key=lambda x: x["properties"].get("datetime", ""), reverse=True)
+    best_yr = NAIP_YEAR
+    pool = sorted((i for i in items if (i["properties"].get("datetime") or "").startswith(NAIP_YEAR)),
+                  key=lambda x: x["properties"].get("datetime", ""), reverse=True)
+    if not pool:
+        raise SystemExit(f"{code}: no NAIP {NAIP_YEAR} imagery found")
 
     uncovered = buf_wgs
     chosen = []
@@ -439,13 +449,9 @@ def run_fetch(
             flush=True,
         )
 
-    if not only and summary_rows:
-        out_sum = SUMMARY_CSV
-        with open(out_sum, "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(summary_rows[0].keys()))
-            w.writeheader()
-            w.writerows(summary_rows)
-        print(f"\nWrote {out_sum} ({len(summary_rows)} institutions)")
+    if summary_rows:
+        write_rows_by_code(SUMMARY_CSV, summary_rows, only)
+        print(f"\nWrote {SUMMARY_CSV} ({len(summary_rows)} institutions)")
 
 
 def main() -> None:

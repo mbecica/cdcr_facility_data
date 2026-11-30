@@ -33,7 +33,6 @@ from shapely.ops import transform as shp_transform
 from shapely.wkb import loads as wkb_loads
 
 from common import (
-    ACCEPTED_CANDIDATES_PATH,
     CAND_DIR,
     CLOSED_CODES,
     DATA_BUILDINGS,
@@ -42,6 +41,7 @@ from common import (
     HT_DIR,
     M_TO_FT,
     NAIP_DIR,
+    NAIP_YEAR,
     OVT_DIR,
     OVERTURE_RELEASE,
     RAW_DIR,
@@ -62,8 +62,11 @@ from common import (
     make_wgs_to_px,
     open_naip_rgb_canvas,
     choose_lidar_collection,
+    read_csv,
+    write_rows_by_code,
 )
 from fetch_sources import render_qa_overlay
+from footprint_ids import assign_ids, scan_key
 
 
 # ---------------------------------------------------------------------------
@@ -161,7 +164,7 @@ def reconcile_overture(only: list[str] | None = None) -> None:
     ept_raw = json.loads((RAW_DIR / "usgs_lidar_resources.geojson").read_text())["features"]
     ept_feats = [(f["properties"]["name"], f["properties"].get("count", 0), shape(f["geometry"])) for f in ept_raw]
     sum_by_code = (
-        {r["cdcr_code"]: r for r in csv.DictReader(open(SUMMARY_CSV))}
+        {r["cdcr_code"]: r for r in read_csv(SUMMARY_CSV)}
         if SUMMARY_CSV.exists()
         else {}
     )
@@ -250,6 +253,9 @@ def reconcile_overture(only: list[str] | None = None) -> None:
                 for nf in cand_feats:
                     patched_feats.append(nf)
                     patched_rows.append(_no_ept_patch_row(code, nf["properties"]))
+        ids = assign_ids(code, "overture", [nf["properties"]["overture_id"] for nf in patched_feats])
+        for nf, cr in zip(patched_feats, patched_rows):
+            nf["properties"]["footprint_id"] = cr["footprint_id"] = ids[nf["properties"]["overture_id"]]
 
         enriched_rows: list[dict[str, Any]] = []
         for r in h_rows:
@@ -290,13 +296,13 @@ def reconcile_overture(only: list[str] | None = None) -> None:
             w.writerows(enriched_rows)
 
         if patched_feats or code == "PBSP":
-            tif_matches = sorted(NAIP_DIR.glob(f"{code}_naip_*.tif"))
+            tif_matches = sorted(NAIP_DIR.glob(f"{code}_naip_{NAIP_YEAR}.tif"))
             if tif_matches:
                 sr = sum_by_code.get(code, {})
                 render_qa_overlay(
                     code, inst["institution_name"], tif_matches[-1], rapt_wgs, buf_wgs, other_rapt,
                     combined_feats, enriched_rows, int(sr.get("spi_structures") or 0),
-                    sr.get("naip_date") or "2024", proj or "NONE", force=True,
+                    sr.get("naip_date") or NAIP_YEAR, proj or "NONE", force=True,
                 )
 
         total_patched += len(patched_feats)
@@ -408,7 +414,7 @@ def scan_prison_residuals(
     code: str, inst_name: str, rapt_wgs: Any, proj: str
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     """Scan local cached LAZ + 2024 NAIP for unmapped elevated non-vegetation structures."""
-    tif_matches = sorted(NAIP_DIR.glob(f"{code}_naip_*.tif"))
+    tif_matches = sorted(NAIP_DIR.glob(f"{code}_naip_{NAIP_YEAR}.tif"))
     if not tif_matches:
         return [], [], {}
     tif_path = tif_matches[-1]
@@ -559,7 +565,7 @@ def scan_lidar_residuals(only: list[str] | None = None) -> None:
     """Scan local cached LAZ + NAIP residuals across institutions."""
     ensure_work_dirs()
     insts, rapt_by_code = load_institutions_and_rapt()
-    sum_by_code = {r["cdcr_code"]: r for r in csv.DictReader(open(SUMMARY_CSV))}
+    sum_by_code = {r["cdcr_code"]: r for r in read_csv(SUMMARY_CSV)}
 
     all_cand_rows, summary_rows = [], []
     for inst in insts:
@@ -592,36 +598,26 @@ def scan_lidar_residuals(only: list[str] | None = None) -> None:
             flush=True,
         )
 
-    if not only:
-        if all_cand_rows:
-            with open(CAND_DIR / "candidates_detail.csv", "w", newline="") as f:
-                w = csv.DictWriter(f, fieldnames=list(all_cand_rows[0].keys()))
-                w.writeheader()
-                w.writerows(all_cand_rows)
-        if summary_rows:
-            with open(CAND_DIR / "candidates_summary.csv", "w", newline="") as f:
-                w = csv.DictWriter(f, fieldnames=list(summary_rows[0].keys()))
-                w.writeheader()
-                w.writerows(summary_rows)
-        print(f"\nTotal LiDAR+NAIP residual candidates: {len(all_cand_rows)}")
+    write_rows_by_code(CAND_DIR / "candidates_detail.csv", all_cand_rows, only)
+    write_rows_by_code(CAND_DIR / "candidates_summary.csv", summary_rows, only)
+    print(f"\nTotal LiDAR+NAIP residual candidates: {len(all_cand_rows)}")
 
 
-def commit_lidar_candidates(accepted_spec: str) -> None:
-    """Commit approved LiDAR+NAIP residual footprints into {CODE}_reconciled.* and re-render QA PNGs."""
+def commit_lidar_candidates(only: list[str] | None = None) -> None:
+    """Add the accepted LiDAR+NAIP scan footprints (lidar_scan rows of footprint_ids.csv) to {CODE}_reconciled.*."""
     ensure_work_dirs()
     insts, rapt_by_code = load_institutions_and_rapt()
     inst_by_code = {r["cdcr_code"]: r for r in insts}
-    sum_by_code = {r["cdcr_code"]: r for r in csv.DictReader(open(SUMMARY_CSV))}
-    accepted_by_code: dict[str, list[str]] | str = (
-        "all" if accepted_spec == "all" else json.loads(Path(accepted_spec).read_text())
-    )
-
-    for c_gj in sorted(CAND_DIR.glob("*_candidates.geojson")):
-        code = c_gj.stem.split("_")[0]
-        c_feats = json.loads(c_gj.read_text())["features"]
-        if isinstance(accepted_by_code, dict):
-            allow = set(accepted_by_code.get(code, []))
-            c_feats = [f for f in c_feats if f["properties"]["footprint_id"] in allow]
+    sum_by_code = {r["cdcr_code"]: r for r in read_csv(SUMMARY_CSV)}
+    for code in sorted(inst_by_code):
+        if only and code not in only:
+            continue
+        c_gj = CAND_DIR / f"{code}_candidates.geojson"
+        c_feats = json.loads(c_gj.read_text())["features"] if c_gj.exists() else []
+        ids = assign_ids(code, "lidar_scan", [scan_key(f["properties"]) for f in c_feats], accepted_only=True)
+        c_feats = [f for f in c_feats if scan_key(f["properties"]) in ids]
+        for feat in c_feats:
+            feat["properties"]["footprint_id"] = ids[scan_key(feat["properties"])]
         if not c_feats:
             continue
 
@@ -632,8 +628,6 @@ def commit_lidar_candidates(accepted_spec: str) -> None:
         bx0, by0, bx1, by1 = rapt_3857.bounds
         px, py, pz, pcls = load_local_laz_points(code, proj, (bx0 - pad_3857, by0 - pad_3857, bx1 + pad_3857, by1 + pad_3857))
 
-        for i, feat in enumerate(c_feats, 1):
-            feat["properties"]["footprint_id"] = f"{code}-lid-{i:03d}"
         c_rows = compute_footprint_height_rows(
             code, proj, c_feats, px, py, pz, pcls, used_depth=12, footprint_source="lidar_naip_patch"
         )
@@ -641,7 +635,7 @@ def commit_lidar_candidates(accepted_spec: str) -> None:
         rec_gj = FP_DIR / f"{code}_reconciled.geojson"
         rec_csv = HT_DIR / f"{code}_reconciled.csv"
         existing_feats = [f for f in json.loads(rec_gj.read_text())["features"] if f["properties"].get("footprint_source") != "lidar_naip_patch"]
-        existing_rows = [r for r in csv.DictReader(open(rec_csv)) if r.get("footprint_source") != "lidar_naip_patch"]
+        existing_rows = [r for r in read_csv(rec_csv) if r.get("footprint_source") != "lidar_naip_patch"]
 
         clean_c_feats = [{**f, "properties": {k: v for k, v in f["properties"].items() if not k.startswith("cand_")}} for f in c_feats]
         all_feats = existing_feats + clean_c_feats
@@ -652,14 +646,14 @@ def commit_lidar_candidates(accepted_spec: str) -> None:
             w.writeheader()
             w.writerows(all_rows)
 
-        tif_matches = sorted(NAIP_DIR.glob(f"{code}_naip_*.tif"))
+        tif_matches = sorted(NAIP_DIR.glob(f"{code}_naip_{NAIP_YEAR}.tif"))
         if tif_matches:
             other_rapt = {k: v for k, v in rapt_by_code.items() if k != code}
             buf_wgs = shp_transform(TO_4326, rapt_3857.buffer(300.0 / math.cos(math.radians(rapt_wgs.centroid.y))))
             sr = sum_by_code.get(code, {})
             render_qa_overlay(
                 code, inst_by_code[code]["institution_name"], tif_matches[-1], rapt_wgs, buf_wgs, other_rapt,
-                all_feats, all_rows, int(sr.get("spi_structures") or 0), sr.get("naip_date") or "2024", proj, force=True,
+                all_feats, all_rows, int(sr.get("spi_structures") or 0), sr.get("naip_date") or NAIP_YEAR, proj, force=True,
             )
         print(f"[{code:4s}] Committed {len(c_feats)} lidar_naip_patch footprints -> total RAPT={sum(1 for r in all_rows if r['in_rapt_boundary'] == 'yes')}")
 
@@ -700,7 +694,7 @@ def load_facility_roof_qa() -> dict[str, dict[str, Any]]:
             if "roof" in (r["quote"] or "").lower():
                 mentions_roof_by_code[r["cdcr_code"]] = mentions_roof_by_code.get(r["cdcr_code"], 0) + 1
 
-    sum_by_code = {r["cdcr_code"]: r for r in csv.DictReader(open(SUMMARY_CSV))}
+    sum_by_code = {r["cdcr_code"]: r for r in read_csv(SUMMARY_CSV)}
     qa: dict[str, dict[str, Any]] = {}
     for c, aliases in aliases_by_code.items():
         cond = next((cond_by_inst[a] for a in aliases if a in cond_by_inst), "")
@@ -746,7 +740,7 @@ def sample_naip_stats(src: rasterio.DatasetReader, geom: Any) -> tuple[float, fl
     return round(r, 1), round(g, 1), round(b, 1), round(n, 1), round(ndvi, 3), round(bright, 1), round(b - r, 1)
 
 
-def render_zero_roof_contact_sheets(zero_items: list[dict[str, Any]]) -> None:
+def render_zero_roof_contact_sheets(zero_items: list[dict[str, Any]], only: list[str] | None = None) -> None:
     """Render contact sheets of zero-roof in-RAPT polygons on 2024 NAIP for visual QA."""
     if not zero_items:
         return
@@ -777,12 +771,13 @@ def render_zero_roof_contact_sheets(zero_items: list[dict[str, Any]]) -> None:
             draw.text((x0 + 6, y0 + 202), f"{item['fid']} ({item['sqft']:.0f}sf)", fill=(255, 255, 255))
             draw.text((x0 + 6, y0 + 216), f"pts={item['pts']} {item['status'][:14]}", fill=(255, 210, 100))
 
-        out_png = TRIAGE_DIR / f"zero_roof_sheet_{page_idx // per_page + 1}.png"
+        tag = f"{'-'.join(sorted(only))}_" if only else ""  # --only runs don't overwrite the all-prison sheets
+        out_png = TRIAGE_DIR / f"zero_roof_sheet_{tag}{page_idx // per_page + 1}.png"
         sheet.save(out_png)
         print(f"Saved {out_png} ({len(batch)} polygons)")
 
 
-def triage_zero_roof(render_sheets: bool = True) -> None:
+def triage_zero_roof(render_sheets: bool = True, only: list[str] | None = None) -> None:
     """Classify zero-roof in-RAPT polygons and attach perimeter/roof-QA columns into {CODE}_triaged.csv."""
     ensure_work_dirs()
     overrides = json.loads(TRIAGE_OVERRIDES_PATH.read_text()) if TRIAGE_OVERRIDES_PATH.exists() else {}
@@ -792,12 +787,14 @@ def triage_zero_roof(render_sheets: bool = True) -> None:
     zero_items_for_sheets, triage_summary_rows, zero_detail_rows = [], [], []
     for inst in insts:
         code = inst["cdcr_code"]
+        if only and code not in only:
+            continue
         is_closed = "yes" if code in CLOSED_CODES else "no"
         feats = json.loads((FP_DIR / f"{code}_reconciled.geojson").read_text())["features"]
         geom_by_fid = {f["properties"]["footprint_id"]: shape(f["geometry"]) for f in feats}
         with open(HT_DIR / f"{code}_reconciled.csv") as f:
             rows = list(csv.DictReader(f))
-        tifs = sorted(NAIP_DIR.glob(f"{code}_naip_*.tif"))
+        tifs = sorted(NAIP_DIR.glob(f"{code}_naip_{NAIP_YEAR}.tif"))
         tif_path = tifs[-1] if tifs else None
         fqa = roof_qa[code]
 
@@ -892,26 +889,17 @@ def triage_zero_roof(render_sheets: bool = True) -> None:
             w.writerows(triaged_rows)
         triage_summary_rows.append({"cdcr_code": code, "is_closed_facility": is_closed, **counts, **fqa})
 
-    if zero_detail_rows:
-        with open(TRIAGE_DIR / "zero_roof_triage_detail.csv", "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(zero_detail_rows[0].keys()))
-            w.writeheader()
-            w.writerows(zero_detail_rows)
-    with open(TRIAGE_DIR / "facility_triage_and_roof_qa.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(triage_summary_rows[0].keys()))
-        w.writeheader()
-        w.writerows(triage_summary_rows)
+    write_rows_by_code(TRIAGE_DIR / "zero_roof_triage_detail.csv", zero_detail_rows, only)
+    write_rows_by_code(TRIAGE_DIR / "facility_triage_and_roof_qa.csv", triage_summary_rows, only)
     if render_sheets:
-        render_zero_roof_contact_sheets(zero_items_for_sheets)
+        render_zero_roof_contact_sheets(zero_items_for_sheets, only)
     print(f"Triaged {len(triage_summary_rows)} prisons: zero_roof_in_RAPT={len(zero_detail_rows)}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Reconcile footprints (Overture, LiDAR+NAIP residuals) and triage zero-roof polygons.")
     parser.add_argument("--stage", choices=["overture", "lidar-scan", "lidar-commit", "triage", "all"], default="triage")
-    parser.add_argument("--only", nargs="*", help="Only process specified CDCR codes (overture / lidar-scan)")
-    parser.add_argument("--commit-spec", default=str(ACCEPTED_CANDIDATES_PATH),
-                        help="JSON path mapping code -> [accepted candidate ids] (default: accepted_candidates.json), or 'all'")
+    parser.add_argument("--only", nargs="*", help="Only process specified CDCR codes")
     parser.add_argument("--no-sheets", action="store_true", help="Skip contact sheet rendering during triage")
     args = parser.parse_args()
 
@@ -920,9 +908,9 @@ def main() -> None:
     if args.stage in ("lidar-scan", "all"):
         scan_lidar_residuals(only=args.only)
     if args.stage in ("lidar-commit", "all"):
-        commit_lidar_candidates(args.commit_spec)
+        commit_lidar_candidates(only=args.only)
     if args.stage in ("triage", "all"):
-        triage_zero_roof(render_sheets=not args.no_sheets)
+        triage_zero_roof(render_sheets=not args.no_sheets, only=args.only)
 
 
 if __name__ == "__main__":
