@@ -1,6 +1,10 @@
-"""Write the raw heat-log scan outputs from the scan's working table.
+"""Write the raw heat-log tables from the scan's working files.
 
-Input (gitignored): notes/heat_log_scan/readings.csv, adjudications.csv, transcripts/.
+Input: the scan's working files in notes/heat_log_scan/ (not published): readings.csv, adjudications.csv,
+transcripts/, date_fixes.csv, unit_string_notes.csv, unit_string_page_fixes.csv, outdoor_cells.csv,
+multi_value_cells.csv and the threshold-gate lists in gate/. The published starting point is the output of
+this script; the location builder (scrapers/heat_log_locations/) and scrapers/build_heat_log_clean.py read
+only the published files.
 Output: OUT/{log_type}/raw/{cdcr_code}.csv, pages.csv and coverage.csv per log type
 (OUT defaults to data/heat/heat_plan_2024).
 
@@ -60,7 +64,7 @@ READ_BASIS = {
 # transcript splits them into "(first value)"/"(second value)" lines -> value_1/value_2.
 # Choosing between them is left to the cleaned layer.
 # Two reads gave the same number but a reader marked it unsure ("74?"): published as clear
-# with read_basis two_reads_agree_after_doubt (user, Nov 15 2026), below 88 only; cells at
+# with read_basis two_reads_agree_after_doubt, below 88 only; cells at
 # 88 and above keep the ? unless the threshold gate found the tens digit certain (gate_ok_cells).
 AGREED = {"second read agrees", "pair agrees", "pair agrees, one unsure", "Claude read, pair agrees",
           "pair agrees, Claude checked"}
@@ -144,9 +148,9 @@ def value_cell(v):
 
 
 # Threshold-gate lists (notes/heat_log_scan/gate/*.csv) find a cell by package, page, day, time
-# and value_label; `unit_transcribed` (the unit as in readings.csv, before the location
-# project's renames) is filled only where several units share a page and that isn't enough.
-# They never key on published unit strings (user, Nov 16 2026).
+# and value_label; `unit_transcribed` (the unit as in readings.csv, before unit-string fixes)
+# is filled only where several units share a page and that isn't enough.
+# They never key on published unit strings.
 def gate_key(pkg, page, o, r, cells):
     k = (pkg, str(page), o["day"], o["time"], o["value_label"])
     for u in ("", r["housing_unit_as_written"]):
@@ -157,7 +161,7 @@ def gate_key(pkg, page, o, r, cells):
 
 def gate_ok_cells():
     """Agreed cells at 88+ whose tens digit a third, blind read found certain (threshold gate,
-    Nov 15 2026, notes/heat_log_scan/gate/after_doubt_ok.csv): published like the <88 ones."""
+    gate/after_doubt_ok.csv): published like the <88 ones."""
     p = SCAN / "gate" / "after_doubt_ok.csv"
     if not p.exists():
         return set()
@@ -168,7 +172,7 @@ def gate_ok_cells():
 
 def third_read_cells():
     """Single-read or adjudicated cells at 88+ where the threshold gate's blind read gave the
-    same full value (Nov 15 2026, notes/heat_log_scan/gate/third_read_agrees.csv): published
+    same full value (gate/third_read_agrees.csv): published
     without the ?, status clear, read_basis unchanged."""
     p = SCAN / "gate" / "third_read_agrees.csv"
     if not p.exists():
@@ -179,9 +183,9 @@ def third_read_cells():
 
 
 def confirmed_cells():
-    """Rows of third_read_agrees.csv from the QA grid read (answer "QA Nov 16 grid: …"): two blind
+    """Rows of third_read_agrees.csv from the QA grid read (answer starts "QA Nov 16 grid"): two blind
     readers gave the same full value with the tens digit certain, so the cell is published as
-    two_reads_agree (user, Nov 16 2026). Earlier gate rows keep their read_basis."""
+    two_reads_agree. Earlier gate rows keep their read_basis."""
     p = SCAN / "gate" / "third_read_agrees.csv"
     if not p.exists():
         return set()
@@ -192,8 +196,8 @@ def confirmed_cells():
 
 def value_alt_cells():
     """Cells at 88+ where the threshold gate's blind read had the same tens digit but another
-    units digit, with no Stage II/III line between them (Nov 16 2026,
-    notes/heat_log_scan/gate/value_alt.csv): published without the ?, status ambiguous, the
+    units digit, with no Stage II/III line between them
+    (gate/value_alt.csv): published without the ?, status ambiguous, the
     gate's reading in alt_f, read_basis unchanged."""
     p = SCAN / "gate" / "value_alt.csv"
     if not p.exists():
@@ -402,5 +406,15 @@ def main(out_dir):
     print(f"  pages set aside: {len(skips)}")
 
 
+def check_inputs():
+    """Stop with a plain message when the scan's working files aren't here (they are not published)."""
+    if not (SCAN / "readings.csv").exists():
+        sys.exit("build_heat_log_raw.py: the scan's working files (notes/heat_log_scan/) are not in this copy of the\n"
+                 "repository; they are not published. The tables this script writes are published in\n"
+                 "data/heat/heat_plan_2024/{indoor,outdoor,ac_outage}/ (raw/, pages.csv, coverage.csv), and the later\n"
+                 "steps (scrapers/heat_log_locations/, scrapers/build_heat_log_clean.py) start from those.")
+
+
 if __name__ == "__main__":
+    check_inputs()
     main(sys.argv[1] if len(sys.argv) > 1 else REPO / "data" / "heat" / "heat_plan_2024")
