@@ -14,7 +14,9 @@ Columns:
   cdcr_code               institution code (SQRC -> SQ, as indoor/raw maps it); package keeps SQRC_MSR_ as written
   facility_key            the unit's facility (housing_units.csv), else the facility the string names
   unit_key                housing unit (crosswalk/housing_units.csv)
-  unit_source             string (the page's own string) | page (hand) | page (review) | page (rule)
+  unit_source             how the unit is known: written (the page's string, or a typed cover sheet or other sheet
+                          in the package, names it) | inferred_name (another spelling) | inferred_page_order (the
+                          page's place in the package or weekly series)
   place_key               crosswalk place (places.csv) or set of identical places (place_sets.csv);
                           ';'-separated when the unit links to several; blank when it has none
   part_key                the part of the place the unit is (place_parts.csv part_key), when the link is to a part
@@ -22,8 +24,10 @@ Columns:
                           one of several buildings | several places (links with different relations) |
                           unit not linked to a place | non-housing place
   section, place_type, place_written, location_type, room_written, room_kind, room_kind_source
-                          as in location_lookup.csv (section from a page override when it gives one)
-  level, level_source     from levels_by_page.csv (written | unit | building | same unit | page override)
+                          as in location_lookup.csv (section from a page override when it gives one);
+                          room_kind_source: written | inferred_numbering (how the prison numbers its rooms)
+  level, level_source     from levels_by_page.csv level_key (written | inferred_name | inferred_heights |
+                          inferred_same_unit | researcher_review)
   location_note           the researcher's note on a page's location (page_notes.csv), e.g. two sheets for one section and day
 """
 import collections
@@ -119,11 +123,11 @@ def main():
         row = dict(package=p['package'], page=p['page'], cdcr_code=B.CODE_MAP.get(p['code_as_entered'], p['code_as_entered']), form=p['form'],
                    housing_unit_as_written=p['housing_unit_as_written'],
                    readings=raw.pop((p['package'], p['page'], p['housing_unit_as_written']), 0),
-                   unit_key=u, unit_source=p['unit_from'], section=p['section'], place_type=p['place_type'],
+                   unit_key=u, unit_source=p['unit_basis'], section=p['section'], place_type=p['place_type'],
                    place_written=lk.get('place_written', ''), location_type=p['location_type'],
                    room_written=lk.get('room_written', ''), room_kind=lk.get('room_kind', ''),
                    room_kind_source=lk.get('room_kind_source', ''),
-                   level=lv[k]['level'], level_source=lv[k]['level_source'],
+                   level=lv[k]['level'], level_source=lv[k]['level_key'],
                    location_note=notes.get((p['package'], p['page']), ''))
         if u:
             row['facility_key'] = unit_fac.get(u, '')

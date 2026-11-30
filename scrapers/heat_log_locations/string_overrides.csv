@@ -1,272 +1,272 @@
 cdcr_code,match,text,unit_key,section,place_key,place_type,basis
-CTF,token,RA,CTF-RAINIER,,,,page_order
-CTF,token,LB,CTF-LASSEN,B,,,page_order
-CTF,token,WB,CTF-WHITNEY,B,,,page_order
-CTF,token,FW,CTF-F-WING,,,,page_order
-CIW,token,HA,CIW-HARRISON,A,,,page_order
-CIW,token,HB,CIW-HARRISON,B,,,page_order
-CIW,token,BA,CIW-BARNEBURG,A,,,page_order
-CIW,string,B/A,CIW-BARNEBURG,A,,,page_order
-CIW,token,BB,CIW-BARNEBURG,B,,,page_order
-CIW,token,B.B,CIW-BARNEBURG,B,,,page_order
-CIW,token,LA,CIW-LATHAM,A,,,page_order
-CIW,token,LA-A,CIW-LATHAM,A,,,page_order
-CIW,token,LB,CIW-LATHAM,B,,,page_order
-NKSP,token,CW,NKSP-C-WEST,,,,page_order
-NKSP,token,C-W,NKSP-C-WEST,,,,page_order
-NKSP,token,C W,NKSP-C-WEST,,,,page_order
-COR,string,RHU,COR-ASU,,,,page_order
-COR,string,(Z) CCCMS RHU,COR-ASU,,,,page_order
-COR,string,(2) CCCMS RHU,COR-ASU,,,,page_order
-COR,string,CSP-COR / RHU,COR-ASU,,,,page_order
-COR,string,(2)CCMSRHU / CONTROL BOOTH,COR-ASU,,,,page_order
-COR,string,(Z)CCMS RHU,COR-ASU,,,,page_order
-COR,string,2RHU,COR-ASU,,,,page_order
-COR,string,CSP - CORCORAN Z? RHU,COR-ASU,,,,page_order
-COR,string,CSP-COR / (Z) CCCMS RHU,COR-ASU,,,,page_order
-COR,string,CSP-COR RHU,COR-ASU,,,,page_order
-COR,string,Z RHU,COR-ASU,,,,page_order
-COR,string,Z. RHU,COR-ASU,,,,page_order
-SVSP,token,29,SVSP-Z9,,,,page_order
-CIW,string,Wilson #1,CIW-WILSON,A,,,page_order
-CIW,string,CIW / Wilson #1 / Long/Short Hall,CIW-WILSON,A,,,page_order
-CIW,string,Wilson #1 / Long/Short Hall,CIW-WILSON,A,,,page_order
-SAC,string,CSP-SAC / STR H / A-H,SAC-ASU,,,,page_order
-SAC,string,CSP-SAC / STRH,SAC-ASU,,,,page_order
-SAC,string,CSP-SAC / STRH / A-H,SAC-ASU,,,,page_order
-SAC,string,CSP-SAC / STRH A-H,SAC-ASU,,,,page_order
-SAC,string,CSP-SAC STRH,SAC-ASU,,,,page_order
-SAC,string,SAC / STR / 8 TIERS A-H,SAC-ASU,,,,page_order
-SAC,string,SAC / STR / A-H,SAC-ASU,,,,page_order
-SAC,string,SAC / STRH / A-H,SAC-ASU,,,,page_order
-SAC,string,SAC STRH A-H,SAC-ASU,,,,page_order
-SAC,string,STRH,SAC-ASU,,,,page_order
-SAC,string,Stand Alone,SAC-ASU,,,,page_order
-COR,string,3405,COR-3A05,,,,unit_name
-COR,string,CSP - CORCORAN Z- RHU,COR-ASU,,,,unit_name
+CTF,token,RA,CTF-RAINIER,,,,inferred_page_order
+CTF,token,LB,CTF-LASSEN,B,,,inferred_page_order
+CTF,token,WB,CTF-WHITNEY,B,,,inferred_page_order
+CTF,token,FW,CTF-F-WING,,,,inferred_page_order
+CIW,token,HA,CIW-HARRISON,A,,,inferred_page_order
+CIW,token,HB,CIW-HARRISON,B,,,inferred_page_order
+CIW,token,BA,CIW-BARNEBURG,A,,,inferred_page_order
+CIW,string,B/A,CIW-BARNEBURG,A,,,inferred_page_order
+CIW,token,BB,CIW-BARNEBURG,B,,,inferred_page_order
+CIW,token,B.B,CIW-BARNEBURG,B,,,inferred_page_order
+CIW,token,LA,CIW-LATHAM,A,,,inferred_page_order
+CIW,token,LA-A,CIW-LATHAM,A,,,inferred_page_order
+CIW,token,LB,CIW-LATHAM,B,,,inferred_page_order
+NKSP,token,CW,NKSP-C-WEST,,,,inferred_page_order
+NKSP,token,C-W,NKSP-C-WEST,,,,inferred_page_order
+NKSP,token,C W,NKSP-C-WEST,,,,inferred_page_order
+COR,string,RHU,COR-ASU,,,,inferred_page_order
+COR,string,(Z) CCCMS RHU,COR-ASU,,,,inferred_page_order
+COR,string,(2) CCCMS RHU,COR-ASU,,,,inferred_page_order
+COR,string,CSP-COR / RHU,COR-ASU,,,,inferred_page_order
+COR,string,(2)CCMSRHU / CONTROL BOOTH,COR-ASU,,,,inferred_page_order
+COR,string,(Z)CCMS RHU,COR-ASU,,,,inferred_page_order
+COR,string,2RHU,COR-ASU,,,,inferred_page_order
+COR,string,CSP - CORCORAN Z? RHU,COR-ASU,,,,inferred_page_order
+COR,string,CSP-COR / (Z) CCCMS RHU,COR-ASU,,,,inferred_page_order
+COR,string,CSP-COR RHU,COR-ASU,,,,inferred_page_order
+COR,string,Z RHU,COR-ASU,,,,inferred_page_order
+COR,string,Z. RHU,COR-ASU,,,,inferred_page_order
+SVSP,token,29,SVSP-Z9,,,,inferred_page_order
+CIW,string,Wilson #1,CIW-WILSON,A,,,inferred_page_order
+CIW,string,CIW / Wilson #1 / Long/Short Hall,CIW-WILSON,A,,,inferred_page_order
+CIW,string,Wilson #1 / Long/Short Hall,CIW-WILSON,A,,,inferred_page_order
+SAC,string,CSP-SAC / STR H / A-H,SAC-ASU,,,,inferred_page_order
+SAC,string,CSP-SAC / STRH,SAC-ASU,,,,inferred_page_order
+SAC,string,CSP-SAC / STRH / A-H,SAC-ASU,,,,inferred_page_order
+SAC,string,CSP-SAC / STRH A-H,SAC-ASU,,,,inferred_page_order
+SAC,string,CSP-SAC STRH,SAC-ASU,,,,inferred_page_order
+SAC,string,SAC / STR / 8 TIERS A-H,SAC-ASU,,,,inferred_page_order
+SAC,string,SAC / STR / A-H,SAC-ASU,,,,inferred_page_order
+SAC,string,SAC / STRH / A-H,SAC-ASU,,,,inferred_page_order
+SAC,string,SAC STRH A-H,SAC-ASU,,,,inferred_page_order
+SAC,string,STRH,SAC-ASU,,,,inferred_page_order
+SAC,string,Stand Alone,SAC-ASU,,,,inferred_page_order
+COR,string,3405,COR-3A05,,,,inferred_name
+COR,string,CSP - CORCORAN Z- RHU,COR-ASU,,,,inferred_name
 CRC,string,FACILITY-204 / DORM - 204,CRC-DORM-204,,,,written
-CRC,string,OPHU Zone 1,CRC-OHU,,,,unit_name
-CRC,string,OPHU Zone 2,CRC-OHU,,,,unit_name
-CRC,string,Zone 1 OPHU,CRC-OHU,,,,unit_name
-CRC,string,Zone 2 OPHU,CRC-OHU,,,,unit_name
-CRC,string,FACILITY D *OPHU Zone 1,CRC-OHU,,,,unit_name
-CRC,string,FACILITY D *OPHU Zone 2,CRC-OHU,,,,unit_name
+CRC,string,OPHU Zone 1,CRC-OHU,,,,inferred_name
+CRC,string,OPHU Zone 2,CRC-OHU,,,,inferred_name
+CRC,string,Zone 1 OPHU,CRC-OHU,,,,inferred_name
+CRC,string,Zone 2 OPHU,CRC-OHU,,,,inferred_name
+CRC,string,FACILITY D *OPHU Zone 1,CRC-OHU,,,,inferred_name
+CRC,string,FACILITY D *OPHU Zone 2,CRC-OHU,,,,inferred_name
 CRC,string,T-5 Zone 1,,,CRC-spi29014,other non-housing,written
 CRC,string,T-5 Zone 2,,,CRC-spi29014,other non-housing,written
 CRC,string,Zone 1 T-5,,,CRC-spi29014,other non-housing,written
 CRC,string,Zone 2 T-5,,,CRC-spi29014,other non-housing,written
 CRC,string,FACILITY D *TOWER 5 Zone 1,,,CRC-spi29014,other non-housing,written
 CRC,string,FACILITY D *TOWER 5 Zone 2,,,CRC-spi29014,other non-housing,written
-NKSP,string,C 3BS / Above T.V. Top tier,NKSP-C3,B,,,unit_name
-CIW,token,RC,CIW-FORESTRY,,,,page_order
-CIW,token,RCU,CIW-FORESTRY,,,,page_order
-CMC,string,Clothing Dist.,,,CMC-spi14936,work/industry,unit_name
-CMC,string,CMC / Clothing / Clothing Dist.,,,CMC-spi14936,work/industry,unit_name
-CMC,string,East Library,,,CMC-spi14927,education,unit_name
-CMC,string,0120 / EAST Library,,,CMC-spi14927,education,unit_name
-CMC,string,CMC / N/A / East Library,,,CMC-spi14927,education,unit_name
-CMC,string,E Library D.120-D.128,,,CMC-spi14927,education,unit_name
-CMC,string,E. Library,,,CMC-spi14927,education,unit_name
-CMC,string,Library 0120,,,CMC-spi14927,education,unit_name
-SOL,string,Correctional Treatment Center Back Hallway,SOL-CTC,,,,unit_name
-SOL,string,Correctional Treatment Center Middle Hallway,SOL-CTC,,,,unit_name
-SOL,string,Correctional Treatment Center Front Hallway,SOL-CTC,,,,unit_name
-SOL,string,Correctional Treatment Center / Front Hallway,SOL-CTC,,,,unit_name
-SOL,string,Correctional Treatment Center / Middle Hallway,SOL-CTC,,,,unit_name
-SOL,string,Correctional Treatment Center / Back Hallway,SOL-CTC,,,,unit_name
-SATF,string,CTC 1URFT,SATF-CTC,,,,unit_name
-SATF,string,SATF / CTC INF 2A T 1st Tier,SATF-CTC,,,,unit_name
-SATF,string,SATF / CTC-INPA (1st Tier),SATF-CTC,,,,unit_name
-SATF,string,SATF CTC Emg 1st tier,SATF-CTC,,,,unit_name
-SVSP,string,SVSP / INFIRM. / CTC,SVSP-CTC,,,,unit_name
-CAL,string,CAL OHU 1,CAL-OHU,,,,unit_name
-LAC,string,Infermey,LAC-INFIRMARY,,,,unit_name
-NKSP,string,CTC/INF,,,NKSP-spi43503,health care,building_record
-NKSP,string,INF/CTC,,,NKSP-spi43503,health care,building_record
-NKSP,string,CTC / INF,,,NKSP-spi43503,health care,building_record
-NKSP,string,INF-CTC,,,NKSP-spi43503,health care,building_record
-NKSP,string,NKSP / CTC/INF / Above Isolation Log,,,NKSP-spi43503,health care,building_record
-NKSP,string,CTC INF,,,NKSP-spi43503,health care,building_record
-NKSP,string,INF CTC,,,NKSP-spi43503,health care,building_record
-NKSP,string,INF-/CTC,,,NKSP-spi43503,health care,building_record
-NKSP,string,INF/C TC,,,NKSP-spi43503,health care,building_record
-NKSP,string,INF/LTC,,,NKSP-spi43503,health care,building_record
-NKSP,string,NKSP / INF-CTC / Above Isolation log,,,NKSP-spi43503,health care,building_record
-NKSP,string,NKSP CTC/INF Above Isolation Log,,,NKSP-spi43503,health care,building_record
-NKSP,string,NKSP CTC/INF Isolation log,,,NKSP-spi43503,health care,building_record
-SVSP,string,SVSP CTC-1 B POD,SVSP-TC1,,,,unit_name
-CMC,string,Medical Corridor,,,CMC-spi14924,health care,page_order
-CMC,string,Ed Office,,,CMC-spi14924,education,page_order
-CMC,string,Ed. Office / 1st Tier,,,CMC-spi14924,education,page_order
-CMC,string,Plant Ops,,,CMC-spi14963,work/industry,page_order
-CMC,string,CMC Plant Ops 2-150a,,,CMC-spi14963,work/industry,page_order
-CMC,string,PL Ops,,,CMC-spi14963,work/industry,page_order
-CMC,string,Classroom D-1,,,CMC-spi14927,education,page_order
-CMC,string,Classroom D-1.. (Teacher's Desk),,,CMC-spi14927,education,page_order
-CMC,string,East Gym (East Education Coaches' Office),,,CMC-149,education,page_order
-CMC,string,CMC / Educat / Gym Corridor H6,,,CMC-spi14932,education,page_order
-CMC,string,CMC / Education Gym Corridor - H6,,,CMC-spi14932,education,page_order
-CMC,string,CMC Educat / Gym Corridor H6,,,CMC-spi14932,education,page_order
-CMC,string,E. MAIN CANTEEN,,,CMC-spi14960,canteen,building_record
-CMC,string,CMC / E. CANTEEN / MAIN OFFICE,,,CMC-spi14960,canteen,building_record
-CMC,string,E. Canteen (Main Office),,,CMC-spi14960,canteen,building_record
-CMC,string,EAST MAIN CANTEEN MAIN OFFICE,,,CMC-spi14960,canteen,building_record
-CMC,string,CMC / E. MAIN CANTEEN / East MAIN OFFICE,,,CMC-spi14960,canteen,building_record
-CMC,string,CMC / E. MAIN CANTEEN / MAIN CANTEEN,,,CMC-spi14960,canteen,building_record
-CMC,string,CMC / EAST CANTEEN - MAIN OFFICE,,,CMC-spi14960,canteen,building_record
-CMC,string,CMC / EAST CANTEEN / MAIN OFFICE,,,CMC-spi14960,canteen,building_record
-CMC,string,CMC / EAST MAIN CANTEEN / MAIN OFFICE,,,CMC-spi14960,canteen,building_record
-CMC,string,CMC E. CANTEEN MAIN OFFICE,,,CMC-spi14960,canteen,building_record
-CMC,string,E CANTEEN / MAIN OFFICE,,,CMC-spi14960,canteen,building_record
-CMC,string,E CANTEEN MAIN OFFICE,,,CMC-spi14960,canteen,building_record
-CMC,string,E. Canteen,,,CMC-spi14960,canteen,building_record
-CMC,string,E. Main Canteen / Main Office,,,CMC-spi14960,canteen,building_record
-CMC,string,CMC / JKT/Tshirt / Jacket 2nd Floor,,,CMC-spi14957,work/industry,building_record
-CMC,string,CMC / FABRIC PRODUCT / JACKET FACTORY 2nd Floor,,,CMC-spi14957,work/industry,building_record
-CMC,string,"CMC / JACKET / 2nd FlOOR, JKT",,,CMC-spi14957,work/industry,building_record
-CMC,string,CMC / JKT Factory / 2nd Floor,,,CMC-spi14957,work/industry,building_record
-CMC,string,CMC / Jacket / T-Shirt / 2nd Floor T-Shirt,,,CMC-spi14957,work/industry,building_record
-CMC,string,CMC / PIA - Jacket,,,CMC-spi14957,work/industry,building_record
-CMC,string,CMC / PIA FABRIC JKT Factory 2nd Floor,,,CMC-spi14957,work/industry,building_record
-CMC,string,CMC / PIA JKT / 2nd FLOOR JKT,,,CMC-spi14957,work/industry,building_record
-CMC,string,CMC / PIA Jacket / 2 Floor,,,CMC-spi14957,work/industry,building_record
-CMC,string,CMC / PIA T-Shil 2nd Floor,,,CMC-spi14957,work/industry,building_record
-CMC,string,CMC / T-Shirt / 2nd Floor,,,CMC-spi14957,work/industry,building_record
-CMC,string,CMC JKT/TSHIRT 2nd Floor T-SHIRT,,,CMC-spi14957,work/industry,building_record
-CMC,string,CMC Jacket T-shirt 2nd Floor,,,CMC-spi14957,work/industry,building_record
-CMC,string,"CMC PIA FABRICS 2nd FLOOR, JACKET",,,CMC-spi14957,work/industry,building_record
-CMC,string,"JKT/Tshi (Jacket, 2nd Floor)",,,CMC-spi14957,work/industry,building_record
-CMC,string,JKT/Tshirt / Jacket 2nd Floor,,,CMC-spi14957,work/industry,building_record
-CMC,string,"Jacket (2nd Floor, JKT)",,,CMC-spi14957,work/industry,building_record
-CMC,string,Jacket Fac,,,CMC-spi14957,work/industry,building_record
-CMC,string,PIA JACKET / 2ND FLOOR,,,CMC-spi14957,work/industry,building_record
-CMC,string,PIA JACKET / 2nd FLOOR JKT,,,CMC-spi14957,work/industry,building_record
-CMC,string,PIA JACKET PACKING / 2nd FLOOR / T-SHIRT,,,CMC-spi14957,work/industry,building_record
-CMC,string,"PIA Jacket, Jacket 2nd Tier",,,CMC-spi14957,work/industry,building_record
-CMC,string,PIA T-Shirts / 2nd Floor,,,CMC-spi14957,work/industry,building_record
-CMC,string,"PIA T-shirt, Tshirt 2nd Floor",,,CMC-spi14957,work/industry,building_record
-CMC,string,CMC / SHOE / Clerk Wall,,,CMC-spi14941,work/industry,building_record
-CMC,string,SHOE,,,CMC-spi14941,work/industry,building_record
-CMC,string,SHOE / Clerk Wall,,,CMC-spi14941,work/industry,building_record
-CMC,string,Boot / Clerk Wall,,,CMC-spi14941,work/industry,building_record
-CMC,string,Boot Factory (PIA Boot),,,CMC-spi14941,work/industry,building_record
-CMC,string,Boots,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC / Boots / Boot PIA,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC / Boots / Bootfactory PIA,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC / PIA Shoe / Clerks office,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC PIA Shoe Clerk's Office,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC SHOE / Clerk Wall,,,CMC-spi14941,work/industry,building_record
-CMC,string,"Shoe Fac, Clerks Office",,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC / PIA / Wet Processing,,,CMC-spi14941,work/industry,building_record
-CMC,string,PIA - Wet Processing,,,CMC-spi14941,work/industry,building_record
-CMC,string,1st Floor PIA (Wet Processing),,,CMC-spi14941,work/industry,building_record
-CMC,string,1st floor fabric / Cutting/Shipping,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC / 1st Floor / Fabric Products,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC / 2/W PIA / 1st floor Fabric,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC / PIA - Wet Processing,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC / PIA / 1st Floor Fabric,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC / PIA / 1st Floor Fabric Prod.,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC / PIA 1st Floor Fabric & Wet Process,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC / PIA Wet Processing,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC 1st floor Wet Processing,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC 2/W PIA Wet Processing,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC PIA 1st floor fabrics,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC PIA Wet Processing,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC-E / Knit Mill / Shop Asile,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC-E Knitting M.I,,,CMC-spi14941,work/industry,building_record
-CMC,string,P/A / 1st Floor Fabrics WET PROCESSING,,,CMC-spi14941,work/industry,building_record
-CMC,string,P/A / 2/W 1st Floor Fab / Wet Processing,,,CMC-spi14941,work/industry,building_record
-CMC,string,PIA (1st Floor Fabrics),,,CMC-spi14941,work/industry,building_record
-CMC,string,PIA (Knit Mill) / 1st Floor Fabrics,,,CMC-spi14941,work/industry,building_record
-CMC,string,PIA (Wet Processing),,,CMC-spi14941,work/industry,building_record
-CMC,string,PIA - 1st Floor Fabrics,,,CMC-spi14941,work/industry,building_record
-CMC,string,PIA / 1st Floor Fabric,,,CMC-spi14941,work/industry,building_record
-CMC,string,PIA 1st Fl (Fabric Products),,,CMC-spi14941,work/industry,building_record
-CMC,string,PIA 1st Floor / Fabric Products,,,CMC-spi14941,work/industry,building_record
-CMC,string,PIA Knit,,,CMC-spi14941,work/industry,building_record
-CMC,string,PIA WP,,,CMC-spi14941,work/industry,building_record
-CMC,string,PIA Wet Process,,,CMC-spi14941,work/industry,building_record
-CMC,string,"PIA, Wet Processing",,,CMC-spi14941,work/industry,building_record
-CMC,string,PIA-CMC Knit Mill / Wet Processing,,,CMC-spi14941,work/industry,building_record
-CMC,string,CMC - EAST / FACILITY A / DINER,,,CMC-spi14924,dining,building_record
-CMC,string,FACILITY A / DINER,,,CMC-spi14924,dining,building_record
-CMC,string,CMC - EAST FACILITY A DINER,,,CMC-spi14924,dining,building_record
-CMC,string,A-Diner,,,CMC-spi14924,dining,building_record
-CMC,string,FACILITY A / DINER (CMC-EAST),,,CMC-spi14924,dining,building_record
-CMC,string,CMC / C-Facility / Diner,,,CMC-spi14936,dining,building_record
-CMC,string,CMC / Facility - C / Diner,,,CMC-spi14936,dining,building_record
-CMC,string,CMC Facility C Diner,,,CMC-spi14936,dining,building_record
-CMC,string,C DINER / TOOL CAGE,,,CMC-spi14936,dining,building_record
-CMC,string,C-Facility (Diner),,,CMC-spi14936,dining,building_record
-CMC,string,C.M.C / C-Facility / Diner,,,CMC-spi14936,dining,building_record
-CMC,string,C.M.C Facility C / Diner,,,CMC-spi14936,dining,building_record
-CMC,string,C.M.C Facility C Diner,,,CMC-spi14936,dining,building_record
-CMC,string,CMC / FACILITY C DINER / TOOL CAGE,,,CMC-spi14936,dining,building_record
-CMC,string,"CMC / Fac ""C"" / Dinner",,,CMC-spi14936,dining,building_record
-CMC,string,CMC / Facility C / Diner,,,CMC-spi14936,dining,building_record
-CMC,string,CMC Facility C-DINING,,,CMC-spi14936,dining,building_record
-CMC,string,CMC Facility-C Diner,,,CMC-spi14936,dining,building_record
-CMC,string,DINER Fac. C,,,CMC-spi14936,dining,building_record
-CMC,string,Diner FAC C,,,CMC-spi14936,dining,building_record
-CMC,string,FAC C DINER / TOOL CAGE,,,CMC-spi14936,dining,building_record
-CMC,string,Facility C Diner,,,CMC-spi14936,dining,building_record
-CMC,string,CMC - EAST / FACILITY D / DINER,,,CMC-spi14943,dining,building_record
-CMC,string,CMC / D-Diner / Diner Floor,,,CMC-spi14943,dining,building_record
-CMC,string,CMC - EAST FACILITY D DINER,,,CMC-spi14943,dining,building_record
-CMC,string,CMC - EAST / FACILITY D DINER,,,CMC-spi14943,dining,building_record
-CMC,string,CMC / D-Diner / Diner flor,,,CMC-spi14943,dining,building_record
-CMC,string,CMC D-Diner Diner floor,,,CMC-spi14943,dining,building_record
-CMC,string,D Diner,,,CMC-spi14943,dining,building_record
-CMC,string,D-DINER / DINER Floor,,,CMC-spi14943,dining,building_record
-CMC,string,"D-Diner, Diner Floor",,,CMC-spi14943,dining,building_record
-CMC,string,D-Dinr / D. Diner,,,CMC-spi14943,dining,building_record
-CMC,string,D-Dinr / Diner floor,,,CMC-spi14943,dining,building_record
-CMC,string,D. DINER / Diner floor,,,CMC-spi14943,dining,building_record
-CMC,string,D. Diner,,,CMC-spi14943,dining,building_record
-CMC,string,D. Diner (Diner Floor),,,CMC-spi14943,dining,building_record
-CMC,string,FACILITY D / DINER,,,CMC-spi14943,dining,building_record
-CMC,string,CMC - EAST / FACILITY A / MINI CANTEEN,,,CMC-spi14968,canteen,building_record
-CMC,string,FACILITY A / MINI CANTEEN,,,CMC-spi14968,canteen,building_record
-CMC,string,CMC - EAST FACILITY A MINI CANTEEN,,,CMC-spi14968,canteen,building_record
-SAC,string,CSP-SAC / BAKERY / BAKERY OFFICE,,,SAC-spi14617,kitchen,building_record
-SAC,string,MK PANTRY,,,SAC-spi14617,kitchen,building_record
-SAC,string,BAKERY,,,SAC-spi14617,kitchen,building_record
-SAC,string,CSP-SAC WORK CENTER MK PANTRY,,,SAC-spi14617,kitchen,building_record
-SAC,string,CSP-SAC WORK CENTER PANTRY,,,SAC-spi14617,kitchen,building_record
-SAC,string,CSP-SAC / WORK CENTER / PANTRY,,,SAC-spi14617,kitchen,building_record
-SAC,string,SAC / MAIN KITCHEN / BAKERY,,,SAC-spi14617,kitchen,building_record
-SAC,string,CSP-SAC / WORK CENTER / BAKERY,,,SAC-spi14617,kitchen,building_record
-SAC,string,CSP-SAC WORK CENTER BAKERY,,,SAC-spi14617,kitchen,building_record
-SAC,string,SAC / BAKERY / BAKERY,,,SAC-spi14617,kitchen,building_record
-SAC,string,SAC / MAIN KITCHEN - BAKERY,,,SAC-spi14617,kitchen,building_record
-SAC,string,CSP-SAC / WORK CENTER - MK PANTRY,,,SAC-spi14617,kitchen,building_record
-SAC,string,CSP-SAC WORK CENTER / Pantry,,,SAC-spi14617,kitchen,building_record
-SAC,string,MAIN KITCHEN,,,SAC-spi14617,kitchen,building_record
-SAC,string,WORK CENTER / PANTRY,,,SAC-spi14617,kitchen,building_record
-CIW,string,PIA FABRICS / TIER,,,CIW-spi14563,work/industry,building_record
-CIW,string,CIW / PIA FABRICS / TIER,,,CIW-spi14563,work/industry,building_record
-CIW,string,CIW / PIA FABRIC / TIER,,,CIW-spi14563,work/industry,building_record
-CIW,string,PIA FABRIC(S) / TIER,,,CIW-spi14563,work/industry,building_record
-SATF,string,CSATF / G Education Room 118,,,SATF-485,education,building_record
-SATF,string,CSATF G Education Room 118,,,SATF-485,education,building_record
-SATF,string,G Education,,,SATF-485,education,building_record
-CCI,string,B / VOC / PIA,,,CCI-spi43531,education,building_record
-CCI,string,B / VOC/PIA,,,CCI-spi43531,education,building_record
-CMC,string,CMC / C Facility / Diner,,,CMC-spi14936,dining,building_record
-CMC,string,C Facili Diner,,,CMC-spi14936,dining,building_record
-CMC,string,B-FACILITY DINER / NEAR COFFEE MACHINE,,,CMC-spi14927,dining,building_record
-CMC,string,CMC / Facility B Diner / Near Coffee Machine,,,CMC-spi14927,dining,building_record
-CMC,string,Facility B Diner,,,CMC-spi14927,dining,building_record
-CMC,string,Facility B Diner / Near Coffee Machine,,,CMC-spi14927,dining,building_record
-CMC,string,FAC-B Diner,,,CMC-spi14927,dining,building_record
-CMC,string,B Facility / Diner,,,CMC-spi14927,dining,building_record
-CMC,string,B Facility Diner (near coffee machine),,,CMC-spi14927,dining,building_record
-CMC,string,CMC / B-Facility Diner / Near coffee machines,,,CMC-spi14927,dining,building_record
-CMC,string,CMC B-FACILITY DINING,,,CMC-spi14927,dining,building_record
-CMC,string,CMC Facility B Diner Near Coffee Machine,,,CMC-spi14927,dining,building_record
-CMC,string,CMC-E / FAC-B Diner / Behind coffee maker,,,CMC-spi14927,dining,building_record
-CMC,string,CMC-E FAC-B Diner Behind coffee maker,,,CMC-spi14927,dining,building_record
-CMC,string,Diner B Facility / near coffee machine,,,CMC-spi14927,dining,building_record
-CMC,string,"Diner B Facility / near coffee machine, 2nd tier",,,CMC-spi14927,dining,building_record
-CMC,string,Diner B-Facility,,,CMC-spi14927,dining,building_record
-CMC,string,FAC B / DINER,,,CMC-spi14927,dining,building_record
+NKSP,string,C 3BS / Above T.V. Top tier,NKSP-C3,B,,,inferred_name
+CIW,token,RC,CIW-FORESTRY,,,,inferred_page_order
+CIW,token,RCU,CIW-FORESTRY,,,,inferred_page_order
+CMC,string,Clothing Dist.,,,CMC-spi14936,work/industry,inferred_name
+CMC,string,CMC / Clothing / Clothing Dist.,,,CMC-spi14936,work/industry,inferred_name
+CMC,string,East Library,,,CMC-spi14927,education,inferred_name
+CMC,string,0120 / EAST Library,,,CMC-spi14927,education,inferred_name
+CMC,string,CMC / N/A / East Library,,,CMC-spi14927,education,inferred_name
+CMC,string,E Library D.120-D.128,,,CMC-spi14927,education,inferred_name
+CMC,string,E. Library,,,CMC-spi14927,education,inferred_name
+CMC,string,Library 0120,,,CMC-spi14927,education,inferred_name
+SOL,string,Correctional Treatment Center Back Hallway,SOL-CTC,,,,inferred_name
+SOL,string,Correctional Treatment Center Middle Hallway,SOL-CTC,,,,inferred_name
+SOL,string,Correctional Treatment Center Front Hallway,SOL-CTC,,,,inferred_name
+SOL,string,Correctional Treatment Center / Front Hallway,SOL-CTC,,,,inferred_name
+SOL,string,Correctional Treatment Center / Middle Hallway,SOL-CTC,,,,inferred_name
+SOL,string,Correctional Treatment Center / Back Hallway,SOL-CTC,,,,inferred_name
+SATF,string,CTC 1URFT,SATF-CTC,,,,inferred_name
+SATF,string,SATF / CTC INF 2A T 1st Tier,SATF-CTC,,,,inferred_name
+SATF,string,SATF / CTC-INPA (1st Tier),SATF-CTC,,,,inferred_name
+SATF,string,SATF CTC Emg 1st tier,SATF-CTC,,,,inferred_name
+SVSP,string,SVSP / INFIRM. / CTC,SVSP-CTC,,,,inferred_name
+CAL,string,CAL OHU 1,CAL-OHU,,,,inferred_name
+LAC,string,Infermey,LAC-INFIRMARY,,,,inferred_name
+NKSP,string,CTC/INF,,,NKSP-spi43503,health care,inferred_name
+NKSP,string,INF/CTC,,,NKSP-spi43503,health care,inferred_name
+NKSP,string,CTC / INF,,,NKSP-spi43503,health care,inferred_name
+NKSP,string,INF-CTC,,,NKSP-spi43503,health care,inferred_name
+NKSP,string,NKSP / CTC/INF / Above Isolation Log,,,NKSP-spi43503,health care,inferred_name
+NKSP,string,CTC INF,,,NKSP-spi43503,health care,inferred_name
+NKSP,string,INF CTC,,,NKSP-spi43503,health care,inferred_name
+NKSP,string,INF-/CTC,,,NKSP-spi43503,health care,inferred_name
+NKSP,string,INF/C TC,,,NKSP-spi43503,health care,inferred_name
+NKSP,string,INF/LTC,,,NKSP-spi43503,health care,inferred_name
+NKSP,string,NKSP / INF-CTC / Above Isolation log,,,NKSP-spi43503,health care,inferred_name
+NKSP,string,NKSP CTC/INF Above Isolation Log,,,NKSP-spi43503,health care,inferred_name
+NKSP,string,NKSP CTC/INF Isolation log,,,NKSP-spi43503,health care,inferred_name
+SVSP,string,SVSP CTC-1 B POD,SVSP-TC1,,,,inferred_name
+CMC,string,Medical Corridor,,,CMC-spi14924,health care,inferred_page_order
+CMC,string,Ed Office,,,CMC-spi14924,education,inferred_page_order
+CMC,string,Ed. Office / 1st Tier,,,CMC-spi14924,education,inferred_page_order
+CMC,string,Plant Ops,,,CMC-spi14963,work/industry,inferred_page_order
+CMC,string,CMC Plant Ops 2-150a,,,CMC-spi14963,work/industry,inferred_page_order
+CMC,string,PL Ops,,,CMC-spi14963,work/industry,inferred_page_order
+CMC,string,Classroom D-1,,,CMC-spi14927,education,inferred_page_order
+CMC,string,Classroom D-1.. (Teacher's Desk),,,CMC-spi14927,education,inferred_page_order
+CMC,string,East Gym (East Education Coaches' Office),,,CMC-149,education,inferred_page_order
+CMC,string,CMC / Educat / Gym Corridor H6,,,CMC-spi14932,education,inferred_page_order
+CMC,string,CMC / Education Gym Corridor - H6,,,CMC-spi14932,education,inferred_page_order
+CMC,string,CMC Educat / Gym Corridor H6,,,CMC-spi14932,education,inferred_page_order
+CMC,string,E. MAIN CANTEEN,,,CMC-spi14960,canteen,inferred_name
+CMC,string,CMC / E. CANTEEN / MAIN OFFICE,,,CMC-spi14960,canteen,inferred_name
+CMC,string,E. Canteen (Main Office),,,CMC-spi14960,canteen,inferred_name
+CMC,string,EAST MAIN CANTEEN MAIN OFFICE,,,CMC-spi14960,canteen,inferred_name
+CMC,string,CMC / E. MAIN CANTEEN / East MAIN OFFICE,,,CMC-spi14960,canteen,inferred_name
+CMC,string,CMC / E. MAIN CANTEEN / MAIN CANTEEN,,,CMC-spi14960,canteen,inferred_name
+CMC,string,CMC / EAST CANTEEN - MAIN OFFICE,,,CMC-spi14960,canteen,inferred_name
+CMC,string,CMC / EAST CANTEEN / MAIN OFFICE,,,CMC-spi14960,canteen,inferred_name
+CMC,string,CMC / EAST MAIN CANTEEN / MAIN OFFICE,,,CMC-spi14960,canteen,inferred_name
+CMC,string,CMC E. CANTEEN MAIN OFFICE,,,CMC-spi14960,canteen,inferred_name
+CMC,string,E CANTEEN / MAIN OFFICE,,,CMC-spi14960,canteen,inferred_name
+CMC,string,E CANTEEN MAIN OFFICE,,,CMC-spi14960,canteen,inferred_name
+CMC,string,E. Canteen,,,CMC-spi14960,canteen,inferred_name
+CMC,string,E. Main Canteen / Main Office,,,CMC-spi14960,canteen,inferred_name
+CMC,string,CMC / JKT/Tshirt / Jacket 2nd Floor,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,CMC / FABRIC PRODUCT / JACKET FACTORY 2nd Floor,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,"CMC / JACKET / 2nd FlOOR, JKT",,,CMC-spi14957,work/industry,inferred_name
+CMC,string,CMC / JKT Factory / 2nd Floor,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,CMC / Jacket / T-Shirt / 2nd Floor T-Shirt,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,CMC / PIA - Jacket,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,CMC / PIA FABRIC JKT Factory 2nd Floor,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,CMC / PIA JKT / 2nd FLOOR JKT,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,CMC / PIA Jacket / 2 Floor,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,CMC / PIA T-Shil 2nd Floor,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,CMC / T-Shirt / 2nd Floor,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,CMC JKT/TSHIRT 2nd Floor T-SHIRT,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,CMC Jacket T-shirt 2nd Floor,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,"CMC PIA FABRICS 2nd FLOOR, JACKET",,,CMC-spi14957,work/industry,inferred_name
+CMC,string,"JKT/Tshi (Jacket, 2nd Floor)",,,CMC-spi14957,work/industry,inferred_name
+CMC,string,JKT/Tshirt / Jacket 2nd Floor,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,"Jacket (2nd Floor, JKT)",,,CMC-spi14957,work/industry,inferred_name
+CMC,string,Jacket Fac,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,PIA JACKET / 2ND FLOOR,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,PIA JACKET / 2nd FLOOR JKT,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,PIA JACKET PACKING / 2nd FLOOR / T-SHIRT,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,"PIA Jacket, Jacket 2nd Tier",,,CMC-spi14957,work/industry,inferred_name
+CMC,string,PIA T-Shirts / 2nd Floor,,,CMC-spi14957,work/industry,inferred_name
+CMC,string,"PIA T-shirt, Tshirt 2nd Floor",,,CMC-spi14957,work/industry,inferred_name
+CMC,string,CMC / SHOE / Clerk Wall,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,SHOE,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,SHOE / Clerk Wall,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,Boot / Clerk Wall,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,Boot Factory (PIA Boot),,,CMC-spi14941,work/industry,inferred_name
+CMC,string,Boots,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC / Boots / Boot PIA,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC / Boots / Bootfactory PIA,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC / PIA Shoe / Clerks office,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC PIA Shoe Clerk's Office,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC SHOE / Clerk Wall,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,"Shoe Fac, Clerks Office",,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC / PIA / Wet Processing,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,PIA - Wet Processing,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,1st Floor PIA (Wet Processing),,,CMC-spi14941,work/industry,inferred_name
+CMC,string,1st floor fabric / Cutting/Shipping,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC / 1st Floor / Fabric Products,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC / 2/W PIA / 1st floor Fabric,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC / PIA - Wet Processing,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC / PIA / 1st Floor Fabric,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC / PIA / 1st Floor Fabric Prod.,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC / PIA 1st Floor Fabric & Wet Process,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC / PIA Wet Processing,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC 1st floor Wet Processing,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC 2/W PIA Wet Processing,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC PIA 1st floor fabrics,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC PIA Wet Processing,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC-E / Knit Mill / Shop Asile,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC-E Knitting M.I,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,P/A / 1st Floor Fabrics WET PROCESSING,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,P/A / 2/W 1st Floor Fab / Wet Processing,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,PIA (1st Floor Fabrics),,,CMC-spi14941,work/industry,inferred_name
+CMC,string,PIA (Knit Mill) / 1st Floor Fabrics,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,PIA (Wet Processing),,,CMC-spi14941,work/industry,inferred_name
+CMC,string,PIA - 1st Floor Fabrics,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,PIA / 1st Floor Fabric,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,PIA 1st Fl (Fabric Products),,,CMC-spi14941,work/industry,inferred_name
+CMC,string,PIA 1st Floor / Fabric Products,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,PIA Knit,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,PIA WP,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,PIA Wet Process,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,"PIA, Wet Processing",,,CMC-spi14941,work/industry,inferred_name
+CMC,string,PIA-CMC Knit Mill / Wet Processing,,,CMC-spi14941,work/industry,inferred_name
+CMC,string,CMC - EAST / FACILITY A / DINER,,,CMC-spi14924,dining,inferred_name
+CMC,string,FACILITY A / DINER,,,CMC-spi14924,dining,inferred_name
+CMC,string,CMC - EAST FACILITY A DINER,,,CMC-spi14924,dining,inferred_name
+CMC,string,A-Diner,,,CMC-spi14924,dining,inferred_name
+CMC,string,FACILITY A / DINER (CMC-EAST),,,CMC-spi14924,dining,inferred_name
+CMC,string,CMC / C-Facility / Diner,,,CMC-spi14936,dining,inferred_name
+CMC,string,CMC / Facility - C / Diner,,,CMC-spi14936,dining,inferred_name
+CMC,string,CMC Facility C Diner,,,CMC-spi14936,dining,inferred_name
+CMC,string,C DINER / TOOL CAGE,,,CMC-spi14936,dining,inferred_name
+CMC,string,C-Facility (Diner),,,CMC-spi14936,dining,inferred_name
+CMC,string,C.M.C / C-Facility / Diner,,,CMC-spi14936,dining,inferred_name
+CMC,string,C.M.C Facility C / Diner,,,CMC-spi14936,dining,inferred_name
+CMC,string,C.M.C Facility C Diner,,,CMC-spi14936,dining,inferred_name
+CMC,string,CMC / FACILITY C DINER / TOOL CAGE,,,CMC-spi14936,dining,inferred_name
+CMC,string,"CMC / Fac ""C"" / Dinner",,,CMC-spi14936,dining,inferred_name
+CMC,string,CMC / Facility C / Diner,,,CMC-spi14936,dining,inferred_name
+CMC,string,CMC Facility C-DINING,,,CMC-spi14936,dining,inferred_name
+CMC,string,CMC Facility-C Diner,,,CMC-spi14936,dining,inferred_name
+CMC,string,DINER Fac. C,,,CMC-spi14936,dining,inferred_name
+CMC,string,Diner FAC C,,,CMC-spi14936,dining,inferred_name
+CMC,string,FAC C DINER / TOOL CAGE,,,CMC-spi14936,dining,inferred_name
+CMC,string,Facility C Diner,,,CMC-spi14936,dining,inferred_name
+CMC,string,CMC - EAST / FACILITY D / DINER,,,CMC-spi14943,dining,inferred_name
+CMC,string,CMC / D-Diner / Diner Floor,,,CMC-spi14943,dining,inferred_name
+CMC,string,CMC - EAST FACILITY D DINER,,,CMC-spi14943,dining,inferred_name
+CMC,string,CMC - EAST / FACILITY D DINER,,,CMC-spi14943,dining,inferred_name
+CMC,string,CMC / D-Diner / Diner flor,,,CMC-spi14943,dining,inferred_name
+CMC,string,CMC D-Diner Diner floor,,,CMC-spi14943,dining,inferred_name
+CMC,string,D Diner,,,CMC-spi14943,dining,inferred_name
+CMC,string,D-DINER / DINER Floor,,,CMC-spi14943,dining,inferred_name
+CMC,string,"D-Diner, Diner Floor",,,CMC-spi14943,dining,inferred_name
+CMC,string,D-Dinr / D. Diner,,,CMC-spi14943,dining,inferred_name
+CMC,string,D-Dinr / Diner floor,,,CMC-spi14943,dining,inferred_name
+CMC,string,D. DINER / Diner floor,,,CMC-spi14943,dining,inferred_name
+CMC,string,D. Diner,,,CMC-spi14943,dining,inferred_name
+CMC,string,D. Diner (Diner Floor),,,CMC-spi14943,dining,inferred_name
+CMC,string,FACILITY D / DINER,,,CMC-spi14943,dining,inferred_name
+CMC,string,CMC - EAST / FACILITY A / MINI CANTEEN,,,CMC-spi14968,canteen,inferred_name
+CMC,string,FACILITY A / MINI CANTEEN,,,CMC-spi14968,canteen,inferred_name
+CMC,string,CMC - EAST FACILITY A MINI CANTEEN,,,CMC-spi14968,canteen,inferred_name
+SAC,string,CSP-SAC / BAKERY / BAKERY OFFICE,,,SAC-spi14617,kitchen,inferred_name
+SAC,string,MK PANTRY,,,SAC-spi14617,kitchen,inferred_name
+SAC,string,BAKERY,,,SAC-spi14617,kitchen,inferred_name
+SAC,string,CSP-SAC WORK CENTER MK PANTRY,,,SAC-spi14617,kitchen,inferred_name
+SAC,string,CSP-SAC WORK CENTER PANTRY,,,SAC-spi14617,kitchen,inferred_name
+SAC,string,CSP-SAC / WORK CENTER / PANTRY,,,SAC-spi14617,kitchen,inferred_name
+SAC,string,SAC / MAIN KITCHEN / BAKERY,,,SAC-spi14617,kitchen,inferred_name
+SAC,string,CSP-SAC / WORK CENTER / BAKERY,,,SAC-spi14617,kitchen,inferred_name
+SAC,string,CSP-SAC WORK CENTER BAKERY,,,SAC-spi14617,kitchen,inferred_name
+SAC,string,SAC / BAKERY / BAKERY,,,SAC-spi14617,kitchen,inferred_name
+SAC,string,SAC / MAIN KITCHEN - BAKERY,,,SAC-spi14617,kitchen,inferred_name
+SAC,string,CSP-SAC / WORK CENTER - MK PANTRY,,,SAC-spi14617,kitchen,inferred_name
+SAC,string,CSP-SAC WORK CENTER / Pantry,,,SAC-spi14617,kitchen,inferred_name
+SAC,string,MAIN KITCHEN,,,SAC-spi14617,kitchen,inferred_name
+SAC,string,WORK CENTER / PANTRY,,,SAC-spi14617,kitchen,inferred_name
+CIW,string,PIA FABRICS / TIER,,,CIW-spi14563,work/industry,inferred_name
+CIW,string,CIW / PIA FABRICS / TIER,,,CIW-spi14563,work/industry,inferred_name
+CIW,string,CIW / PIA FABRIC / TIER,,,CIW-spi14563,work/industry,inferred_name
+CIW,string,PIA FABRIC(S) / TIER,,,CIW-spi14563,work/industry,inferred_name
+SATF,string,CSATF / G Education Room 118,,,SATF-485,education,inferred_name
+SATF,string,CSATF G Education Room 118,,,SATF-485,education,inferred_name
+SATF,string,G Education,,,SATF-485,education,inferred_name
+CCI,string,B / VOC / PIA,,,CCI-spi43531,education,inferred_name
+CCI,string,B / VOC/PIA,,,CCI-spi43531,education,inferred_name
+CMC,string,CMC / C Facility / Diner,,,CMC-spi14936,dining,inferred_name
+CMC,string,C Facili Diner,,,CMC-spi14936,dining,inferred_name
+CMC,string,B-FACILITY DINER / NEAR COFFEE MACHINE,,,CMC-spi14927,dining,inferred_only_record
+CMC,string,CMC / Facility B Diner / Near Coffee Machine,,,CMC-spi14927,dining,inferred_only_record
+CMC,string,Facility B Diner,,,CMC-spi14927,dining,inferred_only_record
+CMC,string,Facility B Diner / Near Coffee Machine,,,CMC-spi14927,dining,inferred_only_record
+CMC,string,FAC-B Diner,,,CMC-spi14927,dining,inferred_only_record
+CMC,string,B Facility / Diner,,,CMC-spi14927,dining,inferred_only_record
+CMC,string,B Facility Diner (near coffee machine),,,CMC-spi14927,dining,inferred_only_record
+CMC,string,CMC / B-Facility Diner / Near coffee machines,,,CMC-spi14927,dining,inferred_only_record
+CMC,string,CMC B-FACILITY DINING,,,CMC-spi14927,dining,inferred_only_record
+CMC,string,CMC Facility B Diner Near Coffee Machine,,,CMC-spi14927,dining,inferred_only_record
+CMC,string,CMC-E / FAC-B Diner / Behind coffee maker,,,CMC-spi14927,dining,inferred_only_record
+CMC,string,CMC-E FAC-B Diner Behind coffee maker,,,CMC-spi14927,dining,inferred_only_record
+CMC,string,Diner B Facility / near coffee machine,,,CMC-spi14927,dining,inferred_only_record
+CMC,string,"Diner B Facility / near coffee machine, 2nd tier",,,CMC-spi14927,dining,inferred_only_record
+CMC,string,Diner B-Facility,,,CMC-spi14927,dining,inferred_only_record
+CMC,string,FAC B / DINER,,,CMC-spi14927,dining,inferred_only_record

@@ -3,15 +3,17 @@
 One row per (cdcr_code, form, housing_unit_as_written) in data/heat/heat_plan_2024/indoor/raw/*.csv.
 The rule files in this folder win over the automatic stages: page rows (page_overrides_hand.csv,
 cci_review_decisions.csv) over the string row for that page, and string rows (string_overrides.csv)
-over the automatic stages. Raw strings are never changed. Each rule row has a `basis`:
-  written            the location is written on the page, or on another sheet in the same package
-  page_order         the page's place in the package (a unit's run of pages, its empty weekly slot),
-                     or other sheets in its weekly series
-  unit_name          another spelling or abbreviation of the unit's or place's name
-  building_record    a record of the prison's buildings or beds (SPI, OpenStreetMap, MPAR, a court-filed bed
-                     list) names it, it is the only record of its kind, or it is the one left over
-  building_heights   (level_building_rules.csv) building footprints and floor areas; see build_levels.py
-  researcher_review  decided by the researcher from the page image
+over the automatic stages. Raw strings are never changed. Each rule row has a `basis`; `written` is
+explicit, every `inferred_` key comes from context (the same keys as data/buildings/locations/):
+  written               the location is written on the page, or on another sheet in the same package
+  inferred_page_order   the page's place in the package (a unit's run of pages, its empty weekly slot),
+                        or other sheets in its weekly series
+  inferred_name         another spelling or abbreviation of the unit's or place's name, or a building record
+                        (SPI, OpenStreetMap) whose name names the use (CMC "Jacket" -> Laundry, Jacket Factory)
+  inferred_only_record  the only building record that could hold it (CMC B diner: the dining record left over)
+  inferred_numbering    how the prison numbers its rooms (CMF: a bare 3-digit number is a cell)
+  inferred_heights      (level_building_rules.csv) building footprints and floor areas; see build_levels.py
+  researcher_review     decided by the researcher from the page image
 
 Automatic stages, first hit wins:
   exact    - the whole string, letters and digits only, equals a unit name
@@ -740,7 +742,7 @@ def room_info(xc, raw, rest, token, rule, unit_key, loctype):
     - ROOM/RM n -> kind 'other room'; DORM n -> kind 'dorm' (written), unless the unit itself is a dorm (CRC-DORM-310,
       LAC-MSF-DORM-1), where a DORM n names a unit or a misread of it.
     - a bare 3-digit number, or one in brackets after a tier ("3rd TIER (328)"): room_written is kept; the kind comes only
-      from a prison rule in room_kind_rules.csv (source 'prison rule'). Without a rule a bracketed number is kept with a blank
+      from a prison rule in room_kind_rules.csv (source 'inferred_numbering'). Without a rule a bracketed number is kept with a blank
       kind, and a bare number is left out (it is often the unit again).
     Bare numbers are not guessed: ASP/CRC write building and dorm numbers that way, CMC/WSP 4-digit numbers look like extensions."""
     global ROOM_RULES
@@ -775,7 +777,7 @@ def room_info(xc, raw, rest, token, rule, unit_key, loctype):
     for c in cands:
         for r in ROOM_RULES.get(xc, []):
             if re.fullmatch(r['pattern'], c):
-                return (r['location_type'] or loctype), written(c).strip('()'), r['room_kind'], 'prison rule'
+                return (r['location_type'] or loctype), written(c).strip('()'), r['room_kind'], 'inferred_numbering'
     paren = [c for c in cands if c.startswith('(')]  # a bare number with no rule is not recorded: it is often the unit again (ASP "420 / 420", CRC "305, 305")
     if paren:
         return loctype, written(paren[0]).strip('()'), '', ''

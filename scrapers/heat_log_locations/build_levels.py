@@ -18,7 +18,13 @@ level_source, first that applies:
               the same one, on at least MIN_PAGES pages; only for pages whose spot is blank or a tier
               or a spot type that the levelled pages also write (a control booth or dayroom page is
               not carried a tier's level)
-level_building_rules.csv basis: building_heights (as many single-story footprints as units sharing that
+level_key (published as level_source in indoor/locations.csv): the same written/inferred keys as the rule files
+  written             the level is written on the page ("2ND TIER", "Single Floor", "lower tier")
+  inferred_same_unit  "top/upper tier" read as the unit's most written level, or a 'same unit' carry
+  inferred_heights    "top/upper tier" read from the prison's uniform story count, or a 'building' level
+  inferred_name       a 'unit' level (the floor is in the unit name)
+  researcher_review   a level_page_overrides.csv row
+level_building_rules.csv basis: inferred_heights (as many single-story footprints as units sharing that
 floor area; the standard Level I dorm floor area; every housing footprint at the prison is 1 story; a named
 1-story footprint) or written (pages write upper tiers, so the unit is kept off the floor-area rule).
 Nothing else fills a level. Conflicts are reported, never settled here.
@@ -114,6 +120,20 @@ def active_indoor():
     return keys
 
 
+def level_key(p):
+    """The published written/inferred key for a page's level (level_source stays the internal step name:
+    'written' pages, including "top/upper" ones, are the evidence for the same-unit carry)."""
+    src, why = p['level_source'], p['level_basis']
+    if src == 'written':
+        if 'the upper level written for' in why:
+            return 'inferred_same_unit'
+        if 'every housing footprint at' in why:
+            return 'inferred_heights'
+        return 'written'
+    return {'unit': 'inferred_name', 'building': 'inferred_heights', 'same unit': 'inferred_same_unit',
+            'page override': 'researcher_review', '': ''}[src]
+
+
 def pages():
     """One row per (package, page, housing_unit_as_written): most pages carry one string, but
     487 carry several (PVSP/LAC/CMF row sheets, CCI one-section-per-reading sheets, NKSP A/B sides)."""
@@ -138,13 +158,22 @@ def pages():
         h, rv, ru = pick(hand[pk], k[2]), pick(review[pk], k[2]), pick(rule[pk], k[2])
         o, src = ((h, 'page (hand)') if h and h.get('unit_key') else (rv, 'page (review)') if rv
                   else (None, '') if unit else (ru, 'page (rule)') if ru and ru.get('unit_key') else (None, ''))
+        # unit_basis (published as unit_source): written, or how the unit was inferred
+        if lk.get('link_source') == 'override':
+            ubasis = lk.get('note', '')
+        elif lk.get('rule') == 'CCI 4A/4B = A/B':  # 4A/4B = Facility A/B from the same unit blocks in the packages
+            ubasis = 'inferred_page_order'
+        else:
+            ubasis = 'written' if unit else ''
         if o:
             unit, usrc = o['unit_key'], src
+            ubasis = (o.get('basis', '') if src != 'page (rule)'
+                      else 'written' if o.get('rule') == 'cover sheet' else 'inferred_page_order')
             ptype = o.get('place_type') or 'housing'
             section = o.get('section') or section
         if p['cdcr_code'] == 'CCI' and unit:
             section = cci_written_section(k[2], section, unit)
-        p.update(unit_key=unit, unit_from=usrc, place_type=ptype, section=section,
+        p.update(unit_key=unit, unit_from=usrc, unit_basis=ubasis if unit else '', place_type=ptype, section=section,
                  location_type=lk.get('location_type', ''), level_written=lk.get('level_written', ''),
                  level_word=re.sub(r'\s+', ' ', lk.get('level_word', '')).strip(), hand=h, lookup=lk)
     return list(P.values())
@@ -291,8 +320,10 @@ def main():
             if cap and int(q['level']) > cap:
                 above.append((q, cap, 'its building is single-story (' + r['basis'] + ')' if r else f'no housing footprint at {q["cdcr_code"]} has more than {cap} stories'))
 
-    cols = ['package', 'page', 'cdcr_code', 'form', 'housing_unit_as_written', 'readings', 'unit_key', 'unit_from', 'place_type',
-            'section', 'location_type', 'level_written', 'level_word', 'level', 'level_source', 'level_basis']
+    for p in P:
+        p['level_key'] = level_key(p)
+    cols = ['package', 'page', 'cdcr_code', 'form', 'housing_unit_as_written', 'readings', 'unit_key', 'unit_from', 'unit_basis', 'place_type',
+            'section', 'location_type', 'level_written', 'level_word', 'level', 'level_source', 'level_key', 'level_basis']
     P.sort(key=lambda p: (p['cdcr_code'], p['package'], p['page'], p['housing_unit_as_written']))
     with open(os.path.join(OUT, 'levels_by_page.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, cols, extrasaction='ignore')

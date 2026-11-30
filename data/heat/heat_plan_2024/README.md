@@ -94,7 +94,7 @@ The cleaned tables in `indoor/clean/` keep 961,392 of the 971,854 raw readings, 
 
 Values are the raw values except where the written value is a clear writing slip, such as digits written in reverse order; each fix is listed in `scrapers/heat_log_clean/value_fixes.csv` (one reading so far). Readings a reader marked unsure, or that could be read two ways, keep their value and are marked `doubtful` = `yes` (28,650 readings, 3.0%); their `status`, `alt_f` and `read_basis` stay in `indoor/raw/`.
 
-Of the cleaned readings, 934,956 (97.3%) are linked to a housing unit and 854,453 (88.9%) to a building or a set of identical buildings. Three columns record how each link was made: `unit_source` says whether the unit comes from the page's own string or was set for the whole page; `place_relation` says how the unit maps to a building; and `level_source` says whether the floor or tier is written on the page or inferred. Some places have two records for the same hour, such as a weekly CDCR 2031 sheet and an hourly sheet for the same section, or two logs kept for one section on the same day; both are kept. How housing units, buildings and levels were identified and linked is described in the README for `data/buildings/locations/`.
+Of the cleaned readings, 934,956 (97.3%) are linked to a housing unit and 854,453 (88.9%) to a building or a set of identical buildings. Three columns record how each link was made: `unit_source` and `level_source` say whether the unit and the floor or tier are `written` or inferred, and from what (each inferred value starts with `inferred_`); `place_relation` says how the unit maps to a building. Some places have two records for the same hour, such as a weekly CDCR 2031 sheet and an hourly sheet for the same section, or two logs kept for one section on the same day; both are kept. How housing units, buildings and levels were identified and linked is described in the README for `data/buildings/locations/`.
 
 ## Files
 
@@ -163,7 +163,7 @@ In `indoor/pages.csv`, `set_aside` is `duplicate_scan` (with `duplicate_of_page`
 | `readings` | Reading cells the string has in the indoor tables. |
 | `facility_key` | The unit's facility, else the facility the string names (`data/buildings/locations/facilities.csv`). |
 | `unit_key` | The housing unit (`housing_units.csv`). |
-| `unit_source` | `string` (the page's own string), `page (hand)`, `page (review)` or `page (rule)` (the unit is set for the page). |
+| `unit_source` | How the unit is known: `written` (the page's string names it, or a typed cover sheet or another sheet in the package does), `inferred_name` (another spelling or abbreviation of the unit's name) or `inferred_page_order` (the page's place in the package or in the unit's weekly series). |
 | `place_key` | The building (`places.csv`) or set of identical buildings (`place_sets.csv`); `;` separates several. |
 | `part_key` | The part of the building the unit is (`place_parts.csv`); `;` separates several, in the order of `place_key`. |
 | `place_relation` | The unit's link to the place, as `relation` in `unit_links.csv`; `several places` when its links differ, `unit not linked to a place`, or `non-housing place`. |
@@ -171,8 +171,8 @@ In `indoor/pages.csv`, `set_aside` is `duplicate_scan` (with `duplicate_of_page`
 | `place_type` | `housing`, or a non-housing type: `work/industry`, `education`, `dining`, `program office/admin`, `kitchen`, `chapel`, `canteen`, `health care`, `gym/recreation`, `visiting`, `other non-housing`. |
 | `place_written` | The place as written when the string names no housing unit. |
 | `location_type` | Where in the unit the reading was taken: `tier`, `dayroom/common area`, `officer podium/desk`, `control booth`, `hallway`, `cell/room`, `office`, `swamp cooler`, or `varies`. |
-| `room_written`, `room_kind`, `room_kind_source` | A room as written, whether it's a `cell` or `dorm`, and whether that's `written` or follows the prison's numbering (`prison rule`). |
-| `level`, `level_source` | Floor or tier, and its source: `written` on the page, `unit` (the unit name carries the floor), `building` (a single-story building), `same unit` (every page of the unit that writes a level writes this one), or `page override`. |
+| `room_written`, `room_kind`, `room_kind_source` | A room as written, whether it's a `cell` or `dorm`, and whether that's `written` or follows the prison's numbering (`inferred_numbering`). |
+| `level`, `level_source` | Floor or tier, and how it's known: `written` on the page; `inferred_name` (the unit name carries the floor); `inferred_heights` (a single-story building, or "top tier" where every housing building at the prison has the same story count); `inferred_same_unit` (every page of the unit that writes a level writes this one, or "top tier" read as the unit's highest written level); or `researcher_review`. |
 | `location_note` | A note on the page's location, such as two sheets for one section on the same day. |
 
 ## Provenance
