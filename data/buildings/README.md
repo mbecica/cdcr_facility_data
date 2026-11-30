@@ -70,7 +70,7 @@ Keys in `locations/`: `facility_key` is `{cdcr_code}-{facility}`, `unit_key` is 
 | `unit` | The unit's name. |
 | `names` | Names sources write for the unit. |
 | `facility_key` | The unit's facility; blank where no source places it. |
-| `facility_basis` | How the facility is known: `unit name`, `written with the unit`, `numbering pattern`, `Level I housing = MSF`, or `see source and note`. |
+| `facility_basis` | How the facility is known. Written: `written` (a source names the unit with its facility). Inferred: `inferred_name` (the facility letter is in the unit's name, e.g. A-1), `inferred_numbering` (units are numbered in blocks by facility, read from other units in the block), `inferred_level` (SPI calls it Level I housing and the locator calls the MSF the Level I facility). `researcher_review`: decided by the researcher; see `note`. Blank when no source places the unit in a facility. |
 | `facility_source`, `facility_page`, `facility_quote` | Source of the facility. |
 | `program` | Program or mission as stated, with the source's date. |
 | `from_building_key` | Key of a building-inventory record that is this unit rather than a building. |
