@@ -30,7 +30,7 @@ After that, the plain command re-applies the hand decisions, classifies and expo
 python3 scrapers/building_heights/build_building_heights.py
 ```
 
-Hand decisions read on every run: [`accepted_candidates.json`](accepted_candidates.json) (LiDAR + NAIP candidates kept as buildings), [`triage_overrides.json`](triage_overrides.json), [`footprint_merges.json`](footprint_merges.json), [`footprint_redraws.geojson`](footprint_redraws.geojson) and [`housing_overrides.json`](housing_overrides.json). [`pbsp_lidar_tiles.txt`](pbsp_lidar_tiles.txt) lists the LiDAR tiles fetched for PBSP, whose collection is not in the USGS index. The downloaded sources can change over time (new LiDAR collections, footprint edits), so a later fresh run may differ from the published tables.
+Hand decisions read on every run: [`accepted_candidates.json`](accepted_candidates.json) (LiDAR + NAIP candidates kept as buildings), [`triage_overrides.json`](triage_overrides.json), [`footprint_merges.json`](footprint_merges.json), [`footprint_redraws.geojson`](footprint_redraws.geojson) and [`housing_overrides.json`](housing_overrides.json). [`lidar_collections.csv`](lidar_collections.csv) fixes the LiDAR collection used for each prison (the USGS index gains newer collections over time), and `common.OVERTURE_RELEASE` fixes the Overture release. [`pbsp_lidar_tiles.txt`](pbsp_lidar_tiles.txt) lists the LiDAR tiles fetched for PBSP, whose collection is not in the USGS index. A fresh download reproduces the published tables while those sources stay online; Overture drops old releases after a while.
 
 ## Imagery & Visual QA Overlays
 

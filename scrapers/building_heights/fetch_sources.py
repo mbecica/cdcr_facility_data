@@ -27,8 +27,6 @@ from shapely.geometry import shape
 from shapely.ops import transform as shp_transform
 
 from common import (
-    PBSP_LIDAR_PROJECT,
-    PBSP_LIDAR_YEAR,
     SUMMARY_CSV,
     USA_DIR,
     CLOSED_CODES,
@@ -50,7 +48,7 @@ from common import (
     load_institutions_and_rapt,
     make_wgs_to_px,
     open_naip_rgb_canvas,
-    select_ept_project,
+    choose_lidar_collection,
 )
 
 USA_STRUCTURES_QUERY_URL = (
@@ -388,9 +386,7 @@ def run_fetch(
             shp_transform(TO_3857, rapt_wgs).buffer(300.0 / math.cos(math.radians(rapt_wgs.centroid.y))),
         )
 
-        proj, overlap_frac, lyr = select_ept_project(rapt_wgs, ept_feats)
-        if not proj and code == "PBSP":
-            proj, overlap_frac, lyr = PBSP_LIDAR_PROJECT, 1.0, PBSP_LIDAR_YEAR
+        proj, overlap_frac, lyr = choose_lidar_collection(code, rapt_wgs, ept_feats)
 
         feats = query_usa_structures(code, rapt_wgs, buf_wgs, other_rapt, force=force_footprints)
         tif_path, naip_date, _, tif_mb = fetch_and_save_naip_geotiff(code, buf_wgs, force=force_naip)

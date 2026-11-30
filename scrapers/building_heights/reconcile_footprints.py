@@ -43,7 +43,7 @@ from common import (
     M_TO_FT,
     NAIP_DIR,
     OVT_DIR,
-    PBSP_LIDAR_PROJECT,
+    OVERTURE_RELEASE,
     RAW_DIR,
     ROOT,
     SUMMARY_CSV,
@@ -61,7 +61,7 @@ from common import (
     load_local_laz_points,
     make_wgs_to_px,
     open_naip_rgb_canvas,
-    select_ept_project,
+    choose_lidar_collection,
 )
 from fetch_sources import render_qa_overlay
 
@@ -80,7 +80,7 @@ def fetch_overture_for_prison(code: str, buf_wgs: Any, force: bool = False) -> l
     os.environ["SSL_CERT_FILE"] = certifi.where()
     from overturemaps import core
 
-    tbl = core.record_batch_reader("building", bbox=buf_wgs.bounds).read_all()
+    tbl = core.record_batch_reader("building", bbox=buf_wgs.bounds, release=OVERTURE_RELEASE).read_all()
     d = tbl.to_pydict()
     feats: list[dict[str, Any]] = []
     for i in range(tbl.num_rows):
@@ -202,9 +202,7 @@ def reconcile_overture(only: list[str] | None = None) -> None:
             if rapt_wgs.contains(og.centroid) and best_frac < 0.20 and of["properties"]["area_sqft"] >= 400.0:
                 unmatched_ovt_in_rapt.append(of)
 
-        proj, _, _ = select_ept_project(rapt_wgs, ept_feats)
-        if not proj and code == "PBSP":
-            proj = PBSP_LIDAR_PROJECT
+        proj, _, _ = choose_lidar_collection(code, rapt_wgs, ept_feats)
 
         patched_feats, patched_rows = [], []
         if unmatched_ovt_in_rapt:

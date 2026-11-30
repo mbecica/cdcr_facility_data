@@ -63,6 +63,11 @@ PBSP_LIDAR_PROJECT = "CA_NorthernCA_6_B22"
 PBSP_LIDAR_YEAR = 2022
 PBSP_TILES_PATH = SCRIPTS_DIR / "pbsp_lidar_tiles.txt"
 EPT_BUCKET_URL = "https://s3-us-west-2.amazonaws.com/usgs-lidar-public"
+# LiDAR collection used for each prison. The USGS index gains collections over time, so the choice is fixed here;
+# a prison missing from this file gets the newest collection covering it (select_ept_project).
+LIDAR_COLLECTIONS_PATH = SCRIPTS_DIR / "lidar_collections.csv"
+# Overture release the footprints were reconciled against.
+OVERTURE_RELEASE = "2026-10-21.0"
 
 
 def ensure_work_dirs() -> None:
@@ -118,6 +123,26 @@ def parse_ept_year(name: str) -> int:
         return max(years)
     match = re.search(r"_[A-Z](\d{2})$", name)
     return 2000 + int(match.group(1)) if match else 0
+
+
+def pinned_lidar_collections() -> dict[str, tuple[str, float, int]]:
+    """cdcr_code -> (lidar_project, overlap_frac, year) from lidar_collections.csv."""
+    with open(LIDAR_COLLECTIONS_PATH, newline="") as f:
+        return {r["cdcr_code"]: (r["lidar_project"], float(r["lidar_overlap_frac"] or 0), int(r["lidar_year"] or 0))
+                for r in csv.DictReader(f)}
+
+
+def choose_lidar_collection(code: str, rapt_wgs: Any, ept_feats: list[tuple[str, int, Any]]) -> tuple[str | None, float, int]:
+    """The prison's collection from lidar_collections.csv, else the best one in the USGS index."""
+    pinned = pinned_lidar_collections()
+    best = select_ept_project(rapt_wgs, ept_feats)
+    if code in pinned:
+        if best[0] and best[0] != pinned[code][0]:
+            print(f"[{code}] USGS index now also offers {best[0]} ({best[2]}); keeping {pinned[code][0]} from lidar_collections.csv")
+        return pinned[code]
+    if not best[0] and code == "PBSP":
+        return PBSP_LIDAR_PROJECT, 1.0, PBSP_LIDAR_YEAR
+    return best
 
 
 def select_ept_project(rapt_geom_wgs: Any, ept_feats: list[tuple[str, int, Any]]) -> tuple[str | None, float, int]:
