@@ -98,7 +98,7 @@ Keys in `locations/`: `facility_key` is `{cdcr_code}-{facility}`, `unit_key` is 
 | :--- | :--- |
 | `part_type`, `part` | `wing`, `side`, `section` or `post`, and its letter or name. |
 | `names` | Names sources write for the part. |
-| `basis` | How the part is known: `source writes it`, `inside a large SPI record`, `unit name`, `follows the place link`, `page layout`, `number match`, or `see source and note`. |
+| `basis` | How the part is known. Written: `written` (a source names the part). Inferred: `inferred_name` (read from unit names, e.g. COR 4A1L and 4A1R), `inferred_only_record` (the wing is written, and the one large SPI record is the only one that could hold it). `researcher_review`: decided by the researcher; see `note`. |
 | `from_building_key` | Key of a building-inventory record that is this part. |
 
 `locations/place_sets.csv`: one row per place in a set of buildings SPI describes identically. `basis` is `SPI name writes the design` or `SPI name writes the yard`.
