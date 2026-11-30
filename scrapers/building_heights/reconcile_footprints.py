@@ -33,7 +33,7 @@ from shapely.ops import transform as shp_transform
 from shapely.wkb import loads as wkb_loads
 
 from common import (
-    ALL34_DIR,
+    ACCEPTED_CANDIDATES_PATH,
     CAND_DIR,
     CLOSED_CODES,
     DATA_BUILDINGS,
@@ -43,7 +43,11 @@ from common import (
     M_TO_FT,
     NAIP_DIR,
     OVT_DIR,
+    PBSP_LIDAR_PROJECT,
     RAW_DIR,
+    ROOT,
+    SUMMARY_CSV,
+    USA_DIR,
     SQM_TO_SQFT,
     TO_3857,
     TO_4326,
@@ -157,8 +161,8 @@ def reconcile_overture(only: list[str] | None = None) -> None:
     ept_raw = json.loads((RAW_DIR / "usgs_lidar_resources.geojson").read_text())["features"]
     ept_feats = [(f["properties"]["name"], f["properties"].get("count", 0), shape(f["geometry"])) for f in ept_raw]
     sum_by_code = (
-        {r["cdcr_code"]: r for r in csv.DictReader(open(ALL34_DIR / "all_34_summary.csv"))}
-        if (ALL34_DIR / "all_34_summary.csv").exists()
+        {r["cdcr_code"]: r for r in csv.DictReader(open(SUMMARY_CSV))}
+        if SUMMARY_CSV.exists()
         else {}
     )
 
@@ -175,7 +179,7 @@ def reconcile_overture(only: list[str] | None = None) -> None:
         )
 
         ovt_feats = fetch_overture_for_prison(code, buf_wgs)
-        usa_feats = json.loads((FP_DIR / f"{code}_footprints.geojson").read_text())["features"]
+        usa_feats = json.loads((USA_DIR / f"{code}_footprints.geojson").read_text())["features"]
         usa_polys = [(g if (g := shape(f["geometry"])).is_valid else g.buffer(0)) for f in usa_feats]
         with open(HT_DIR / f"{code}_heights.csv") as f:
             h_rows = list(csv.DictReader(f))
@@ -199,8 +203,8 @@ def reconcile_overture(only: list[str] | None = None) -> None:
                 unmatched_ovt_in_rapt.append(of)
 
         proj, _, _ = select_ept_project(rapt_wgs, ept_feats)
-        if not proj and code == "PBSP" and (EPT_CACHE / "CA_NorthernCA_6_B22_PBSP").exists():
-            proj = "CA_NorthernCA_6_B22"
+        if not proj and code == "PBSP":
+            proj = PBSP_LIDAR_PROJECT
 
         patched_feats, patched_rows = [], []
         if unmatched_ovt_in_rapt:
@@ -557,7 +561,7 @@ def scan_lidar_residuals(only: list[str] | None = None) -> None:
     """Scan local cached LAZ + NAIP residuals across institutions."""
     ensure_work_dirs()
     insts, rapt_by_code = load_institutions_and_rapt()
-    sum_by_code = {r["cdcr_code"]: r for r in csv.DictReader(open(ALL34_DIR / "all_34_summary.csv"))}
+    sum_by_code = {r["cdcr_code"]: r for r in csv.DictReader(open(SUMMARY_CSV))}
 
     all_cand_rows, summary_rows = [], []
     for inst in insts:
@@ -609,7 +613,7 @@ def commit_lidar_candidates(accepted_spec: str) -> None:
     ensure_work_dirs()
     insts, rapt_by_code = load_institutions_and_rapt()
     inst_by_code = {r["cdcr_code"]: r for r in insts}
-    sum_by_code = {r["cdcr_code"]: r for r in csv.DictReader(open(ALL34_DIR / "all_34_summary.csv"))}
+    sum_by_code = {r["cdcr_code"]: r for r in csv.DictReader(open(SUMMARY_CSV))}
     accepted_by_code: dict[str, list[str]] | str = (
         "all" if accepted_spec == "all" else json.loads(Path(accepted_spec).read_text())
     )
@@ -668,7 +672,7 @@ def commit_lidar_candidates(accepted_spec: str) -> None:
 
 def load_facility_roof_qa() -> dict[str, dict[str, Any]]:
     """Aggregate facility-level roof condition and MPAR project context per CDCR institution."""
-    with open(ALL34_DIR.parents[1].parent / "data" / "institutions.csv") as f:
+    with open(ROOT / "data" / "institutions.csv") as f:
         insts = list(csv.DictReader(f))
     aliases_by_code = {
         r["cdcr_code"]: [r["cdcr_code"]] + [a.strip() for a in (r.get("alias_codes") or "").split(";") if a.strip()]
@@ -698,7 +702,7 @@ def load_facility_roof_qa() -> dict[str, dict[str, Any]]:
             if "roof" in (r["quote"] or "").lower():
                 mentions_roof_by_code[r["cdcr_code"]] = mentions_roof_by_code.get(r["cdcr_code"], 0) + 1
 
-    sum_by_code = {r["cdcr_code"]: r for r in csv.DictReader(open(ALL34_DIR / "all_34_summary.csv"))}
+    sum_by_code = {r["cdcr_code"]: r for r in csv.DictReader(open(SUMMARY_CSV))}
     qa: dict[str, dict[str, Any]] = {}
     for c, aliases in aliases_by_code.items():
         cond = next((cond_by_inst[a] for a in aliases if a in cond_by_inst), "")
@@ -908,7 +912,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Reconcile footprints (Overture, LiDAR+NAIP residuals) and triage zero-roof polygons.")
     parser.add_argument("--stage", choices=["overture", "lidar-scan", "lidar-commit", "triage", "all"], default="triage")
     parser.add_argument("--only", nargs="*", help="Only process specified CDCR codes (overture / lidar-scan)")
-    parser.add_argument("--commit-spec", default="all", help="JSON path mapping code -> [accepted_ids], or 'all'")
+    parser.add_argument("--commit-spec", default=str(ACCEPTED_CANDIDATES_PATH),
+                        help="JSON path mapping code -> [accepted candidate ids] (default: accepted_candidates.json), or 'all'")
     parser.add_argument("--no-sheets", action="store_true", help="Skip contact sheet rendering during triage")
     args = parser.parse_args()
 
@@ -916,7 +921,7 @@ def main() -> None:
         reconcile_overture(only=args.only)
     if args.stage in ("lidar-scan", "all"):
         scan_lidar_residuals(only=args.only)
-    if args.stage == "lidar-commit":
+    if args.stage in ("lidar-commit", "all"):
         commit_lidar_candidates(args.commit_spec)
     if args.stage in ("triage", "all"):
         triage_zero_roof(render_sheets=not args.no_sheets)

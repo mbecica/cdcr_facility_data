@@ -5,8 +5,9 @@ Builds `data/buildings/building_heights.csv` and `data/buildings/building_footpr
 ## Modules
 
 - [`common.py`](common.py) — Shared workspace paths, HTTP/EPT/LAZ point-cloud loaders, NAIP canvas renderer, and ground-ring-calibrated USGS 3DEP LiDAR roof percentile extraction (`p10`–`p98`).
-- [`fetch_sources.py`](fetch_sources.py) — Queries FEMA USA Structures polygons within CDCR RAPT boundaries (+300 m buffer), downloads/mosaics 4-band 2024 NAIP GeoTIFFs to `sources/imagery/naip_2024/`, extracts raw EPT LiDAR roof heights, and renders facility boundary QA overlays.
+- [`fetch_sources.py`](fetch_sources.py) — Queries FEMA USA Structures polygons within CDCR RAPT boundaries (+300 m buffer), downloads/mosaics 4-band 2024 NAIP GeoTIFFs, extracts raw EPT LiDAR roof heights, and renders facility boundary QA overlays.
 - [`reconcile_footprints.py`](reconcile_footprints.py) — Reconciles missing standing footprints from Overture Maps (`*_ovt-*`) and LiDAR+NAIP NDVI residuals (`*_lid-*`), and triages zero-roof polygons against 2024 NAIP signatures and [`triage_overrides.json`](triage_overrides.json).
+- [`building_features.py`](building_features.py) — Per-footprint shape features and roof levels from LiDAR (`sub_tier_heights_ft`), rebuilt when the footprint tables change; the method is in its docstring.
 - [`classify_stories.py`](classify_stories.py) — Classifies building categories, housing prototypes, sub-tier height modes, and story counts using [`housing_overrides.json`](housing_overrides.json) and read-only SPI structure cross-checks.
 - [`build_building_heights.py`](build_building_heights.py) — Main entry point and exporter. Filters inside RAPT boundaries to standing structures and shade canopies, strips internal QA columns, and writes `data/buildings/building_heights.csv` and `data/buildings/building_footprints.geojson`.
 - [`footprint_merges.json`](footprint_merges.json) — LiDAR patches folded into a main footprint: `merge` unions the outlines and recomputes the roof heights; `sliver` drops a strip of the same roof. `build_building_heights.py` applies it on every run.
@@ -15,18 +16,26 @@ Builds `data/buildings/building_heights.csv` and `data/buildings/building_footpr
 
 ## Dependencies & Running
 
-Requires `laspy[lazrs]`, `rasterio`, `shapely`, `pyproj`, `numpy`, `pillow`, and `overturemaps`. With cached intermediates in `notes/building_heights_pilot/all_34/`:
+Requires `laspy[lazrs]`, `rasterio`, `shapely`, `pyproj`, `numpy`, `pillow`, and `overturemaps`.
+
+The public downloads (prison boundaries, USGS LiDAR index and tiles, FEMA USA Structures, Overture, NAIP; about 2 GB) and the working tables are too big for the repository. They go in the gitignored `.cache/building_heights/` (`downloads/` and `intermediate/`; set `BUILDING_HEIGHTS_CACHE` to use another folder). On a fresh copy, run every stage once:
+
+```bash
+python3 scrapers/building_heights/build_building_heights.py --fetch --reconcile --triage
+```
+
+After that, the plain command re-applies the hand decisions, classifies and exports from the cache:
 
 ```bash
 python3 scrapers/building_heights/build_building_heights.py
 ```
 
-Pass `--fetch`, `--reconcile`, `--triage`, or `--qa-png` to `build_building_heights.py` to re-run upstream source downloads, footprint reconciliation, zero-roof triage, or QA overlay rendering before exporting.
+Hand decisions read on every run: [`accepted_candidates.json`](accepted_candidates.json) (LiDAR + NAIP candidates kept as buildings), [`triage_overrides.json`](triage_overrides.json), [`footprint_merges.json`](footprint_merges.json), [`footprint_redraws.geojson`](footprint_redraws.geojson) and [`housing_overrides.json`](housing_overrides.json). [`pbsp_lidar_tiles.txt`](pbsp_lidar_tiles.txt) lists the LiDAR tiles fetched for PBSP, whose collection is not in the USGS index. The downloaded sources can change over time (new LiDAR collections, footprint edits), so a later fresh run may differ from the published tables.
 
 ## Imagery & Visual QA Overlays
 
 - **Annotated QA overlays (`qa_images/`):** 34 WebP images (`~12.9 MB` total) showing final housing units color-coded by verified story count (`Cyan=1s`, `Gold=2s`, `Magenta=3s`, `Red=4-5s`, `Green=non-housing`), labels (`H:{id} [stories p50/p90]`), and canopies (`Teal`) overlaid on 2024 NAIP imagery.
-- **Compressed NAIP 2024 base imagery (`sources/imagery/naip_2024_rgb/`):** 34 JPEG-compressed RGB GeoTIFF tiles (`~22.2 MB` total, retaining full `CRS`/georeferencing and NAIP item metadata tags). Raw 4-band RGB+NIR Deflate GeoTIFFs used for NDVI residual scans (`sources/imagery/naip_2024/`, `~250 MB`) are gitignored and can be re-fetched via `fetch_sources.py --force-naip`.
+- **Compressed NAIP 2024 base imagery (`sources/imagery/naip_2024_rgb/`):** 34 JPEG-compressed RGB GeoTIFF tiles (`~22.2 MB` total, retaining full `CRS`/georeferencing and NAIP item metadata tags). Raw 4-band RGB+NIR Deflate GeoTIFFs used for NDVI residual scans (`.cache/building_heights/downloads/naip_2024/`, `~250 MB`) are downloaded by `--fetch`.
 
 | Code | Institution | QA Overlay | Compressed NAIP RGB GeoTIFF |
 | :--- | :--- | :--- | :--- |

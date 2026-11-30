@@ -27,7 +27,10 @@ from shapely.geometry import shape
 from shapely.ops import transform as shp_transform
 
 from common import (
-    ALL34_DIR,
+    PBSP_LIDAR_PROJECT,
+    PBSP_LIDAR_YEAR,
+    SUMMARY_CSV,
+    USA_DIR,
     CLOSED_CODES,
     DATA_BUILDINGS,
     EPT_CACHE,
@@ -57,6 +60,23 @@ USA_STRUCTURES_QUERY_URL = (
 PC_STAC_SEARCH_URL = "https://planetarycomputer.microsoft.com/api/stac/v1/search"
 
 
+REFERENCE_URLS = {
+    "Prison_Boundaries_RAPT.geojson":
+        "https://raw.githubusercontent.com/mbecica/ca_prison_climate_justice/main/data_sources/facilities/Prison_Boundaries_RAPT.geojson",
+    "usgs_lidar_resources.geojson":
+        "https://raw.githubusercontent.com/hobuinc/usgs-lidar/master/boundaries/resources.geojson",
+}
+
+
+def fetch_reference_files() -> None:
+    """Download the prison boundary polygons and the USGS LiDAR collection index when not cached."""
+    for name, url in REFERENCE_URLS.items():
+        path = RAW_DIR / name
+        if not path.exists():
+            print(f"Downloading {name}", flush=True)
+            path.write_bytes(curl_bytes(url, timeout=120))
+
+
 def query_usa_structures(
     code: str,
     rapt_wgs: Any,
@@ -65,7 +85,7 @@ def query_usa_structures(
     force: bool = False,
 ) -> list[dict[str, Any]]:
     """Fetch and cache USA Structures footprints inside the 300 m institutional buffer."""
-    out_gj_path = FP_DIR / f"{code}_footprints.geojson"
+    out_gj_path = USA_DIR / f"{code}_footprints.geojson"
     if out_gj_path.exists() and not force:
         return json.loads(out_gj_path.read_text())["features"]
 
@@ -339,6 +359,7 @@ def run_fetch(
 ) -> None:
     """Run source fetch, height extraction, and boundary QA rendering across institutions."""
     ensure_work_dirs()
+    fetch_reference_files()
     insts, rapt_by_code = load_institutions_and_rapt()
     ept_raw = json.loads((RAW_DIR / "usgs_lidar_resources.geojson").read_text())["features"]
     ept_feats = [(f["properties"]["name"], f["properties"].get("count", 0), shape(f["geometry"])) for f in ept_raw]
@@ -368,8 +389,8 @@ def run_fetch(
         )
 
         proj, overlap_frac, lyr = select_ept_project(rapt_wgs, ept_feats)
-        if not proj and code == "PBSP" and (EPT_CACHE / "CA_NorthernCA_6_B22_PBSP").exists():
-            proj, overlap_frac, lyr = "CA_NorthernCA_6_B22", 1.0, 2022
+        if not proj and code == "PBSP":
+            proj, overlap_frac, lyr = PBSP_LIDAR_PROJECT, 1.0, PBSP_LIDAR_YEAR
 
         feats = query_usa_structures(code, rapt_wgs, buf_wgs, other_rapt, force=force_footprints)
         tif_path, naip_date, _, tif_mb = fetch_and_save_naip_geotiff(code, buf_wgs, force=force_naip)
@@ -423,7 +444,7 @@ def run_fetch(
         )
 
     if not only and summary_rows:
-        out_sum = ALL34_DIR / "all_34_summary.csv"
+        out_sum = SUMMARY_CSV
         with open(out_sum, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(summary_rows[0].keys()))
             w.writeheader()

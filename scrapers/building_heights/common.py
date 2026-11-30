@@ -7,6 +7,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+import os
 import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -24,21 +25,27 @@ from shapely.ops import transform as shp_transform, unary_union
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 ROOT = SCRIPTS_DIR.parents[1]
-WORK_DIR = ROOT / "notes" / "building_heights_pilot"
-RAW_DIR = WORK_DIR / "raw"
-EPT_CACHE = WORK_DIR / "tmp_ept"
-ALL34_DIR = WORK_DIR / "all_34"
-FP_DIR = ALL34_DIR / "footprints"
-HT_DIR = ALL34_DIR / "heights"
-OVT_DIR = ALL34_DIR / "overture"
-QA_DIR = ALL34_DIR / "qa_overlays"
-CAND_DIR = ALL34_DIR / "step2b_candidates"
-TRIAGE_DIR = ALL34_DIR / "step2c_triage"
-HOUSING_QA_DIR = ALL34_DIR / "step2d_housing"
-NAIP_DIR = ROOT / "sources" / "imagery" / "naip_2024"
+DATA_BUILDINGS = ROOT / "data" / "buildings"
+
+# Public downloads and working tables are too big for the repository; they live in a gitignored cache.
+CACHE_DIR = Path(os.environ.get("BUILDING_HEIGHTS_CACHE", ROOT / ".cache" / "building_heights"))
+DOWNLOAD_DIR = CACHE_DIR / "downloads"
+RAW_DIR = DOWNLOAD_DIR                                 # Prison_Boundaries_RAPT.geojson, usgs_lidar_resources.geojson
+EPT_CACHE = DOWNLOAD_DIR / "lidar"                     # USGS 3DEP EPT LAZ tiles, one folder per collection
+USA_DIR = DOWNLOAD_DIR / "usa_structures"              # FEMA USA Structures footprints
+OVT_DIR = DOWNLOAD_DIR / "overture"                    # Overture Maps buildings
+NAIP_DIR = DOWNLOAD_DIR / "naip_2024"                  # 4-band NAIP GeoTIFFs
+WORK_DIR = CACHE_DIR / "intermediate"
+FP_DIR = WORK_DIR / "footprints"                       # {CODE}_reconciled.geojson
+HT_DIR = WORK_DIR / "heights"                          # {CODE}_heights / _reconciled / _triaged / _classified.csv
+QA_DIR = WORK_DIR / "qa_overlays"
+CAND_DIR = WORK_DIR / "lidar_candidates"
+TRIAGE_DIR = WORK_DIR / "triage"
+HOUSING_QA_DIR = WORK_DIR / "housing"
+SUMMARY_CSV = WORK_DIR / "institution_summary.csv"
+FEATURES_CSV = HOUSING_QA_DIR / "building_features.csv"
 NAIP_RGB_DIR = ROOT / "sources" / "imagery" / "naip_2024_rgb"
 QA_IMAGES_DIR = SCRIPTS_DIR / "qa_images"
-DATA_BUILDINGS = ROOT / "data" / "buildings"
 
 TO_3857 = Transformer.from_crs("EPSG:4326", "EPSG:3857", always_xy=True).transform
 TO_4326 = Transformer.from_crs("EPSG:3857", "EPSG:4326", always_xy=True).transform
@@ -48,24 +55,30 @@ CLOSED_CODES = {"CAC", "CVSP", "FWF"}
 
 TRIAGE_OVERRIDES_PATH = SCRIPTS_DIR / "triage_overrides.json"
 HOUSING_OVERRIDES_PATH = SCRIPTS_DIR / "housing_overrides.json"
+ACCEPTED_CANDIDATES_PATH = SCRIPTS_DIR / "accepted_candidates.json"
+
+# PBSP's LiDAR collection (CA_NorthernCA_6_B22) is not in the USGS EPT index and has no ept.json on S3,
+# so its tiles are fetched from a fixed list of octree keys.
+PBSP_LIDAR_PROJECT = "CA_NorthernCA_6_B22"
+PBSP_LIDAR_YEAR = 2022
+PBSP_TILES_PATH = SCRIPTS_DIR / "pbsp_lidar_tiles.txt"
+EPT_BUCKET_URL = "https://s3-us-west-2.amazonaws.com/usgs-lidar-public"
 
 
 def ensure_work_dirs() -> None:
-    """Create cached workspace directories when needed."""
-    for d in (
-        RAW_DIR,
-        EPT_CACHE,
-        ALL34_DIR,
-        FP_DIR,
-        HT_DIR,
-        OVT_DIR,
-        QA_DIR,
-        CAND_DIR,
-        TRIAGE_DIR,
-        HOUSING_QA_DIR,
-        NAIP_DIR,
-    ):
+    """Create cache directories when needed."""
+    for d in (RAW_DIR, EPT_CACHE, USA_DIR, OVT_DIR, NAIP_DIR, FP_DIR, HT_DIR, QA_DIR, CAND_DIR, TRIAGE_DIR, HOUSING_QA_DIR):
         d.mkdir(parents=True, exist_ok=True)
+
+
+def require_cache(stage_hint: str = "--fetch --reconcile --triage") -> None:
+    """Stop with a plain message when the cached downloads or working tables are missing."""
+    if not SUMMARY_CSV.exists():
+        raise SystemExit(
+            f"No cached working tables in {CACHE_DIR.relative_to(ROOT) if CACHE_DIR.is_relative_to(ROOT) else CACHE_DIR}.\n"
+            f"Run: python3 scrapers/building_heights/build_building_heights.py {stage_hint}\n"
+            "The first run downloads the public sources (about 2 GB) into the same folder."
+        )
 
 
 def fnum(value: Any, default: float = 0.0) -> float:
@@ -242,7 +255,7 @@ def load_local_laz_points(
     code: str, proj: str, bounds_3857: tuple[float, float, float, float]
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Load cached EPSG:3857 LAZ points intersecting bounds_3857 without network calls."""
-    pdir = EPT_CACHE / ("CA_NorthernCA_6_B22_PBSP" if code == "PBSP" else proj)
+    pdir = EPT_CACHE / proj
     if not pdir.exists():
         empty = np.array([], dtype=np.float64)
         return empty, empty, empty, np.array([], dtype=np.uint8)
@@ -267,6 +280,21 @@ def load_local_laz_points(
     return np.concatenate(xs), np.concatenate(ys), np.concatenate(zs), np.concatenate(cls)
 
 
+def fetch_pbsp_tiles() -> None:
+    """Download PBSP's LiDAR tiles listed in pbsp_lidar_tiles.txt (skips tiles already cached)."""
+    cache_dir = EPT_CACHE / PBSP_LIDAR_PROJECT
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    keys = [k.strip() for k in PBSP_TILES_PATH.read_text().split() if k.strip()]
+    todo = [k for k in keys if not (cache_dir / f"{k}.laz").exists() or (cache_dir / f"{k}.laz").stat().st_size == 0]
+
+    def fetch_one(key: str) -> None:
+        (cache_dir / f"{key}.laz").write_bytes(curl_bytes(f"{EPT_BUCKET_URL}/{PBSP_LIDAR_PROJECT}/ept-data/{key}.laz", timeout=60))
+
+    with ThreadPoolExecutor(max_workers=10) as ex:
+        for fut in as_completed([ex.submit(fetch_one, k) for k in todo]):
+            fut.result()
+
+
 def load_ept_points_for_features(
     code: str, proj: str, feats: list[dict[str, Any]], allow_remote: bool = True
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, int]:
@@ -275,13 +303,17 @@ def load_ept_points_for_features(
     mean_lat = sum(f["properties"]["centroid_lat"] for f in feats) / len(feats)
     ring_15 = 15.0 / math.cos(math.radians(mean_lat))
     union_target = unary_union([g.buffer(ring_15) for g in polys_3857])
-    pbsp_local = EPT_CACHE / "CA_NorthernCA_6_B22_PBSP"
 
-    if (proj == "CA_NorthernCA_6_B22" and pbsp_local.exists()) or not allow_remote:
+    if proj == PBSP_LIDAR_PROJECT:
+        if allow_remote:
+            fetch_pbsp_tiles()
+        x, y, z, c = load_local_laz_points(code, proj, union_target.bounds)
+        return x, y, z, c, 12
+    if not allow_remote:
         x, y, z, c = load_local_laz_points(code, proj, union_target.bounds)
         return x, y, z, c, 12
 
-    base_url = f"https://s3-us-west-2.amazonaws.com/usgs-lidar-public/{proj}"
+    base_url = f"{EPT_BUCKET_URL}/{proj}"
     ept = curl_json(f"{base_url}/ept.json", timeout=30)
     horiz = str((ept.get("srs") or {}).get("horizontal", ""))
     assert horiz == "3857", f"Unexpected EPT SRS horizontal={horiz} for {proj}"

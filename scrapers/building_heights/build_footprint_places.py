@@ -2,10 +2,11 @@
   footprint_places.csv  one row per place linked to a footprint by its OpenStreetMap name (a footprint can hold several places)
   footprint_sets.csv    one row per place set, with its candidate footprints listed in one cell
 Run from the repo root. Needs shapely. Run after build_building_heights.py and build_places.py.
+OSM names with no place go to .cache/building_heights/osm_bridge/osm_unmatched.csv for checking.
 A set's count of matching footprints equals its count of places, but no source says which footprint is which place, so
 the set row gives the values every candidate shares and ranges for the rest. Sets that share candidates name each other
 in shared_with_sets; do not add footprints across them."""
-import csv,json,re,sys,collections
+import csv,json,os,re,sys,collections
 from shapely.geometry import shape,Point
 rd=lambda p:list(csv.DictReader(open(p)))
 FP=[(f['properties'],shape(f['geometry'])) for f in json.load(open('data/buildings/building_footprints.geojson'))['features']]
@@ -63,7 +64,7 @@ for c,keys,proto in(('HDSP',['HDSP-set-A','HDSP-set-B'],'270_housing_unit'),('HD
         sets_out.append(dict(cdcr_code=c,set_key=k,n_places=len(sets[k]),n_candidate_footprints=len(f),shared_with_sets=others,housing_prototype=only('housing_prototype'),stories=only('stories'),stories_range=rngs.pop() if len(rngs)==1 else '',roof_p50_ft_min=r0,roof_p50_ft_max=r1,footprint_sqft_min=q0,footprint_sqft_max=q1,footprint_ids=';'.join(sorted(f)),basis=f'count match: {len(f)} {proto} footprints = {len(ps)} places'+(' ('+' + '.join(keys)+')' if others else ''),source='building_heights.csv + place_sets.csv'))
 def w(p,rows):
     with open(p,'w',newline='') as f: x=csv.DictWriter(f,fieldnames=rows[0].keys(),lineterminator='\n'); x.writeheader(); x.writerows(rows)
-D='notes/building_heights_pilot/bridge/'; w('data/buildings/locations/footprint_places.csv',out); w('data/buildings/locations/footprint_sets.csv',sets_out); w(D+'osm_unmatched.csv',miss)
+D='.cache/building_heights/osm_bridge/'; os.makedirs(D,exist_ok=True); w('data/buildings/locations/footprint_places.csv',out); w('data/buildings/locations/footprint_sets.csv',sets_out); w(D+'osm_unmatched.csv',miss)
 H={d['footprint_id']:d for d,_ in FP}
 for c in('CMC','COR','SQ'):
     m=[r for r in out if r['cdcr_code']==c]; print(c,len(m),'rows',sum(H[r['footprint_id']]['is_housing']=='yes' for r in m),'on housing footprints;',sum(r['cdcr_code']==c for r in miss),'unmatched')
