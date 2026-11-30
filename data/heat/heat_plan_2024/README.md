@@ -159,7 +159,7 @@ In `indoor/pages.csv`, `set_aside` is `duplicate_scan` (with `duplicate_of_page`
 | Column | Meaning |
 | :-- | :-- |
 | `cdcr_code` | Institution code (`data/institutions.csv`). |
-| `form` | The page's form: `2031` (CDCR 2031), `local` (an institution's own form), or a named local form. |
+| `form` | The page's form: `cdcr_2031` (CDCR 2031), `local` (an institution's own form), or a named local form. |
 | `readings` | Reading cells the string has in the indoor tables. |
 | `facility_key` | The unit's facility, else the facility the string names (`data/buildings/locations/facilities.csv`). |
 | `unit_key` | The housing unit (`housing_units.csv`). |

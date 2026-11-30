@@ -28,13 +28,10 @@ MONTH_FIXES). It is usually the month the package reports, but some packages
 hold a different month's logs (DUPLICATES).
 
 Header fields on inside records are often handwritten, and OCR reads handwriting
-poorly. So the housing unit on every inside record was read from the page images
-instead, from sheets of each page's field line, and transcribed into
-notes/heat_plan_log_pages_2024_units.csv (not published); `header_check` is 'unit read from
-image' for those pages. Where the OCR reading was clean and repeated (typed
-units), the group of identical readings was confirmed on example pages and its
-pages are marked 'unit checked by group'. The reading location and institution stay as OCR'd and
-weren't checked. Dates in the log grids are handwritten and aren't extracted.
+poorly. So on every page of the indoor transcription, `housing_unit_as_stated` is the
+page's location strings as transcribed (indoor/pages.csv `housing_units_as_written`; a
+duplicate scan takes those of the page it repeats), and `header_check` is 'unit read from
+image'. The reading location and institution columns stay as OCR'd and weren't checked. Dates in the log grids are handwritten and aren't extracted.
 
 Source: sources/reuters_heat_records/california/responses/*.pdf
 Requires pdftoppm, tesseract, numpy and PIL.
@@ -61,11 +58,6 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'sources' / 'reuters_heat_records' / 'california' / 'responses'
 CACHE = ROOT / '.cache' / 'reuters_pages'
 OUT = ROOT / 'data' / 'heat' / 'heat_plan_2024' / 'heat_plan_log_pages_2024.csv'
-# Housing unit on each inside record, read from the page images (hand transcription):
-# source_file, page, housing_unit_as_written ('-' = left blank on the page, '?' = illegible),
-# check ('read' = read on that page; 'group' = the page's OCR reading belongs to a group of
-# identical readings that was confirmed on example pages)
-READINGS = ROOT / 'notes' / 'heat_plan_log_pages_2024_units.csv'  # hand-read units, not published (superseded by indoor/pages.csv)
 DPI, HEAD_H = 150, 400        # top ~24% of a letter page at 150 dpi; OCR runs on a 2/3-size copy
 
 
@@ -309,13 +301,20 @@ INDOOR_PAGES = ROOT / 'data' / 'heat' / 'heat_plan_2024' / 'indoor' / 'pages.csv
 
 
 def load_read_pages():
-    """(package, page) of pages the transcription identified as inside records, readings or not."""
-    out = set()
-    if INDOOR_PAGES.exists():
-        with open(INDOOR_PAGES) as f:
-            for r in csv.DictReader(f):
-                if (r['form'] and r['set_aside'] != 'no_inside_readings') or r['set_aside'] == 'duplicate_scan':
-                    out.add((r['package'], int(r['page'])))
+    """{(package, page): housing units as written} for pages the transcription identified as inside records,
+    readings or not. A duplicate scan takes the units of the page it repeats."""
+    if not INDOOR_PAGES.exists():
+        return {}
+    with open(INDOOR_PAGES, newline='') as f:
+        rows = list(csv.DictReader(f))
+    units = {(r['package'], int(r['page'])): r['housing_units_as_written'] for r in rows}
+    out = {}
+    for r in rows:
+        k = (r['package'], int(r['page']))
+        if r['set_aside'] == 'duplicate_scan':
+            out[k] = units[(r['package'], int(r['duplicate_of_page']))]
+        elif r['form'] and r['set_aside'] != 'no_inside_readings':
+            out[k] = units[k]
     return out
 
 
@@ -327,13 +326,6 @@ def _expand(spec):
     return out
 
 
-def load_readings():
-    out = {}
-    if READINGS.exists():
-        with open(READINGS) as f:
-            for r in csv.DictReader(f):
-                out[(r['source_file'], int(r['page']))] = (r['housing_unit_as_written'], r['check'])
-    return out
 
 COLS = ['source_file', 'page', 'cdcr_code', 'package_month', 'form', 'form_as_stated',
         'institution_as_stated', 'housing_unit_as_stated', 'reading_location_as_stated',
@@ -345,7 +337,6 @@ def assemble():
     codes = institution_codes()
     reocr = json.loads((CACHE / '_reocr.json').read_text()) if (CACHE / '_reocr.json').exists() else {}
     fields = json.loads((CACHE / '_fields.json').read_text()) if (CACHE / '_fields.json').exists() else {}
-    readings = load_readings()
     read_pages = load_read_pages()
     rows = []
     for name in sorted(p.name for p in SRC.glob('*.pdf')):
@@ -365,21 +356,17 @@ def assemble():
             for f_eye, spec in FORM_BY_EYE.items():
                 if int(n) in _expand(spec.get(name, '0')) and form != f_eye:
                     form, as_stated, note = f_eye, '', 'identified from page image'
-            if (re.sub(r'(_Redacted)?(_R)?\.pdf$', '', name), int(n)) in read_pages and form != 'cdcr_2031':
+            pkg = re.sub(r'(_Redacted)?(_R)?\.pdf$', '', name)
+            if (pkg, int(n)) in read_pages and form != 'cdcr_2031':
                 form, as_stated, note = 'cdcr_2031', '', 'identified from page image'
             extra = fields.get(name, {}).get(n, {}).get('field_text')
             if form == 'cdcr_2031' and extra:
                 lines = lines + [extra]
             r = dict(source_file=name, page=int(n), cdcr_code=code, package_month=month, form=form,
                      form_as_stated=as_stated, header_check='ocr', note=note, **parse(form, lines))
-            u, how = readings.get((name, int(n)), (None, None))
-            if form == 'cdcr_2031' and u is not None:
-                r['housing_unit_as_stated'] = '' if u in ('-', '?') else u
-                r['header_check'] = 'unit read from image' if how == 'read' else 'unit checked by group'
-                if u == '-':
-                    r['note'] = ((r['note'] + '; ') if r['note'] else '') + 'housing unit left blank on the page'
-                elif u == '?':
-                    r['note'] = ((r['note'] + '; ') if r['note'] else '') + 'housing unit illegible or cut off'
+            if form == 'cdcr_2031' and (pkg, int(n)) in read_pages:
+                r['housing_unit_as_stated'] = read_pages[(pkg, int(n))]
+                r['header_check'] = 'unit read from image'
             if name in DUPLICATES:
                 r['note'] = ((r['note'] + '; ') if r['note'] else '') + DUPLICATES[name]
             rows.append(r)
