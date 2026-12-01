@@ -2,10 +2,14 @@
 
 Input: the scan's working files in notes/heat_log_scan/ (not published): readings.csv, adjudications.csv,
 transcripts/, date_fixes.csv, unit_string_notes.csv, unit_string_page_fixes.csv, outdoor_cells.csv,
-multi_value_cells.csv and the threshold-gate lists in gate/. The published starting point is the output of
+multi_value_cells.csv and the threshold-gate lists in gate/; for the outdoor logs (CDCR 2030 Outside
+Temperature Record, CIW Watch Commander checklists) notes/outdoor_scan/full/final_cells.csv and
+final_pages.csv (written by notes/outdoor_scan/finalize.py) and final_activations.csv (activations.py):
+Stage 1 activation/deactivation times from the printed Stage 1 line and the margin notes. The published starting point is the output of
 this script; the location builder (scrapers/heat_log_locations/) and scrapers/build_heat_log_clean.py read
 only the published files.
-Output: OUT/{log_type}/raw/{cdcr_code}.csv, pages.csv and coverage.csv per log type
+Output: OUT/{log_type}/raw/{cdcr_code}.csv, pages.csv and coverage.csv per log type, and
+OUT/outdoor/activations.csv
 (OUT defaults to data/heat/heat_plan_2024).
 
 Raw means as transcribed and adjudicated, nothing cleaned. Rows left out:
@@ -24,6 +28,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SCAN = REPO / "notes" / "heat_log_scan"
+OUTDOOR = REPO / "notes" / "outdoor_scan" / "full"
 
 # Package names keep the prison code as CDCR wrote it (e.g. SQRC_MSR_0524); cdcr_code is the
 # repo's code from data/institutions.csv, with alias_codes mapped to it (SQRC -> SQ).
@@ -76,6 +81,12 @@ VALUE_SUFFIX = re.compile(r"\s*\((first|second) value\)\s*$", re.I)
 COLUMNS = ["package", "page", "cdcr_code", "housing_unit_as_written", "form", "day",
            "date_as_written", "date", "date_source", "time", "value_label",
            "temp_as_written", "temp_f", "status", "alt_f", "read_basis"]
+# outdoor logs name a thermometer location, not a housing unit
+UNIT_COL = {"outdoor": "location_as_written"}
+
+
+def columns(lt):
+    return [UNIT_COL.get(lt, c) if c == "housing_unit_as_written" else c for c in COLUMNS]
 
 
 def package(source_file):
@@ -351,25 +362,43 @@ def main(out_dir):
         q["n"] += 1
         q["dates"].add(date)
 
+    outdoor_skips = outdoor_scan(rows_by, pages)
+    if (OUTDOOR / "final_activations.csv").exists():
+        (out / "outdoor").mkdir(parents=True, exist_ok=True)
+        with open(OUTDOOR / "final_activations.csv", newline="") as f:
+            acts = list(csv.DictReader(f))
+        for a in acts:
+            a["cdcr_code"] = code(a["cdcr_code"])
+        with open(out / "outdoor" / "activations.csv", "w", newline="") as f:
+            w = csv.DictWriter(f, list(acts[0]))
+            w.writeheader()
+            w.writerows(acts)
+
     for (lt, cdcr), rows in sorted(rows_by.items()):
         d = out / lt / "raw"
         d.mkdir(parents=True, exist_ok=True)
-        rows.sort(key=lambda o: (o["package"], o["page"], o["date"] or "9", o["housing_unit_as_written"], o["time"]))
+        if lt == "outdoor":  # keep the page's block and hour order (CIW checklists start at 2300)
+            rows.sort(key=lambda o: (o["package"], o["page"], o.get("_block", "")))
+        else:
+            rows.sort(key=lambda o: (o["package"], o["page"], o["date"] or "9", o["housing_unit_as_written"], o["time"]))
         with open(d / f"{cdcr}.csv", "w", newline="") as f:
-            w = csv.DictWriter(f, COLUMNS)
+            w = csv.DictWriter(f, columns(lt), extrasaction="ignore")
             w.writeheader()
-            w.writerows(rows)
+            w.writerows({UNIT_COL.get(lt, "housing_unit_as_written"): o["housing_unit_as_written"], **o} for o in rows)
 
     skips = skip_pages()
     for lt in sorted({k[0] for k in pages}):
         with open(out / lt / "pages.csv", "w", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["package", "page", "cdcr_code", "form", "housing_units_as_written", "first_date",
+            w.writerow(["package", "page", "cdcr_code", "form",
+                        "locations_as_written" if lt == "outdoor" else "housing_units_as_written", "first_date",
                         "last_date", "cells", "readings", "set_aside", "duplicate_of_page"])
             keys = [k for k in pages if k[0] == lt]
             if lt == "indoor":
                 keys += [("indoor", pkg, pg) for (pkg, pg) in skips if ("indoor", pkg, pg) not in pages
                          and ("ac_outage", pkg, pg) not in pages]
+            if lt == "outdoor":
+                keys += [("outdoor", pkg, pg) for (pkg, pg) in outdoor_skips]
             for k in sorted(set(keys), key=lambda k: (k[1], k[2])):
                 _, pkg, pg = k
                 if k in pages:
@@ -377,6 +406,9 @@ def main(out_dir):
                     ds = sorted(p["dates"])
                     w.writerow([pkg, pg, code(pkg.split("_")[0]), ";".join(p["forms"]), "; ".join(p["units"]),
                                 ds[0] if ds else "", ds[-1] if ds else "", p["cells"], p["n"], "", ""])
+                elif lt == "outdoor":
+                    form, kind, dup = outdoor_skips[(pkg, pg)]
+                    w.writerow([pkg, pg, code(pkg.split("_")[0]), form, "", "", "", 0, 0, kind, dup])
                 else:
                     kind, dup = skip_kind(skips[(pkg, pg)])
                     w.writerow([pkg, pg, code(pkg.split("_")[0]), "", "", "", "", 0, 0, kind, dup])
@@ -404,6 +436,39 @@ def main(out_dir):
         n = sum(len(v) for k, v in rows_by.items() if k[0] == lt)
         print(f"  {lt}: {n} rows, {len({k[1] for k in rows_by if k[0] == lt})} prisons")
     print(f"  pages set aside: {len(skips)}")
+
+
+def outdoor_scan(rows_by, pages):
+    """Add the outdoor scan's cells (finalize.py) to rows_by/pages; return the set-aside pages
+    {(package, page): (form, set_aside, duplicate_of_page)}."""
+    p = OUTDOOR / "final_cells.csv"
+    if not p.exists():
+        return {}
+    skips = {}
+    for r in csv.DictReader(open(OUTDOOR / "final_pages.csv", newline="")):
+        if r["set_aside"]:
+            if r["set_aside"] not in ("duplicate_scan", "no_outside_readings"):
+                raise SystemExit(f"outdoor page not settled: {r['package']} p{r['page']} ({r['set_aside']})")
+            skips[(r["package"], int(r["page"]))] = (r["form"], r["set_aside"], r["duplicate_of_page"])
+    for i, r in enumerate(csv.DictReader(open(p, newline=""))):
+        if r["status"] == "OPEN":
+            raise SystemExit(f"outdoor cell not settled: {r['package']} p{r['page']} {r['block']} {r['time']}")
+        pkg, page = r["package"], int(r["page"])
+        o = {"package": pkg, "page": page, "cdcr_code": code(r["cdcr_code"]),
+             "housing_unit_as_written": r["location_as_written"], "form": r["form"], "day": "",
+             "date_as_written": r["date_as_written"], "date": r["date"], "date_source": r["date_source"],
+             "time": r["time"], "value_label": "", "temp_as_written": r["temp_as_written"], "temp_f": r["temp_f"],
+             "status": r["status"], "alt_f": r["alt_f"], "read_basis": r["read_basis"], "_block": f"{r['block']}{i:07}"}
+        rows_by[("outdoor", o["cdcr_code"])].append(o)
+        q = pages[("outdoor", pkg, page)]
+        q["units"][r["location_as_written"]] += 1
+        q["forms"][r["form"]] += 1
+        q["cells"] += 1
+        if r["temp_f"] != "":
+            q["n"] += 1
+        if r["date"]:
+            q["dates"].add(r["date"])
+    return skips
 
 
 def check_inputs():

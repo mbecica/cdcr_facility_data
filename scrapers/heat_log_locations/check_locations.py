@@ -71,6 +71,11 @@ check('cooling place_key in places (rerun link_cooling_places.py if not)',
       [(r['cdcr_code'], r['building'], r.get('place_key')) for r in cool if r.get('place_key') not in places])
 
 loc = rd(os.path.join(IND, 'locations.csv'))
+cil = rd(os.path.join(XW, 'cooling_id_links.csv'))
+partkeys = {r['part_key'] for r in rd(os.path.join(XW, 'place_parts.csv'))}
+check('cooling_id_links keys in places or parts', [(r['cdcr_code'], r['cooling_building_id'], k) for r in cil
+                                          for k in [r['cooling_place_key']] + r['candidate_place_keys'].split(';')
+                                          if k not in places and k not in partkeys])
 check('locations.facility_key in facilities', [(r['package'], r['page']) for r in loc if r['facility_key'] and r['facility_key'] not in fac])
 check('locations.unit_key in housing_units', [(r['package'], r['page'], r['unit_key']) for r in loc if r['unit_key'] and r['unit_key'] not in units])
 check('locations.place_key parts exist', [(r['package'], r['page'], k) for r in loc for k in r['place_key'].split(';')

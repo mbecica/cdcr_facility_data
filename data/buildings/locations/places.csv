@@ -2140,7 +2140,7 @@ LAC-310,LAC,310,Perimeter Observation Tower,building,,,,,,,,,,1992,120,LOOKOUT (
 LAC-311,LAC,311,Perimeter Observation Tower,building,,,,,,,,,,1992,120,LOOKOUT (GUARD STATION),43573,311,9474,,1,SPI
 LAC-312,LAC,312,Perimeter Observation Tower,building,,,,,,,,,,1992,120,LOOKOUT (GUARD STATION),43574,312,9474,,1,SPI
 LAC-331,LAC,331,Housing Unit A-1,building,A1,,,,,,housing,,,1992,24177,DORMITORY,43575,331,9474,,3,SPI;coleman_ecf8558_31st_round_heat_report_2025-02-28;plata_ecf3952-1_cms_exhibits_2025-03-10
-LAC-3310,LAC,3310,Housing Unit B-5,building,,,,,,,,,,1992,24177,DORMITORY,43584,3310,9474,,1,SPI
+LAC-3310,LAC,3310,Housing Unit B-5,building,33A,,,,,,housing,,,1992,24177,DORMITORY,43584,3310,9474,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
 LAC-332,LAC,332,Housing Unit A-2,building,,,,,,,housing,,,1992,24177,DORMITORY,43576,332,9474,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
 LAC-333,LAC,333,Housing Unit A-3,building,A3,,,,,,housing,,,1992,24177,DORMITORY,43577,333,9474,,3,SPI;coleman_ecf8558_31st_round_heat_report_2025-02-28;plata_ecf3952-1_cms_exhibits_2025-03-10
 LAC-334,LAC,334,Housing Unit A-4,building,,,,,,,housing,,,1992,24728,DORMITORY,43578,334,9474,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
@@ -2149,9 +2149,8 @@ LAC-336,LAC,336,Housing Unit B-1,building,,,,,,,housing,,,1992,24177,DORMITORY,4
 LAC-337,LAC,337,Housing Unit B-2,building,,,,,,,housing,,,1992,24177,DORMITORY,43581,337,9474,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
 LAC-338,LAC,338,Housing Unit B-3,building,,,,,,,housing,,,1992,24177,DORMITORY,43582,338,9474,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
 LAC-339,LAC,339,Housing Unit B-4,building,,,,,,,housing,,,1992,24177,DORMITORY,43583,339,9474,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
-LAC-33A,LAC,33A,,building,,,,,,,housing,,,,,,,,,,1,plata_ecf3952-1_cms_exhibits_2025-03-10
 LAC-341,LAC,341,Housing Unit C-1,building,C1,,,,,,housing,,,1992,24177,DORMITORY,43585,341,9474,,4,SPI;MPAR2025:P-2324-00140;coleman_ecf8558_31st_round_heat_report_2025-02-28;plata_ecf3952-1_cms_exhibits_2025-03-10
-LAC-3410,LAC,3410,Housing Unit D-5,building,D5,,D,MPAR2024:P-2324-00140 p126;MPAR2025:P-2324-00149 p122;MPAR2025:P-2526-00146 p122;MPAR2025:P-2526-00158 p123;bcp_2025-26_air_cooling_pilot_8144 p3;coleman_ecf8558-1_heat_report_exhibits_2025-02-28 p77,LAC-D,,housing,,,1992,24177,DORMITORY,43594,3410,9474,,12,SPI;MPAR2024:P-2324-00140;MPAR2025:P-2324-00149;MPAR2025:P-2526-00146;MPAR2025:P-2526-00158;bcp_2025-26_air_cooling_pilot_8144;coleman_ecf8558-1_heat_report_exhibits_2025-02-28;MPAR2022:P-2021-00197;Sep_2020_Quarterly-ADA_Final;September2021QuarterlyReport-ADA;coleman_ecf8558_31st_round_heat_report_2025-02-28;sen_sub5_agenda_2021-02-11
+LAC-3410,LAC,3410,Housing Unit D-5,building,D5;34A,,D,MPAR2024:P-2324-00140 p126;MPAR2025:P-2324-00149 p122;MPAR2025:P-2526-00146 p122;MPAR2025:P-2526-00158 p123;bcp_2025-26_air_cooling_pilot_8144 p3;coleman_ecf8558-1_heat_report_exhibits_2025-02-28 p77,LAC-D,,housing,,,1992,24177,DORMITORY,43594,3410,9474,,13,SPI;MPAR2024:P-2324-00140;MPAR2025:P-2324-00149;MPAR2025:P-2526-00146;MPAR2025:P-2526-00158;bcp_2025-26_air_cooling_pilot_8144;coleman_ecf8558-1_heat_report_exhibits_2025-02-28;MPAR2022:P-2021-00197;Sep_2020_Quarterly-ADA_Final;September2021QuarterlyReport-ADA;coleman_ecf8558_31st_round_heat_report_2025-02-28;sen_sub5_agenda_2021-02-11;plata_ecf3952-1_cms_exhibits_2025-03-10
 LAC-342,LAC,342,Housing Unit C-2,building,,,,,,,housing,,,1992,24177,DORMITORY,43586,342,9474,,3,SPI;MPAR2025:P-2324-00140;plata_ecf3952-1_cms_exhibits_2025-03-10
 LAC-343,LAC,343,Housing Unit C-3,building,,,,,,,housing,,,1992,24177,DORMITORY,43587,343,9474,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
 LAC-344,LAC,344,Housing Unit C-4,building,,,,,,,housing,,,1992,24177,DORMITORY,43588,344,9474,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
@@ -2160,7 +2159,6 @@ LAC-346,LAC,346,Housing Unit D-1,building,,,D,MPAR2025:P-2324-00149 p122,LAC-D,,
 LAC-347,LAC,347,Housing Unit D-2,building,,,D,MPAR2024:P-2324-00140 p126;MPAR2025:P-2324-00149 p122,LAC-D,,housing,,,1992,24177,DORMITORY,43591,347,9474,,4,SPI;MPAR2024:P-2324-00140;MPAR2025:P-2324-00149;plata_ecf3952-1_cms_exhibits_2025-03-10
 LAC-348,LAC,348,Housing Unit D-3,building,D3,,D,MPAR2024:P-2324-00140 p126;MPAR2025:P-2324-00149 p122;MPAR2025:P-2526-00146 p122;MPAR2025:P-2526-00158 p123;bcp_2025-26_air_cooling_pilot_8144 p3;coleman_ecf8558-1_heat_report_exhibits_2025-02-28 p77,LAC-D,,housing,EOP,,1992,24177,DORMITORY,43592,348,9474,,9,SPI;MPAR2024:P-2324-00140;MPAR2025:P-2324-00149;MPAR2025:P-2526-00146;MPAR2025:P-2526-00158;bcp_2025-26_air_cooling_pilot_8144;coleman_ecf8558-1_heat_report_exhibits_2025-02-28;MPAR2022:P-1718-00125;plata_ecf3952-1_cms_exhibits_2025-03-10
 LAC-349,LAC,349,Housing Unit D-4,building,D4,,D,MPAR2024:P-2324-00140 p126;bcp_2025-26_air_cooling_pilot_8144 p3;coleman_ecf8558-1_heat_report_exhibits_2025-02-28 p77,LAC-D,,housing,EOP,,1992,24177,DORMITORY,43593,349,9474,,6,SPI;MPAR2024:P-2324-00140;bcp_2025-26_air_cooling_pilot_8144;coleman_ecf8558-1_heat_report_exhibits_2025-02-28;MPAR2022:P-1718-00125;plata_ecf3952-1_cms_exhibits_2025-03-10
-LAC-34A,LAC,34A,,building,,,,,,,housing,,,,,,,,,,1,plata_ecf3952-1_cms_exhibits_2025-03-10
 LAC-421,LAC,421,Central Kitchen,building,,,,,,,,,,1992,20160,KITCHEN,43595,421,9474,,2,SPI;MPAR2025:P-2324-00140
 LAC-431,LAC,431,A Satilite Kitchen,building,,,,,,,,,,1992,12885,KITCHEN,43596,431,9474,,1,SPI
 LAC-432,LAC,432,A Program & Services,building,,,,,,,,,,1992,24640,OFFICE (INSTITUTIONAL),43597,432,9474,,1,SPI
@@ -2227,12 +2225,11 @@ LAC-902,LAC,902,Level One Housing,building,,,,,,,housing,,,1992,13244,DORMITORY,
 LAC-903,LAC,903,Level One Program & Services,building,,,,,,,,,,1992,11610,OFFICE (INSTITUTIONAL),43657,903,9474,,1,SPI
 LAC-904,LAC,904,Level 1 Family Visiting,building,,,,,,,,,,1992,810,VISITATION FACILITY,43658,904,9474,,1,SPI
 LAC-905,LAC,905,Level 1 Support Services,building,,,,,,,,,,1992,5400,OFFICE (INSTITUTIONAL),43659,905,9474,,1,SPI
-LAC-ASU6,LAC,ASU6,,building,,,,,,,housing,,,,,,,,,,1,plata_ecf3952-1_cms_exhibits_2025-03-10
 LAC-facility-c-visiting-area,LAC,,Facility C visiting area,building,,,C,coleman_ecf8558_31st_round_heat_report_2025-02-28 p97,LAC-C,,visiting,,,,,,,,,,1,coleman_ecf8558_31st_round_heat_report_2025-02-28
 LAC-new-pharmacy-building,LAC,,New Pharmacy Building,building,,,,,,,health_care,,,,,,,,,,1,MPAR2022:P-2122-00110
 LAC-satellite-kitchen-a,LAC,,satellite kitchen A,building,,,A,coleman_ecf8558_31st_round_heat_report_2025-02-28 p97,LAC-A,,kitchen,,,,,,,,,,1,coleman_ecf8558_31st_round_heat_report_2025-02-28
 LAC-spi44416,LAC,,Correctional Treatment Center Warehouse,building,,,,,,,,,,1999,2000,STORAGE BUILDING,44416,451-B,9474,,1,SPI
-LAC-spi50273,LAC,,Administrative Segregation Housing Unit,building,,,,,,,,,,2002,25204,DORMITORY,50273,,9474,,1,SPI
+LAC-spi50273,LAC,,Administrative Segregation Housing Unit,building,ASU6,,,,,,housing,,,2002,25204,DORMITORY,50273,,9474,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
 LAC-spi51543,LAC,,34 Small Management Exercise Yards,other structure,,,,,,,,,,2009,5100,SMALL MANAGEMENT EXERCISE YARDS,51543,,9474,,1,SPI
 LAC-spi57092,LAC,,20 Small Management Yards,other structure,,,,,,,,,,2014,0,SMALL MANAGEMENT EXERCISE YARDS,57092,,9474,,1,SPI
 LAC-spi57615,LAC,,Ev Charging Stations (10-Level 2 Ports),other structure,,,,,,,,,,2020,0,ELECTRIC VEHICLE CHARGING STATION,57615,,9474,,1,SPI
@@ -2434,7 +2431,6 @@ PBSP-H08,PBSP,H08,,building,,,,,,,housing,,,,,,,,,,1,plata_ecf3952-1_cms_exhibit
 PBSP-H09,PBSP,H09,,building,,,,,,,housing,,,,,,,,,,1,plata_ecf3952-1_cms_exhibits_2025-03-10
 PBSP-H13,PBSP,H13,,building,,,,,,,housing,,,,,,,,,,1,plata_ecf3952-1_cms_exhibits_2025-03-10
 PBSP-H14,PBSP,H14,,building,,,,,,,housing,,,,,,,,,,1,plata_ecf3952-1_cms_exhibits_2025-03-10
-PBSP-H15,PBSP,H15,,building,,,,,,,housing,,,,,,,,,,1,plata_ecf3952-1_cms_exhibits_2025-03-10
 PBSP-M02,PBSP,M02,,building,,,,,,,housing,,,,,,,,,,1,plata_ecf3952-1_cms_exhibits_2025-03-10
 PBSP-central-kitchen,PBSP,,Central Kitchen,building,,,,,,,kitchen,,,,,,,,,,3,MPAR2022:P-1617-00109;Sep_2020_Quarterly-ADA_Final;September2021QuarterlyReport-ADA
 PBSP-laundry,PBSP,,Laundry,building,,,,,,,laundry,,,,,,,,,,1,MPAR2022:P-1920-00082
@@ -2494,7 +2490,7 @@ PBSP-spi38456,PBSP,,Motor Pool Volatile Storage,building,,,,,,,,,,1989,1008,STOR
 PBSP-spi38457,PBSP,,Recycling And Salvaging,building,,,,,,,,,,1989,1936,EQUIPMENT/MAINTENANCE BUILDING,38457,,37,,1,SPI
 PBSP-spi38459,PBSP,,Pole Barn,building,,,,,,,,,,1989,11250,STORAGE BUILDING,38459,,37,,1,SPI
 PBSP-spi453,PBSP,,"Office Space, Modular",building,,,,,,,,,,1997,2160,RELOCATABLE OFFICE,453,,37,,1,SPI
-PBSP-spi50408,PBSP,,Administrative Segregation Housing Unit,building,,,,,,,,,,2004,25204,DORMITORY,50408,,37,,1,SPI
+PBSP-spi50408,PBSP,,Administrative Segregation Housing Unit,building,H15,,,,,,housing,,,2004,25204,DORMITORY,50408,,37,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
 PBSP-spi51569,PBSP,,5 Small Management Exercise Yards,other structure,,,,,,,,,,2009,750,SMALL MANAGEMENT EXERCISE YARDS,51569,,37,,1,SPI
 PBSP-spi5189,PBSP,,Quality Management Support Unit Modular,building,,,,,,,,,,2003,1420,RELOCATABLE OFFICE,5189,,37,,1,SPI
 PBSP-spi55163,PBSP,,Telemedicine Modular,building,,,,,,,,,,2012,484,RELOCATABLE OFFICE,55163,,37,,1,SPI
@@ -2546,7 +2542,6 @@ PVSP-447,PVSP,447,D-Facility Food Service Satellite,building,,,,,,,,,,1994,12692
 PVSP-450,PVSP,450,Receiving And Release,building,,,,,,,,,,1994,4966,OFFICE (INSTITUTIONAL),40375,450,9733,,1,SPI
 PVSP-451,PVSP,451,Central Health Service,building,,,,,,,,,,1994,19700,HOSPITAL/CLINIC/TREATMENT CENTER,40376,451,9733,,1,SPI
 PVSP-452,PVSP,452,Medical Storage Building,building,,,,,,,,,,2003,3000,OFFICE (INSTITUTIONAL),44412,452,9733,,1,SPI
-PVSP-455,PVSP,455,,building,,,,,,,housing,,,,,,,,,,1,plata_ecf3952-1_cms_exhibits_2025-03-10
 PVSP-460,PVSP,460,Hazardous Materials Facility,building,,,,,,,,,,1994,688,SHED,40377,460,9733,,1,SPI
 PVSP-495,PVSP,495,Armory/Lockshop,building,,,,,,,,,,1994,1721,ARMORY,40378,495,9733,,1,SPI
 PVSP-521,PVSP,521,Vocational Education  A-Facility  (521),building,,,,,,,,,,1994,15260,CLASSROOM,40379,521,9733,,1,SPI
@@ -2611,7 +2606,7 @@ PVSP-906,PVSP,906,Farm House,building,,,,,,,,,,,3887,RESIDENCE (SINGLE FAMILY),5
 PVSP-central-health-services,PVSP,,Central Health Services,building,,,,,,,health_care,,,,,,,,,,5,December2025QuarterlyReport-ADAFinal;Sep_2020_Quarterly-ADA_Final;September2021QuarterlyReport-ADA;September_2025_Quarterly_Report-ADA;plata_ecf3963_receiver_triannual_59_2025-06-02
 PVSP-central-health-services-building,PVSP,,Central Health Services building,building,,,,,,,health_care,,,,,,,,,,1,MPAR2022:P-1314-00412
 PVSP-pharmacy-and-lab-building,PVSP,,Pharmacy and Lab building,building,,,,,,,health_care,,,,,,,,,,1,MPAR2022:P-1314-00412
-PVSP-spi50364,PVSP,,Administrative Segregation Housing Unit,building,,,,,,,,,,2003,25204,DORMITORY,50364,,9733,,1,SPI
+PVSP-spi50364,PVSP,,Administrative Segregation Housing Unit,building,455,,,,,,housing,,,2003,25204,DORMITORY,50364,,9733,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
 PVSP-spi51570,PVSP,,20 Small Management Exercise Yards,other structure,,,,,,,,,,2009,3000,SMALL MANAGEMENT EXERCISE YARDS,51570,,9733,,1,SPI
 PVSP-spi55020,PVSP,,"Bar Screen, Pre-Lift Station",building,,,,,,,,,,2011,0,UTILITY,55020,,9733,,1,SPI
 PVSP-spi5635,PVSP,,Medical Records Modular,building,,,,,,,,,,2006,2130,RELOCATABLE OFFICE,5635,,9733,,1,SPI
@@ -2734,7 +2729,6 @@ SAC-H71,SAC,H71,,building,,,,,,,housing,,,,,,,,,,1,plata_ecf3952-1_cms_exhibits_
 SAC-H73,SAC,H73,,building,,,,,,,housing,,,,,,,,,,1,plata_ecf3952-1_cms_exhibits_2025-03-10
 SAC-H75,SAC,H75,,building,,,,,,,housing,,,,,,,,,,1,plata_ecf3952-1_cms_exhibits_2025-03-10
 SAC-H76,SAC,H76,,building,,,,,,,housing,,,,,,,,,,1,plata_ecf3952-1_cms_exhibits_2025-03-10
-SAC-XA52,SAC,XA52,,building,,,,,,,housing,,,,,,,,,,1,plata_ecf3952-1_cms_exhibits_2025-03-10
 SAC-central-health-services,SAC,,Central Health Services,building,,,,,,,health_care,,,,,,,,,,2,Sep_2020_Quarterly-ADA_Final;September2021QuarterlyReport-ADA
 SAC-correctional-treatment-center,SAC,,Correctional Treatment Center,building,,,A,MPAR2022:P-1415-00052 p171,SAC-A,,health_care,,,,,,,,,,1,MPAR2022:P-1415-00052
 SAC-new-pharmacy-building,SAC,,New Pharmacy Building,building,,,,,,,health_care,,,,,,,,,,1,MPAR2022:P-2122-00111
@@ -2764,7 +2758,7 @@ SAC-spi43829,SAC,,Family Visiting #3,building,,,,,,,,,,1985,1900,VISITATION FACI
 SAC-spi43830,SAC,,Family Visiting #4,building,,,,,,,,,,1985,1900,VISITATION FACILITY,43830,,10486,,1,SPI
 SAC-spi44500,SAC,,Firing Range,building,,,,,,,,,,1985,1500,TRAINING FACILITY,44500,RANGE CLASSROOMS,10486,,1,SPI
 SAC-spi44501,SAC,,A Facility Treatment Center,building,,,,,,,,,,2002,7293,HOSPITAL/CLINIC/TREATMENT CENTER,44501,,10486,,1,SPI
-SAC-spi50399,SAC,,Administrative Segregation Housing Unit,building,,,,,,,,,,2004,25204,DORMITORY,50399,,10486,,1,SPI
+SAC-spi50399,SAC,,Administrative Segregation Housing Unit,building,XA52,,,,,,housing,,,2004,25204,DORMITORY,50399,,10486,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
 SAC-spi50400,SAC,,Small Management Exercise Yards,other structure,,,,,,,,,,2004,0,SMALL MANAGEMENT EXERCISE YARDS,50400,,10486,,1,SPI
 SAC-spi51544,SAC,,18 Small Management Exercise Yards,other structure,,,,,,,,,,2009,2700,SMALL MANAGEMENT EXERCISE YARDS,51544,,10486,,1,SPI
 SAC-spi55453,SAC,,Psychiatric Svc Unit Treatment & Office,building,,,,,,,,,,2013,22158,HOSPITAL/CLINIC/TREATMENT CENTER,55453,,10486,,1,SPI
@@ -2814,7 +2808,6 @@ SATF-373,SATF,373,Housing Unit F-3,building,,,,,,,housing,,,1997,41915,DORMITORY
 SATF-381,SATF,381,Housing Unit G-1,building,,,,,,,housing,,,1997,41915,DORMITORY,40214,381,10105,,4,SPI;December2025QuarterlyReport-ADAFinal;September_2025_Quarterly_Report-ADA;plata_ecf3952-1_cms_exhibits_2025-03-10
 SATF-382,SATF,382,Housing Unit G-2,building,,,,,,,housing,,,1997,41915,DORMITORY,40215,382,10105,,4,SPI;December2025QuarterlyReport-ADAFinal;September_2025_Quarterly_Report-ADA;plata_ecf3952-1_cms_exhibits_2025-03-10
 SATF-383,SATF,383,Housing Unit G-3,building,,,,,,,housing,,,1997,41915,DORMITORY,40216,383,10105,,4,SPI;December2025QuarterlyReport-ADAFinal;September_2025_Quarterly_Report-ADA;plata_ecf3952-1_cms_exhibits_2025-03-10
-SATF-391,SATF,391,,building,,,,,,,housing,,,,,,,,,,1,plata_ecf3952-1_cms_exhibits_2025-03-10
 SATF-423,SATF,423,Facility A Dining,building,,,Facility A,SPI name,SATF-A,,,,,1997,12692,DINING/CAFETERIA,40218,423,10105,,1,SPI
 SATF-430,SATF,430,Complex I,building,,,,,,,,,,1997,19295,OFFICE (INSTITUTIONAL),40219,430,10105,,1,SPI
 SATF-433,SATF,433,Facility B Dining,building,,,Facility B,SPI name,SATF-B,,,,,1997,12692,DINING/CAFETERIA,40221,433,10105,,1,SPI
@@ -2912,7 +2905,7 @@ SATF-spi40228,SATF,,Facility D Program And Gym,building,,,Facility D,SPI name,SA
 SATF-spi40231,SATF,,Facility E Program And Gym,building,,,Facility E,SPI name,SATF-E,,,,,1997,25189,OFFICE (INSTITUTIONAL),40231,461/462,10105,,1,SPI
 SATF-spi40234,SATF,,Facility F Program And Life Skills,building,,,Facility F,SPI name,SATF-F,,,,,1997,10860,OFFICE (INSTITUTIONAL),40234,471/472,10105,,1,SPI
 SATF-spi40239,SATF,,Facility G Program And Gym,building,,,Facility G,SPI name,SATF-G,,,,,1997,15047,OFFICE (INSTITUTIONAL),40239,481/482,10105,,1,SPI
-SATF-spi50368,SATF,,Administrative Segregation Housing Unit,building,,,,,,,,,,2002,25204,DORMITORY,50368,,10105,,1,SPI
+SATF-spi50368,SATF,,Administrative Segregation Housing Unit,building,391,,,,,,housing,,,2002,25204,DORMITORY,50368,,10105,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
 SATF-spi51554,SATF,,10 Small Management Exercise Yards,other structure,,,,,,,,,,2009,1500,SMALL MANAGEMENT EXERCISE YARDS,51554,,10105,,1,SPI
 SCC-1,SCC,1,,building,,,Tuolumne,MPAR2022:P-1617-00136 p179,SCC-C,,housing,,,,,,,,,,1,MPAR2022:P-1617-00136
 SCC-2,SCC,2,,building,,,Tuolumne,MPAR2022:P-1617-00136 p179,SCC-C,,housing,,,,,,,,,,2,MPAR2022:P-1617-00136;MPAR2023:P-2324-00033

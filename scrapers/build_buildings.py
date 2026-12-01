@@ -202,7 +202,15 @@ NO_SPI_JOIN = {("MCSP", "B6"), ("MCSP", "B7")}
 # (0524 p52, p80-81; 0924 p101-102), 413A = 4A3L (0624 p120), 414A = 4A4R (0524 p19, p75); 403B, 404B, 411A,
 # 412A by the numbering those pairs show (40xB = 4B0x, 41xA = 4A0x; user chose it, no source names them).
 # CMC: M = Building 5, N = Building 6 by the SPI name (user; SPI agency numbers say the opposite).
-SAME_BUILDING = {("HDSP", "455"): "HDSP-spi50401", ("FOL", "4"): "FOL-H04",
+# ASUs (cooling-ID review, user Nov 30 2026): every standard ASU with a type in the cooling table is mechanical
+# (CAL 360, CEN 346, SVSP 468, KVSP 360/361), and each of these prisons has one unpaired mechanical ID and an ASU with
+# no cooling row: SAC XA52, PVSP 455 (its only unpaired ID), LAC ASU6 (the ID names an ASU), SATF 391 (asset description
+# "NEW AD-SEG AIR COND. UNIT").
+# PBSP H15 (4 "AIR CONDITIONER" units, the shape of SATF 391 and SAC XA52) = the ASU (user Nov 30).
+# LAC 33A = Housing Unit B-5 (SPI 3310), 34A = D-5 (SPI 3410) by the numbering (user Nov 30; both IDs evaporative).
+SAME_BUILDING = {("SAC", "XA52"): "SAC-spi50399", ("PVSP", "455"): "PVSP-spi50364", ("LAC", "ASU6"): "LAC-spi50273",
+                 ("SATF", "391"): "SATF-spi50368", ("PBSP", "H15"): "PBSP-spi50408", ("LAC", "33A"): "LAC-3310", ("LAC", "34A"): "LAC-3410",
+                 ("HDSP", "455"): "HDSP-spi50401", ("FOL", "4"): "FOL-H04",
                  ("COR", "401B"): "COR-4B01", ("COR", "402B"): "COR-4B02",
                  ("COR", "413A"): "COR-4A03", ("COR", "414A"): "COR-4A04",
                  ("COR", "403B"): "COR-4B03", ("COR", "404B"): "COR-4B04",
