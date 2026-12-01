@@ -37,7 +37,7 @@ IND = REPO / 'data/heat/heat_plan_2024/indoor'
 RULES = Path(__file__).resolve().parent / 'heat_log_clean'
 
 LOC_COLS = ['facility_key', 'unit_key', 'unit_source', 'place_key', 'place_relation', 'place_basis', 'place_type', 'section',
-            'level', 'level_source', 'part_key', 'location_type', 'room_kind', 'location_note']
+            'level', 'level_source', 'part_key', 'room_type', 'room_type_source', 'spot_written', 'location_note']
 COLS = (['package', 'page', 'cdcr_code', 'form', 'housing_unit_as_written'] + LOC_COLS
         + ['day', 'date', 'time', 'value_label', 'temp_f', 'doubtful'])
 

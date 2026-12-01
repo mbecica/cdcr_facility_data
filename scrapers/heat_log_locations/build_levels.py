@@ -3,7 +3,7 @@
 Reads the lookup outputs (location_lookup.csv, page_overrides*.csv), the crosswalk
 (unit_links.csv level, places.csv floor area) and level_building_rules.csv, and writes
 (working files in .cache/heat_log_locations/)
-  levels_by_page.csv  one row per page and location string: unit, section, spot, level, level_source, level_basis
+  levels_by_page.csv  one row per page and location string: unit, section, room type, spot, level, level_source, level_basis
   level_report.md     coverage by prison and source, the carry-over test, conflicts
 
 Readings get their level by joining on (package, page, housing_unit_as_written).
@@ -15,9 +15,9 @@ level_source, first that applies:
   unit        the unit name carries the floor (CMF H-1 = H wing floor 1; crosswalk unit_links level)
   building    the unit's building is single-story (level_building_rules.csv, building_heights.csv)
   same unit   every page of the unit (and section, when the page has one) that writes a level writes
-              the same one, on at least MIN_PAGES pages; only for pages whose spot is blank or a tier
-              or a spot type that the levelled pages also write (a control booth or dayroom page is
-              not carried a tier's level)
+              the same one, on at least MIN_PAGES pages; only for pages with no room type and no spot,
+              or whose room type and spot (spot_key) a levelled page also writes (a dayroom, control
+              booth or podium page is not carried a tier's level; VARIES never is)
 level_key (published as level_source in indoor/locations.csv): the same written/inferred keys as the rule files
   written             the level is written on the page ("2ND TIER", "Single Floor", "lower tier")
   inferred_same_unit  "top/upper tier" read as the unit's most written level, or a 'same unit' carry
@@ -44,7 +44,13 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 XW = os.path.join(REPO, 'data', 'buildings', 'locations')
 OUT = os.path.join(REPO, '.cache', 'heat_log_locations')
 MIN_PAGES = 2
-CARRY_SPOTS = {'', 'tier'}  # plus any spot type the unit's levelled pages write
+
+
+def spot_key(s):
+    """A written spot without spelling noise: 'ABOVE C/O PODIUM' = 'Above podium', 'ABOVE T.V' = 'above TV'."""
+    s = re.sub(r'\bSWAP\b', 'SWAMP', s.upper())
+    s = re.sub(r"\b(C\s*/\s*O|C\.?\s*O\.?|OFFICER'?S?'?)(?=\s)|\bTHE\b", ' ', s)
+    return re.sub(r'[^A-Z0-9]', '', s)
 
 
 ORD = re.compile(r'\b([1-4])\s*-?\s*(?:ST|ND|RD|TH)\b|\bT([1-4])\b|\b(?:TIER|FLOOR|FLR|LEVEL)\s*-?\s*([1-4])\b')
@@ -152,7 +158,7 @@ def pages():
         if p['cdcr_code'] == 'CCI' and unit:
             section = cci_written_section(k[2], section, unit)
         p.update(unit_key=unit, unit_from=usrc, unit_basis=ubasis if unit else '', place_type=ptype, section=section,
-                 location_type=lk.get('location_type', ''), level_written=lk.get('level_written', ''),
+                 room_type=lk.get('room_type', ''), spot_written=lk.get('spot_written', ''), level_written=lk.get('level_written', ''),
                  level_word=re.sub(r'\s+', ' ', lk.get('level_word', '')).strip(), hand=h, lookup=lk)
     return list(P.values())
 
@@ -252,9 +258,9 @@ def main():
         vals = collections.Counter(q['level'] for q in lv)
         if len(lv) < MIN_PAGES or len(vals) != 1:
             continue
-        spots = CARRY_SPOTS | {q['location_type'] for q in lv}
-        if p['location_type'] not in spots:
-            p['level_basis'] = f'not carried: spot "{p["location_type"]}" differs from the levelled pages'
+        here = (p['room_type'], spot_key(p['spot_written']))
+        if here != ('', '') and here not in {(q['room_type'], spot_key(q['spot_written'])) for q in lv}:
+            p['level_basis'] = f'not carried: room "{p["room_type"]}" / spot "{p["spot_written"]}" is not on the levelled pages'
             continue
         lvl = next(iter(vals))
         scope = f'{p["unit_key"]} {p["section"]}'.strip() if g is not groups[(p['unit_key'], '')] else p['unit_key']
@@ -303,7 +309,7 @@ def main():
     for p in P:
         p['level_key'] = level_key(p)
     cols = ['package', 'page', 'cdcr_code', 'form', 'housing_unit_as_written', 'readings', 'unit_key', 'unit_from', 'unit_basis', 'place_type',
-            'section', 'location_type', 'level_written', 'level_word', 'level', 'level_source', 'level_key', 'level_basis']
+            'section', 'room_type', 'spot_written', 'level_written', 'level_word', 'level', 'level_source', 'level_key', 'level_basis']
     P.sort(key=lambda p: (p['cdcr_code'], p['package'], p['page'], p['housing_unit_as_written']))
     with open(os.path.join(OUT, 'levels_by_page.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, cols, extrasaction='ignore')

@@ -107,7 +107,7 @@ check('lookup unit -> published unit', [(r['package'], r['page'], r['housing_uni
 # 4. golden strings: (package, page, string) -> {column: value}
 GOLD = [
     (('SQRC_MSR_0524', '26', 'San Quentin / ALPINE'), dict(cdcr_code='SQ', unit_key='SQ-ALPINE')),
-    (('SOL_MSR_0624', '165', 'CSP-SOL / BUILDING 6 / 2ND TIER NEAR CELL#216'), dict(location_type='tier', room_kind='')),
+    (('SOL_MSR_0624', '165', 'CSP-SOL / BUILDING 6 / 2ND TIER NEAR CELL#216'), dict(room_type='', room_written='', spot_written='NEAR CELL#216', level='2')),
     (('CCI_MSR_0624', '514', 'A H.U.#3 / B section'), dict(unit_key='CCI-A3', section='B')),
     (('FOL_MSR_0726', '26', 'FSP / FMSF / Dayroom'), dict(facility_key='FOL-MSF', place_type='housing')),
 ]
@@ -119,10 +119,14 @@ for k, want in GOLD:
         bad.append((k, 'missing'))
     else:
         bad += [(k, c, got[c], v) for c, v in want.items() if got[c] != v]
-lt = collections.Counter(r['location_type'] for r in loc)
-for t in ('swamp cooler', 'varies', 'tier'):
-    if not lt[t]:
-        bad.append(('location_type unused', t))
+rt = collections.Counter(r['room_type'] for r in loc)
+for t in ('dayroom/common area', 'cell', 'dorm', 'office', 'control booth', 'hallway'):
+    if not rt[t]:
+        bad.append(('room_type unused', t))
+sp = ' '.join(r['spot_written'].upper() for r in loc)
+for t in ('SWAMP COOLER', 'VARIES', 'ABOVE PODIUM', 'ABOVE T.V.'):
+    if t not in sp:
+        bad.append(('spot_written never', t))
 if not any(r['level'] == '2' and r['housing_unit_as_written'].upper().startswith('C4 FLR 2') for r in loc if r['cdcr_code'] == 'WSP'):
     bad.append(('WSP "C4 FLR 2 ..." has no level 2',))
 check('golden strings', bad)

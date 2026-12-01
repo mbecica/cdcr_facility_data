@@ -90,17 +90,43 @@ LEVEL = [
      lambda m: str(['FIRST', 'SECOND', 'THIRD', 'FOURTH'].index(m.group(1)) + 1)),
 ]
 LEVEL_WORDS = re.compile(r'\b(TOP|UPPER|LOWER|BOTTOM|SINGLE)\s*(TIER|FLOOR)?\b')
-# Spot inside the place (location_type); first match wins.
-LOCTYPES = [
+# Location inside the unit or place, three ways (the level, from LEVEL above, is the fourth):
+# room_type  the kind of room the reading was in, from a room word anywhere in the string (first match wins), a
+#            landmark's included ("ABOVE DAYROOM TV" = dayroom); cell, dorm and other room come from room_info(),
+#            where a landmark cell ("NEAR CELL#216") is not the room.
+# spot_written  the place inside the room as written: a landmark phrase ("ABOVE PODIUM", "NEAR CELL#216",
+#            "BEHIND C/O PODIUM") or a fixture ("PODIUM", "OFFICERS AREA", "SWAMP COOLER"), or VARIES.
+# Tiers and floors are levels, not rooms or spots.
+# a hall with a name before it is a unit (CTF Rainier Hall, CIM Birch Hall), not a hallway
+HALLWAY = (r"HALLWAY|CORRIDOR|ROTUNDA|\bHALL'?S\b|\bHALL\s*-?\s*#?\d\b(?!\s*(?:ST|ND|RD|TH)\b)|"
+           r'\b(?:LONG|SHORT|NORTH|SOUTH|EAST|WEST|FRONT|BACK|MIDDLE|MAIN|GP|UPPER|LOWER)[\s/-]+HALL\b')
+ROOMTYPES = [
     ('control booth', r'CONTROL|CNTRL|\bCONT\b|CONTR\b|CTRL|BOOTH|\bCENTRAL\b|\bCEN\b'),
-    ('officer podium/desk', r'PODIUM|DESK|OFFICER|\bCO\b|NURSING STATION|\bSTATION\b|\bC[AO]P SHOP'),
+    ('office', r'OFFICES?\b|\bC[AO]P SHOP'),  # not OFFICER
     ('dayroom/common area', r'DAY\s?ROOM|\bDR\b|COMMON'),
-    ('office', r'OFFICE'),
-    ('swamp cooler', r'SWAMP COOLER|SWAP COOLER|WATER COOLER'),  # SATF B3 sheets
-    ('tier', r'TIER|TEAR|\bT\d\b'),  # cells: room_info() (tier and cell/room are separate types)
-    ('dorm floor', r'DORM FLOOR|BUNK'),
-    ('hallway', r'\bHALLS?\b|HALLWAY|CORRIDOR|ROTUNDA'),
+    ('hallway', HALLWAY),
 ]
+_OBJ = r"(?:C\s*/\s*O\b|\b[A-H]\s*/\s*[A-H]\b|\d+\s*/\s*\d+|[^/,()])*"
+SPOT = re.compile(
+    r"\b(?:ABOVE|NEAR|NEXT\s+TO|BY|BEHIND|IN\s+FRONT\s+OF|OUTSIDE|BETWEEN|UNDER|BELOW|ON\s+(?:THE\s+)?WALL)\b" + _OBJ
+    + r"|(?:\b(?:C\s*/\s*O|C\.?O\.?|OFFICER)'?S?'?\s+)?\b(?:PODIUM|DESK|STATION)\b"
+    + r"|\b(?:C\s*/\s*O|C\.?O\.?|OFFICER)'?S?'?\s+AREA\b"
+    + r"|\b(?:SWAMP|SWAP|WATER)\s+COOLER\b|\bVAR(?:IES|Y)\b", re.I)
+# level and room words at the end of a landmark phrase belong to those columns ("NEXT TO TV 2ND TIER", "ABOVE T.V. IN DAYROOM")
+SPOT_TAIL = re.compile(r"(?:[\s:-]*\b(?:IN\s+(?:THE\s+)?)?(?:DAY\s?ROOM|\d\s*(?:ST|ND|RD|TH)\b(?:\s*(?:TIER|FLOOR|T)\b)?|TIER\s*-?\s*\d|T\d)\b)+[\s:.-]*$", re.I)
+
+
+def spot_info(rest):
+    """-> (spot_written, rest without the spot phrases). Several spots are joined with '; '."""
+    spots, left, i = [], [], 0
+    for m in SPOT.finditer(rest):
+        t = SPOT_TAIL.sub('', m.group(0)).strip(' -:')
+        if t:
+            spots.append(re.sub(r'\s+', ' ', t))
+        left.append(rest[i:m.start()] + rest[m.start():m.end()][len(SPOT_TAIL.sub('', m.group(0))):])
+        i = m.end()
+    left.append(rest[i:])
+    return '; '.join(spots), ''.join(left)
 # Kind of place (place_type) for strings that don't reach a housing unit; first match wins.
 # Linked housing units are 'housing'.
 PLACETYPES = [
@@ -719,8 +745,8 @@ def split(code, raw):
 
 
 def _room_rules():
-    """room_kind_rules.csv: per-prison rules for a number that is a cell (or other room) only by how the prison numbers them."""
-    p = os.path.join(HERE, 'room_kind_rules.csv')
+    """room_type_rules.csv: per-prison rules for a number that is a cell (or other room) only by how the prison numbers them."""
+    p = os.path.join(HERE, 'room_type_rules.csv')
     out = collections.defaultdict(list)
     if os.path.exists(p):
         for r in read(p):
@@ -731,37 +757,31 @@ def _room_rules():
 ROOM_RULES = None
 
 
-def room_info(xc, raw, rest, token, rule, unit_key, loctype):
-    """-> (location_type, room_written, room_kind, room_kind_source).
-    location_type says where the reading was taken; the room columns say which room the string names.
-    "% of readings inside cells" = location_type 'cell/room' and room_kind 'cell'.
-    - VARIES -> location_type 'varies'.
-    - a cell word: "In Cell", "Cell 216" -> cell/room, kind cell (written); "NEAR CELL#216" keeps its type (tier), kind blank (a landmark).
-    - ROOM/RM n -> kind 'other room'; DORM n -> kind 'dorm' (written), unless the unit itself is a dorm (CRC-DORM-310,
+def room_info(xc, raw, rest, token, rule, unit_key, room_type):
+    """-> (room_type, room_written, room_type_source). room_type comes in from the room words (source written).
+    "% of readings inside cells" = room_type 'cell'.
+    - a cell word: "In Cell", "Cell 216" -> cell (written); "NEAR CELL#216" is a landmark (spot_written), not the room.
+    - ROOM/RM n -> 'other room'; DORM n -> 'dorm' (written), unless the unit itself is a dorm (CRC-DORM-310,
       LAC-MSF-DORM-1), where a DORM n names a unit or a misread of it.
-    - a bare 3-digit number, or one in brackets after a tier ("3rd TIER (328)"): room_written is kept; the kind comes only
-      from a prison rule in room_kind_rules.csv (source 'inferred_numbering'). Without a rule a bracketed number is kept with a blank
-      kind, and a bare number is left out (it is often the unit again).
+    - a bare 3-digit number, or one in brackets after a tier ("3rd TIER (328)"): room_written is kept; the type comes only
+      from a prison rule in room_type_rules.csv (source 'inferred_numbering'). Without a rule a bracketed number is kept with
+      the type from the room words, and a bare number is left out (it is often the unit again).
     Bare numbers are not guessed: ASP/CRC write building and dorm numbers that way, CMC/WSP 4-digit numbers look like extensions."""
     global ROOM_RULES
     if ROOM_RULES is None:
         ROOM_RULES = _room_rules()
     R = rest.upper()
-    if not loctype and re.search(r'\bVAR(IES|Y)\b', R):
-        return 'varies', '', '', ''
+    src = 'written' if room_type else ''
 
     def written(t):
         m = re.search(re.escape(t).replace(r'\ ', r'\s*'), raw, re.I)
         return m.group(0) if m else t
 
-    def as_room(lt):
-        return 'cell/room' if lt in ('', 'tier') else lt
-
     m = re.search(r'\b(NEAR\s+)?(IN\s+CELL\b|CELL\s*#?\s*\d+)', R)
     if m:
-        if m.group(1):  # a landmark: the reading was taken outside the cell, so no room_kind 'cell'
-            return loctype, written(m.group(2)), '', ''
-        return as_room(loctype), written(m.group(2)), 'cell', 'written'
+        if m.group(1):  # a landmark: the reading was taken outside the cell
+            return room_type, '', src
+        return 'cell', written(m.group(2)), 'written'
     tok = token.upper().split(None, 1)
     unit_is_dorm = 'DORM' in unit_key.upper()
     parts = [p.strip(' ()') for p in R.split('/')]
@@ -770,16 +790,16 @@ def room_info(xc, raw, rest, token, rule, unit_key, loctype):
     for p in parts:
         m = re.fullmatch(r'(DORM|ROOM|RM)\.?\s*#?\s*(\d{1,4})', p)
         if m and not (unit_is_dorm and m.group(1) == 'DORM'):
-            return as_room(loctype), written(p), ('dorm' if m.group(1) == 'DORM' else 'other room'), 'written'
+            return ('dorm' if m.group(1) == 'DORM' else 'other room'), written(p), 'written'
     cands = [p for p in parts if re.fullmatch(r'\d{3}', p)] + ['(%s)' % n for n in re.findall(r'\((\d{3})\)', R)]
     for c in cands:
         for r in ROOM_RULES.get(xc, []):
             if re.fullmatch(r['pattern'], c):
-                return (r['location_type'] or loctype), written(c).strip('()'), r['room_kind'], 'inferred_numbering'
+                return r['room_type'], written(c).strip('()'), 'inferred_numbering'
     paren = [c for c in cands if c.startswith('(')]  # a bare number with no rule is not recorded: it is often the unit again (ASP "420 / 420", CRC "305, 305")
     if paren:
-        return loctype, written(paren[0]).strip('()'), '', ''
-    return loctype, '', '', ''
+        return room_type, written(paren[0]).strip('()'), src
+    return room_type, '', src
 
 
 def parse_rest(rest):
@@ -800,12 +820,9 @@ def parse_rest(rest):
     m = LEVEL_WORDS.search(r)
     if m and not level:
         level_word = m.group(0).lower()
-    loctype = ''
-    for t, rx in LOCTYPES:
-        if re.search(rx, r):
-            loctype = t
-            break
-    return section, level, level_word, loctype
+    spot = spot_info(rest)[0]
+    room_type = next((t for t, rx in ROOMTYPES if re.search(rx, r)), '')
+    return section, level, level_word, room_type, spot
 
 
 def resolve(names, code, key):
@@ -912,7 +929,10 @@ def main():
         xc = code
         unit_key, source, rule, note = '', '', '', ''
         token, rest, facility, before = split(xc, raw)
-        section, level, level_word, loctype = parse_rest(rest)
+        section, level, level_word, room_type, spot_written = parse_rest(rest)
+        if not room_type and (re.search(HALLWAY, ' '.join(token.split()[-1:] + [rest]).upper())
+                              or re.search(r'/\s*HALLS?\s*$', raw, re.I)):
+            room_type = 'hallway'  # split() keeps the word before HALL in the token: "EDUCATION NORTH" + "HALL"
         if xc == 'NKSP' and not section and re.match(r'[AB](\s|$)', rest.split(' / ')[0].strip()):
             section = rest.split(' / ')[0].strip()[0]  # NKSP "FBB 4/A", "FBB / A / 2ND TIER": the side after a slash
         if xc == 'CIM' and not section:  # CIM Facility A dorms: one side = the section; both sides = none
@@ -1032,9 +1052,9 @@ def main():
             t_ = SPI_TYPE.get(PLACE_ROW.get(place_key, {}).get('spi_structure_type', ''), '')
             if t_:
                 place_type, place_type_source = t_, 'building use (SPI structure type)'
-        loctype, room_written, room_kind, room_kind_source = room_info(xc, raw, rest, token, rule, unit_key, loctype)
+        room_type, room_written, room_type_source = room_info(xc, raw, rest, token, rule, unit_key, room_type)
         facility_key, facility_source = facility_of(xc, raw, unit_key, facility, token)
-        if not unit_key and not place_type and facility_key and loctype == 'dayroom/common area':
+        if not unit_key and not place_type and facility_key and room_type == 'dayroom/common area':
             # facility-only string naming a dayroom (FOL "FSP / FMSF / Dayroom"): a dayroom is housing
             place_type, place_type_source = 'housing', 'dayroom written'
         sec_known = ''
@@ -1043,8 +1063,8 @@ def main():
                 'no' if part_names.get(place_key) else 'place has no parts')
         rows.append(dict(cdcr_code=code, form=form, housing_unit_as_written=raw, facility_written=facility, facility_key=facility_key, facility_source=facility_source, unit_token=token,
                          rest=rest, unit_key=unit_key, place_key=place_key,
-                         part_from_unit=part, section=section, section_in_parts=sec_known, place_type=place_type, place_type_source=place_type_source, place_written=place_written, location_type=loctype,
-                         room_written=room_written, room_kind=room_kind, room_kind_source=room_kind_source,
+                         part_from_unit=part, section=section, section_in_parts=sec_known, place_type=place_type, place_type_source=place_type_source, place_written=place_written,
+                         room_type=room_type, room_type_source=room_type_source, room_written=room_written, spot_written=spot_written,
                          level_written=level, level_word=level_word,
                          link_source=source, rule=rule, unit_link_relation=relation,
                          unit_link_status=link_status, pages=len(pg),

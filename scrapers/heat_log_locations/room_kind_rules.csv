@@ -1,3 +1,0 @@
-cdcr_code,pattern,room_kind,location_type,basis
-CMF,\d{3},cell,cell/room,inferred_numbering
-CMF,\(\d{3}\),cell,cell/room,written

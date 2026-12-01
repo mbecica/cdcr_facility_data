@@ -28,9 +28,14 @@ Columns:
                           places: written (the place's name or building letter is written) | inferred_name
                           (part of the name, or a record whose name names the use) | inferred_numbering (a CMC
                           room code names the building) | inferred_only_record | inferred_page_order
-  section, place_type, place_written, location_type, room_written, room_kind, room_kind_source
-                          as in location_lookup.csv (section from a page override when it gives one);
-                          room_kind_source: written | inferred_numbering (how the prison numbers its rooms)
+  section, place_type, place_written
+                          as in location_lookup.csv (section from a page override when it gives one)
+  room_type, room_type_source, room_written, spot_written
+                          the room the reading was in and the place inside it, from location_lookup.csv:
+                          room_type dayroom/common area | cell | dorm | other room | office | control booth | hallway;
+                          room_type_source written | inferred_numbering (how the prison numbers its rooms) | a hand
+                          row's basis; spot_written the landmark or fixture as written ("ABOVE PODIUM", "NEAR CELL#216",
+                          "SWAMP COOLER", "VARIES"). Tiers and floors are in level.
   level, level_source     from levels_by_page.csv level_key (written | inferred_name | inferred_heights |
                           inferred_same_unit | researcher_review)
   location_note           the researcher's note on a page's location (page_notes.csv), e.g. two sheets for one section and day
@@ -103,7 +108,7 @@ PUB = os.path.join(REPO, 'data', 'heat', 'heat_plan_2024', 'indoor', 'locations.
 
 COLS = ['package', 'page', 'cdcr_code', 'form', 'housing_unit_as_written', 'readings',
         'facility_key', 'unit_key', 'unit_source', 'place_key', 'part_key', 'place_relation', 'place_basis',
-        'section', 'place_type', 'place_written', 'location_type', 'room_written', 'room_kind', 'room_kind_source',
+        'section', 'place_type', 'place_written', 'room_type', 'room_type_source', 'room_written', 'spot_written',
         'level', 'level_source', 'location_note']
 
 
@@ -138,9 +143,9 @@ def main():
         row = dict(package=p['package'], page=p['page'], cdcr_code=p['cdcr_code'], form=p['form'],
                    housing_unit_as_written=p['housing_unit_as_written'], readings=p['readings'],
                    unit_key=u, unit_source=p['unit_basis'], section=p['section'], place_type=p['place_type'],
-                   place_written=lk.get('place_written', ''), location_type=p['location_type'],
-                   room_written=lk.get('room_written', ''), room_kind=lk.get('room_kind', ''),
-                   room_kind_source=lk.get('room_kind_source', ''),
+                   place_written=lk.get('place_written', ''), room_type=p['room_type'],
+                   room_type_source=lk.get('room_type_source', ''), room_written=lk.get('room_written', ''),
+                   spot_written=p['spot_written'],
                    level=p['level'], level_source=p['level_key'],
                    location_note=notes.get((p['package'], p['page']), ''))
         if u:
@@ -167,8 +172,8 @@ def main():
                 row['place_type'] = h['place_type']
             if h.get('location_written') and not row['place_written']:
                 row['place_written'] = h['location_written']
-            if h.get('location_type'):  # hand call on a page with no unit (e.g. FOL 0524 p66)
-                row['location_type'] = h['location_type']
+            if h.get('room_type'):  # hand call on a page with no unit (e.g. FOL 0524 p66)
+                row['room_type'], row['room_type_source'] = h['room_type'], h.get('basis', '')
         if row['unit_key']:
             ws, replaces = written_section(row['housing_unit_as_written'], row['facility_key'])
             if ws and (not row['section'] or replaces):
@@ -192,7 +197,7 @@ def report(rows, mism):
     total = sum(r['readings'] for r in rows)
     housing = [r for r in rows if r['unit_key'] and r['place_type'] == 'housing']
     hn = sum(r['readings'] for r in housing)
-    cols = ['unit', 'place', 'section', 'spot', 'level', 'room kind']
+    cols = ['unit', 'place', 'section', 'room type', 'spot', 'level']
     by = collections.defaultdict(collections.Counter)
     for r in rows:
         for c in (r['cdcr_code'], 'ALL'):
@@ -201,9 +206,9 @@ def report(rows, mism):
             x['unit'] += r['readings'] if r['unit_key'] else 0
             x['place'] += r['readings'] if r['place_key'] else 0
             x['section'] += r['readings'] if r['section'] else 0
-            x['spot'] += r['readings'] if r['location_type'] else 0
+            x['room type'] += r['readings'] if r['room_type'] else 0
+            x['spot'] += r['readings'] if r['spot_written'] else 0
             x['level'] += r['readings'] if r['level'] else 0
-            x['room kind'] += r['readings'] if r['room_kind'] else 0
     out = ['# Structured locations (heat-log readings)', '',
            f'Built by build_locations.py. {len(rows):,} page strings, {total:,} readings; '
            f'{len(housing):,} housing page strings with a unit ({hn:,} readings, {pct(hn, total)}).', '']
@@ -216,8 +221,8 @@ def report(rows, mism):
             [f'| {k or "(blank)"} | {v:,} | {pct(v, n)} |' for k, v in c.most_common()] + ['']
     out += table('Level (housing readings)', lambda r: r['level'] or 'unknown', housing, hn)
     out += table('Level source (housing readings)', lambda r: r['level_source'] or 'none', housing, hn)
-    out += table('Spot (housing readings)', lambda r: r['location_type'], housing, hn)
-    out += table('Room kind (housing readings; cell = inside a cell)', lambda r: r['room_kind'], housing, hn)
+    out += table('Room type (housing readings; cell = inside a cell)', lambda r: r['room_type'], housing, hn)
+    out += table('Spot written (housing readings)', lambda r: 'written' if r['spot_written'] else '', housing, hn)
     out += table('Unit source (housing readings)', lambda r: r['unit_source'], housing, hn)
     out += table('Place relation (all readings)', lambda r: r['place_relation'], rows, total)
     out += table('Place type (all readings)', lambda r: r['place_type'], rows, total)
