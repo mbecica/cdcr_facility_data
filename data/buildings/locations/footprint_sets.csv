@@ -1,4 +1,5 @@
 cdcr_code,set_key,n_places,n_candidate_footprints,shared_with_sets,housing_prototype,stories,stories_range,roof_p50_ft_min,roof_p50_ft_max,footprint_sqft_min,footprint_sqft_max,footprint_ids,basis,source
+CCWF,CCWF-set-270,2,2,,270_housing_unit,2,1-2,20.4,20.4,17878.0,18435.0,CCWF-fp-002;CCWF-fp-003,inferred_count,building_heights.csv + place_sets.csv
 HDSP,HDSP-set-A,5,10,HDSP-set-B,270_housing_unit,2,1-2,21.5,22.3,16620.1,18902.7,HDSP-fp-025;HDSP-fp-027;HDSP-fp-039;HDSP-fp-040;HDSP-fp-047;HDSP-fp-049;HDSP-fp-055;HDSP-fp-056;HDSP-fp-061;HDSP-fp-062,inferred_count,building_heights.csv + place_sets.csv
 HDSP,HDSP-set-B,5,10,HDSP-set-A,270_housing_unit,2,1-2,21.5,22.3,16620.1,18902.7,HDSP-fp-025;HDSP-fp-027;HDSP-fp-039;HDSP-fp-040;HDSP-fp-047;HDSP-fp-049;HDSP-fp-055;HDSP-fp-056;HDSP-fp-061;HDSP-fp-062,inferred_count,building_heights.csv + place_sets.csv
 HDSP,HDSP-set-C,4,8,HDSP-set-D,180_housing_unit,2,2,25.0,25.3,32600.0,33355.3,HDSP-fp-013;HDSP-fp-014;HDSP-fp-022;HDSP-fp-023;HDSP-fp-048;HDSP-fp-051;HDSP-fp-059;HDSP-fp-060,inferred_count,building_heights.csv + place_sets.csv

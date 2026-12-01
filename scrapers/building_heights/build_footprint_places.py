@@ -24,7 +24,8 @@ SQ = {'Adjustment Center / Death Row Unit 2': 'SQ-20', 'East Cell Block': 'SQ-24
       'North Cell Block / Death Row Unit 1': 'SQ-23', 'South Cell Block': 'SQ-28', 'West Cell Block': 'SQ-30',
       'Gymnasium': 'SQ-33', 'Mattress Manufacturing': 'SQ-39', 'Dining Halls': 'SQ-26'}
 # (prison, place sets sharing one pool of footprints, housing prototype of the pool)
-SET_POOLS = [('HDSP', ['HDSP-set-A', 'HDSP-set-B'], '270_housing_unit'),
+SET_POOLS = [('CCWF', ['CCWF-set-270'], '270_housing_unit'),
+             ('HDSP', ['HDSP-set-A', 'HDSP-set-B'], '270_housing_unit'),
              ('HDSP', ['HDSP-set-C', 'HDSP-set-D'], '180_housing_unit'),
              ('KVSP', ['KVSP-set-180'], '180_housing_unit'),
              ('SVSP', ['SVSP-set-270'], '270_housing_unit'),

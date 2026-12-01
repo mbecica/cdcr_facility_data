@@ -1,4 +1,6 @@
 set_key,cdcr_code,place_key,basis,source,page,quote,note
+CCWF-set-270,CCWF,CCWF-503,inferred_count,CCWF-Final-PREA-Audit-Report-1.16.26,37,Two housing units are designed with two tiers consisting of two-person wet cells,"the two two-tier 270-design cell buildings: PREA 2026 p37 ""Two housing units are designed with two tiers consisting of two-person wet cells""; CQIT 2026 pp11-12 cells in Buildings 503 and 504; not identical in SPI (23,560 and 24,586 sq ft), which record holds which footprint is not stated"
+CCWF-set-270,CCWF,CCWF-504,inferred_count,CCWF-Final-PREA-Audit-Report-1.16.26,37,Two housing units are designed with two tiers consisting of two-person wet cells,"the two two-tier 270-design cell buildings: PREA 2026 p37 ""Two housing units are designed with two tiers consisting of two-person wet cells""; CQIT 2026 pp11-12 cells in Buildings 503 and 504; not identical in SPI (23,560 and 24,586 sq ft), which record holds which footprint is not stated"
 HDSP-set-A,HDSP,HDSP-321,written,SPI,,"Housing Unit Level Iii, A Yard","A Yard housing records, identical in SPI (year 1995, 25000 sq ft each)"
 HDSP-set-A,HDSP,HDSP-322,written,SPI,,"Housing Unit Level Iii, A Yard","A Yard housing records, identical in SPI (year 1995, 25000 sq ft each)"
 HDSP-set-A,HDSP,HDSP-323,written,SPI,,"Housing Unit Level Iii, A Yard","A Yard housing records, identical in SPI (year 1995, 25000 sq ft each)"
@@ -51,3 +53,5 @@ SVSP-set-180,SVSP,SVSP-335,written,SPI,,Bldg NNN - 180 Housing (Level IV),"8 rec
 SVSP-set-180,SVSP,SVSP-336,written,SPI,,Bldg NNN - 180 Housing (Level IV),"8 records, built 1996, 46,540 sq ft, two units per record by size"
 SVSP-set-180,SVSP,SVSP-337,written,SPI,,Bldg NNN - 180 Housing (Level IV),"8 records, built 1996, 46,540 sq ft, two units per record by size"
 SVSP-set-180,SVSP,SVSP-338,written,SPI,,Bldg NNN - 180 Housing (Level IV),"8 records, built 1996, 46,540 sq ft, two units per record by size"
+NKSP-set-M-dorms,NKSP,NKSP-901,written,MPAR2022:P-1617-00021,151,"Replace Roofs - M Yard, Building 901 and 902 Dorms","M Yard dorm records, identical in SPI (year 1991, 13244 sq ft each)"
+NKSP-set-M-dorms,NKSP,NKSP-902,written,MPAR2022:P-1617-00021,151,"Replace Roofs - M Yard, Building 901 and 902 Dorms","M Yard dorm records, identical in SPI (year 1991, 13244 sq ft each)"

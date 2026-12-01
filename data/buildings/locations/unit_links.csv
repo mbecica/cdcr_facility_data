@@ -40,6 +40,8 @@ NKSP-C-EAST,NKSP-417,places,,same as building,written,SPI,43501,"417 | Rc Housin
 NKSP-C-WEST,NKSP-418,places,,same as building,written,SPI,43502,"418 | Rc Housing, C-West",SPI writes the unit name on the building record
 NKSP-E1,NKSP-901,places,,same as building,written,SPI,43508,"901 | Level I Housing, E-1",SPI writes the unit name on the building record
 NKSP-E2,NKSP-902,places,,same as building,written,SPI,43509,"902 | Level I Housing, E-2",SPI writes the unit name on the building record
+NKSP-DORM-1,NKSP-set-M-dorms,place_sets,,one of these buildings,inferred_count,MPAR2022:P-1617-00021,151,"Replace Roofs - M Yard, Building 901 and 902 Dorms","M Yard has two dorm buildings (901, 902; SPI E-1, E-2) and the logs write M Dorm 1 and 2; no source pairs Dorm 1 with either"
+NKSP-DORM-2,NKSP-set-M-dorms,place_sets,,one of these buildings,inferred_count,MPAR2022:P-1617-00021,151,"Replace Roofs - M Yard, Building 901 and 902 Dorms","M Yard has two dorm buildings (901, 902; SPI E-1, E-2) and the logs write M Dorm 1 and 2; no source pairs Dorm 2 with either"
 CCI-A5,CCI-spi29096,places,,part of group,written,SPI,29096,Facility A Hsg Units 5-8 & Support Bldg,group record names units 5-8 of the facility; Coleman's A5/B5 not paired with it; kept on link review Nov 19 2026: the SPI record name lists the unit
 CCI-B5,CCI-spi29095,places,,part of group,written,SPI,29095,Facility B Hsg Units 5-8 & Support Bldg,group record names units 5-8 of the facility; Coleman's A5/B5 not paired with it; kept on link review Nov 19 2026: the SPI record name lists the unit
 CCI-C1,CCI-spi29075,places,,same as building,written,SPI,29075,Facility C Hsg Unit 1,
@@ -194,7 +196,7 @@ SQ-WEST,SQ-30,places,,same as building,written,SPI,27205,SQ-B-30 | West Block,SP
 SQ-EAST,SQ-24,places,,same as building,written,SPI,27200,SQ-B-24 | East Block,SPI names the structure East Block
 SQ-AC,SQ-20,places,,same as building,written,SPI,27196,SQ-B-20 | Adjustment Center,SPI names the structure Adjustment Center
 SQ-CHSB,SQ-22,places,,same as building,inferred_name,SPI,51186,SQ-B-22 | Central Health Services Facility,"abbreviation match only: CHSB (logs) and Central Health Services (PREA) vs SPI ""Central Health Services Facility"" / MPAR ""New Central Health Services Building, ID 22""; kept on link review Nov 19 2026: the only record of that use at the prison not linked to another unit"
-SQ-ALPINE,SQ-28:ALPINE,place_parts,,part of building,inferred_name,SQ_MSR_0824_Redacted.pdf,23,SQRC / SB-ALPINE / ALPINE,"Housing Unit box ""SB-ALPINE"" on SQ_MSR_0824 p23 and p24 (image-checked); SB is not spelled out, South Block is the only SB at SQ; kept on link review Nov 19 2026 (Badger and Donner: no page writes SB, unlinked)"
+SQ-ALPINE,SQ-28:ALPINE,place_parts,,part of building,inferred_name,SQ_MSR_0824_Redacted.pdf,23,SQRC / SB-ALPINE / ALPINE,"Housing Unit box ""SB-ALPINE"" on SQ_MSR_0824 p23 and p24 (image-checked); SB is not spelled out, South Block is the only SB at SQ; kept on link review Nov 19 2026"
 SQ-CARSON,SQ-28:CARSON,place_parts,,part of building,written,SQRC-Final-PREA-Audit-Report-2.21.25,42,"Although SQRC is actively reducing population as they systematically close and reconfigure housing units (East Block and Carson Unit within South Block), the footprint of the facility is massive (432 acres).","PREA writes ""Carson Unit within South Block""; South Block = SPI SQ-B-28 by name"
 SQ-H-DORM-1,SQ-spi39678,places,,same as building,written,SPI,39678,H Unit - Dorm 1,SPI names the structure H Unit - Dorm 1
 SQ-H-DORM-2,SQ-spi39679,places,,same as building,written,SPI,39679,H Unit - Dorm 2,SPI names the structure H Unit - Dorm 2
@@ -202,6 +204,8 @@ SQ-H-DORM-3,SQ-spi39680,places,,same as building,written,SPI,39680,H Unit - Dorm
 SQ-H-DORM-4,SQ-spi39681,places,,same as building,written,SPI,39681,H Unit - Dorm 4,SPI names the structure H Unit - Dorm 4
 SQ-H-DORM-5,SQ-spi39682,places,,same as building,written,SPI,39682,H Unit - Dorm 5,SPI names the structure H Unit - Dorm 5
 SQ-FIREHOUSE,SQ-45,places,,part of building,inferred_name,SPI,27220,SQ-B-45 | Firehouse,name match only; which part of the firehouse houses people is not stated; kept on link review Nov 19 2026: the only record of that use at the prison not linked to another unit
+SQ-BADGER,SQ-28:BADGER,place_parts,,part of building,written,sanquentinnews-2022-04-26-living-spaces,,"This big building consists of four sections called Alpine, Badger, Carson, and Donner, each with almost 250 cells.",the article names Badger as a section of South Block; no log page writes SB
+SQ-DONNER,SQ-28:DONNER,place_parts,,part of building,written,sanquentinnews-2022-04-26-living-spaces,,"This big building consists of four sections called Alpine, Badger, Carson, and Donner, each with almost 250 cells.",the article names Donner as a section of South Block; no log page writes SB
 SATF-A1,SATF-321,places,,same as building,written,SPI,40191,321 | Housing Unit A-1,SPI writes the unit name on the building record
 SATF-A2,SATF-322,places,,same as building,written,SPI,40192,322 | Housing Unit A-2,SPI writes the unit name on the building record
 SATF-A3,SATF-323,places,,same as building,written,SPI,40193,323 | Housing Unit A-3,SPI writes the unit name on the building record
@@ -300,6 +304,7 @@ CAL-D5,CAL-355,places,,same as building,written,SPI,43698,355 | Bldg. 355 - Hous
 CAL-RHU,CAL-360,places,,same as building,inferred_name,SPI,50271,360 | Bldg 360 Admin Segregation Housing Unit,name match only (built 2003); no source pairs RHU with this record; kept on link review Nov 19 2026: the only record of that use at the prison not linked to another unit
 CAL-DORM-1,CAL-901,places,,same as building,written,SPI,43744,901 | Bldg. 901 - Level I Housing Dorm #1,SPI names the structure a Level I housing dorm
 CAL-DORM-2,CAL-902,places,,same as building,written,SPI,43745,902 | Bldg. 902 - Level I Housing Dorm #2,SPI names the structure a Level I housing dorm
+CAL-OHU,CAL-461,places,,part of building,inferred_only_record,SPI,43704,Bldg. 461 - Central Health Infirmary,"the only SPI health building at CAL with beds in its name, linked to no other unit; no source pairs the OHU with 461"
 CEN-A1,CEN-321,places,,same as building,written,SPI,38174,321 | Housing Unit A-1,SPI writes the unit name on the building record
 CEN-A2,CEN-322,places,,same as building,written,SPI,38175,322 | Housing Unit A-2,SPI writes the unit name on the building record
 CEN-A3,CEN-323,places,,same as building,written,SPI,38176,323 | Housing Unit A-3,SPI writes the unit name on the building record
@@ -347,6 +352,7 @@ ISP-901,ISP-901,places,,same as building,written,SPI,39483,901 | Level 1 Dorm - 
 ISP-902,ISP-902,places,,same as building,written,SPI,39484,902 | Level 1 Dorm - 100 Beds,SPI names the structure a dorm
 ISP-911,ISP-911,places,,same as building,written,SPI,39488,911 | Level 1 Dorm - 100 Beds F Facility,SPI names the structure a dorm
 ISP-912,ISP-912,places,,same as building,written,SPI,39489,912 | Level 1 Dorm - 100 Beds F Facility,SPI names the structure a dorm
+ISP-OHU,ISP-461,places,,part of building,inferred_only_record,SPI,39439,Central Health,"the only SPI health building at ISP, linked to no other unit; no source pairs the OHU-Infirmary with 461"
 PVSP-A1,PVSP-346,places,,same as building,written,SPI,40358,346 | 270 Housing Unit A-1,SPI writes the unit name on the building record
 PVSP-A2,PVSP-347,places,,same as building,written,SPI,40359,347 | 270 Housing Unit A-2,SPI writes the unit name on the building record
 PVSP-A3,PVSP-348,places,,same as building,written,SPI,40360,348 | 270 Housing Unit A-3,SPI writes the unit name on the building record
@@ -407,6 +413,8 @@ SAC-C8,SAC-C7/C8,places,,part of group,written,SPI,14609,C7/C8 | Facility C Hous
 SAC-ASU,SAC-spi50399,places,,same as building,written,SPI,50399,Administrative Segregation Housing Unit,the unit is the SPI record
 SAC-DORM-A,SAC-spi14619,places,,same as building,written,SPI,14619,Dormitory Building A New Folsom,the unit is the SPI record
 SAC-DORM-B,SAC-spi14620,places,,same as building,written,SPI,14620,Dormitory Building B New Folsom,the unit is the SPI record
+SAC-CTC-1,SAC-correctional-treatment-center,places,,part of building,inferred_name,MPAR2022:P-1415-00052,171,Correctional Treatment Center,MPAR names one Correctional Treatment Center (Facility A); no source says CTC 1 and 2 are both in it
+SAC-CTC-2,SAC-correctional-treatment-center,places,,part of building,inferred_name,MPAR2022:P-1415-00052,171,Correctional Treatment Center,MPAR names one Correctional Treatment Center (Facility A); no source says CTC 1 and 2 are both in it
 HDSP-RHU,HDSP-spi50401,places,,same as building,inferred_name,MPAR2025:P-2021-00058,110,Replace Roof - Buildings 351 and 455; Housing and Administrative Segregation Unit,"MPAR lists 455 with ""Administrative Segregation Unit"" (351 is housing); ASU = RHU is a name match only. SPI 50401 ""Administrative Segregation Housing Unit"" (2003) has no agency number and is probably the same building (not paired); MPAR Building 455 = SPI 50401 (user, link review Nov 19 2026)"
 HDSP-MSF-1,HDSP-901,places,,same as building,inferred_name,SPI,38155,901 | Housing Unit-Level I,"number match only: MSF 1 read as 901, one of the two Level I records; kept on link review Nov 19 2026: the two records of the pair are identical in year, size and type"
 HDSP-MSF-2,HDSP-902,places,,same as building,inferred_name,SPI,38156,902 | Housing Unit-Level I,"number match only: MSF 2 read as 902, one of the two Level I records; kept on link review Nov 19 2026: the two records of the pair are identical in year, size and type"
@@ -432,6 +440,8 @@ LAC-D4,LAC-349,places,,same as building,written,SPI,43593,349 | Housing Unit D-4
 LAC-D5,LAC-3410,places,,same as building,written,SPI,43594,3410 | Housing Unit D-5,SPI writes the unit name on the building record
 LAC-ASU,LAC-spi50273,places,,same as building,inferred_name,SPI,50273,Administrative Segregation Housing Unit,"name match only (built 2002, 25,204 sq ft); the Plata cooling ID ""ASU6"" (Housing) may be the same building, not paired; kept on link review Nov 19 2026: the only record of that use at the prison not linked to another unit"
 LAC-MSF-DORM-1,LAC-901,places,,same as building,inferred_name,SPI,43655,901 | Level One Housing,"number match only: Dorm 1 read as 901, one of the two Level One Housing records; kept on link review Nov 19 2026: the two records of the pair are identical in year, size and type"
+LAC-INFIRMARY,LAC-451,places,,one of several buildings,inferred_name,SPI,39991,Correctional Treatment Center,the two treatment-center records at LAC; no source says the infirmary is in the CTC or which record holds it
+LAC-INFIRMARY,LAC-451A,places,,one of several buildings,inferred_name,SPI,43661,Corr. Treatment Center (Medical),the two treatment-center records at LAC; no source says the infirmary is in the CTC or which record holds it
 VSP-A1,VSP-313,places,,same as building,written,SPI,43768,313 | Bldg 313-Reception Center Housing  A-1,SPI writes the unit name on the building record
 VSP-A2,VSP-314,places,,same as building,written,SPI,43769,314 | Bldg 314-Reception Center Housing  A-2,SPI writes the unit name on the building record
 VSP-A3,VSP-315,places,,same as building,written,SPI,43770,315 | Bldg 315-Reception Center-270(Cells) A-3,SPI writes the unit name on the building record
@@ -448,6 +458,7 @@ VSP-D1,VSP-301,places,,same as building,written,SPI,43756,301 | Bldg 301-General
 VSP-D2,VSP-302,places,,same as building,written,SPI,43757,302 | Bldg 302-General Population Housing D-2,SPI writes the unit name on the building record
 VSP-D3,VSP-303,places,,same as building,written,SPI,43758,303 | Bldg 303-General Population Housing D-3,SPI writes the unit name on the building record
 VSP-D4,VSP-304,places,,same as building,written,SPI,43759,304 | Bldg 304-General Population Housing D-4,SPI writes the unit name on the building record
+VSP-INFIRMARY-OHU,VSP-1101,places,,part of building,inferred_only_record,SPI,43806,Bldg 1101 - Central Health Facility,"the only health building record at VSP, linked to no other unit; no source pairs the Infirmary OHU with 1101"
 RJD-1,RJD-1.1,places,,same as building,written,SPI,15124,1.1 | Housing Unit 1,SPI writes the unit number on the building record
 RJD-2,RJD-1.2,places,,same as building,written,SPI,15125,1.2 | Housing Unit 2,SPI writes the unit number on the building record
 RJD-3,RJD-1.3,places,,same as building,written,SPI,15126,1.3 | Housing Unit 3,SPI writes the unit number on the building record
