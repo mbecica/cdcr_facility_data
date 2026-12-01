@@ -2,7 +2,7 @@
 
 python3 scrapers/heat_log_locations/check_locations.py   -> prints each check; exit 1 if any fails.
 1. keys: every key in the place tables, indoor/locations.csv, footprint_places.csv and the cooling table points at a row that exists.
-2. rows: locations.csv has exactly one row per indoor/raw page string, none with 0 readings, same reading total.
+2. rows: locations.csv has exactly one row per indoor/raw page string; readings = the string's cells with a temperature.
 3. lookup parity: a string the lookup links to a unit is never published without a unit (the SQRC bug).
 4. golden strings: known cases keep their known answer.
 """
@@ -85,7 +85,7 @@ rawcode = {}  # the code in raw (SQ for SQRC packages)
 for f in sorted(os.listdir(os.path.join(IND, 'raw'))):
     if f.endswith('.csv'):
         for r in rd(os.path.join(IND, 'raw', f)):
-            raw[(r['package'], r['page'], r['housing_unit_as_written'])] += 1
+            raw[(r['package'], r['page'], r['housing_unit_as_written'])] += r['temp_f'] != ''
             rawcode[(r['package'], r['page'], r['housing_unit_as_written'])] = r['cdcr_code']
 keys = collections.Counter((r['package'], r['page'], r['housing_unit_as_written']) for r in loc)
 check('locations: one row per key', [k for k, n in keys.items() if n > 1])
@@ -109,7 +109,7 @@ GOLD = [
     (('SQRC_MSR_0524', '26', 'San Quentin / ALPINE'), dict(cdcr_code='SQ', unit_key='SQ-ALPINE')),
     (('SOL_MSR_0624', '165', 'CSP-SOL / BUILDING 6 / 2ND TIER NEAR CELL#216'), dict(room_type='', room_written='', spot_written='NEAR CELL#216', level='2')),
     (('CCI_MSR_0624', '514', 'A H.U.#3 / B section'), dict(unit_key='CCI-A3', section='B')),
-    (('FOL_MSR_0726', '26', 'FSP / FMSF / Dayroom'), dict(facility_key='FOL-MSF', place_type='housing')),
+    (('FOL_MSR_0726', '26', 'FSP / FMSF / Dayroom'), dict(facility_key='FOL-MSF', unit_key='FOL-FMSF', room_type='dayroom/common area')),
 ]
 by = {(r['package'], r['page'], r['housing_unit_as_written']): r for r in loc}
 bad = []

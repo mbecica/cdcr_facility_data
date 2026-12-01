@@ -350,9 +350,8 @@ def load_crosswalk():
     return names, targets, part_names, pnames
 
 
-# Strings that name a facility and nothing inside it. FOL FMSF/FMFS: one weekly dayroom sheet;
-# no page names one of the MSF dorms (0900, 1000, 1100).
-FACILITY_STRINGS = {'FOL': [(re.compile(r'^(?:FSP\W*)?FM(?:SF|FS)\b'), 'FOL-MSF')]}
+# Strings that name a facility and nothing inside it (none at present; FOL "FMSF" is its own unit, FOL-FMSF).
+FACILITY_STRINGS = {}
 
 
 def facility_of(code, raw, unit_key, facility, token):
@@ -917,12 +916,16 @@ def main():
         for r in read(p):
             so[(r['cdcr_code'], r['match'], r['text'].upper())] = r
 
+    # pages and readings count only cells with a temperature: a page with none (all blank, illegible or
+    # redacted) keeps its lookup row but adds nothing to any coverage share
     pages = collections.defaultdict(set)
     nread = collections.Counter()
     for r in read_readings():
         k = (r['cdcr_code'], r['form'], r['housing_unit_as_written'])
-        pages[k].add((r['package'], r['page']))
-        nread[k] += 1
+        pages[k]
+        if r['temp_f'] != '':
+            pages[k].add((r['package'], r['page']))
+            nread[k] += 1
 
     rows = []
     for (code, form, raw), pg in pages.items():

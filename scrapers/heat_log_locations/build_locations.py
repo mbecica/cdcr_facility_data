@@ -6,7 +6,8 @@ Runs build_levels.py (which resolves each page string's unit: hand rows, then th
 decisions, then the string's own link, then the page rules), then adds what the location lookup and
 the crosswalk say about that unit or place, and writes (working files in .cache/heat_log_locations/)
   locations_by_page.csv  one row per (package, page, housing_unit_as_written); raw CSV rows join on those three;
-                         readings = the string's rows in the raw CSVs (0 when every reading was set aside)
+                         readings = the string's cells with a temperature in the raw CSVs (0 when none has one: the
+                         row is kept for the join but adds nothing to any share)
   data/heat/heat_plan_2024/indoor/locations.csv  the same table, published
   locations_report.md    coverage by prison and the headline shares (level, cells, place type)
 
@@ -172,8 +173,8 @@ def main():
                 row['place_type'] = h['place_type']
             if h.get('location_written') and not row['place_written']:
                 row['place_written'] = h['location_written']
-            if h.get('room_type'):  # hand call on a page with no unit (e.g. FOL 0524 p66)
-                row['room_type'], row['room_type_source'] = h['room_type'], h.get('basis', '')
+        if h.get('room_type') and not row['room_type']:  # hand call (FOL 0524 p66: the dayroom sheet's slot)
+            row['room_type'], row['room_type_source'] = h['room_type'], h.get('basis', '')
         if row['unit_key']:
             ws, replaces = written_section(row['housing_unit_as_written'], row['facility_key'])
             if ws and (not row['section'] or replaces):
@@ -210,7 +211,7 @@ def report(rows, mism):
             x['spot'] += r['readings'] if r['spot_written'] else 0
             x['level'] += r['readings'] if r['level'] else 0
     out = ['# Structured locations (heat-log readings)', '',
-           f'Built by build_locations.py. {len(rows):,} page strings, {total:,} readings; '
+           f'Built by build_locations.py. {len(rows):,} page strings ({sum(1 for r in rows if r["readings"]):,} with a reading), {total:,} readings; '
            f'{len(housing):,} housing page strings with a unit ({hn:,} readings, {pct(hn, total)}).', '']
 
     def table(title, key, rs, n):
