@@ -98,7 +98,7 @@ Figure 4. Struck entries. (A) Struck cells: SAC, October 19, 2024. The 0600, 090
 
 High and outlying readings were checked again. Unsure readings of 88°F and above (1,155) had their tens digit re-read blind. Readings of 90°F and above with only one first read (1,150) were compared with every other read of the same cell; the 53 with no other read got two blind reads by Claude Opus, and the researcher decided remaining unresolved cells. Readings below 40°F (21), and 9 cells whose other possible reading was below 40°F, were checked by the researcher against the image: 20 of the 21 were set to the value in the 70s or 80s that the page and the readings around them supported, and one was kept as written.
 
-## Methods: cleaned readings
+## Methods: cleaned indoor readings
 
 The cleaned tables in `indoor/clean/` keep 961,392 of the 971,854 raw readings, one row per reading with its location joined from `indoor/locations.csv`. Blank, illegible and redacted cells are left out, and so are 10,460 readings on the page-days listed in `scrapers/heat_log_clean/drops.csv`, where the same day appears twice in the packages. Most of these (10,253) are days at the edge of a month that also appear in the package for the date's own month (`other_month_package`); the rest are days on two consecutive sheets, where the sheet whose printed week includes the day is kept (`sheet_change_day`, 147), readings repeated on a later sheet (`repeated_day`, 51), and days where two sheets for one unit cover the same week (`overlapping_sheet`, 9). A cell repeated on the same page is kept once.
 
@@ -109,8 +109,6 @@ Of the cleaned readings, 934,956 (97.3%) are linked to a housing unit and 854,45
 ## Methods: cleaned outdoor readings
 
 The cleaned tables in `outdoor/clean/` follow the same rules as the indoor ones: days repeated across packages or sheets are kept once, values with a missing digit are left out, and readings a reader marked unsure or ambiguous are `doubtful` = `yes`. They keep 132,629 of the 135,663 raw outdoor readings at 32 institutions, 2,005 (1.5%) of them doubtful, each joined to its location in `outdoor/locations.csv`.
-
-### Outdoor locations
 
 The thermometer locations written on each page were cleaned and grouped into 36 outside thermometer sites, and each site is linked to a building or facility in `data/buildings/locations/`. Outdoor links are looser than indoor ones: the goal was to place each thermometer in the general area of the prison where it was read, not at a specific building.
 
