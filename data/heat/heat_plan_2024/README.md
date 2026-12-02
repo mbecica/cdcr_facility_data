@@ -4,7 +4,7 @@ Tables from CDCR's 2024 Heat Plan monthly packages, May–October, were released
 
 This dataset covers more of the release: all 189 packages, every month, the monthly summary reports, and indoor and outdoor temperature logs. It also records where each reading was taken, so indoor temperatures can be mapped to buildings.
 
-The data files published here cover: CDCR's monthly heat day summary reports, the handwritten indoor and outdoor temperature readings transcribed from the inside and outside temperature logs (the standard CDCR 2031 and 2030 forms and institutions' own forms), the Stage I activations written on the outside logs, and an index of every page. The indoor tables have 1,096,822 cells from 22,525 pages at 30 institutions, 971,854 of them with a reading. The outdoor tables have 143,698 cells from 3,212 pages at 32 institutions, 135,772 of them with a reading, and 3,405 activation entries.
+The data files published here cover: CDCR's monthly heat day summary reports, the handwritten indoor and outdoor temperature readings transcribed from the inside and outside temperature logs (the standard CDCR 2031 and 2030 forms and institutions' own forms), the Stage I activations written on the outside logs, and an index of every page. The indoor tables have 1,096,822 cells from 22,525 pages at 30 institutions, 971,854 of them with a reading. The outdoor tables have 143,554 cells from 3,212 pages at 32 institutions, 135,663 of them with a reading, and 3,403 activation entries.
 
 The temperature logs are published at two levels:
 
@@ -45,24 +45,24 @@ Read alone, Gemini differed from the final value on 2.4% of readings and Claude 
 
 ### Stage I activations
 
-Stage I starts when the outdoor temperature reaches 90°F. Many CDCR 2030 sheets have a printed Stage 1 line for the activation and deactivation times and temperatures, and staff also write activations, deactivations and temperatures in the margins. `outdoor/activations.csv` has 3,405 of these entries from 1,064 pages at 29 institutions: 659 from the printed line and 2,746 from margin notes. Each row is one entry as written: an activation (1,817), a deactivation (1,244), or a temperature with no event (344). The `alert` column names the alert the words give: Stage 1, 2 or 3, CDCR's heat alert with no stage ("UHT"), or COR's notes at its 80°F OSHA threshold.
+Stage I starts when the outdoor temperature reaches 90°F. Many CDCR 2030 sheets have a printed Stage 1 line for the activation and deactivation times and temperatures, and staff also write activations, deactivations and temperatures in the margins. `outdoor/activations.csv` has 3,403 of these entries from 1,063 pages at 29 institutions: 659 from the printed line and 2,744 from margin notes. Each row is one entry as written: an activation (1,815), a deactivation (1,244), or a temperature with no event (344). The `alert` column names the alert the words give: Stage 1, 2 or 3, CDCR's heat alert with no stage ("UHT"), or COR's notes at its 80°F OSHA threshold.
 
 The first two readers read the Stage 1 line and the margin notes with the rest of the page, and Claude Opus re-read the margin notes from the page image; the researcher decided 11 entries. Entries are recorded as written, with the date of their day-block. They aren't reconciled with the monthly summary reports or with the hourly readings.
 
 ### Scan Decision
 
-The `read_basis` column records how each cell's value was decided. The counts below are for the indoor logs in `indoor/raw/` (1,096,822 cells, 971,854 with a reading) and the outdoor logs in `outdoor/raw/` (143,698 cells, 135,772 with a reading); they don't include `ac_outage/`.
+The `read_basis` column records how each cell's value was decided. The counts below are for the indoor logs in `indoor/raw/` (1,096,822 cells, 971,854 with a reading) and the outdoor logs in `outdoor/raw/` (143,554 cells, 135,663 with a reading); they don't include `ac_outage/`.
 
 | Value | Meaning | Indoor rows | Outdoor rows |
 | :-- | :-- | --: | --: |
-| `two_reads_agree` | Two independent reads gave the same value | 842,791 | 121,941 |
-| `two_reads_agree_after_doubt` | Two reads gave the same value, but a reader marked it unsure (indoor: below 88°F) | 37,437 | 6,668 |
-| `dispute_decided` | The first two readers differed; decided by Claude Opus from the image | 26,981 | 4,101 |
-| `adjudicated` | A first and second read differed; decided by Claude Opus from a zoomed image | 16,218 | 2,743 |
-| `single_read` | Read by one reader only: indoor, mostly the calibration packages, read before the two-reader method; outdoor, cells where the other reader took a line on the form for a strike | 46,337 | 148 |
+| `two_reads_agree` | Two independent reads gave the same value | 842,791 | 121,889 |
+| `two_reads_agree_after_doubt` | Two reads gave the same value, but a reader marked it unsure (indoor: below 88°F) | 37,437 | 6,663 |
+| `dispute_decided` | The first two readers differed; decided by Claude Opus from the image | 26,981 | 4,099 |
+| `adjudicated` | A first and second read differed; decided by Claude Opus from a zoomed image | 16,218 | 2,741 |
+| `single_read` | Read by one reader only: indoor, mostly the calibration packages, read before the two-reader method; outdoor, cells where the other reader took a line on the form for a strike | 46,337 | 100 |
 | `adjudicated_by_context` | Strokes couldn't decide; settled by the neighboring readings | 559 | 101 |
 | `researcher_review` | Decided by the researcher from the image | 1,531 | 70 |
-| blank | No reading in the cell | 124,968 | 7,926 |
+| blank | No reading in the cell | 124,968 | 7,891 |
 
 ![Example day-blocks for four read_basis values](figures/read_basis_examples.png)
 
@@ -108,6 +108,14 @@ Values are the raw values except where the written value is a clear writing slip
 
 Of the cleaned readings, 934,956 (97.3%) are linked to a housing unit and 854,453 (88.9%) to a building or a set of identical buildings. Four columns record how each link was made: `unit_source`, `place_basis` and `level_source` say whether the unit, the building and the floor or tier are `written` or inferred, and from what (each inferred value starts with `inferred_`); `place_relation` says how the unit maps to a building. Some places have two records for the same hour, such as a weekly CDCR 2031 sheet and an hourly sheet for the same section, or two logs kept for one section on the same day; both are kept. How housing units, buildings and levels were identified and linked is described in the README for `data/buildings/locations/`.
 
+## Methods: cleaned outdoor readings
+
+The cleaned tables in `outdoor/clean/` follow the same rules as the indoor ones: days repeated across packages or sheets are kept once, values with a missing digit are left out, and readings a reader marked unsure or ambiguous are `doubtful` = `yes`. They keep 132,629 of the 135,663 raw outdoor readings at 32 institutions, 2,005 (1.5%) of them doubtful, each joined to its location in `outdoor/locations.csv`.
+
+### Outdoor locations
+
+The thermometer locations written on each page were cleaned and grouped into 36 outside thermometer sites, and each site is linked to a building or facility in `data/buildings/locations/`. Outdoor links are looser than indoor ones: the goal was to place each thermometer in the general area of the prison where it was read, not at a specific building.
+
 ## Files
 
 | File | One row is | Coverage | Source |
@@ -121,6 +129,8 @@ Of the cleaned readings, 934,956 (97.3%) are linked to a housing unit and 854,45
 | `indoor/coverage.csv` | An institution and month: pages and readings | Same | Built from `indoor/raw/` |
 | `ac_outage/` | The same raw, pages and coverage tables for logs kept during air-conditioning outages | Jul–Aug 2024 | Same |
 | `outdoor/raw/{cdcr_code}.csv` | A cell of an outside temperature log: one thermometer location, date and hour, with the reading as written | May–Oct 2024, plus days at the month edges | Same, transcribed from the page images |
+| `outdoor/clean/{cdcr_code}.csv` | A reading: one thermometer site, date and hour, with its linked location | Same | Built from `outdoor/raw/` and `outdoor/locations.csv` |
+| `outdoor/locations.csv` | A thermometer location as written on an outside temperature page: its site and the building or facility it's linked to | May–Oct 2024 | Reuters packages; `data/buildings/locations/` |
 | `outdoor/pages.csv` | A page of an outside temperature log: its form, locations as written, date range, cell and reading counts | Same | Same |
 | `outdoor/coverage.csv` | An institution and month: pages and readings | Same | Built from `outdoor/raw/` |
 | `outdoor/activations.csv` | A Stage I activation, deactivation or temperature entry written on an outside temperature log | Same | Same, transcribed from the page images |
@@ -208,6 +218,23 @@ In `indoor/pages.csv`, `set_aside` is `duplicate_scan` (with `duplicate_of_page`
 | `level`, `level_source` | Floor or tier, and how it's known: `written` on the page; `inferred_name` (the unit name carries the floor); `inferred_heights` (a single-story building, or "top tier" where every housing building at the prison has the same story count); `inferred_same_unit` (every page of the unit that writes a level writes this one, or "top tier" read as the unit's highest written level); or `researcher_review`. |
 | `location_note` | A note on the page's location, such as two sheets for one section on the same day. |
 
+## Outdoor location and cleaned reading fields
+
+`outdoor/locations.csv` joins `outdoor/raw/` on `package`, `page` and `location_as_written`. The cleaned outdoor tables carry the same location columns, then `date`, `time`, `temp_f` and `doubtful` as in `indoor/clean/`.
+
+| Column | Meaning |
+| :-- | :-- |
+| `package`, `page`, `cdcr_code`, `location_as_written` | As in `outdoor/raw/`. |
+| `readings` | Reading cells the string has on the page. |
+| `location` | The written name, made uniform in spelling, case and abbreviation; blank where nothing is written. |
+| `site_key` | The thermometer site, `{cdcr_code}-OUT-{site}`. |
+| `site_basis` | How the site is known: `written`, `inferred_short_name` (a shorter form of the institution's usual name for the site, with no other site at the institution using that word), `inferred_from_pages` (nothing written; the pages on both sides name the same site, or every written page of the package names one site) or `inside_sheet` (an "Outside" row on a CCI inside-log sheet, with no site). |
+| `unit_key`, `facility_key` | For `inside_sheet` rows, the housing unit and facility from `indoor/locations.csv`; for a site, the facility it's in where that's recorded (always for `in facility` and `near facility`). |
+| `place_key` | The building the site is linked to (`places.csv`). |
+| `place_relation` | `at building`, `on roof of building`, `near building` (the building the site is likely in or beside, by its kind), `at one of group` (a record covering several towers), `in facility` (no building record; the facility the name gives) or `near facility` (no building record; the facility the site likely serves). |
+| `place_basis` | How the link is known: `written` (the place record carries the name on the log), `inferred_name` (a near name, such as Central Operations for Central Control), `inferred_only_record` (the only record of that kind at the prison) or `researcher_review`. |
+| `location_note` | A note on the location, such as another name the institution writes for the site. |
+
 ## Provenance
 
 | Table | Source | Script and inputs | Covered through |
@@ -217,6 +244,8 @@ In `indoor/pages.csv`, `set_aside` is `duplicate_scan` (with `duplicate_of_page`
 | `indoor/raw/`, `indoor/pages`, `indoor/coverage`, `ac_outage/`, `outdoor/raw/`, `outdoor/pages`, `outdoor/coverage`, `outdoor/activations` | Same | `build_heat_log_raw.py`, from the transcription's working files (not in the repo) | Oct 2024 |
 | `indoor/locations` | `indoor/raw/` and `data/buildings/locations/` | `scrapers/heat_log_locations/` (`build_lookup.py`, `build_locations.py`); rule files in the same folder | Oct 2024 |
 | `indoor/clean/` | `indoor/raw/` and `indoor/locations` | `build_heat_log_clean.py`; `scrapers/heat_log_clean/drops.csv` and `value_fixes.csv` | Oct 2024 |
+| `outdoor/locations` | `outdoor/raw/`, `indoor/locations` and `data/buildings/locations/` | `build_heat_log_clean.py outdoor-locations`; `scrapers/heat_log_clean/outdoor_location_names.csv` and `outdoor_sites.csv` | Oct 2024 |
+| `outdoor/clean/` | `outdoor/raw/` and `outdoor/locations` | `build_heat_log_clean.py outdoor-readings`; `scrapers/heat_log_clean/outdoor_drops.csv` | Oct 2024 |
 
 ## References
 
