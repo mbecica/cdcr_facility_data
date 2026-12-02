@@ -2,14 +2,12 @@
 
 Tables from CDCR's 2024 Heat Plan monthly packages, May–October, were released under the California Public Records Act to Reuters and published with "[Scorching cells](https://www.reuters.com/graphics/USA-TEMPERATURE/PRISONS/jnpwbejwlvw/)" (July 2025, [Reuters methodology](https://talkingbiznews.com/media-news/how-reuters-collected-data-for-a-story/)). There are 189 packages and 28,651 scanned pages. Reuters counted 20,326 pages as indoor temperature records, extracted them with Gemini 2.5 Pro, cleaned them by hand and kept June–August 2024 ([prison-heat-records](https://github.com/reuters-graphics/prison-heat-records)). The story used them to chart daily indoor temperatures at 29 California prisons that summer, many regularly above 80°F.
 
-This dataset covers more of the release: all 189 packages, every month, the monthly summary reports, and indoor and outdoor temperature logs. It also records where each reading was taken, so indoor temperatures can be mapped to buildings.
-
-The data files published here cover: CDCR's monthly heat day summary reports, the handwritten indoor and outdoor temperature readings transcribed from the inside and outside temperature logs (the standard CDCR 2031 and 2030 forms and institutions' own forms), the Stage I activations written on the outside logs, and an index of every page. The indoor tables have 1,096,822 cells from 22,525 pages at 30 institutions, 971,854 of them with a reading. The outdoor tables have 143,554 cells from 3,212 pages at 32 institutions, 135,663 of them with a reading, and 3,403 activation entries.
+The data files published here covers more of the release: all packages and every month of CDCR's monthly heat day summary reports, the handwritten indoor and outdoor temperature readings transcribed from the inside and outside temperature logs (the standard CDCR 2031 and 2030 forms and institutions' own forms), the Stage I activations written on the outside logs, and an index of every page. This data set also records where each reading was taken, so indoor temperatures can be mapped to buildings. The indoor tables have 1,096,822 cells from 22,525 pages at 30 institutions, 971,854 of them with a reading. The outdoor tables have 143,554 cells from 3,212 pages at 32 institutions, 135,663 of them with a reading, and 3,403 activation entries.
 
 The temperature logs are published at two levels:
 
 1. Raw readings: the temperature, date and location strings as read from each page.
-2. Cleaned readings: duplicates and clear errors removed, and each location linked to a facility, building, unit or room in the building dataset.
+2. Cleaned readings: duplicates and errors removed, and each location linked to a facility, building, unit or room in the building dataset.
 
 ## Methods: transcription
 
