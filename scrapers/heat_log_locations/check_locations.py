@@ -76,6 +76,13 @@ partkeys = {r['part_key'] for r in rd(os.path.join(XW, 'place_parts.csv'))}
 check('cooling_id_links keys in places or parts', [(r['cdcr_code'], r['cooling_building_id'], k) for r in cil
                                           for k in [r['cooling_place_key']] + r['candidate_place_keys'].split(';')
                                           if k not in places and k not in partkeys])
+ctt = rd(os.path.join(XW, 'cooling_types.csv'))
+check('cooling_types keys in places or parts, values known', [(r['cdcr_code'], r['place_key']) for r in ctt
+      if (r['place_key'] not in places and r['place_key'] not in partkeys)
+      or r['cooling_type'] not in ('evaporative', 'mechanical', 'ventilation only')
+      or r['relation'] not in ('fills gap', 'replaces table type')])
+check('cooling_types: one row per place_key and source', [k for k, n in collections.Counter(
+      (r['place_key'], r['source'], r['applies_from']) for r in ctt).items() if n > 1])
 check('locations.facility_key in facilities', [(r['package'], r['page']) for r in loc if r['facility_key'] and r['facility_key'] not in fac])
 check('locations.unit_key in housing_units', [(r['package'], r['page'], r['unit_key']) for r in loc if r['unit_key'] and r['unit_key'] not in units])
 check('locations.place_key parts exist', [(r['package'], r['page'], k) for r in loc for k in r['place_key'].split(';')
