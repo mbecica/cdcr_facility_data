@@ -54,6 +54,12 @@ CORRECTIONS = {
                 'the units are not refrigerated; type of cooling should read Ventilation Without Cooling and '
                 'asset description AHU - Supply Blower.'),
 }
+# Buildings set by the user where CDCR's sources disagree: (institution, building) -> (cooling_type, note).
+# type_of_cooling stays as printed.
+SQ_NOTE = ('Set to ventilation only (user, Dec 1 2026): the equipment is air handlers and cabinet fans, and the Air '
+           'Cooling Pilot Supplemental Report (Jan 2026, Table 2) counts all 11 SQRC housing units as air handlers only, '
+           'with no evaporative or mechanical cooling. Type of cooling kept as printed.')
+BUILDING_CORRECTIONS = {('SQ', b): ('ventilation only', SQ_NOTE) for b in ('23', '24', '28', '30')}
 COOLING = {'Refrigeration Cooling': 'mechanical', 'Evaporation Cooling': 'evaporative',
            'Ventilation Without Cooling': 'ventilation only'}  # was 'none' until Nov 23 2026 (read as N/A)
 
@@ -167,8 +173,8 @@ def main():
                 raise SystemExit(f'p{n}: unknown institution {site!r}')
             if r['type_of_cooling'] not in COOLING:
                 raise SystemExit(f'p{n}: unexpected type of cooling {r["type_of_cooling"]!r}')
-            cooling_type, note = CORRECTIONS.get((codes[site], r['asset_description']),
-                                                 (COOLING[r['type_of_cooling']], ''))
+            cooling_type, note = BUILDING_CORRECTIONS.get((codes[site], building)) or CORRECTIONS.get(
+                (codes[site], r['asset_description']), (COOLING[r['type_of_cooling']], ''))
             out.append(dict(
                 cdcr_code=codes[site], site_as_stated=site, building=building,
                 primary_use=r['primary_use'], asset_description=r['asset_description'],
