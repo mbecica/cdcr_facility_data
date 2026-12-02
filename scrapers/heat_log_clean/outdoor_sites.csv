@@ -1,0 +1,37 @@
+site_key,place_key,facility_key,place_relation,place_basis,note
+ASP-OUT-COMPLEX-II-CENTRAL-CONTROL,ASP-750,,at building,inferred_name,Complex Administration Security; middle of the three complex administration buildings (C/D yards)
+CAL-OUT-CENTRAL-CONTROL,CAL-430,,at building,written,Bldg. 430-Central Control A-B Visiting
+CCI-OUT-CENTRAL-CONTROL-SECURITY-ADMINISTRATION-BUILDING,CCI-spi29035,,at building,written,Security Administration Building
+CCWF-OUT-CENTRAL-CONTROL,CCWF-801,,near building,inferred_name,"Administration Ad-Seg / RC Visiting: combined administration/visiting building, the form Central Control takes at NKSP, WSP and VSP; location on site not known"
+CEN-OUT-CENTRAL-CONTROL,CEN-420,,near building,inferred_name,"Central Operations; same plan as CAL, where Central Control (430) is the next building; CEN has no 430 record"
+CEN-OUT-COMPLEX-CONTROL,,CEN-C,near facility,inferred_name,"second thermometer (same hours, different readings); same plan as CAL, where Complex Control is the C/D visiting building (440); CEN has no 440 record"
+CHCF-OUT-CENTRAL-CONTROL,CHCF-213,,at building,researcher_review,Facility Complex Control (FCC)
+CIM-OUT-D-OBSERVATION,,CIM-D,in facility,written,"""D"" = Facility D; no place record names D-Observation"
+CIW-OUT-TOWER-1,CIW-spi14575,,at building,written,Guard Tower 1
+CMC-OUT-CENTRAL-SERVICE-WEATHER-STATION,,CMC-East,in facility,written,form header: California Men's Colony - East Facility; no place record names Central Service
+CMC-OUT-EAST-PLAZA,CMC-C1,CMC-East,near building,inferred_name,"Plaza Watch Office (OSM name of C1), beside Central Plaza Tower, East Facility"
+CMC-OUT-EAST-WATCH-OFFICE,CMC-C1,CMC-East,near building,inferred_name,"Watch Office - Bldg C1 (OSM: Plaza Watch Office), East Facility"
+CMC-OUT-WATCH-OFFICE,CMC-C1,CMC-East,at building,written,Watch Office - Bldg C1
+CMF-OUT-WATCH-CUSTODY-OFFICE,CMF-spi15300,,near building,inferred_only_record,"Main Building, the prison's one large office/wing complex; no record names the Watch/Custody Office"
+COR-OUT-BOILER-PLANT-BUILDING-210A,COR-210R,,at building,inferred_name,"record is Boiler Plant, numbered 210R; the form says 210A"
+CRC-OUT-TOWER-5,CRC-spi29014,,at one of group,written,Towers 1-8 (one record)
+CTF-OUT-CENTRAL-BOILER-ROOM,CTF-spi15633,CTF-C,at building,inferred_name,"P-1 Boiler Room Annex, P Boiler Room; Central = Facility C"
+CVSP-OUT-TOWER-2,CVSP-spi37988,,at building,written,Guard Tower #2
+FOL-OUT-TOWER-1,FOL-spi14661,,at one of group,inferred_name,Gun Towers (one record)
+HDSP-OUT-CENTRAL-CONTROL,HDSP-430,,at building,written,B.O.P.T./Central Control/Visiting
+ISP-OUT-TOWER-7,ISP-307,,at building,written,Tower 7
+KVSP-OUT-CENTRAL-CONTROL,KVSP-401,,at building,researcher_review,Central Srvcs Bldg
+LAC-OUT-CENTRAL-CONTROL,LAC-434,,at building,inferred_name,A & B Visiting / Central Operations (LAC-433 is also Central Operations)
+MCSP-OUT-MAIN-CONTROL,MCSP-A1,,near building,inferred_name,"Central Corridor, the connected building spine across the middle of the prison (A1, B1, B2); no record names Main Control"
+NKSP-OUT-CENTRAL-CONTROL-ROOFTOP,NKSP-309,,on roof of building,written,Central Control & Operations
+PBSP-OUT-TOWER-1,PBSP-spi38429,,at building,written,Guard Tower 01
+PVSP-OUT-CENTRAL-CONTROL,PVSP-434,,at building,written,Central Control / A-B Visiting
+RJD-OUT-CENTRAL-ENERGY-PLANT,RJD-spi15164,,at building,inferred_only_record,Fac 3 Energy Plant (the only energy plant record)
+SAC-OUT-CENTRAL-CONTROL,SAC-spi14622,,near building,inferred_name,"Main Administration, the prison-wide administration record; location on site not known"
+SATF-OUT-CENTRAL-CONTROL,SATF-460,,at building,written,Complex III / Central Control
+SCC-OUT-PLAZA-CONTROL,SCC-spi14788,,at building,researcher_review,Control Building
+SOL-OUT-CENTRAL-CONTROL,SOL-spi15288,,at building,written,Central Control
+SQ-OUT-BOILER-HOUSE,SQ-34,,at building,written,Boiler House
+SVSP-OUT-CENTRAL-CONTROL,SVSP-430,,at building,written,Bldg 430 - Central Control
+VSP-OUT-CENTRAL-CONTROL,VSP-406,,at building,written,Bldg 406-Btp/Visiting/Cntrl Control
+WSP-OUT-WATCH-OFFICE,WSP-309,,near building,inferred_name,"BPT/Visiting Central Control-Operating; same plan as NKSP, whose outdoor thermometer is on its 309 (Central Control & Operations); no record names the Watch Office"

@@ -70,15 +70,15 @@ ISP,TWR 7,Tower 7,Tower 7,written,
 ISP,Tower 7,Tower 7,Tower 7,written,
 KVSP,CENTRAL CONTROL,Central Control,Central Control,written,
 LAC,CENTRAL CONTROL,Central Control,Central Control,written,
-MCSP,CENTRAL CONTROL,Central Control,Central Control,written,"may be Main Control (MCSP writes both; one shared day, a month-edge copy); kept apart"
-MCSP,Central Control,Central Control,Central Control,written,"may be Main Control (MCSP writes both; one shared day, a month-edge copy); kept apart"
-MCSP,MAIN CONTROL,Main Control,Main Control,written,
-MCSP,MAIN CONtrol,Main Control,Main Control,written,
-MCSP,MAIN CTRL,Main Control,Main Control,written,
-MCSP,MAIN CTRL.,Main Control,Main Control,written,
-MCSP,MAIN Control,Main Control,Main Control,written,
-MCSP,Main Control,Main Control,Main Control,written,
-MCSP,main control,Main Control,Main Control,written,
+MCSP,CENTRAL CONTROL,Central Control,Main Control,written,MCSP writes Main Control and Central Control for the same log
+MCSP,Central Control,Central Control,Main Control,written,MCSP writes Main Control and Central Control for the same log
+MCSP,MAIN CONTROL,Main Control,Main Control,written,MCSP writes Main Control and Central Control for the same log
+MCSP,MAIN CONtrol,Main Control,Main Control,written,MCSP writes Main Control and Central Control for the same log
+MCSP,MAIN CTRL,Main Control,Main Control,written,MCSP writes Main Control and Central Control for the same log
+MCSP,MAIN CTRL.,Main Control,Main Control,written,MCSP writes Main Control and Central Control for the same log
+MCSP,MAIN Control,Main Control,Main Control,written,MCSP writes Main Control and Central Control for the same log
+MCSP,Main Control,Main Control,Main Control,written,MCSP writes Main Control and Central Control for the same log
+MCSP,main control,Main Control,Main Control,written,MCSP writes Main Control and Central Control for the same log
 NKSP,ABOVE Control,Above Control,Central Control Rooftop,written,"""above control"" = the roof of Central Control"
 NKSP,Above Control,Above Control,Central Control Rooftop,written,"""above control"" = the roof of Central Control"
 NKSP,CENTRAL,Control,Central Control Rooftop,inferred_short_name,"NKSP writes ""Central Control Rooftop"" most days"

@@ -37,8 +37,8 @@ Outdoor activations (outdoor_activations(); input outdoor/activations.csv, outpu
   from whichever has it), repeated_event (same prison, date, event and time). Differing times are all kept.
 - doubtful = yes where raw status is unsure or ambiguous.
 
-Outdoor locations (outdoor_locations(); input outdoor/raw/, scrapers/heat_log_clean/outdoor_location_names.csv and
-indoor/locations.csv; output outdoor/locations.csv, one row per package, page and location_as_written, as in
+Outdoor locations (outdoor_locations(); input outdoor/raw/, scrapers/heat_log_clean/outdoor_location_names.csv,
+outdoor_sites.csv and indoor/locations.csv; output outdoor/locations.csv, one row per package, page and location_as_written, as in
 indoor/locations.csv):
 - location: the written name with spelling, case and abbreviations made uniform ("CMPX 2" -> "Complex II",
   "TWR 7" -> "Tower 7", "Centrol" -> "Central Control"); blank when nothing is written.
@@ -51,8 +51,19 @@ indoor/locations.csv):
   inside_sheet          CCI's "Outside" rows on inside-log sheets: no site; unit_key and facility_key come from
                         indoor/locations.csv
   Names that may be one site but are never tied together on a page stay apart (CMC Watch Office / East Watch
-  Office, MCSP Main Control / Central Control). CEN keeps two logs, Central Control and Complex Control.
-- No links to places.csv yet (todo): the thermometer is at or on a building, not in it.
+  Office). MCSP's Main Control and Central Control are one log (the names fill each other's gaps in the same
+  runs). CEN keeps two logs, Central Control and Complex Control (same hours, different readings).
+- place_key, facility_key, place_relation, place_basis: where the site is in the prison, one row per site in
+  scrapers/heat_log_clean/outdoor_sites.csv (outdoor readings are not joined to building attributes, so the region
+  of the prison is enough). place_relation: at building, on roof of building, near building (the building
+  the site is likely in or beside, by its kind; the region, not the spot), at one of group (a record covering
+  several towers), in facility (no building record; the facility the name gives), near facility (no
+  building record; the facility the site likely serves, by the prison's plan). place_basis:
+  written               the place record (or facility) carries the name written on the log
+  inferred_name         a near name (Central Operations for Central Control, the boiler room of the Central facility)
+  inferred_only_record  the only record of that kind at the prison
+  researcher_review     settled by the researcher
+  Blank where no record or facility matches the name. Inside-sheet rows keep their unit and facility instead.
 
 Usage (builds only the layer named; the others are left as they are):
     python3 scrapers/build_heat_log_clean.py indoor [OUT_DIR]
@@ -249,7 +260,7 @@ def outdoor_activations():
 
 
 LOCO_COLS = ['package', 'page', 'cdcr_code', 'location_as_written', 'readings', 'location', 'site_key', 'site_basis',
-             'unit_key', 'facility_key', 'location_note']
+             'unit_key', 'facility_key', 'place_key', 'place_relation', 'place_basis', 'location_note']
 
 
 def _site_key(cdcr, site):
@@ -306,8 +317,17 @@ def outdoor_locations():
                   'no written page on one side and the package names more than one site' if allsites else \
                   'no page in the package names a site'
             r.update(location='', site_key='', site_basis='', location_note='no location written; ' + why)
+    sites = {r['site_key']: r for r in rd(RULES / 'outdoor_sites.csv')}
+    have = {r['site_key'] for r in rows.values() if r.get('site_key')}
+    if have ^ set(sites):
+        sys.exit(f'outdoor_sites.csv and the sites in use differ: {sorted(have ^ set(sites))}')
     for r in rows.values():
+        st = sites.get(r.get('site_key', ''))
+        if st:
+            r.update(place_key=st['place_key'], facility_key=st['facility_key'], place_relation=st['place_relation'],
+                     place_basis=st['place_basis'])
         n[r['site_basis'] or 'no site'] += 1
+        n['place: ' + (r.get('place_relation') or ('unit (inside sheet)' if r.get('unit_key') else 'none'))] += 1
     out = sorted(rows.values(), key=lambda r: (r['package'], int(r['page']), r['location_as_written']))
     (OUT / 'outdoor').mkdir(parents=True, exist_ok=True)
     with open(OUT / 'outdoor/locations.csv', 'w', newline='') as fh:
