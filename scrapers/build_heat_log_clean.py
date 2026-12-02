@@ -37,9 +37,27 @@ Outdoor activations (outdoor_activations(); input outdoor/activations.csv, outpu
   from whichever has it), repeated_event (same prison, date, event and time). Differing times are all kept.
 - doubtful = yes where raw status is unsure or ambiguous.
 
+Outdoor locations (outdoor_locations(); input outdoor/raw/, scrapers/heat_log_clean/outdoor_location_names.csv and
+indoor/locations.csv; output outdoor/locations.csv, one row per package, page and location_as_written, as in
+indoor/locations.csv):
+- location: the written name with spelling, case and abbreviations made uniform ("CMPX 2" -> "Complex II",
+  "TWR 7" -> "Tower 7", "Centrol" -> "Central Control"); blank when nothing is written.
+- site_key ({cdcr_code}-OUT-{site}): one thermometer site. site_basis says how the row got it:
+  written               the page names the site (after the spelling clean-up)
+  inferred_short_name   a shorter form of the prison's usual name ("Control" at VSP, "Complex II" at ASP, which
+                        also writes "Complex II (Central Control)"); the prison has no other site with that word
+  inferred_from_pages   nothing written; the site written on the nearest pages of the same package (both
+                        neighbours agree), else blank
+  inside_sheet          CCI's "Outside" rows on inside-log sheets: no site; unit_key and facility_key come from
+                        indoor/locations.csv
+  Names that may be one site but are never tied together on a page stay apart (CMC Watch Office / East Watch
+  Office, MCSP Main Control / Central Control). CEN keeps two logs, Central Control and Complex Control.
+- No links to places.csv yet (todo): the thermometer is at or on a building, not in it.
+
 Usage (builds only the layer named; the others are left as they are):
     python3 scrapers/build_heat_log_clean.py indoor [OUT_DIR]
     python3 scrapers/build_heat_log_clean.py outdoor-activations [OUT_DIR]
+    python3 scrapers/build_heat_log_clean.py outdoor-locations [OUT_DIR]
 """
 import csv
 import re
@@ -49,7 +67,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-LAYERS = ('indoor', 'outdoor-activations')
+LAYERS = ('indoor', 'outdoor-activations', 'outdoor-locations')
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else REPO / 'data/heat/heat_plan_2024'
 IND = REPO / 'data/heat/heat_plan_2024/indoor'
 OUTD = REPO / 'data/heat/heat_plan_2024/outdoor'
@@ -220,7 +238,69 @@ def outdoor_activations():
         print(f'  {k}: {v:,}')
 
 
+LOCO_COLS = ['package', 'page', 'cdcr_code', 'location_as_written', 'readings', 'location', 'site_key', 'site_basis',
+             'unit_key', 'facility_key', 'location_note']
+
+
+def _site_key(cdcr, site):
+    return f"{cdcr}-OUT-" + re.sub(r'[^A-Z0-9]+', '-', site.upper()).strip('-') if site else ''
+
+
+def outdoor_locations():
+    names = {(r['cdcr_code'], r['location_as_written']): r for r in csv.DictReader(open(RULES / 'outdoor_location_names.csv'))}
+    ind = {(r['package'], r['page'], r['housing_unit_as_written']): r for r in csv.DictReader(open(IND / 'locations.csv'))}
+    rows = {}
+    for f in sorted((OUTD / 'raw').glob('*.csv')):
+        for c in csv.DictReader(open(f)):
+            k = (c['package'], c['page'], c['location_as_written'])
+            if k not in rows:
+                rows[k] = dict(package=c['package'], page=c['page'], cdcr_code=c['cdcr_code'], location_as_written=c['location_as_written'], readings=0)
+            rows[k]['readings'] += c['temp_f'] != ''
+    n, used = Counter(), set()
+    for k, r in rows.items():
+        if r['location_as_written'] == '':
+            continue
+        nm = names.get((r['cdcr_code'], r['location_as_written']))
+        if nm is None:
+            sys.exit(f'outdoor_location_names.csv has no row for {r["cdcr_code"]} {r["location_as_written"]!r}')
+        used.add((r['cdcr_code'], r['location_as_written']))
+        r.update(location=nm['location'], site_key=_site_key(r['cdcr_code'], nm['site']), site_basis=nm['site_basis'], location_note=nm['note'])
+        if nm['site_basis'] == 'inside_sheet':
+            u = ind.get(k)
+            if u is None:
+                sys.exit(f'no indoor/locations.csv row for inside-sheet outdoor row {k}')
+            r.update(location='Outside (inside-log sheet)', unit_key=u['unit_key'], facility_key=u['facility_key'])
+    if set(names) - used:
+        sys.exit(f'outdoor_location_names.csv rows that matched no raw string: {sorted(set(names) - used)}')
+    # blank: the site of the nearest written pages in the same package, when both sides agree
+    bypkg = defaultdict(list)
+    for r in rows.values():
+        if r.get('site_key'):
+            bypkg[r['package']].append((int(r['page']), r['site_key']))
+    for r in rows.values():
+        if r['location_as_written'] != '':
+            continue
+        pg = int(r['page'])
+        before = [s for p, s in sorted(bypkg[r['package']]) if p < pg][-1:]
+        after = [s for p, s in sorted(bypkg[r['package']]) if p > pg][:1]
+        sides = set(before + after)
+        if len(sides) == 1:
+            r.update(location='', site_key=sides.pop(), site_basis='inferred_from_pages',
+                     location_note='no location written; same site on the nearest pages of the package')
+        else:
+            r.update(location='', site_key='', site_basis='', location_note='no location written; nearest pages name different sites')
+    for r in rows.values():
+        n[r['site_basis'] or 'no site'] += 1
+    out = sorted(rows.values(), key=lambda r: (r['package'], int(r['page']), r['location_as_written']))
+    with open(OUT / 'outdoor/locations.csv', 'w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=LOCO_COLS, restval='')
+        w.writeheader(); w.writerows(out)
+    print('outdoor locations:', len(out), 'rows,', len({r['site_key'] for r in out if r.get('site_key')}), 'sites')
+    for k, v in sorted(n.items()):
+        print(f'  {k}: {v:,}')
+
+
 if __name__ == '__main__':
     if len(sys.argv) < 2 or sys.argv[1] not in LAYERS:
         sys.exit(f'usage: build_heat_log_clean.py {{{",".join(LAYERS)}}} [OUT_DIR]')
-    {'indoor': main, 'outdoor-activations': outdoor_activations}[sys.argv[1]]()
+    {'indoor': main, 'outdoor-activations': outdoor_activations, 'outdoor-locations': outdoor_locations}[sys.argv[1]]()

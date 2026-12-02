@@ -1,0 +1,137 @@
+cdcr_code,location_as_written,location,site,site_basis,note
+ASP,CENTRAL,Central,Complex II Central Control,inferred_short_name,"ASP writes ""Complex II (Central Control)"" on some pages"
+ASP,CENTRAL CONTROL,Central Control,Complex II Central Control,inferred_short_name,"ASP writes ""Complex II (Central Control)"" on some pages"
+ASP,CMPLX II,Complex II,Complex II Central Control,inferred_short_name,"ASP writes ""Complex II (Central Control)"" on some pages"
+ASP,CMPX 2,Complex II,Complex II Central Control,inferred_short_name,"ASP writes ""Complex II (Central Control)"" on some pages"
+ASP,COMPLEX 2,Complex II,Complex II Central Control,inferred_short_name,"ASP writes ""Complex II (Central Control)"" on some pages"
+ASP,COMPLEX 2 (CENTRAL CONTROL),Complex II (Central Control),Complex II Central Control,written,
+ASP,COMPLEX II,Complex II,Complex II Central Control,inferred_short_name,"ASP writes ""Complex II (Central Control)"" on some pages"
+ASP,COMPLEX II (CENTRAL CONTROL),Complex II (Central Control),Complex II Central Control,written,
+ASP,Central,Central,Complex II Central Control,inferred_short_name,"ASP writes ""Complex II (Central Control)"" on some pages"
+ASP,Central Control,Central Control,Complex II Central Control,inferred_short_name,"ASP writes ""Complex II (Central Control)"" on some pages"
+ASP,Central Control.,Central Control,Complex II Central Control,inferred_short_name,"ASP writes ""Complex II (Central Control)"" on some pages"
+ASP,Complex 2,Complex II,Complex II Central Control,inferred_short_name,"ASP writes ""Complex II (Central Control)"" on some pages"
+ASP,Complex II,Complex II,Complex II Central Control,inferred_short_name,"ASP writes ""Complex II (Central Control)"" on some pages"
+ASP,Complx II,Complex II,Complex II Central Control,inferred_short_name,"ASP writes ""Complex II (Central Control)"" on some pages"
+CAL,CENTRAL CONTROL,Central Control,Central Control,written,
+CCI,B B C Section / DAYRoom,,,inside_sheet,"""Outside"" row on a CCI inside sheet; unit from indoor/locations.csv"
+CCI,C / DAY ROOM / DAYROOM,,,inside_sheet,"""Outside"" row on a CCI inside sheet; unit from indoor/locations.csv"
+CCI,C / Dayroom,,,inside_sheet,"""Outside"" row on a CCI inside sheet; unit from indoor/locations.csv"
+CCI,C 2 / Dayroom / Day room,,,inside_sheet,"""Outside"" row on a CCI inside sheet; unit from indoor/locations.csv"
+CCI,C HU 2 / Dayroom,,,inside_sheet,"""Outside"" row on a CCI inside sheet; unit from indoor/locations.csv"
+CCI,C-H.U. 2 / Dayroom,,,inside_sheet,"""Outside"" row on a CCI inside sheet; unit from indoor/locations.csv"
+CCI,C-H.U.2 / Dayroom,,,inside_sheet,"""Outside"" row on a CCI inside sheet; unit from indoor/locations.csv"
+CCI,Central Control /Security Administration Building (SAB),Central Control / Security Administration Building (SAB),Central Control / Security Administration Building,written,
+CCI,Central control / Security Administration Building (SAB),Central Control / Security Administration Building (SAB),Central Control / Security Administration Building,written,
+CCWF,CENTRAL CONTROL,Central Control,Central Control,written,
+CCWF,CONTROL,Control,Central Control,inferred_short_name,
+CCWF,Central Control,Central Control,Central Control,written,
+CCWF,Control Control,Central Control,Central Control,written,"writing slip: ""Control Control"""
+CEN,CENTRAL CONTROL,Central Control,Central Control,written,"second CEN log: Complex Control, often the same days"
+CEN,COMPLEX CONTROL,Complex Control,Complex Control,written,"second CEN log: Central Control, often the same days"
+CEN,COMPLEX CONTROL?,Complex Control,Complex Control,written,"second CEN log: Central Control, often the same days"
+CHCF,CENTRAL CENTROL,Central Control,Central Control,written,
+CHCF,CENTRAL CONTROL,Central Control,Central Control,written,
+CHCF,Central Control,Central Control,Central Control,written,
+CIM,D-OBSERVATION,D-Observation,D-Observation,written,
+CIW,TOWER,Tower,Tower 1,inferred_short_name,
+CIW,TOWER - 1,Tower 1,Tower 1,written,includes Watch Commander checklists (Tower I temperatures)
+CIW,TOWER 1,Tower 1,Tower 1,written,includes Watch Commander checklists (Tower I temperatures)
+CIW,TOWER I,Tower 1,Tower 1,written,includes Watch Commander checklists (Tower I temperatures)
+CIW,TOWER-1,Tower 1,Tower 1,written,includes Watch Commander checklists (Tower I temperatures)
+CIW,Tower 1,Tower 1,Tower 1,written,includes Watch Commander checklists (Tower I temperatures)
+CMC,CENTRAL SERVICE WEATHER STATION,Central Service Weather Station,Central Service Weather Station,written,
+CMC,EAST PLAZA,East Plaza,East Plaza,written,
+CMC,EAST WATCH,East Watch Office,East Watch Office,written,
+CMC,EAST WATCH OFFICE,East Watch Office,East Watch Office,written,
+CMC,EASt WAtch,East Watch Office,East Watch Office,written,
+CMC,East Watch,East Watch Office,East Watch Office,written,
+CMC,East Watch Office,East Watch Office,East Watch Office,written,
+CMC,WATCH EAST,East Watch Office,East Watch Office,written,
+CMC,WATCH OFFICE,Watch Office,Watch Office,written,"may be the East Watch Office (CMC writes both, never on the same day); kept apart"
+CMC,WAtch office,Watch Office,Watch Office,written,"may be the East Watch Office (CMC writes both, never on the same day); kept apart"
+CMC,Watch Office,Watch Office,Watch Office,written,"may be the East Watch Office (CMC writes both, never on the same day); kept apart"
+CMC,Watch office,Watch Office,Watch Office,written,"may be the East Watch Office (CMC writes both, never on the same day); kept apart"
+CMF,WATCH/CUSTODY OFFICE,Watch/Custody Office,Watch/Custody Office,written,
+COR,BOILER PLANT - BUILDING. 210A,Boiler Plant - Building 210A,Boiler Plant - Building 210A,written,
+CRC,T-5,Tower 5,Tower 5,written,
+CRC,TOWER #5,Tower 5,Tower 5,written,
+CRC,TOWER 5,Tower 5,Tower 5,written,
+CRC,Tower #5,Tower 5,Tower 5,written,
+CRC,Tower 5,Tower 5,Tower 5,written,
+CTF,CENTRAL BOILER ROOM,Central Boiler Room,Central Boiler Room,written,
+CVSP,Tower 2,Tower 2,Tower 2,written,
+CVSP,Tower II,Tower 2,Tower 2,written,
+FOL,Tower One,Tower 1,Tower 1,written,
+HDSP,CENTRAL CONTROL,Central Control,Central Control,written,
+ISP,TOWER 7,Tower 7,Tower 7,written,
+ISP,TOWER SEVEN (7),Tower 7,Tower 7,written,
+ISP,TWR 7,Tower 7,Tower 7,written,
+ISP,Tower 7,Tower 7,Tower 7,written,
+KVSP,CENTRAL CONTROL,Central Control,Central Control,written,
+LAC,CENTRAL CONTROL,Central Control,Central Control,written,
+MCSP,CENTRAL CONTROL,Central Control,Central Control,written,"may be Main Control (MCSP writes both; one shared day, a month-edge copy); kept apart"
+MCSP,Central Control,Central Control,Central Control,written,"may be Main Control (MCSP writes both; one shared day, a month-edge copy); kept apart"
+MCSP,MAIN CONTROL,Main Control,Main Control,written,
+MCSP,MAIN CONtrol,Main Control,Main Control,written,
+MCSP,MAIN CTRL,Main Control,Main Control,written,
+MCSP,MAIN CTRL.,Main Control,Main Control,written,
+MCSP,MAIN Control,Main Control,Main Control,written,
+MCSP,Main Control,Main Control,Main Control,written,
+MCSP,main control,Main Control,Main Control,written,
+NKSP,ABOVE Control,Above Control,Central Control Rooftop,written,"""above control"" = the roof of Central Control"
+NKSP,Above Control,Above Control,Central Control Rooftop,written,"""above control"" = the roof of Central Control"
+NKSP,CENTRAL,Control,Central Control Rooftop,inferred_short_name,"NKSP writes ""Central Control Rooftop"" most days"
+NKSP,CENTRAL CONTROL,Central Control,Central Control Rooftop,inferred_short_name,"NKSP writes ""Central Control Rooftop"" most days"
+NKSP,CENTRAL CONTROL ROOF,Central Control Rooftop,Central Control Rooftop,written,
+NKSP,CENTRAL CONTROL ROOF TOP,Central Control Rooftop,Central Control Rooftop,written,
+NKSP,CENTRAL CONTROL ROOFTOP,Central Control Rooftop,Central Control Rooftop,written,
+NKSP,CONTROL,Control,Central Control Rooftop,inferred_short_name,"NKSP writes ""Central Control Rooftop"" most days"
+NKSP,CONTROL ROOFTOP,Central Control Rooftop,Central Control Rooftop,written,
+NKSP,"CONTROL, CENTRAL",Central Control,Central Control Rooftop,inferred_short_name,"NKSP writes ""Central Control Rooftop"" most days"
+NKSP,Central Control,Central Control,Central Control Rooftop,inferred_short_name,"NKSP writes ""Central Control Rooftop"" most days"
+NKSP,Central Control Roof,Central Control Rooftop,Central Control Rooftop,written,
+NKSP,Central Control Roof Top,Central Control Rooftop,Central Control Rooftop,written,
+NKSP,Central Control Roof top,Central Control Rooftop,Central Control Rooftop,written,
+NKSP,Central Control Rooftop,Central Control Rooftop,Central Control Rooftop,written,
+NKSP,Central Control Rooftops,Central Control Rooftop,Central Control Rooftop,written,
+NKSP,Central Roof top,Central Control Rooftop,Central Control Rooftop,written,
+NKSP,Central Rooftop,Central Control Rooftop,Central Control Rooftop,written,
+NKSP,Central control roof top,Central Control Rooftop,Central Control Rooftop,written,
+NKSP,Control,Control,Central Control Rooftop,inferred_short_name,"NKSP writes ""Central Control Rooftop"" most days"
+NKSP,Control CENTRAL,Central Control,Central Control Rooftop,inferred_short_name,"NKSP writes ""Central Control Rooftop"" most days"
+NKSP,Control Roof,Central Control Rooftop,Central Control Rooftop,written,
+NKSP,Control Roof Top,Central Control Rooftop,Central Control Rooftop,written,
+NKSP,Control RoofTop,Central Control Rooftop,Central Control Rooftop,written,
+NKSP,Control Rooftop,Central Control Rooftop,Central Control Rooftop,written,
+PBSP,TOWER 1,Tower 1,Tower 1,written,
+PVSP,Central Control,Central Control,Central Control,written,
+RJD,CENTRAL ENERGY PLANT,Central Energy Plant,Central Energy Plant,written,
+RJD,Central Energy Plant,Central Energy Plant,Central Energy Plant,written,
+RJD,RECORDED AT CENTRAL ENERGY PLANT,Central Energy Plant,Central Energy Plant,written,
+RJD,Recorded at Central Energy Plant,Central Energy Plant,Central Energy Plant,written,
+SAC,CENTRAL CONTROL,Central Control,Central Control,written,
+SATF,Central Control,Outside Central Control,Central Control,written,"""OUTSIDE CENTRAL CONTOL"" spelling slip included"
+SATF,OUTSIDE CENTRAL,Outside Central,Central Control,inferred_short_name,
+SATF,OUTSIDE CENTRAL CONTOL,Outside Central Control,Central Control,written,"""OUTSIDE CENTRAL CONTOL"" spelling slip included"
+SATF,OUTSIDE CENTRAL CONTROL,Outside Central Control,Central Control,written,"""OUTSIDE CENTRAL CONTOL"" spelling slip included"
+SATF,OUTside Central Control,Outside Central Control,Central Control,written,"""OUTSIDE CENTRAL CONTOL"" spelling slip included"
+SATF,Outside Central Control,Outside Central Control,Central Control,written,"""OUTSIDE CENTRAL CONTOL"" spelling slip included"
+SCC,PLAZA CONTROL,Plaza Control,Plaza Control,written,
+SCC,Plaza CONTROL,Plaza Control,Plaza Control,written,
+SCC,Plaza Control,Plaza Control,Plaza Control,written,
+SCC,plaza Control,Plaza Control,Plaza Control,written,
+SOL,Central Control,Central Control,Central Control,written,
+SQ,BOILER HOUSE,Boiler House,Boiler House,written,
+SQ,Boiler House,Boiler House,Boiler House,written,
+SQ,SQ Boiler House,Boiler House,Boiler House,written,
+SQ,San Quentin Boiler House,Boiler House,Boiler House,written,
+SVSP,CENTRAL CONTROL,Central Control,Central Control,written,
+VSP,CENTRAL CONTROL,Central Control,Central Control,written,
+VSP,CENTRAL Control,Central Control,Central Control,written,
+VSP,CONTROL,Control,Central Control,inferred_short_name,
+VSP,Central Control,Central Control,Central Control,written,
+VSP,Centrol,Central Control,Central Control,written,"writing slip: ""Centrol"""
+VSP,Control,Control,Central Control,inferred_short_name,
+WSP,WATCH OFFICE,Watch Office,Watch Office,written,
+WSP,Watch office,Watch Office,Watch Office,written,
