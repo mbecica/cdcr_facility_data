@@ -1,0 +1,2 @@
+package,page,block,event,time_as_written,reason,note
+ISP_MSR_1024,3,B1,reading,0602,time_cell_overwrite,0602 written over the printed 0600 in the time cell; the hourly reading (78) is in raw readings

@@ -1,5 +1,6 @@
 """Build two tables in data/buildings/locations/:
-  footprint_places.csv  one row per place linked to a footprint by its OpenStreetMap name (a footprint can hold several places)
+  footprint_places.csv  one row per place linked to a footprint by its OpenStreetMap name, or by a name on a CDCR site plan
+                        (KEY_PLAN; a footprint can hold several places)
   footprint_sets.csv    one row per place set, with its candidate footprints listed in one cell
 Needs shapely. Run after build_building_heights.py and build_places.py.
 OSM names with no place go to .cache/building_heights/osm_bridge/osm_unmatched.csv for checking.
@@ -23,6 +24,12 @@ BRIDGE = ROOT / '.cache' / 'building_heights' / 'osm_bridge'
 SQ = {'Adjustment Center / Death Row Unit 2': 'SQ-20', 'East Cell Block': 'SQ-24',
       'North Cell Block / Death Row Unit 1': 'SQ-23', 'South Cell Block': 'SQ-28', 'West Cell Block': 'SQ-30',
       'Gymnasium': 'SQ-33', 'Mattress Manufacturing': 'SQ-39', 'Dining Halls': 'SQ-26'}
+# Names CDCR wrote on a drawn site plan, matched to footprints by shape and position (the plan is not to scale or north-up).
+# (cdcr_code, footprint_id, place_key, name as written, source)
+KEY_PLAN_SRC = 'Cal eProcure 0000001035 Plan Sheet M2.51 Facility Key Plan (2014)'
+KEY_PLAN = [('CMF', 'CMF-fp-012', 'CMF-901', 'C DORM', KEY_PLAN_SRC),
+            ('CMF', 'CMF-fp-007', 'CMF-902', 'D DORM', KEY_PLAN_SRC),
+            ('CMF', 'CMF-fp-001', 'CMF-spi51552', 'MHCB', KEY_PLAN_SRC)]
 # (prison, place sets sharing one pool of footprints, housing prototype of the pool)
 SET_POOLS = [('CCWF', ['CCWF-set-270'], '270_housing_unit'),
              ('PVSP', ['PVSP-set-270'], '270_housing_unit'),
@@ -125,6 +132,18 @@ def osm_links(fp, places):
     return out, miss
 
 
+def key_plan_links(fp, places):
+    ids = {d['footprint_id'] for d, _ in fp}
+    out = []
+    for c, f, k, n, src in KEY_PLAN:
+        if f not in ids or k not in places:
+            raise SystemExit(f'key-plan link {f} -> {k}: footprint or place missing')
+        out.append(dict(cdcr_code=c, footprint_id=f, place_key=k, relation='same as building', basis='written',
+                        source=src, source_name=n, place_name=places[k]['place_name'],
+                        note='name written on the outline in a CDCR site plan; outline matched by shape and position'))
+    return out
+
+
 def set_rows(fp):
     """One footprint_sets row per place set: values every candidate footprint shares, ranges for the rest."""
     sets = collections.defaultdict(list)
@@ -186,6 +205,7 @@ def main():
         fp = [(ft['properties'], shape(ft['geometry'])) for ft in json.load(f)['features']]
     places = {r['place_key']: r for r in rd(LOC / 'places.csv')}
     out, miss = osm_links(fp, places)
+    out += key_plan_links(fp, places)
     sets_out = set_rows(fp)
     BRIDGE.mkdir(parents=True, exist_ok=True)
     write(LOC / 'footprint_places.csv', out)
