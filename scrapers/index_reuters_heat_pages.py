@@ -284,7 +284,7 @@ FORM_BY_EYE = {
         'WSP_MSR_1024_Redacted.pdf': '79, 81, 83, 85-87, 98-100, 103, 106',
     },
     'other_form': {  # titled as outside records by OCR, but checklists or memos
-        'CIW_MSR_0524_Redacted.pdf': '100, 102-105, 107-120, 122-130',
+        'CIW_MSR_0524_Redacted.pdf': '100-130',  # 106 + 121 Watch Commander checklists too (by eye Dec 2)
         'NKSP_MSR_0724_Redacted.pdf': '31, 122, 324',
         'SCC_MSR_0524_Redacted.pdf': '2', 'SCC_MSR_0624_Redacted_R.pdf': '2',
         # page 2 of the daily "Heat Plan Expectation Meeting" minutes, OCR'd as mh_7711_3 (checked by eye Nov 18)

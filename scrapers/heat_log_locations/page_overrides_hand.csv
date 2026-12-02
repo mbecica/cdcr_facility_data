@@ -148,7 +148,6 @@ CRC_MSR_0924,140,CRC,Facility C / 310 / Dorm 305,CRC-DORM-310,,,,,,inferred_page
 CRC_MSR_0624,109,CRC,,CRC-DORM-410,,,,,,inferred_page_order
 CRC_MSR_0824,75,CRC,FACILITY- / DORM -,CRC-DORM-214,,,,,,inferred_page_order
 FOL_MSR_1024,49,FOL,4 RHU,FOL-4,,,,,,inferred_page_order
-HDSP_MSR_0624,104,HDSP,RHU,HDSP-Z,,,,,,inferred_page_order
 HDSP_MSR_0524,77,HDSP,D5 / 2nd tier,HDSP-D6,,,,,,inferred_page_order
 HDSP_MSR_0824,77,HDSP,HDSP / 8 / 2 tier,HDSP-C8,,,,,,inferred_page_order
 KVSP_MSR_0524,118,KVSP,7 / 2nd Tier,KVSP-C7,,,,,,inferred_page_order

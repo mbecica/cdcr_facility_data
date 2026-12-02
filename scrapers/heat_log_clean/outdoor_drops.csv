@@ -1,0 +1,9 @@
+package,page,location_as_written,date,time,temp_f_raw,reason
+ASP_MSR_0924,17,Complex II,2024-09-25,0500,7,writing_slip
+HDSP_MSR_0524,29,,2024-05-02,1200,7,writing_slip
+WSP_MSR_0524,21,WATCH OFFICE,2024-05-30,2400,7,writing_slip
+CVSP_MSR_0524,16,Tower II,2024-05-01,0200,21,writing_slip
+CVSP_MSR_0524,2,Tower 2,2024-05-31,1800,160,writing_slip
+SAC_MSR_0724,14,CENTRAL CONTROL,2024-07-25,0200,8.8,writing_slip
+SAC_MSR_0824,139,CENTRAL CONTROL,2024-08-23,0400,6.3,writing_slip
+SVSP_MSR_0724,7,CENTRAL CONTROL,2024-07-13,1300,0,writing_slip

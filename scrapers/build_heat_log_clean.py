@@ -1,4 +1,4 @@
-"""Write the cleaned indoor heat-log readings and the cleaned outdoor activations from the published raw tables.
+"""Write the cleaned indoor heat-log readings and the cleaned outdoor activations, locations and readings from the published raw tables.
 
 Input: data/heat/heat_plan_2024/indoor/raw/{cdcr_code}.csv and indoor/locations.csv, plus two
 manual review inputs in scrapers/heat_log_clean/:
@@ -65,20 +65,40 @@ indoor/locations.csv):
   researcher_review     settled by the researcher
   Blank where no record or facility matches the name. Inside-sheet rows keep their unit and facility instead.
 
+Outdoor readings (outdoor_readings(); input outdoor/raw/, outdoor/locations.csv and one manual review input in
+scrapers/heat_log_clean/; output outdoor/clean/{cdcr_code}.csv, one row per reading):
+- outdoor_drops.csv: readings left out (writing_slip: a digit missing or extra, such as "7" in a column of 70s; the value
+  meant can't be known).
+- Only cells with a reading. Location columns from outdoor/locations.csv; the thermometer is the site_key (or, for
+  CCI's "Outside" rows on inside-log sheets, the unit_key).
+- date_slip_page_order: a day-column whose written date is also on another column of the same thermometer and form in
+  the package, and whose neighbouring columns in page order are the days before and after a day no column has, is that
+  day (CHCF Aug p7 "8/13", between 8/11 and p8's 8/13, is 8/12). Printed when run.
+- Evening rows: a form printed from the evening before (KVSP: 2200, 2300, 2400, then 0100; CIW's Watch Commander
+  checklist: 2300, 2400, then 0100) is dated by its 0100-2100 rows; the rows before 0100 move to the day before.
+- other_month_package: a day in another month's package is left out when the package for the date's own month has
+  the same thermometer that day (tested on the column's date, before the evening move).
+- The same day on two pages of one thermometer and form: a page that agrees with an earlier page on every hour they
+  share (a copied sheet, or sheets that overlap at the change of sheet) adds only its other hours (repeated_reading);
+  a page that differs from it is kept whole, as in indoor (two records for one hour).
+- doubtful = yes where raw status is unsure or ambiguous; raw keeps status, alt_f and read_basis.
+
 Usage (builds only the layer named; the others are left as they are):
     python3 scrapers/build_heat_log_clean.py indoor [OUT_DIR]
     python3 scrapers/build_heat_log_clean.py outdoor-activations [OUT_DIR]
     python3 scrapers/build_heat_log_clean.py outdoor-locations [OUT_DIR]
+    python3 scrapers/build_heat_log_clean.py outdoor-readings [OUT_DIR]
 """
 import csv
 import re
 import sys
 from collections import Counter, defaultdict
+
 from datetime import date, timedelta
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-LAYERS = ('indoor', 'outdoor-activations', 'outdoor-locations')
+LAYERS = ('indoor', 'outdoor-activations', 'outdoor-locations', 'outdoor-readings')
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else REPO / 'data/heat/heat_plan_2024'
 IND = REPO / 'data/heat/heat_plan_2024/indoor'
 OUTD = REPO / 'data/heat/heat_plan_2024/outdoor'
@@ -176,11 +196,19 @@ def outdoor_activations():
     if set(man) - used:
         sys.exit(f'outdoor activation drops that matched no raw rows: {sorted(set(man) - used)}')
 
+    # the day-column's date as settled for the readings (date_slip_page_order)
+    _, _, raw, blocks = _outdoor_blocks(Counter(), quiet=True)
+    redate = {(k[0], k[1], bn, k[3]): b[0]['date'] for bl in blocks.values() for k, b, bn in bl if b[0]['date'] != k[3]}
+    for r in keep:
+        d = redate.get((r['package'], r['page'], r['block'], r['date']))
+        if d:
+            r['date'] = d; n['dated with its day-column (page order)'] += 1
+
     # another month's package: dropped when that month's own package has readings that day (run on the
     # date as written, before the midnight shift, so a deactivation moved into next month is not dropped)
     have = defaultdict(set)  # (cdcr, date) -> package months with readings that day
-    for f in sorted((OUTD / 'raw').glob('*.csv')):
-        for c in rd(f):
+    for rows in raw.values():
+        for c in rows:
             if c['temp_f']:
                 have[(c['cdcr_code'], c['date'])].add(c['package'][-4:-2])
     out = []
@@ -338,7 +366,142 @@ def outdoor_locations():
         print(f'  {k}: {v:,}')
 
 
+OUTR_LOC = ['location', 'site_key', 'site_basis', 'unit_key', 'facility_key', 'place_key', 'place_relation', 'place_basis',
+            'location_note']
+OUTR_COLS = (['package', 'page', 'cdcr_code', 'form', 'location_as_written'] + OUTR_LOC
+             + ['date', 'time', 'temp_f', 'doubtful'])
+
+
+def _outdoor_blocks(n, quiet=False):
+    """Raw outdoor cells as day-blocks with their dates settled by date_slip_page_order (the researcher's date calls
+    are reads, made in raw).
+    Returns (loc, where, raw, blocks); every row gets date_raw (as published) and date (settled). Blocks are
+    (key, rows, 'B1'/'B2' in page order on the page), the same numbering as outdoor/activations.csv."""
+    loc = {(r['package'], r['page'], r['location_as_written']): r for r in rd(OUTD / 'locations.csv')}
+
+    def where(r):  # the thermometer the reading belongs to: site, else the unit of an inside sheet, else the written name
+        l = loc[(r['package'], r['page'], r['location_as_written'])]
+        return l['site_key'] or l['unit_key'] or f"{r['cdcr_code']}|{l['location']}"
+
+    raw, blocks = {}, {}
+    for f in sorted((OUTD / 'raw').glob('*.csv')):
+        raw[f.stem] = rows = rd(f)
+        # day-blocks in page order: a new block when the page, location or date changes, or when the block's first
+        # printed hour comes round again (two blocks on a page with the same date written)
+        bl = blocks[f.stem] = []
+        for r in rows:
+            if (r['package'], r['page'], r['location_as_written']) not in loc:
+                sys.exit(f'no outdoor/locations.csv row for {r["package"]} p{r["page"]} {r["location_as_written"]!r}')
+            k = (r['package'], r['page'], r['location_as_written'], r['date'])
+            if not bl or bl[-1][0] != k or r['time'] == bl[-1][1][0]['time']:
+                on_page = sum(1 for b in bl if b[0][:2] == k[:2])
+                bl.append((k, [], f'B{on_page + 1}'))
+            bl[-1][1].append(r)
+            r['date_raw'] = r['date']
+
+    # a block whose written date is also on another block of the same thermometer in the package, and whose
+    # neighbouring blocks in page order are the days before and after a day no block has, is that day
+    # (date_slip_page_order: e.g. CHCF Aug p7, "8/13" between 8/11 and p8's 8/13, is 8/12)
+    therm = lambda b: (where(b[1][0]), b[1][0]['form'])
+    bdate = lambda b: b[1][0]['date']
+    dated = {(therm(b), bdate(b)) for bl in blocks.values() for b in bl if bdate(b) and any(r['temp_f'] for r in b[1])}
+    for bl in blocks.values():
+        seq = defaultdict(list)
+        for b in bl:
+            if bdate(b) and any(r['temp_f'] for r in b[1]):
+                seq[(b[0][0],) + therm(b)].append(b)
+        for s in seq.values():
+            twice = Counter(bdate(b) for b in s)
+            for i in range(1, len(s) - 1):
+                b, d = s[i], bdate(s[i])
+                prev, nxt = date.fromisoformat(bdate(s[i - 1])), date.fromisoformat(bdate(s[i + 1]))
+                mid = (prev + timedelta(days=1)).isoformat()
+                if twice[d] > 1 and (nxt - prev).days == 2 and mid != d and (therm(b), mid) not in dated:
+                    for r in b[1]:
+                        r['date'] = mid
+                    dated.add((therm(b), mid))
+                    n['block dated by page order (written date on another block)'] += 1
+                    quiet or print(f'    date_slip_page_order: {b[0][0]} p{b[0][1]} {b[1][0]["date_as_written"]!r} {d} -> {mid}')
+
+    return loc, where, raw, blocks
+
+
+def outdoor_readings():
+    man = {(r['package'], r['page'], r['location_as_written'], r['date'], r['time']): r
+           for r in rd(RULES / 'outdoor_drops.csv')}
+    n, used = Counter(), set()
+    loc, where, raw, blocks = _outdoor_blocks(n)
+
+    have = defaultdict(set)  # (thermometer, block date) -> package months with readings that day
+    for rows in raw.values():
+        for r in rows:
+            if r['temp_f']:
+                have[(where(r), r['date'])].add(r['package'][-4:-2])
+
+    out_dir = OUT / 'outdoor/clean'
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for code, rows in raw.items():
+        # evening rows: a block printed from the evening before (KVSP 2200, 2300, 2400, then 0100; CIW's Watch
+        # Commander checklist 2300, 2400, then 0100) is dated by its 0100-2100 rows; the rows before 0100 move back a day
+        for _, b, _ in blocks[code]:
+            for r in b:
+                r['date_block'] = r['date']
+            times = [r['time'] for r in b]
+            if times[0] >= '2200' and '0100' in times and b[0]['date']:
+                for r in b[:times.index('0100')]:
+                    r['date'] = (date.fromisoformat(r['date']) - timedelta(days=1)).isoformat()
+                    n['evening row moved to the day before'] += r['temp_f'] != ''
+        keep = []
+        for r in rows:
+            if r['temp_f'] == '':
+                n['no reading'] += 1; continue
+            k = (r['package'], r['page'], r['location_as_written'], r['date_raw'], r['time'])
+            if k in man:
+                if r['temp_f'] != man[k]['temp_f_raw']:
+                    sys.exit(f'outdoor drop no longer matches raw: {k} raw {r["temp_f"]}')
+                used.add(k); n['dropped: ' + man[k]['reason']] += 1; continue
+            d0 = r['date_block']  # the block's date, before the evening move
+            if r['package'][-4:-2] != d0[5:7] and d0[5:7] in have[(where(r), d0)]:
+                n['dropped: other_month_package'] += 1; continue
+            keep.append(r)
+        # the same day on two pages of one thermometer and form: a page that agrees with an earlier page on every
+        # hour they share is a copy or an overlapping sheet, and its hours already on that page are left out; a page
+        # that differs from the earlier page anywhere that day is kept whole (two records, as in indoor)
+        day = defaultdict(lambda: defaultdict(dict))  # (thermometer, form, date) -> page -> time -> temp
+        for r in keep:
+            day[(where(r), r['form'], r['date'])][(r['package'], int(r['page']))][r['time']] = r['temp_f']
+        copy_of = {}  # (thermometer, form, date, page) -> earlier pages it agrees with
+        for k, pages in day.items():
+            order = sorted(pages)
+            for i, p in enumerate(order):
+                ag = [q for q in order[:i] if all(pages[p][t] == pages[q][t] for t in set(pages[p]) & set(pages[q]))]
+                copy_of[k + (p,)] = [pages[q] for q in ag]
+                if len(ag) < i:
+                    n['page-days kept beside a differing page'] += 1
+        rows, keep = keep, []
+        for r in rows:
+            k = (where(r), r['form'], r['date'], (r['package'], int(r['page'])))
+            if any(r['time'] in q for q in copy_of[k]):
+                n['dropped: repeated_reading'] += 1; continue
+            l = loc[(r['package'], r['page'], r['location_as_written'])]
+            r.update({c: l[c] for c in OUTR_LOC})
+            r['doubtful'] = 'yes' if r['status'] in ('unsure', 'ambiguous') else 'no'
+            keep.append({c: r[c] for c in OUTR_COLS})
+        n['kept'] += len(keep)
+        n['kept doubtful'] += sum(r['doubtful'] == 'yes' for r in keep)
+        n['kept with no site or unit'] += sum(not r['site_key'] and not r['unit_key'] for r in keep)
+        with open(out_dir / f'{code}.csv', 'w', newline='') as fh:
+            w = csv.DictWriter(fh, fieldnames=OUTR_COLS)
+            w.writeheader(); w.writerows(keep)
+    if set(man) - used:
+        sys.exit(f'outdoor drops that matched no raw rows: {sorted(set(man) - used)}')
+    print('outdoor readings:')
+    for k, v in sorted(n.items()):
+        print(f'  {k}: {v:,}')
+
+
 if __name__ == '__main__':
     if len(sys.argv) < 2 or sys.argv[1] not in LAYERS:
         sys.exit(f'usage: build_heat_log_clean.py {{{",".join(LAYERS)}}} [OUT_DIR]')
-    {'indoor': main, 'outdoor-activations': outdoor_activations, 'outdoor-locations': outdoor_locations}[sys.argv[1]]()
+    {'indoor': main, 'outdoor-activations': outdoor_activations, 'outdoor-locations': outdoor_locations,
+     'outdoor-readings': outdoor_readings}[sys.argv[1]]()
