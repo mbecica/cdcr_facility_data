@@ -882,7 +882,7 @@ CIW_MSR_0524,127,CIW,TOWER I,24,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,a
 CIW_MSR_0524,128,CIW,TOWER I,24,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
 CIW_MSR_0524,129,CIW,TOWER I,24,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
 CIW_MSR_0524,130,CIW,TOWER I,24,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
-CIW_MSR_0624,7,CIW,TOWER 1,48,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
+CIW_MSR_0624,7,CIW,TOWER 1,24,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
 CIW_MSR_0624,8,CIW,TOWER-1,24,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
 CIW_MSR_0624,9,CIW,TOWER-1,48,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
 CIW_MSR_0624,10,CIW,TOWER-1,48,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
@@ -917,7 +917,7 @@ CIW_MSR_0724,95,CIW,TOWER 1,48,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at
 CIW_MSR_0724,96,CIW,TOWER 1,48,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
 CIW_MSR_0724,97,CIW,TOWER-1,24,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
 CIW_MSR_0724,98,CIW,TOWER-1,48,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
-CIW_MSR_0724,99,CIW,TOWER 1,39,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
+CIW_MSR_0724,99,CIW,TOWER 1,24,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
 CIW_MSR_0824,7,CIW,TOWER 1,48,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
 CIW_MSR_0824,8,CIW,TOWER 1,48,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
 CIW_MSR_0824,9,CIW,TOWER-1,24,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
@@ -1764,7 +1764,7 @@ ISP_MSR_1024,16,ISP,TOWER SEVEN (7),48,Tower 7,ISP-OUT-TOWER-7,written,,,ISP-307
 ISP_MSR_1024,17,ISP,TOWER SEVEN (7),24,Tower 7,ISP-OUT-TOWER-7,written,,,ISP-307,at building,written,
 KVSP_MSR_0524,71,KVSP,CENTRAL CONTROL,48,Central Control,KVSP-OUT-CENTRAL-CONTROL,written,,,KVSP-401,at building,researcher_review,
 KVSP_MSR_0524,72,KVSP,CENTRAL CONTROL,48,Central Control,KVSP-OUT-CENTRAL-CONTROL,written,,,KVSP-401,at building,researcher_review,
-KVSP_MSR_0524,73,KVSP,CENTRAL CONTROL,34,Central Control,KVSP-OUT-CENTRAL-CONTROL,written,,,KVSP-401,at building,researcher_review,
+KVSP_MSR_0524,73,KVSP,CENTRAL CONTROL,24,Central Control,KVSP-OUT-CENTRAL-CONTROL,written,,,KVSP-401,at building,researcher_review,
 KVSP_MSR_0524,74,KVSP,CENTRAL CONTROL,48,Central Control,KVSP-OUT-CENTRAL-CONTROL,written,,,KVSP-401,at building,researcher_review,
 KVSP_MSR_0524,75,KVSP,CENTRAL CONTROL,48,Central Control,KVSP-OUT-CENTRAL-CONTROL,written,,,KVSP-401,at building,researcher_review,
 KVSP_MSR_0524,76,KVSP,CENTRAL CONTROL,48,Central Control,KVSP-OUT-CENTRAL-CONTROL,written,,,KVSP-401,at building,researcher_review,
@@ -1776,7 +1776,7 @@ KVSP_MSR_0524,83,KVSP,CENTRAL CONTROL,48,Central Control,KVSP-OUT-CENTRAL-CONTRO
 KVSP_MSR_0524,84,KVSP,CENTRAL CONTROL,48,Central Control,KVSP-OUT-CENTRAL-CONTROL,written,,,KVSP-401,at building,researcher_review,
 KVSP_MSR_0524,85,KVSP,CENTRAL CONTROL,48,Central Control,KVSP-OUT-CENTRAL-CONTROL,written,,,KVSP-401,at building,researcher_review,
 KVSP_MSR_0524,86,KVSP,CENTRAL CONTROL,48,Central Control,KVSP-OUT-CENTRAL-CONTROL,written,,,KVSP-401,at building,researcher_review,
-KVSP_MSR_0524,87,KVSP,CENTRAL CONTROL,48,Central Control,KVSP-OUT-CENTRAL-CONTROL,written,,,KVSP-401,at building,researcher_review,
+KVSP_MSR_0524,87,KVSP,CENTRAL CONTROL,24,Central Control,KVSP-OUT-CENTRAL-CONTROL,written,,,KVSP-401,at building,researcher_review,
 KVSP_MSR_0624,77,KVSP,CENTRAL CONTROL,48,Central Control,KVSP-OUT-CENTRAL-CONTROL,written,,,KVSP-401,at building,researcher_review,
 KVSP_MSR_0624,78,KVSP,CENTRAL CONTROL,48,Central Control,KVSP-OUT-CENTRAL-CONTROL,written,,,KVSP-401,at building,researcher_review,
 KVSP_MSR_0624,79,KVSP,CENTRAL CONTROL,48,Central Control,KVSP-OUT-CENTRAL-CONTROL,written,,,KVSP-401,at building,researcher_review,
@@ -1886,7 +1886,7 @@ LAC_MSR_0724,5,LAC,CENTRAL CONTROL,47,Central Control,LAC-OUT-CENTRAL-CONTROL,wr
 LAC_MSR_0724,6,LAC,CENTRAL CONTROL,48,Central Control,LAC-OUT-CENTRAL-CONTROL,written,,,LAC-434,at building,inferred_name,
 LAC_MSR_0724,7,LAC,CENTRAL CONTROL,47,Central Control,LAC-OUT-CENTRAL-CONTROL,written,,,LAC-434,at building,inferred_name,
 LAC_MSR_0724,8,LAC,CENTRAL CONTROL,30,Central Control,LAC-OUT-CENTRAL-CONTROL,written,,,LAC-434,at building,inferred_name,
-LAC_MSR_0724,38,LAC,CENTRAL CONTROL,48,Central Control,LAC-OUT-CENTRAL-CONTROL,written,,,LAC-434,at building,inferred_name,
+LAC_MSR_0724,38,LAC,CENTRAL CONTROL,24,Central Control,LAC-OUT-CENTRAL-CONTROL,written,,,LAC-434,at building,inferred_name,
 LAC_MSR_0724,39,LAC,CENTRAL CONTROL,48,Central Control,LAC-OUT-CENTRAL-CONTROL,written,,,LAC-434,at building,inferred_name,
 LAC_MSR_0724,40,LAC,CENTRAL CONTROL,48,Central Control,LAC-OUT-CENTRAL-CONTROL,written,,,LAC-434,at building,inferred_name,
 LAC_MSR_0724,41,LAC,CENTRAL CONTROL,48,Central Control,LAC-OUT-CENTRAL-CONTROL,written,,,LAC-434,at building,inferred_name,
@@ -3114,7 +3114,7 @@ VSP_MSR_0924,115,VSP,Central Control,48,Central Control,VSP-OUT-CENTRAL-CONTROL,
 VSP_MSR_0924,116,VSP,Central Control,48,Central Control,VSP-OUT-CENTRAL-CONTROL,written,,,VSP-406,at building,written,
 VSP_MSR_0924,117,VSP,Central Control,47,Central Control,VSP-OUT-CENTRAL-CONTROL,written,,,VSP-406,at building,written,
 VSP_MSR_0924,118,VSP,Central Control,48,Central Control,VSP-OUT-CENTRAL-CONTROL,written,,,VSP-406,at building,written,
-VSP_MSR_0924,119,VSP,Central Control,36,Central Control,VSP-OUT-CENTRAL-CONTROL,written,,,VSP-406,at building,written,
+VSP_MSR_0924,119,VSP,Central Control,24,Central Control,VSP-OUT-CENTRAL-CONTROL,written,,,VSP-406,at building,written,
 VSP_MSR_1024,87,VSP,Central Control,48,Central Control,VSP-OUT-CENTRAL-CONTROL,written,,,VSP-406,at building,written,
 VSP_MSR_1024,88,VSP,CONTROL,48,Control,VSP-OUT-CENTRAL-CONTROL,inferred_short_name,,,VSP-406,at building,written,
 VSP_MSR_1024,89,VSP,Central Control,48,Central Control,VSP-OUT-CENTRAL-CONTROL,written,,,VSP-406,at building,written,

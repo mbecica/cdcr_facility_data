@@ -67,8 +67,9 @@ indoor/locations.csv):
 
 Outdoor readings (outdoor_readings(); input outdoor/raw/, outdoor/locations.csv and one manual review input in
 scrapers/heat_log_clean/; output outdoor/clean/{cdcr_code}.csv, one row per reading):
-- outdoor_drops.csv: readings left out (writing_slip: a digit missing or extra, such as "7" in a column of 70s; the value
-  meant can't be known).
+- outdoor_drops.csv: readings left out, one reading (time given) or a whole page-day (time blank). reason:
+    writing_slip       a digit missing or extra, such as "7" in a column of 70s; the value meant can't be known
+    overlapping_sheet  the day is on two sheets of one thermometer; the researcher kept it from the other sheet
 - Only cells with a reading. Location columns from outdoor/locations.csv; the thermometer is the site_key (or, for
   CCI's "Outside" rows on inside-log sheets, the unit_key).
 - date_slip_page_order: a day-column whose written date is also on another column of the same thermometer and form in
@@ -76,8 +77,8 @@ scrapers/heat_log_clean/; output outdoor/clean/{cdcr_code}.csv, one row per read
   day (CHCF Aug p7 "8/13", between 8/11 and p8's 8/13, is 8/12). Printed when run.
 - Evening rows: a form printed from the evening before (KVSP: 2200, 2300, 2400, then 0100; CIW's Watch Commander
   checklist: 2300, 2400, then 0100) is dated by its 0100-2100 rows; the rows before 0100 move to the day before.
-- other_month_package: a day in another month's package is left out when the package for the date's own month has
-  the same thermometer that day (tested on the column's date, before the evening move).
+- other_month_package: a reading in another month's package is left out when the package for the date's own month has
+  the same thermometer, day and hour (tested on the column's date, before the evening move).
 - The same day on two pages of one thermometer and form: a page that agrees with an earlier page on every hour they
   share (a copied sheet, or sheets that overlap at the change of sheet) adds only its other hours (repeated_reading);
   a page that differs from it is kept whole, as in indoor (two records for one hour).
@@ -432,11 +433,11 @@ def outdoor_readings():
     n, used = Counter(), set()
     loc, where, raw, blocks = _outdoor_blocks(n)
 
-    have = defaultdict(set)  # (thermometer, block date) -> package months with readings that day
+    have = defaultdict(set)  # (thermometer, block date, hour) -> package months with a reading then
     for rows in raw.values():
         for r in rows:
             if r['temp_f']:
-                have[(where(r), r['date'])].add(r['package'][-4:-2])
+                have[(where(r), r['date'], r['time'])].add(r['package'][-4:-2])
 
     out_dir = OUT / 'outdoor/clean'
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -456,12 +457,16 @@ def outdoor_readings():
             if r['temp_f'] == '':
                 n['no reading'] += 1; continue
             k = (r['package'], r['page'], r['location_as_written'], r['date_raw'], r['time'])
+            if k not in man:
+                k = k[:4] + ('',)  # a whole page-day
+                if k in man:
+                    used.add(k); n['dropped: ' + man[k]['reason']] += 1; continue
             if k in man:
                 if r['temp_f'] != man[k]['temp_f_raw']:
                     sys.exit(f'outdoor drop no longer matches raw: {k} raw {r["temp_f"]}')
                 used.add(k); n['dropped: ' + man[k]['reason']] += 1; continue
             d0 = r['date_block']  # the block's date, before the evening move
-            if r['package'][-4:-2] != d0[5:7] and d0[5:7] in have[(where(r), d0)]:
+            if r['package'][-4:-2] != d0[5:7] and d0[5:7] in have[(where(r), d0, r['time'])]:
                 n['dropped: other_month_package'] += 1; continue
             keep.append(r)
         # the same day on two pages of one thermometer and form: a page that agrees with an earlier page on every

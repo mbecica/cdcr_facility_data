@@ -1460,6 +1460,9 @@ CCWF_MSR_0624,17,CCWF,cdcr_2030,Central Control,Central Control,CCWF-OUT-CENTRAL
 CCWF_MSR_0624,17,CCWF,cdcr_2030,Central Control,Central Control,CCWF-OUT-CENTRAL-CONTROL,written,,,CCWF-801,near building,inferred_name,,2024-06-30,1900,88,no
 CCWF_MSR_0624,17,CCWF,cdcr_2030,Central Control,Central Control,CCWF-OUT-CENTRAL-CONTROL,written,,,CCWF-801,near building,inferred_name,,2024-06-30,2000,86,no
 CCWF_MSR_0624,17,CCWF,cdcr_2030,Central Control,Central Control,CCWF-OUT-CENTRAL-CONTROL,written,,,CCWF-801,near building,inferred_name,,2024-06-30,2100,86,no
+CCWF_MSR_0724,2,CCWF,cdcr_2030,Central Control,Central Control,CCWF-OUT-CENTRAL-CONTROL,written,,,CCWF-801,near building,inferred_name,,2024-06-30,2200,82,no
+CCWF_MSR_0724,2,CCWF,cdcr_2030,Central Control,Central Control,CCWF-OUT-CENTRAL-CONTROL,written,,,CCWF-801,near building,inferred_name,,2024-06-30,2300,79,no
+CCWF_MSR_0724,2,CCWF,cdcr_2030,Central Control,Central Control,CCWF-OUT-CENTRAL-CONTROL,written,,,CCWF-801,near building,inferred_name,,2024-06-30,2400,78,no
 CCWF_MSR_0724,2,CCWF,cdcr_2030,Central Control,Central Control,CCWF-OUT-CENTRAL-CONTROL,written,,,CCWF-801,near building,inferred_name,,2024-07-01,0100,75,no
 CCWF_MSR_0724,2,CCWF,cdcr_2030,Central Control,Central Control,CCWF-OUT-CENTRAL-CONTROL,written,,,CCWF-801,near building,inferred_name,,2024-07-01,0200,73,no
 CCWF_MSR_0724,2,CCWF,cdcr_2030,Central Control,Central Control,CCWF-OUT-CENTRAL-CONTROL,written,,,CCWF-801,near building,inferred_name,,2024-07-01,0300,73,no

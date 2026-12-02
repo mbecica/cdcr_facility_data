@@ -1,9 +1,15 @@
-package,page,location_as_written,date,time,temp_f_raw,reason
-ASP_MSR_0924,17,Complex II,2024-09-25,0500,7,writing_slip
-HDSP_MSR_0524,29,,2024-05-02,1200,7,writing_slip
-WSP_MSR_0524,21,WATCH OFFICE,2024-05-30,2400,7,writing_slip
-CVSP_MSR_0524,16,Tower II,2024-05-01,0200,21,writing_slip
-CVSP_MSR_0524,2,Tower 2,2024-05-31,1800,160,writing_slip
-SAC_MSR_0724,14,CENTRAL CONTROL,2024-07-25,0200,8.8,writing_slip
-SAC_MSR_0824,139,CENTRAL CONTROL,2024-08-23,0400,6.3,writing_slip
-SVSP_MSR_0724,7,CENTRAL CONTROL,2024-07-13,1300,0,writing_slip
+package,page,location_as_written,date,time,temp_f_raw,reason,note
+ASP_MSR_0924,17,Complex II,2024-09-25,0500,7,writing_slip,
+HDSP_MSR_0524,29,,2024-05-02,1200,7,writing_slip,
+WSP_MSR_0524,21,WATCH OFFICE,2024-05-30,2400,7,writing_slip,
+CVSP_MSR_0524,16,Tower II,2024-05-01,0200,21,writing_slip,
+CVSP_MSR_0524,2,Tower 2,2024-05-31,1800,160,writing_slip,
+SAC_MSR_0724,14,CENTRAL CONTROL,2024-07-25,0200,8.8,writing_slip,
+SAC_MSR_0824,139,CENTRAL CONTROL,2024-08-23,0400,6.3,writing_slip,
+SVSP_MSR_0724,7,CENTRAL CONTROL,2024-07-13,1300,0,writing_slip,
+LAC_MSR_0724,8,CENTRAL CONTROL,2024-07-08,,,overlapping_sheet,user Dec 2: Jul 8 kept from p38
+LAC_MSR_0724,75,CENTRAL CONTROL,2024-07-22,,,overlapping_sheet,user Dec 2: p75 keeps Jul 21 only; Jul 22 from p105
+LAC_MSR_0724,105,CENTRAL CONTROL,2024-07-21,,,overlapping_sheet,user Dec 2: p105 keeps Jul 22 only; Jul 21 from p75
+LAC_MSR_1024,80,CENTRAL CONTROL,2024-10-13,,,overlapping_sheet,user Dec 2: p80 keeps Oct 14 only; Oct 13 from p43
+FOL_MSR_0524,73,Tower One,2024-05-28,0700,68,overlapping_sheet,user Dec 2: 0700 kept from p74
+CEN_MSR_0824,16,COMPLEX CONTROL,2024-08-09,,,overlapping_sheet,user Dec 2: Aug 9 kept from p18 (p16 right column has only 0100-0200)

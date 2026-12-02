@@ -832,9 +832,9 @@ CHCF,2024-09-27,deactivated,written,stage_1,1915,,no,margin_note,CHCF_MSR_0924,1
 CHCF,2024-09-28,activated,written,stage_1,1405,,no,margin_note,CHCF_MSR_0924,16,B1
 CHCF,2024-09-30,activated,written,heat_alert,1436,,no,margin_note,CHCF_MSR_0924,17,B1
 CHCF,2024-09-30,deactivated,written,heat_alert,1900,,yes,margin_note,CHCF_MSR_0924,17,B1
+CHCF,2024-10-01,activated,written,stage_1,1230,,no,margin_note,CHCF_MSR_1024,2,B2
+CHCF,2024-10-01,deactivated,written,stage_1,1915,,no,margin_note,CHCF_MSR_1024,2,B2
 CHCF,2024-10-02,activated,written,stage_1,1155,,no,margin_note,CHCF_MSR_1024,3,B1
-CHCF,2024-10-02,activated,written,stage_1,1230,,no,margin_note,CHCF_MSR_1024,2,B2
-CHCF,2024-10-02,deactivated,written,stage_1,1915,,no,margin_note,CHCF_MSR_1024,2,B2
 CHCF,2024-10-02,deactivated,written,stage_1,1930,,no,margin_note,CHCF_MSR_1024,3,B1
 CHCF,2024-10-03,activated,written,stage_1,1130,,no,margin_note,CHCF_MSR_1024,3,B2
 CHCF,2024-10-03,deactivated,written,stage_1,1950,,no,margin_note,CHCF_MSR_1024,3,B2
@@ -1434,6 +1434,7 @@ CRC,2024-09-03,deactivated,written,stage_1,1900,,no,margin_note,CRC_MSR_0924,5,B
 CRC,2024-09-04,activated,written,stage_1,1111,,no,margin_note,CRC_MSR_0924,5,B2
 CRC,2024-09-04,reading,,,1111,90,no,margin_note,CRC_MSR_0924,5,B2
 CRC,2024-09-04,deactivated,written,stage_1,1925,,no,margin_note,CRC_MSR_0924,5,B2
+CRC,2024-09-05,deactivated,written,stage_1,2230,,no,margin_note,CRC_MSR_0924,6,B1
 CRC,2024-09-06,activated,written,stage_1,1000,,no,margin_note,CRC_MSR_0924,6,B2
 CRC,2024-09-06,deactivated,written,stage_1,2032,,no,margin_note,CRC_MSR_0924,6,B2
 CRC,2024-09-07,activated,written,stage_1,0957,,no,margin_note,CRC_MSR_0924,7,B1
@@ -1442,7 +1443,6 @@ CRC,2024-09-08,activated,written,stage_1,0922,,no,margin_note,CRC_MSR_0924,7,B2
 CRC,2024-09-08,deactivated,written,stage_1,2100,,no,margin_note,CRC_MSR_0924,7,B2
 CRC,2024-09-09,activated,written,stage_1,1010,,no,margin_note,CRC_MSR_0924,8,B1
 CRC,2024-09-09,deactivated,written,stage_1,2030,,no,margin_note,CRC_MSR_0924,8,B1
-CRC,2024-09-09,deactivated,written,stage_1,2230,,no,margin_note,CRC_MSR_0924,6,B1
 CRC,2024-09-10,activated,written,stage_1,1035,,no,margin_note,CRC_MSR_0924,8,B2
 CRC,2024-09-10,deactivated,written,stage_1,1900,,no,margin_note,CRC_MSR_0924,8,B2
 CRC,2024-09-30,activated,written,stage_1,1304,,no,margin_note,CRC_MSR_0924,18,B2
@@ -1966,11 +1966,11 @@ MCSP,2024-08-01,deactivated,written,heat_alert,2120,,no,margin_note,MCSP_MSR_082
 MCSP,2024-08-02,activated,inferred_temp_note,,1157,91,no,margin_note,MCSP_MSR_0824,62,B2
 MCSP,2024-08-02,deactivated,written,heat_alert,2015,,no,margin_note,MCSP_MSR_0824,62,B2
 MCSP,2024-08-03,activated,inferred_temp_note,,0840,90,yes,margin_note,MCSP_MSR_0824,63,B1
-MCSP,2024-08-06,deactivated,written,heat_alert,2045,,no,margin_note,MCSP_MSR_0824,64,B1
+MCSP,2024-08-05,deactivated,written,heat_alert,2045,,no,margin_note,MCSP_MSR_0824,64,B1
+MCSP,2024-08-06,activated,written,heat_alert,1045,90,no,margin_note,MCSP_MSR_0824,64,B2
+MCSP,2024-08-06,deactivated,written,heat_alert,2133,,no,margin_note,MCSP_MSR_0824,64,B2
 MCSP,2024-08-07,activated,written,heat_alert,0900,,no,margin_note,MCSP_MSR_0824,65,B1
-MCSP,2024-08-07,activated,written,heat_alert,1045,90,no,margin_note,MCSP_MSR_0824,64,B2
 MCSP,2024-08-07,deactivated,written,heat_alert,2120,,no,margin_note,MCSP_MSR_0824,65,B1
-MCSP,2024-08-07,deactivated,written,heat_alert,2133,,no,margin_note,MCSP_MSR_0824,64,B2
 MCSP,2024-08-08,activated,written,heat_alert,1210,,no,margin_note,MCSP_MSR_0824,65,B2
 MCSP,2024-08-08,deactivated,written,heat_alert,2120,,no,margin_note,MCSP_MSR_0824,65,B2
 MCSP,2024-08-09,activated,written,heat_alert,1230,,no,margin_note,MCSP_MSR_0824,66,B1
