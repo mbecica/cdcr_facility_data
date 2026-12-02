@@ -27,14 +27,13 @@ import math
 from pathlib import Path
 from typing import Any
 
-from pyproj import Transformer
 from shapely.geometry import mapping, shape
 from shapely.ops import transform as shp_transform, unary_union
 
 from building_features import build_features, features_stale
 from classify_stories import run_classify
 from common import (
-    DATA_BUILDINGS, FP_DIR, HT_DIR, ROOT, SUMMARY_CSV, TO_3857,
+    DATA_BUILDINGS, FP_DIR, HT_DIR, ROOT, SQM_TO_SQFT, SUMMARY_CSV, TO_3857, TO_4326,
     compute_footprint_height_rows, edited_csv, edited_geojson, load_local_laz_points, require_cache,
 )
 from fetch_sources import run_fetch
@@ -131,11 +130,11 @@ def apply_footprint_merges(code: str, gj: dict[str, Any], cols: list[str], rows:
             k = 1.0 / math.cos(math.radians(float(row["lat"])))
             g = unary_union([shp_transform(TO_3857, shape(geo[i]["geometry"])) for i in (into, piece)])
             g = g.buffer(3 * k, join_style=2).buffer(-3 * k, join_style=2)
-            wgs = shp_transform(Transformer.from_crs(3857, 4326, always_xy=True).transform, g)
+            wgs = shp_transform(TO_4326, g)
             c = wgs.centroid
             ft["geometry"] = mapping(wgs)
             ft["properties"].update(
-                SQFEET=g.area / k**2 * 10.7639, centroid_lat=round(c.y, 7), centroid_lon=round(c.x, 7)
+                SQFEET=g.area / k**2 * SQM_TO_SQFT, centroid_lat=round(c.y, 7), centroid_lon=round(c.x, 7)
             )
             ring = g.buffer(20 * k).bounds
             px, py, pz, pc = load_local_laz_points(code, row["lidar_project"], ring)
@@ -172,7 +171,7 @@ def apply_footprint_redraws(code: str, gj: dict[str, Any], cols: list[str], rows
         k = 1.0 / math.cos(math.radians(c.y))
         props = {
             "footprint_id": fid, "in_rapt_boundary": "yes", "other_rapt_code": "", "dist_to_rapt_m": 0.0,
-            "BUILD_ID": "", "OCC_CLS": "", "PRIM_OCC": "", "SQFEET": g.area / k**2 * 10.7639,
+            "BUILD_ID": "", "OCC_CLS": "", "PRIM_OCC": "", "SQFEET": g.area / k**2 * SQM_TO_SQFT,
             "centroid_lon": round(c.x, 7), "centroid_lat": round(c.y, 7), "footprint_source": "lidar_naip_patch",
         }
         feat = {"type": "Feature", "properties": props, "geometry": ft["geometry"]}

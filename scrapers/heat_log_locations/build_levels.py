@@ -259,6 +259,9 @@ def main():
         if len(lv) < MIN_PAGES or len(vals) != 1:
             continue
         here = (p['room_type'], spot_key(p['spot_written']))
+        if here[1] == 'VARIES':
+            p['level_basis'] = 'not carried: spot "VARIES" (the reading moves between levels)'
+            continue
         if here != ('', '') and here not in {(q['room_type'], spot_key(q['spot_written'])) for q in lv}:
             p['level_basis'] = f'not carried: room "{p["room_type"]}" / spot "{p["spot_written"]}" is not on the levelled pages'
             continue

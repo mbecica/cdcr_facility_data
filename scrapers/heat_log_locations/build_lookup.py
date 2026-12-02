@@ -496,8 +496,12 @@ def ciw_norm(s):
     the side follows the name ("Miller "A"", "WILSON-B", "Latham B - Foyer", "Emmons B (1st Tier)",
     "BARNEBERG A / BARNEBERG A") or the name is cut to its initial ("HB", "BA", "B/A", "B.B", "LA-A", "LA A",
     "L/A", "MB", "EA" = Emmons A, closed for renovation; its "unit closed" sheets). Hallway words after the side with no slash ("BB Long & Short hall") are split off.
-    Rewritten to "NAME / X SIDE / rest" so the side reaches the section column."""
+    Rewritten to "NAME / X SIDE / rest" so the side reaches the section column.
+    "RCU GP HALL" becomes "RCU / GP HALL": the RCU (Forestry) read in its GP hall (user, Dec 2 2026)."""
     s = s.strip()
+    m = re.match(r'^RCU\s+(GP\s+HALL)$', s)
+    if m:  # Housing Unit box "RCU", Temp. Reading Location box "GP Hall" (0724 pp78-79), joined by the scan
+        return 'RCU / ' + m.group(1)
     m = re.match(r'^((?:LONG|SHORT)\s*[/&]?\s*(?:LONG|SHORT)?\s*HALL)\s*/\s*(.+)$', s)
     if m:  # unit name in the Temp. Reading Location field, hall words in the unit box (1024 p33)
         t = ciw_norm(m.group(2))

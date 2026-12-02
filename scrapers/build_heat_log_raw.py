@@ -473,8 +473,9 @@ def outdoor_scan(rows_by, pages):
 
 def check_inputs():
     """Stop with a plain message when the scan's working files aren't here (they are not published)."""
-    if not (SCAN / "readings.csv").exists():
-        sys.exit("build_heat_log_raw.py: the scan's working files (notes/heat_log_scan/) are not in this copy of the\n"
+    if not (SCAN / "readings.csv").exists() or not (OUTDOOR / "final_cells.csv").exists():
+        sys.exit("build_heat_log_raw.py: the scan's working files (notes/heat_log_scan/,\n"
+                 "notes/outdoor_scan/full/) are not in this copy of the\n"
                  "repository; they are not published. The tables this script writes are published in\n"
                  "data/heat/heat_plan_2024/{indoor,outdoor,ac_outage}/ (raw/, pages.csv, coverage.csv), and the later\n"
                  "steps (scrapers/heat_log_locations/, scrapers/build_heat_log_clean.py) start from those.")

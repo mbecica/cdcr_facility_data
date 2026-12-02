@@ -47,7 +47,7 @@ indoor/locations.csv):
   inferred_short_name   a shorter form of the prison's usual name ("Control" at VSP, "Complex II" at ASP, which
                         also writes "Complex II (Central Control)"); the prison has no other site with that word
   inferred_from_pages   nothing written; the site written on the nearest pages of the same package (both
-                        neighbours agree), else blank
+                        neighbours agree), else the one site every written page of the package names, else blank
   inside_sheet          CCI's "Outside" rows on inside-log sheets: no site; unit_key and facility_key come from
                         indoor/locations.csv
   Names that may be one site but are never tied together on a page stay apart (CMC Watch Office / East Watch
@@ -79,19 +79,24 @@ COLS = (['package', 'page', 'cdcr_code', 'form', 'housing_unit_as_written'] + LO
         + ['day', 'date', 'time', 'value_label', 'temp_f', 'doubtful'])
 
 
+def rd(p):
+    with open(p) as f:
+        return list(csv.DictReader(f))
+
+
 def main():
     loc = {(r['package'], r['page'], r['housing_unit_as_written']): r
-           for r in csv.DictReader(open(IND / 'locations.csv'))}
+           for r in rd(IND / 'locations.csv')}
     drops = {(r['package'], r['page'], r['housing_unit_as_written'], r['date']): r['reason']
-             for r in csv.DictReader(open(RULES / 'drops.csv'))}
+             for r in rd(RULES / 'drops.csv')}
     fixes = {(r['package'], r['page'], r['housing_unit_as_written'], r['date'], r['time'], r['value_label']): r
-             for r in csv.DictReader(open(RULES / 'value_fixes.csv'))}
+             for r in rd(RULES / 'value_fixes.csv')}
     used_drops, used_fixes, n = set(), set(), Counter()
     out_dir = OUT / 'indoor/clean'
     out_dir.mkdir(parents=True, exist_ok=True)
     for f in sorted((IND / 'raw').glob('*.csv')):
         rows, seen = [], set()
-        for r in csv.DictReader(open(f)):
+        for r in rd(f):
             if r['temp_f'] == '':
                 n['no reading'] += 1
                 continue
@@ -145,9 +150,9 @@ def _bare(text):
 
 
 def outdoor_activations():
-    rows = list(csv.DictReader(open(OUTD / 'activations.csv')))
+    rows = rd(OUTD / 'activations.csv')
     man = {(r['package'], r['page'], r['block'], r['event'], r['time_as_written']): r['reason']
-           for r in csv.DictReader(open(RULES / 'outdoor_activation_drops.csv'))}
+           for r in rd(RULES / 'outdoor_activation_drops.csv')}
     n, used = Counter(), set()
     keep = []
     for r in rows:
@@ -159,6 +164,21 @@ def outdoor_activations():
         keep.append(r)
     if set(man) - used:
         sys.exit(f'outdoor activation drops that matched no raw rows: {sorted(set(man) - used)}')
+
+    # another month's package: dropped when that month's own package has readings that day (run on the
+    # date as written, before the midnight shift, so a deactivation moved into next month is not dropped)
+    have = defaultdict(set)  # (cdcr, date) -> package months with readings that day
+    for f in sorted((OUTD / 'raw').glob('*.csv')):
+        for c in rd(f):
+            if c['temp_f']:
+                have[(c['cdcr_code'], c['date'])].add(c['package'][-4:-2])
+    out = []
+    for r in keep:
+        mm = r['date'][5:7]
+        if r['package'][-4:-2] != mm and mm in have[(r['cdcr_code'], r['date'])]:
+            n['dropped: other_month_package'] += 1; continue
+        out.append(r)
+    keep = out
 
     # midnight: a deactivation earlier in the day than an event written with it belongs to the next date
     note = defaultdict(list)
@@ -172,21 +192,11 @@ def outdoor_activations():
     for r in keep:
         r['event_basis'] = '' if r['event'] == 'reading' else 'inferred_temp_note' if _bare(r['text_as_written']) else 'written'
         r['doubtful'] = 'yes' if r['status'] in ('unsure', 'ambiguous') else 'no'
+    keep_all = keep
 
     # one row per event
-    have = defaultdict(set)  # (cdcr, date) -> package months with readings that day
-    for f in sorted((OUTD / 'raw').glob('*.csv')):
-        for c in csv.DictReader(open(f)):
-            if c['temp_f']:
-                have[(c['cdcr_code'], c['date'])].add(c['package'][-4:-2])
-    out = []
-    for r in keep:
-        mm = r['date'][5:7]
-        if r['package'][-4:-2] != mm and mm in have[(r['cdcr_code'], r['date'])]:
-            n['dropped: other_month_package'] += 1; continue
-        out.append(r)
     keep, seen = [], {}
-    for r in sorted(out, key=lambda r: (r['source'] != 'stage1_line', r['doubtful'] == 'yes', r['package'], int(r['page']), r['block'])):
+    for r in sorted(keep_all, key=lambda r: (r['source'] != 'stage1_line', r['doubtful'] == 'yes', r['package'], int(r['page']), r['block'])):
         if r['event'] == 'reading' or not r['time']:
             keep.append(r); continue
         k = (r['cdcr_code'], r['date'], r['event'], r['time'])
@@ -247,11 +257,11 @@ def _site_key(cdcr, site):
 
 
 def outdoor_locations():
-    names = {(r['cdcr_code'], r['location_as_written']): r for r in csv.DictReader(open(RULES / 'outdoor_location_names.csv'))}
-    ind = {(r['package'], r['page'], r['housing_unit_as_written']): r for r in csv.DictReader(open(IND / 'locations.csv'))}
+    names = {(r['cdcr_code'], r['location_as_written']): r for r in rd(RULES / 'outdoor_location_names.csv')}
+    ind = {(r['package'], r['page'], r['housing_unit_as_written']): r for r in rd(IND / 'locations.csv')}
     rows = {}
     for f in sorted((OUTD / 'raw').glob('*.csv')):
-        for c in csv.DictReader(open(f)):
+        for c in rd(f):
             k = (c['package'], c['page'], c['location_as_written'])
             if k not in rows:
                 rows[k] = dict(package=c['package'], page=c['page'], cdcr_code=c['cdcr_code'], location_as_written=c['location_as_written'], readings=0)
@@ -272,7 +282,8 @@ def outdoor_locations():
             r.update(location='Outside (inside-log sheet)', unit_key=u['unit_key'], facility_key=u['facility_key'])
     if set(names) - used:
         sys.exit(f'outdoor_location_names.csv rows that matched no raw string: {sorted(set(names) - used)}')
-    # blank: the site of the nearest written pages in the same package, when both sides agree
+    # blank: the site of the nearest written pages in the same package when both sides agree, else the site
+    # every written page in the package names (the package pattern, as in the indoor placement), else none
     bypkg = defaultdict(list)
     for r in rows.values():
         if r.get('site_key'):
@@ -283,15 +294,22 @@ def outdoor_locations():
         pg = int(r['page'])
         before = [s for p, s in sorted(bypkg[r['package']]) if p < pg][-1:]
         after = [s for p, s in sorted(bypkg[r['package']]) if p > pg][:1]
-        sides = set(before + after)
-        if len(sides) == 1:
-            r.update(location='', site_key=sides.pop(), site_basis='inferred_from_pages',
+        allsites = {s for _, s in bypkg[r['package']]}
+        if before and after and before == after:
+            r.update(location='', site_key=before[0], site_basis='inferred_from_pages',
                      location_note='no location written; same site on the nearest pages of the package')
+        elif len(allsites) == 1:
+            r.update(location='', site_key=min(allsites), site_basis='inferred_from_pages',
+                     location_note='no location written; every written page in the package names this site')
         else:
-            r.update(location='', site_key='', site_basis='', location_note='no location written; nearest pages name different sites')
+            why = 'nearest pages name different sites' if before and after else \
+                  'no written page on one side and the package names more than one site' if allsites else \
+                  'no page in the package names a site'
+            r.update(location='', site_key='', site_basis='', location_note='no location written; ' + why)
     for r in rows.values():
         n[r['site_basis'] or 'no site'] += 1
     out = sorted(rows.values(), key=lambda r: (r['package'], int(r['page']), r['location_as_written']))
+    (OUT / 'outdoor').mkdir(parents=True, exist_ok=True)
     with open(OUT / 'outdoor/locations.csv', 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=LOCO_COLS, restval='')
         w.writeheader(); w.writerows(out)

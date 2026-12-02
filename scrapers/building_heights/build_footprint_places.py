@@ -125,10 +125,6 @@ def osm_links(fp, places):
                              footprints=';'.join(d['footprint_id'] for d in hit),
                              why='no place match' if not key else 'several places (conflict)' if len(key) > 1
                              else 'point not inside one footprint'))
-    cnt = collections.Counter(r['footprint_id'] for r in out)
-    for r in out:
-        if cnt[r['footprint_id']] > 1:
-            r['relation'] = 'footprint holds several places'
     return out, miss
 
 
@@ -181,7 +177,7 @@ def set_rows(fp):
 
 def report(out, miss, fp, places):
     h = {d['footprint_id']: d for d, _ in fp}
-    for c in ('CMC', 'COR', 'SQ'):
+    for c in sorted({r['cdcr_code'] for r in out} | {r['cdcr_code'] for r in miss}):
         m = [r for r in out if r['cdcr_code'] == c]
         print(c, len(m), 'rows', sum(h[r['footprint_id']]['is_housing'] == 'yes' for r in m), 'on housing footprints;',
               sum(r['cdcr_code'] == c for r in miss), 'unmatched')
@@ -206,6 +202,10 @@ def main():
     places = {r['place_key']: r for r in rd(LOC / 'places.csv')}
     out, miss = osm_links(fp, places)
     out += key_plan_links(fp, places)
+    cnt = collections.Counter(r['footprint_id'] for r in out)
+    for r in out:
+        if cnt[r['footprint_id']] > 1:
+            r['relation'] = 'footprint holds several places'
     sets_out = set_rows(fp)
     BRIDGE.mkdir(parents=True, exist_ok=True)
     write(LOC / 'footprint_places.csv', out)

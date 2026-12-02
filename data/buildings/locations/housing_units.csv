@@ -769,7 +769,6 @@ CVSP-10,CVSP,10,Housing Unit #10;H-10,,,,,,,SPI,37959,H-10 | Housing Unit #10,,n
 CVSP-11,CVSP,11,Housing Unit #11;H-11,,,,,,,SPI,37960,H-11 | Housing Unit #11,,no 2024 heat logs; no source places the unit in a facility
 CVSP-12,CVSP,12,Administrative Segregation;H-12,,,,,,ASU,SPI,37961,H-12 | Administrative Segregation,,"no 2024 heat logs; no source places the unit in a facility; PREA 2022 p9: ""the facility no longer maintains a segregated housing unit"""
 CHCF-E301,CHCF,E301,E301,CHCF-E,inferred_name,unit name,,E301,EOP,SPI,55956,E301 | Enhanced Outpatient Program Housing Unit,,no 2024 heat logs; the Plata cooling table uses the same ID; sections 301B-301F are parts of it; MPAR 2022 pp76-77 place those in Facility E
-CIW-RCU-GP-HALL,CIW,RCU GP Hall,RCU / GP HALL;RCU / GP Hall;CIW RCU GP Hall,,,,,,RC,CIW_MSR_0724_Redacted.pdf,80,CIW / RCU / GP HALL,,logged Jul-Aug 2024 on its own pages next to RCU Forestry; no SPI record names it
 CCI-A1,CCI,A1,A1,CCI-A,written,CCI_MSR_0524_Redacted.pdf,22,FAC A HU1 / A SECTION,,CCI_MSR_0524_Redacted.pdf,22,FAC A HU1 / A SECTION,,
 CCI-A2,CCI,A2,A2,CCI-A,inferred_name,CCI_MSR_0624_Redacted.pdf,463,A HU 2 C SECTION,,CCI_MSR_0624_Redacted.pdf,463,A HU 2 C SECTION,,
 CCI-A3,CCI,A3,A3,CCI-A,inferred_name,CCI_MSR_0524_Redacted.pdf,38,ALPHA H.U.#3 A-SECTION,,CCI_MSR_0524_Redacted.pdf,38,ALPHA H.U.#3 A-SECTION,,
