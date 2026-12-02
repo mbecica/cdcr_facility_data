@@ -37,7 +37,7 @@ Staff names, initials and signatures weren't transcribed.
 
 ### Outdoor temperature readings
 
-Outdoor readings come from the CDCR 2030 Outside Temperature Record, which holds two days of hourly readings per page, and from CIW's Watch Commander heat alert checklists, which record the temperature at Tower I. The 10 readings written as "Outside" on CCI inside-log sheets are published with them. The same two models read every page blind, as with the indoor logs. Claude Opus decided the cells where they differed from a zoomed crop, and gave a fourth read to cells still in doubt.
+Outdoor readings come from the CDCR 2030 Outside Temperature Record, which holds two days of hourly readings per page. The same two models read every page blind, as with the indoor logs. Claude Opus decided the cells where they differed from a zoomed crop, and gave a fourth read to cells still in doubt.
 
 Read alone, Gemini differed from the final value on 2.4% of readings and Claude Sonnet on 4.3%; where the two agreed, 0.19% of values were later changed. Every reading from 86°F to 93°F was re-read from a zoomed crop, even where the first two readers agreed. Where a cell could be read on either side of 90°F, the researcher decided it when it settled whether the institution reached 90°F that day; the others took the value nearer the readings in the hours before and after (`adjudicated_by_context`), with the other value in `alt_f`.
 
@@ -49,7 +49,7 @@ The first two readers read the Stage 1 line and the margin notes with the rest o
 
 ### Scan Decision
 
-The `read_basis` column records how each cell's value was decided. The counts below are for the indoor logs in `indoor/raw/` (1,096,822 cells, 971,854 with a reading) and the outdoor logs in `outdoor/raw/` (143,554 cells, 135,663 with a reading); they don't include `ac_outage/`.
+The `read_basis` column records how each cell's value was decided. The counts below are for the indoor logs in `indoor/raw/` (1,096,822 cells, 971,854 with a reading) and the outdoor logs in `outdoor/raw/` (143,554 cells, 135,663 with a reading).
 
 | Value | Meaning | Indoor rows | Outdoor rows |
 | :-- | :-- | --: | --: |
