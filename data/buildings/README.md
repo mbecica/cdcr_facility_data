@@ -4,6 +4,10 @@ Capital project logs, condition ratings, institution profiles, the state propert
 
 ## Files
 
+### Source data
+
+Tables taken from one outside source each, by download, extraction or transcription.
+
 | File | One row is | Coverage | Source |
 | :--- | :--- | :--- | :--- |
 | `building_heights.csv` | A standing building or shade canopy inside a CDCR institution boundary: footprint geometry metrics, LiDAR roof heights, building category, and story count | 34 institutions (2,011 footprints; LiDAR 2014–2023, NAIP 2024) | USGS 3DEP LiDAR, FEMA USA Structures, Overture Maps, USDA NAIP |
@@ -15,6 +19,13 @@ Capital project logs, condition ratings, institution profiles, the state propert
 | `condition_assessment_rank_2026.csv` | An institution: overall rank, 1 (worst) to 31 (best) | May 2026 | Same, p. 1 |
 | `spi_cdcr_structures.csv` | A CDCR structure in the state property inventory, with its identifiers as entered | Oct 6, 2026 | DGS Statewide Property Inventory (SPI) |
 | `building_mentions.csv` | A place a source names a building or housing unit | Various | MPARs, Capital Outlay Quarterly Reports, PREA audits, CDCR web pages, court filings |
+
+### Location tables (`locations/`)
+
+The data model built from the source data: facilities, housing units and places, the links between them, and each place's footprint and cooling type.
+
+| File | One row is | Coverage | Source |
+| :--- | :--- | :--- | :--- |
 | `locations/facilities.csv` | A facility, yard or complex within an institution | 161 facilities, 32 institutions | PREA audits, *Coleman* Receiver CQIT audits, CDCR Facility Locator, heat-log headers |
 | `locations/housing_units.csv` | A housing unit | 785 units, 32 institutions | Same, plus SPI, MPARs and the 2024 heat logs |
 | `locations/places.csv` | A building or other structure | 3,616 places, 32 institutions | SPI, `building_mentions.csv`, OpenStreetMap, heat-log headers |
@@ -25,6 +36,7 @@ Capital project logs, condition ratings, institution profiles, the state propert
 | `locations/footprint_sets.csv` | A place set and its candidate footprints in `building_heights.csv` | 23 sets | `building_heights.csv`, `place_sets.csv` |
 | `locations/cooling_id_links.csv` | A building ID in CDCR's Aug 2024 cooling table linked to the place or places it may be | 94 IDs, 11 institutions | The cooling table (`data/heat/cooling/`), SPI, court filings, MPARs, Cal eProcure bid documents, heat logs |
 | `locations/cooling_types.csv` | A building's cooling type from a source other than the Aug 2024 cooling table | 50 buildings, 17 institutions | CDCR's Jan 2026 air-cooling report, *Coleman* and *Plata* filings, Cal eProcure bid documents, MPARs, heat logs |
+| `locations/place_cooling_types.csv` | A place's cooling type, from the cooling table, `cooling_id_links.csv` and `cooling_types.csv` together | 686 places, 694 rows | The three tables |
 
 ## Fields
 
@@ -153,6 +165,15 @@ Keys in `locations/`: `facility_key` is `{cdcr_code}-{facility}`, `unit_key` is 
 | `applies_from`, `applies_to` | First and last date the type holds, for a building whose cooling changed in 2024; blank when it held all year. |
 | `basis` | As in `cooling_id_links.csv`. |
 
+`locations/place_cooling_types.csv`: one row per place (or part), cooling type and date window. A place with several types has a row for each.
+
+| Column | Meaning |
+| :--- | :--- |
+| `place_key` | The place, or the part (`{place_key}:{part}`). |
+| `cooling_type` | `evaporative`, `mechanical` or `ventilation only`. |
+| `type_from` | The table the type comes from, the first that gives one: `cooling_table` (`data/heat/cooling/housing_cooling_equipment_2024.csv`, by `place_key`), `cooling_id_links` (the place is a candidate of a cooling ID; it takes the ID's types), or `cooling_types` (a `fills gap` row, or a `replaces table type` row). |
+| `applies_from`, `applies_to` | As in `cooling_types.csv`; blank when the type held all year. |
+
 ## Provenance
 
 | Table | Source | Script and inputs | Covered through |
@@ -166,6 +187,7 @@ Keys in `locations/`: `facility_key` is `{cdcr_code}-{facility}`, `unit_key` is 
 | `locations/places` | SPI, `building_mentions`, [OpenStreetMap](https://www.openstreetmap.org/) | `build_places.py`; `sources/openstreetmap/osm_cdcr_buildings.csv`. Three places named only in heat-log headers (Dec 2026) were added by hand; their `building_mentions` rows let the next build make them | Dec 2026 |
 | `locations/facilities`, `housing_units`, `place_parts`, `place_sets`, `unit_links` | The sources under Files | Compiled by hand; `place_sets` count-matched sets from `building_heights` | Dec 2026 |
 | `locations/cooling_id_links`, `cooling_types` | The sources under Files | Compiled by hand | Dec 2026 |
+| `locations/place_cooling_types` | `data/heat/cooling/housing_cooling_equipment_2024.csv`, `cooling_id_links`, `cooling_types` | `scrapers/link_cooling_places.py` (also adds `place_key` to the cooling table) | Dec 2026 |
 | `locations/footprint_places`, `footprint_sets` | OpenStreetMap, `building_heights`, `place_sets` | `building_heights/build_footprint_places.py` | Nov 2026 |
 
 ## References
