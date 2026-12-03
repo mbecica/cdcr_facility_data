@@ -1,67 +1,52 @@
 # Heat
 
-Cooling infrastructure, court monitoring of CDCR's Heat Plan, and CDCR's 2024 Heat Plan records (monthly summaries, a page index, and indoor temperature logs transcribed from the page images, raw and cleaned), described in [`heat_plan_2024/`](heat_plan_2024/).
+Cooling in CDCR housing, court monitoring of CDCR's Heat Plan, and CDCR's 2024 Heat Plan records. The 2024 records (monthly summaries, a page index, and indoor and outdoor temperature logs, raw and cleaned) have their own README in [`heat_plan_2024/`](heat_plan_2024/).
 
 ## Files
 
 | File | One row is | Coverage | Source |
 | :--- | :--- | :--- | :--- |
 | `cooling/air_cooling_infrastructure_dec2025.csv` | An institution: housing units by cooling type | Dec 2025 | Air Cooling Pilot Supplemental Report, Jan 2026, Table 2 |
-| `cooling/air_cooling_housing_units_dec2025.csv` | An institution: housing units by design type | Dec 2025 | Same, Table 1 |
-| `cooling/CDCR_indoor_78f_days_2025.csv` | An institution: days with indoor temperatures above 78°F | May–Oct 2025 | Same, Table 1 |
+| `cooling/air_cooling_housing_units_dec2025.csv` | An institution: housing units by design type | Dec 2025 | Air Cooling Pilot Supplemental Report, Table 1 |
+| `cooling/CDCR_indoor_78f_days_2025.csv` | An institution: days with indoor temperatures above 78°F | May–Oct 2025 | Air Cooling Pilot Supplemental Report, Table 1 |
 | `cooling/housing_cooling_equipment_2024.csv` | A piece of cooling or ventilation equipment serving a housing building | Aug 2024 | CDCR table filed as *Plata* ECF 3952-1, Exhibit E |
-| `cooling/cooling_observations.csv` | A specific housing unit, health care unit, or program space: cooling type as stated or observed | Stated in 2025–2026 filings | *Coleman* ECF 8558, *Plata* ECF 4013 |
-| `monitoring/coleman_heat_plan_findings.csv` | A report, institution, and heat plan area: compliance finding | Heat seasons 2015–2025, audits to May 2026 | *Coleman* monitoring reports and audits |
-| `monitoring/coleman_heat_plan_counts.csv` | A report, institution, period, and measure: heat alerts, illnesses, training | Oct 2015 – May 2026 | Same, plus statewide figures from CDCR and *Plata* ECF 4013 |
+| `cooling/cooling_observations.csv` | A housing unit, health care unit or program space: its cooling as stated or observed | 2024 tours, stated in 2025–2026 filings | *Coleman* ECF 8558, *Plata* ECF 4013 |
+| `monitoring/coleman_heat_plan_findings.csv` | A report, institution and Heat Plan area: a compliance finding | Heat seasons 2015–2025, audits to May 2026 | *Coleman* monitoring reports and Receiver audits |
+| `monitoring/coleman_heat_plan_counts.csv` | A report, institution, period and measure: heat alerts, illnesses or training | Oct 2015–May 2026 | *Coleman* monitoring reports, CDCR and *Plata* ECF 4013 |
+| `heat_plan_2024/` | See its README | May–Oct 2024 | Reuters packages of CDCR's 2024 Heat Plan records |
 
-## Caveats
-
-- **Air Cooling report:** the tables are transcribed as printed. `../verification_flags.csv` lists values that conflict with the report's totals or other sources.
-- **Equipment:** one row per piece of equipment, so a building can have several rows and more than one type. `type_of_cooling` is as printed; `cooling_type` maps it to `mechanical`, `evaporative`, or `ventilation only` (air handlers that move air without cooling it; a known type, not a missing value), and `note` explains rows where CDCR has since corrected the type. The table doesn't list every housing unit. Many building IDs are CDCR's own and don't match the state property inventory. The court copy is a scan: `ocr_check` says whether two OCR passes agreed or the value was checked against the page image.
-- **Cooling observations:** most rows name a program or facility rather than a building. `cooling_as_stated` keeps the source's words and `cooling_type` maps them. `basis` says whether monitors observed the cooling, staff or patients reported it, or the report states it without attribution. `space` is `health_care` for units that may also be counted as housing units in the Air Cooling report.
-- **Coleman tables:** both keep a verbatim `quote` for every value, checked against the PDF, and `page` is the PDF page. Findings from the focused heat report cover seven areas for every institution; round reports record only the findings their text states. Most count periods cover only the months reviewed before a tour, often May–July, not the full season. When monitors found a different count in the logs than in a Summary Report, both are rows for the same month.
+The Air Cooling report tables are transcribed as printed; `../verification_flags.csv` lists values that conflict with the report's totals or other sources.
 
 ## Fields
 
-`type_of_cooling` in `housing_cooling_equipment_2024.csv`, as CDCR defines it:
-
-- **Ventilation without cooling:** an air handling system that supplies air with no cooling.
-- **Refrigeration cooling:** air passed over refrigerant-chilled coils.
-- **Evaporation cooling:** air passed over a water-soaked medium.
-
-`housing_cooling_equipment_2024.csv`:
-
-| Column | Meaning |
-| :--- | :--- |
-| `building` | CDCR's building ID as printed. |
-| `place_key` | The building in `data/buildings/locations/places.csv`. |
-| `cooling_type` | `mechanical`, `evaporative`, or `ventilation only`. |
-
-`coleman_heat_plan_findings.csv`:
-
-| Column | Meaning |
-| :--- | :--- |
-| `area` | Heat plan area. `heat_plan` is a verdict on the plan as a whole; `temperature_logs` covers logs the text doesn't identify as indoor or outdoor; `overall_opening` and `overall_conclusion` are the verdicts at the start and end of an institution summary. |
-| `finding` | `compliant`, `not_compliant`, `unable_to_report`, or the report's own word where it uses another. |
-
-`coleman_heat_plan_counts.csv`:
-
-| Column | Meaning |
-| :--- | :--- |
-| `recorded_in` | The CDCR record a figure comes from, `not_stated` if the report doesn't name one, or `cqit_indicator` for Receiver audit indicators. |
-| `scope` | `institution` where the report says counts cover the whole institution, `PIP` where it attributes a figure to the inpatient program, blank if it doesn't say. |
-| `value` | The count. Blank means the report describes the event without giving one. |
-| `cdcr_code` | `ALL` for statewide rows. |
-| `note` | Where older reports give alerts as days above a threshold, call illnesses "incidents", or give activation days without a stage. |
+| File | Column | Meaning |
+| :--- | :--- | :--- |
+| `housing_cooling_equipment_2024.csv` | `building` | CDCR's building ID as printed; many don't match the state property inventory. |
+| | `place_key` | The building in `data/buildings/locations/places.csv`. |
+| | `type_of_cooling` | As printed: ventilation without cooling (air supplied with no cooling), refrigeration cooling (air passed over chilled coils) or evaporation cooling (air passed over a water-soaked medium). A building can have several rows and more than one type. |
+| | `cooling_type` | `mechanical`, `evaporative` or `ventilation only`; `note` gives CDCR's later corrections. |
+| | `ocr_check` | `passes agree`, or `passes differed; checked against image`. |
+| `cooling_observations.csv` | `cooling_as_stated`, `cooling_type` | The source's words, and `mechanical`, `evaporative` or `none`. |
+| | `space` | `housing`, `health_care` (may also be counted as housing in the Air Cooling report), `custody`, `recreation` or `other`. |
+| | `basis` | `observed` by monitors, `staff_report`, `patient_report`, or `stated` with no attribution. |
+| | `observed` | The tour date or dates. |
+| `coleman_heat_plan_findings.csv` | `area` | The Heat Plan area, such as `indoor_temperature_logs` or `local_operating_procedure`. `heat_plan` is a finding on the plan as a whole; `temperature_logs` covers logs the text doesn't call indoor or outdoor; `overall_opening` and `overall_conclusion` open and close an institution summary. |
+| | `finding` | `compliant`, `not_compliant`, `unable_to_report`, or the report's own word (`strength`, `concern`, `adequate`). |
+| `coleman_heat_plan_counts.csv` | `period_start`, `period_end` | The months the count covers, often only those reviewed before a tour. |
+| | `measure`, `group` | What is counted, such as `stage_i_alerts` or `training_completed`, and for whom (`custody`, `nurses`); `group` is blank for all. |
+| | `value` | The count; blank where the report describes the event without one. |
+| | `recorded_in` | The CDCR record the count comes from, `not_stated`, or `cqit_indicator` (Receiver audit indicator). Where monitors and a Summary Report give different counts for a month, both are rows. |
+| | `scope` | `institution`, `statewide`, `PIP`, `MHSDS` or `non-MHSDS` where the report says; else blank. |
+| Both `coleman_*` | `report`, `page`, `quote` | The report, its PDF page, and the text each value comes from, checked against the PDF. `cdcr_code` is `ALL` for statewide rows. |
 
 ## Provenance
 
-| Table | Source | Script and inputs | Covered through |
+| File | Source | Script and inputs | Covered through |
 | :--- | :--- | :--- | :--- |
-| `air_cooling_*`, `CDCR_indoor_78f_days_2025` | [Air Cooling report](https://www.cdcr.ca.gov/fpcm/wp-content/uploads/sites/184/2026/02/Air_Cooling_Document_for_Legislature.pdf) | Transcribed by hand | Dec 2025 |
-| `housing_cooling_equipment_2024` | [Plata ECF 3952-1](https://storage.courtlistener.com/recap/gov.uscourts.cand.76/gov.uscourts.cand.76.3952.1.pdf) | `extract_housing_cooling_types.py`, needs `tesseract`; PDF in `sources/heat_cooling/`; `link_cooling_places.py` adds `place_key` | Aug 2024 |
-| `cooling_observations` | The filings under Files | Transcribed by hand | May 2026 filing |
-| `coleman_heat_plan_*` | [Coleman docket](https://www.courtlistener.com/docket/4161512/pc-coleman-v-newsom/), [CCHCS reports](https://cchcs.ca.gov/reports/) | `extract_coleman_heat.py`; PDFs in `sources/heat_cooling/` | May 2026 |
+| `cooling/air_cooling_*.csv`, `cooling/CDCR_indoor_78f_days_2025.csv` | [Air Cooling report](https://www.cdcr.ca.gov/fpcm/wp-content/uploads/sites/184/2026/02/Air_Cooling_Document_for_Legislature.pdf) | Transcribed by hand | Dec 2025 |
+| `cooling/housing_cooling_equipment_2024.csv` | [Plata ECF 3952-1](https://storage.courtlistener.com/recap/gov.uscourts.cand.76/gov.uscourts.cand.76.3952.1.pdf) | `scrapers/extract_housing_cooling_types.py`, needs `tesseract`; PDF in `sources/heat_cooling/`; `scrapers/link_cooling_places.py` adds `place_key` | Aug 2024 |
+| `cooling/cooling_observations.csv` | *Coleman* ECF 8558, *Plata* ECF 4013 | Transcribed by hand | May 2026 |
+| `monitoring/coleman_heat_plan_*.csv` | [Coleman docket](https://www.courtlistener.com/docket/4161512/pc-coleman-v-newsom/), [CCHCS reports](https://cchcs.ca.gov/reports/) | `scrapers/extract_coleman_heat.py`; PDFs in `sources/heat_cooling/` | May 2026 |
 
 ## References
 
