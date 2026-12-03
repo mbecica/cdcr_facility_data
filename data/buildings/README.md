@@ -1,6 +1,115 @@
 # Buildings
 
-Capital project logs, condition ratings, institution profiles, the state property inventory, building heights and footprints, and the location tables that link facilities, housing units and buildings.
+This folder builds a structured model of CDCR's institutions: their facilities, housing units and buildings, each building's footprint and cooling, and the capital projects and condition ratings reported for each institution. It is a cumulative inventory of recent history; sources are from 2018 to 2026 (see [Data datestamps](#data-datestamps)). This data model is useful for connecting per-building attributes, infrastructure and infrastructure quality and project history, in order to analyze the effects of building on the conditions of confinement (such as climate exposures like heat). Whether the buildings are occupied is not included here.
+
+The purpose of this dataset is not to perfectly represent the real world and all of the buildings at CDCR institutions, so while some relationships have clear citations and connections, others are vaguer, such as "this housing unit is in one of five near-identical buildings in this facility." This looser relationship still allows for measuring the effect of those buildings, but does not go so far as to place the housing unit exactly on a map. Links come from sources and from a small set of inference rules; samples of each rule result and ~190 link decisions were manually reviewed by the researcher. The sections below describe how the objects are linked.
+
+## Methods
+
+### Overview
+
+![The building data model, with counts of rows in each table](figures/data_model.png)
+
+Figure 1. The building data model, with counts of rows in each table.
+
+A facility is a section of an institution, such as a yard, a complex or a minimum support facility. Housing units are administrative; some institutions have one housing unit per place, some are parts of a place, some are a group of places. Every building or structure is a place, and a place can have attributes such as structure type, use and cooling type. Sources name housing units far more often than buildings, so each unit is linked to the place, part or set of places it occupies. Footprints and cooling types attach to places.
+
+Rooms are not included in this model. [Heat-log pages](../heat/heat_plan_2024/) may say which room a reading was taken in (a dayroom, a control booth, a cell) or the spot in it ("above dayroom TV"); that data is saved with the reading in `data/heat/heat_plan_2024/`.
+
+### Data datestamps
+
+The model is an estimate of the current infrastructure, with data that is sourced from 2018-2026. SPI: October 2026, CDCR's cooling table: August 2024, heat logs: May to October 2024, and the MPARs, PREA audits, court filings and CDCR webpages: 2018 to 2026. Where reports disagree on a count of housing units, the newest is used.
+
+`cooling_types.csv` has date fields: `applies_from` and `applies_to` records when a building's cooling infrastructure changes.
+
+The source tables also have date fields. Each row of `mpar_projects.csv` has its report year, the start and end month of the project's phase and, once finished, the month it was completed; `mpar_envelope_last_completed.csv` has the year of the last roof or envelope project; SPI and `places.csv` have the year built; and each row of `building_mentions.csv` has the date of its source (`as_of`).
+
+### Places
+
+`places.csv` lists 3,616 places at 32 institutions: 3,560 buildings and 56 other structures. 3,333 are structure records from the Department of General Services' [Statewide Property Inventory](https://services8.arcgis.com/a4GMqC2tQHvYiVtK/arcgis/rest/services/SPIPublicMapViewer/FeatureServer/1) (SPI); the other 283 are buildings that MPARs, quarterly reports, PREA audits, court filings or CDCR pages name but SPI lacks or numbers differently (`building_mentions.csv`). OpenStreetMap names add aliases.
+
+Most places are not housing. 3,019 have no housing unit linked to them: guard towers, offices, classrooms, kitchens, health buildings, warehouses and plants. `use` records what sources other than SPI say a place is for (744 places); SPI's own structure type stays in `spi_structure_type`.
+
+574 places have a facility (`facility_as_written`), most often taken from the SPI name (433, such as "D Yard"), otherwise from an MPAR, a court filing or a quarterly report. `facility_key` names the matching row of `facilities.csv` (501); a facility no table row matches keeps only its written form.
+
+`place_parts.csv` lists 215 wings, sides, sections and posts of places, and `place_sets.csv` groups 198 places into 24 sets of one design.
+
+### Housing units and facilities
+
+`housing_units.csv` lists 785 housing units at 32 institutions. Units come from PREA audits, *Coleman* Receiver CQIT audits, the CDCR Facility Locator, SPI and the MPARs. A unit named only in CDCR's 2024 indoor temperature logs (`data/heat/heat_plan_2024/`) also gets a row, with the log page as its source. The `names` column keeps every way sources write a unit (A-1, A1, AFB1), so a unit is found however a source writes it.
+
+`facilities.csv` lists 161 facilities: the yards, complexes and minimum support facilities that sources name. A unit's facility is `written` when a source names the unit together with its facility (256 units). Otherwise it is inferred from the facility letter in the unit's name (319), from units numbered in blocks by facility (73), or from SPI's Level I housing (13); 19 were decided by researcher review. 105 units have no facility, often institution-wide units such as a treatment center or restricted housing unit that no source places in a yard. 680 of the 785 units have a facility.
+
+### Linking housing units to places
+
+745 of the 785 housing units link to a place. A unit links to one of three kinds of target:
+
+- **A place** (`places.csv`): a building or structure, or an SPI record that covers several buildings.
+- **A part of a place** (`place_parts.csv`, 215): a wing, side, section or post, such as a wing of CMF's Main Building.
+- **A set of places** (`place_sets.csv`, 24 sets): places of one design, where sources say which yard a unit is in but not which of its identical buildings.
+
+Each link records how the unit relates to its target and how the link is known.
+
+| Relation | Links |
+| :--- | ---: |
+| Same as building | 482 |
+| Part of building (a wing, side or floor) | 90 |
+| One of these buildings (a set) | 84 |
+| Part of group (an SPI record covering several buildings) | 80 |
+| One of several buildings | 28 |
+
+| Basis | Links |
+| :--- | ---: |
+| `written`: a source names the unit with the place | 572 |
+| `inferred_name`: the unit's name or number matches the record | 105 |
+| `inferred_count`: unit counts fit only one design | 54 |
+| `inferred_only_record`: the only record that could hold the unit | 26 |
+| `researcher_review`: sources conflict; decided by the researcher | 6 |
+| `inferred_page_order`: the unit's temperature log sheets take another unit's place in the weekly run of pages | 1 |
+
+Links are made only where a source pairs the unit and the place, or one of the inferred bases above applies. 40 units have no links: 34 CRC dorms, and six others at CMF, SCC, CIW and FOL.
+
+The researcher decided 26 calls where sources conflict (`researcher_review`): 6 of the 764 unit links, the facility of 19 of the 785 housing units, and 1 of the 215 place parts. Every other link is `written` or follows one of the inferred rules above.
+
+![CMC heat-log header naming Building 6](figures/link_written_heat_log.png)
+
+Figure 2. A `written` link. The header names the building: "Fac. C, Building 6" (CMC, May 2024, p35).
+
+![CIM project in the 2025 MPAR naming Buildings 204.7 and 204.8 as Unit 4](figures/link_written_mpar.png)
+
+Figure 3. A `written` link from a capital project. The title names both buildings and the unit: "Facility B, Building 204.7 and 204.8, Unit 4, Housing Unit" (CIM, 2025 MPAR, p77). Unit B4 links to each building as one of several buildings.
+
+### Matching places to footprints
+
+271 places have a footprint in `building_heights.csv`, and through it a story count and roof height: 236 of the 597 places with housing units, and 35 others. SPI gives no locations for buildings (one point per institution), so places are tied to footprints in two ways.
+
+- **OpenStreetMap names** (`footprint_places.csv`): 76 places on 44 footprints at CMC, CMF, COR and SQ, where an OSM building name is the SPI building code (`written`) or carries its letter, number or name (`inferred_name`).
+- **Count matching** (`footprint_sets.csv`, 23 sets): SPI housing records built the same year, of the same structure type and within 3% in floor area form a group. A group matches the footprints of one housing design at the institution when the counts are equal, SPI's floor area fits the footprint area times its stories (0.60–1.15 for one story, 1.10–1.60 for two), and no other group competes for the same footprints. The set says the buildings are those footprints, not which building is which footprint.
+
+![WSP footprints in two count-matched sets over the 2024 aerial image](figures/footprint_sets_wsp.png)
+
+Figure 4. Two count-matched sets at WSP. SPI lists five Level III housing buildings of the 270 design (A-1 to A-5) and five Facility H reception dorms (H-1 to H-5); the institution has five footprints of each design (orange: 270 design; blue: one-story dorm design). Each set links its five records to its five footprints, not one to one. NAIP 2024.
+
+### Cooling types
+
+552 of the 597 places with housing units have a cooling type. Cooling types come from three tables, applied in order:
+
+1. **CDCR's Aug 2024 cooling table** (`data/heat/cooling/housing_cooling_equipment_2024.csv`, filed in *Plata*): cooling equipment for 563 housing building IDs at 31 institutions. Where CDCR's ID is the SPI building number, the place takes the table's type directly.
+2. **Cooling ID links** (`cooling_id_links.csv`, 94 IDs): CDCR IDs that match no SPI number, linked to the place or places they may be. Most are set links: at SAC, 14 evaporative IDs are matched to the 14 housing buildings with no other row, without saying which is which. A place takes the type of the IDs linked to it.
+3. **Other sources** (`cooling_types.csv`, 50 buildings): types from *Coleman* heat reports, CDCR's Dec 2025 air-cooling counts, bid documents and the heat logs, for places the first two give no type. A statement about a whole institution ("every WSP housing unit uses evaporative cooling") is written as one row per place. A dated row holds only between its dates: for example, CIM's Facility A dorms changed to air conditioning one at a time during summer 2024.
+
+`scrapers/link_cooling_places.py` applies the three tables and writes the result to `place_cooling_types.csv`: one row per place, cooling type and date window, with the table each type came from. It covers 672 places (686 keys, counting parts separately): the 552 above and 120 places in the cooling table that no housing unit links to.
+
+A place with types from more than one ID, or a set whose IDs differ, is counted as several types. Units with no place get no type.
+
+| Type from | Places with housing units |
+| :--- | ---: |
+| Aug 2024 cooling table | 441 |
+| Cooling ID links | 74 |
+| Other sources | 37 |
+| No type | 45 |
+
+Housing buildings with no type of cooling are still being worked on.
 
 ## Files
 

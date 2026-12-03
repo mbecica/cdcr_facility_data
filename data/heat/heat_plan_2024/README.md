@@ -7,7 +7,7 @@ The data files published here covers more of the release: all packages and every
 The temperature logs are published at two levels:
 
 1. Raw readings: the temperature, date and location strings as read from each page.
-2. Cleaned readings: duplicates and errors removed, and each location linked to a facility, building, unit or room in the building dataset.
+2. Cleaned readings: duplicates and errors removed, and each location linked to a facility, housing unit and building in the building dataset.
 
 ## Methods: transcription
 
@@ -105,7 +105,13 @@ The cleaned tables in `indoor/clean/` keep 961,392 of the 971,854 raw readings, 
 
 Values are the raw values except where the written value is a clear writing slip, such as digits written in reverse order; each fix is listed in `scrapers/heat_log_clean/value_fixes.csv` (one reading so far). Readings a reader marked unsure, or that could be read two ways, keep their value and are marked `doubtful` = `yes` (28,650 readings, 3.0%); their `status`, `alt_f` and `read_basis` stay in `indoor/raw/`.
 
-Of the cleaned readings, 934,956 (97.3%) are linked to a housing unit and 854,453 (88.9%) to a building or a set of identical buildings. Four columns record how each link was made: `unit_source`, `place_basis` and `level_source` say whether the unit, the building and the floor or tier are `written` or inferred, and from what (each inferred value starts with `inferred_`); `place_relation` says how the unit maps to a building. Some places have two records for the same hour, such as a weekly CDCR 2031 sheet and an hourly sheet for the same section, or two logs kept for one section on the same day; both are kept. How housing units, buildings and levels were identified and linked is described in the README for `data/buildings/locations/`.
+Of the cleaned readings, 936,407 (97.4%) are linked to a housing unit and 904,832 (94.1%) to a building, a part of a building or a set of identical buildings (Figure 5). Within a building, 296,762 (30.9%) have a section, side or wing, 707,983 (73.6%) a floor or tier, and 197,038 (20.5%) the kind of room the reading was taken in, such as a dayroom, control booth, hallway or cell. The room type is written on the page for 184,002 readings and follows from the institution's room numbering for 12,981. 66,119 readings (6.9%) also name the spot in the room, such as "above dayroom TV" or "podium".
+
+Five columns record how each location link was made: `unit_source`, `place_basis`, `level_source` and `room_type_source` say whether the unit, the building, the floor or tier and the room type are `written` or inferred, and from what (each inferred value starts with `inferred_`); `place_relation` says how the unit maps to a building. Some places have two records for the same hour, such as a weekly CDCR 2031 sheet and an hourly sheet for the same section, or two logs kept for one section on the same day; both are kept. How facilities, housing units and buildings were identified and linked is described in [`data/buildings/README.md`](../../buildings/README.md).
+
+![The location data model for indoor readings](figures/location_data_model.png)
+
+Figure 5. The location data model for indoor readings. Each box is a field a reading can be linked to; its percentage is the share of the 961,392 cleaned indoor readings that have that field. Each box names its file or column in the Files and Fields tables below (`indoor/locations.csv`; `housing_units.csv`, `facilities.csv`, `places.csv`, `place_parts.csv`, `place_sets.csv` and `place_cooling_types.csv` in `data/buildings/locations/`; `building_heights.csv` in `data/buildings/`). A reading reaches a place through its housing unit, or directly when the page names a non-housing place. Cooling type and footprint attach to the place; section, floor, room type and spot are read from the page. Counts are subject to change as more QA and validation is done.
 
 ## Methods: cleaned outdoor readings
 
