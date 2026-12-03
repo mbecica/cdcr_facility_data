@@ -45,7 +45,7 @@ Read alone, Gemini differed from the final value on 2.4% of readings and Claude 
 
 Stage I starts when the outdoor temperature reaches 90°F. Many CDCR 2030 sheets have a printed Stage 1 line for the activation and deactivation times and temperatures, and staff also write activations, deactivations and temperatures in the margins. `outdoor/activations.csv` has 3,403 of these entries from 1,063 pages at 29 institutions: 659 from the printed line and 2,744 from margin notes. Each row is one entry as written: an activation (1,815), a deactivation (1,244), or a temperature with no event (344). The `alert` column names the alert the words give: Stage 1, 2 or 3, CDCR's heat alert with no stage ("UHT"), or COR's notes at its 80°F OSHA threshold.
 
-The first two readers read the Stage 1 line and the margin notes with the rest of the page, and Claude Opus re-read the margin notes from the page image; the researcher decided 11 entries. Entries are recorded as written, with the date of their day-block. They aren't reconciled with the monthly summary reports or with the hourly readings.
+The first two readers read the Stage 1 line and the margin notes with the rest of the page, and Claude Opus re-read the margin notes from the page image; the researcher decided 11 entries. Entries are recorded as written, with the date of their day-block. They aren't reconciled with the monthly summary reports or with the hourly readings. The cleaned table, `outdoor/clean/activations.csv`, has one row per event (3,272), with entries for the same event on the Stage 1 line, in a note or in two packages kept once.
 
 ### Scan Decision
 
