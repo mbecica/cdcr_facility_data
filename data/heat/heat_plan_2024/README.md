@@ -17,13 +17,14 @@ The page images were first transcribed by two AI models from different families,
 
 AI models read page images prepared by Python 3.13 scripts. Poppler's `pdftoppm` (26.11) rendered each PDF page as an image; Tesseract OCR (5.5.2) turned upside-down pages upright and found the printed times on each grid so day-blocks could be cropped; and Pillow (13.0) and NumPy (2.5) cut and zoomed the crops.
 
-These AI models read the temperatures, dates and locations:
+These AI models were used to read the logs and review the pipeline code:
 
 | Role | Model | How it ran |
 | :-- | :-- | :-- |
 | First reader; blind re-reads of locations | Gemini 4 Argon (`gemini-4-argon-low`) | Antigravity CLI 1.5.12, 3-page image strips per call |
 | Second first reader; blind re-reads of locations | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | Claude Code subagents |
 | First few reads to train the models, disputes (readings, dates and units), full re-reads, blind second reads, adjudication | Claude Opus 5.5 (`claude-opus-5-5`) | Claude Code subagents run by Claude Code workflows |
+| Architecture and code review of the scraper and location pipelines | Gemini 4 Neon | Antigravity CLI 1.5.22 |
 
 ### Indoor Temperature readings
 
