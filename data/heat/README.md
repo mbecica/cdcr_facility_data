@@ -1,19 +1,19 @@
 # Heat
 
-Cooling in CDCR housing, court monitoring of CDCR's Heat Plan, and CDCR's 2024 Heat Plan records. The 2024 records (monthly summaries, a page index, and indoor and outdoor temperature logs, raw and cleaned) have their own README in [`heat_plan_2024/`](heat_plan_2024/).
+This folder has data on heat and cooling in CDCR prisons, gathered from several sources. The `cooling/` tables digitize tables CDCR published, in its Air Cooling report and a *Plata* court exhibit, and collect cooling conditions described in court filings. The `monitoring/` tables collect Heat Plan findings and counts from *Coleman* monitoring reports and Receiver audits. `heat_plan_2024/` transcribes CDCR's 2024 Heat Plan records, released to Reuters. The 2024 records (monthly summaries, a page index, and indoor and outdoor temperature logs, raw and cleaned) have their own README in [`heat_plan_2024/`](heat_plan_2024/).
 
 ## Files
 
-| File | One row is | Coverage | Source |
+| File | Description | Coverage | Source |
 | :--- | :--- | :--- | :--- |
-| `cooling/air_cooling_infrastructure_dec2025.csv` | An institution: housing units by cooling type | Dec 2025 | Air Cooling Pilot Supplemental Report, Jan 2026, Table 2 |
-| `cooling/air_cooling_housing_units_dec2025.csv` | An institution: housing units by design type | Dec 2025 | Air Cooling Pilot Supplemental Report, Table 1 |
-| `cooling/CDCR_indoor_78f_days_2025.csv` | An institution: days with indoor temperatures above 78°F | May–Oct 2025 | Air Cooling Pilot Supplemental Report, Table 1 |
-| `cooling/housing_cooling_equipment_2024.csv` | A piece of cooling or ventilation equipment serving a housing building | Aug 2024 | CDCR table filed as *Plata* ECF 3952-1, Exhibit E |
-| `cooling/cooling_observations.csv` | A housing unit, health care unit or program space: its cooling as stated or observed | 2024 tours, stated in 2025–2026 filings | *Coleman* ECF 8558, *Plata* ECF 4013 |
-| `monitoring/coleman_heat_plan_findings.csv` | A report, institution and Heat Plan area: a compliance finding | Heat seasons 2015–2025, audits to May 2026 | *Coleman* monitoring reports and Receiver audits |
-| `monitoring/coleman_heat_plan_counts.csv` | A report, institution, period and measure: heat alerts, illnesses or training | Oct 2015–May 2026 | *Coleman* monitoring reports, CDCR and *Plata* ECF 4013 |
-| `heat_plan_2024/` | See its README | May–Oct 2024 | Reuters packages of CDCR's 2024 Heat Plan records |
+| `cooling/air_cooling_infrastructure_dec2025.csv` | Housing units by cooling type. One row is an institution. | Dec 2025 | Air Cooling Pilot Supplemental Report, Jan 2026, Table 2 |
+| `cooling/air_cooling_housing_units_dec2025.csv` | Housing units by design type. One row is an institution. | Dec 2025 | Air Cooling Pilot Supplemental Report, Table 1 |
+| `cooling/CDCR_indoor_78f_days_2025.csv` | Days with indoor temperatures above 78°F. One row is an institution. | May–Oct 2025 | Air Cooling Pilot Supplemental Report, Table 1 |
+| `cooling/housing_cooling_equipment_2024.csv` | Cooling and ventilation equipment in housing buildings. One row is a piece of equipment. | Aug 2024 | CDCR table filed as *Plata* ECF 3952-1, Exhibit E |
+| `cooling/cooling_observations.csv` | Cooling as stated or observed in housing units, health care units and program spaces. One row is a space. | 2024 tours, stated in 2025–2026 filings | *Coleman* ECF 8558, *Plata* ECF 4013 |
+| `monitoring/coleman_heat_plan_findings.csv` | Compliance findings on the Heat Plan. One row is a report, institution and Heat Plan area. | Heat seasons 2015–2025, audits to May 2026 | *Coleman* monitoring reports and Receiver audits |
+| `monitoring/coleman_heat_plan_counts.csv` | Counts of heat alerts, illnesses and training. One row is a report, institution, period and measure. | Oct 2015–May 2026 | *Coleman* monitoring reports, CDCR and *Plata* ECF 4013 |
+| `heat_plan_2024/` | CDCR's 2024 Heat Plan records; see its README. | May–Oct 2024 | Reuters packages of CDCR's 2024 Heat Plan records |
 
 The Air Cooling report tables are transcribed as printed; `../verification_flags.csv` lists values that conflict with the report's totals or other sources.
 
