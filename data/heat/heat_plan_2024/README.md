@@ -45,7 +45,7 @@ Read alone, Gemini differed from the final value on 2.4% of readings and Claude 
 
 Stage I starts when the outdoor temperature reaches 90°F. Many CDCR 2030 sheets have a printed Stage 1 line for the activation and deactivation times and temperatures, and staff also write activations, deactivations and temperatures in the margins. `outdoor/activations.csv` has 3,403 of these entries from 1,063 pages at 29 institutions: 659 from the printed line and 2,744 from margin notes. Each row is one entry as written: an activation (1,815), a deactivation (1,244), or a temperature with no event (344). The `alert` column names the alert the words give: Stage 1, 2 or 3, CDCR's heat alert with no stage ("UHT"), or COR's notes at its 80°F OSHA threshold.
 
-The first two readers read the Stage 1 line and the margin notes with the rest of the page, and Claude Opus re-read the margin notes from the page image; the researcher decided 11 entries. Entries are recorded as written, with the date of their day-block. They aren't reconciled with the monthly summary reports or with the hourly readings. The cleaned table, `outdoor/clean/activations.csv`, has one row per event (3,272), with entries for the same event on the Stage 1 line, in a note or in two packages kept once.
+The first two readers read the Stage 1 line and the margin notes with the rest of the page, and Claude Opus re-read the margin notes from the page image; the researcher decided 11 entries. Entries are recorded as written, with the date of their day-block; 4 entries written after midnight beside a block's last row take the next date. They aren't reconciled with the monthly summary reports or with the hourly readings. The cleaned table, `outdoor/clean/activations.csv`, has one row per event (3,272), with entries for the same event on the Stage 1 line, in a note or in two packages kept once.
 
 ### Scan Decision
 
@@ -116,44 +116,49 @@ The thermometer locations written on each page were cleaned and grouped into 36 
 
 | File | One row is | Coverage | Source |
 | :-- | :-- | :-- | :-- |
-| `heat_plan_monthly_summaries_2024.csv` | A Heat Plan Monthly Summary Report (MH-7711-1): days each stage was initiated, cooling measures, Stage III rounds, heat illness patients | May–Oct 2024 | Reuters packages |
-| `heat_plan_log_pages_2024.csv` | A page of a package: its form and its printed header fields | May–Oct 2024 | Same |
-| `indoor/raw/{cdcr_code}.csv` | A cell of an inside temperature log: one place, date and time, with the reading as written | May–Oct 2024, plus days at the month edges | Same, transcribed from the page images |
-| `indoor/clean/{cdcr_code}.csv` | A reading: one place, date and time, with its linked location | Same | Built from `indoor/raw/` and `indoor/locations.csv` |
-| `indoor/locations.csv` | A housing unit or location string as written on an indoor temperature page: its facility, housing unit, building, spot and level | May–Oct 2024 | Reuters packages; `data/buildings/locations/` |
-| `indoor/pages.csv` | A page of an inside temperature log: its form, units as written, date range, cell and reading counts | Same | Same |
-| `indoor/coverage.csv` | An institution and month: pages and readings | Same | Built from `indoor/raw/` |
-| `ac_outage/` | The same raw, pages and coverage tables for logs kept during air-conditioning outages | Jul–Aug 2024 | Same |
-| `outdoor/raw/{cdcr_code}.csv` | A cell of an outside temperature log: one thermometer location, date and hour, with the reading as written | May–Oct 2024, plus days at the month edges | Same, transcribed from the page images |
-| `outdoor/clean/{cdcr_code}.csv` | A reading: one thermometer site, date and hour, with its linked location | Same | Built from `outdoor/raw/` and `outdoor/locations.csv` |
-| `outdoor/locations.csv` | A thermometer location as written on an outside temperature page: its site and the building or facility it's linked to | May–Oct 2024 | Reuters packages; `data/buildings/locations/` |
-| `outdoor/pages.csv` | A page of an outside temperature log: its form, locations as written, date range, cell and reading counts | Same | Same |
-| `outdoor/coverage.csv` | An institution and month: pages and readings | Same | Built from `outdoor/raw/` |
-| `outdoor/activations.csv` | A Stage I activation, deactivation or temperature entry written on an outside temperature log | Same | Same, transcribed from the page images |
+| `heat_plan_log_pages_2024.csv` | A page of a package: its form and its printed header fields | May–Oct 2024 | Reuters packages, OCR and page images |
+| `heat_plan_monthly_summaries_2024.csv` | A Heat Plan Monthly Summary Report (MH-7711-1): days each stage was initiated, cooling measures, Stage III rounds, heat illness patients | May–Oct 2024 | Reuters packages, OCR and page images |
+| `indoor/raw/{cdcr_code}.csv` | A cell of an inside log: one place, date and time, with the reading as written | May–Oct 2024, plus days at the month edges | Reuters packages, transcribed from the page images |
+| `indoor/pages.csv` | A page of an inside log: its form, units as written, date range, cell and reading counts | May–Oct 2024 | Built from `indoor/raw/` |
+| `indoor/coverage.csv` | An institution and month: pages and readings | May–Oct 2024 | Built from `indoor/raw/` |
+| `indoor/locations.csv` | A location as written on an inside log page: its facility, housing unit, building, room and level | May–Oct 2024 | Built from `indoor/raw/` and `data/buildings/locations/` |
+| `indoor/clean/{cdcr_code}.csv` | A reading: one place, date and time, with its linked location | May–Oct 2024, plus days at the month edges | Built from `indoor/raw/` and `indoor/locations.csv` |
+| `ac_outage/raw/{cdcr_code}.csv`, `ac_outage/pages.csv`, `ac_outage/coverage.csv` | As in `indoor/`, for logs kept during air-conditioning outages | Jul–Aug 2024 | Reuters packages, transcribed from the page images |
+| `outdoor/raw/{cdcr_code}.csv` | A cell of an outside log: one thermometer location, date and hour, with the reading as written | May–Oct 2024, plus days at the month edges | Reuters packages, transcribed from the page images |
+| `outdoor/pages.csv` | A page of an outside log: its form, locations as written, date range, cell and reading counts | May–Oct 2024 | Built from `outdoor/raw/` |
+| `outdoor/coverage.csv` | An institution and month: pages and readings | May–Oct 2024 | Built from `outdoor/raw/` |
+| `outdoor/locations.csv` | A location as written on an outside log page: its thermometer site and the building or facility it's linked to | May–Oct 2024 | Built from `outdoor/raw/` and `data/buildings/locations/` |
+| `outdoor/clean/{cdcr_code}.csv` | A reading: one thermometer site, date and hour, with its linked location | May–Oct 2024, plus days at the month edges | Built from `outdoor/raw/` and `outdoor/locations.csv` |
+| `outdoor/activations.csv` | A Stage I activation, deactivation or temperature entry as written on an outside log | May–Oct 2024, plus days at the month edges | Reuters packages, transcribed from the page images |
+| `outdoor/clean/activations.csv` | A Stage I activation, deactivation or temperature entry, each event once | May–Oct 2024, plus days at the month edges | Built from `outdoor/activations.csv` |
 
-## Summary and page index fields
+## Fields
 
-Each Monthly Summary Report value is saved in its `*_as_stated` column. The form asks for the number of days each stage was initiated; a day with alerts in several housing units counts once. In the page index, a page's `form` comes from OCR of its printed title; pages in the indoor transcription, and pages checked by eye, take their form from the page image (`note` = `identified from page image`).
+### Page index and summaries
+
+In the page index, a page's `form` comes from OCR of its printed title; pages in the inside log transcription, and pages checked by eye, take their form from the page image (`note` = `identified from page image`). Each Monthly Summary Report value is saved in its `*_as_stated` column. The form asks for the number of days each stage was initiated; a day with alerts in several housing units counts once.
 
 | Column | Meaning |
 | :-- | :-- |
-| `form` | `mh_7711_1` (monthly summary), `mh_7711_2` (heat incident log), `mh_7711_3` (Stage III rounds log), `cdcr_2030` (outside temperature record), `cdcr_2031` (inside temperature record), `weather_station_export` (weather-station data printout), `other_form`, or `blank_or_unreadable`. |
-| `stage_i_days`, `stage_ii_days`, `stage_iii_days`, `heat_illness_patients` | The summary's answer as an integer. `N/A`, `NA`, `None` and a slashed zero are 0; blank where the form left the answer blank or there is no form. |
-| `month` | The month the summary reports on; where the form gives no year, the year comes from the file name. |
-| `package_month` | The month from the pdfs' file name, checked on the page titles. |
-| `ocr_check` | In the summaries, `ocr` where OCR read every answer the same as the page image, `corrected from image` where an answer was taken from the image. |
-| `header_check` | In the page index, `unit read from image` where the housing unit was read from the page image, else `ocr`. |
 | `source_file`, `page` | The package and page in the Reuters files. |
+| `package_month` | In the page index, the month from the package's file name, checked on the page titles. |
+| `form` | In the page index: `mh_7711_1` (monthly summary), `mh_7711_2` (heat incident log), `mh_7711_3` (Stage III rounds log), `cdcr_2030` (outside log), `cdcr_2031` (inside log), `weather_station_export` (weather-station data printout), `other_form`, or `blank_or_unreadable`. |
+| `header_check` | In the page index, `unit read from image` where the housing unit was read from the page image, else `ocr`. |
+| `month` | In the summaries, the month the summary reports on; where the form gives no year, the year comes from the file name. |
+| `stage_i_days`, `stage_ii_days`, `stage_iii_days`, `heat_illness_patients` | In the summaries, the answer as an integer. `N/A`, `NA`, `None` and a slashed zero are 0; blank where the form left the answer blank or there is no form. |
+| `ocr_check` | In the summaries, `ocr` where OCR read every answer the same as the page image, `corrected from image` where an answer was taken from the image. |
 
-## Raw reading fields
+### Raw readings, pages and coverage
+
+The raw files in `indoor/raw/`, `ac_outage/raw/` and `outdoor/raw/` have the same columns, except that `outdoor/raw/` has `location_as_written` in place of `housing_unit_as_written`.
 
 | Column | Meaning |
 | :-- | :-- |
 | `package`, `page` | The package and page in the Reuters files. |
 | `cdcr_code` | The institution, as in `data/institutions.csv`; `package` keeps the code in Reuters' file name. |
-| `housing_unit_as_written` | The unit, section or location as written on the page, not cleaned or linked to the building inventory. |
-| `location_as_written` | In `outdoor/raw/`, in place of `housing_unit_as_written`: the thermometer location as written (the form's Thermometer Location line), not cleaned. |
-| `form` | `cdcr_2031` for the standard inside temperature record and `cdcr_2030` for the outside one; `ciw_watch_commander_checklist` for CIW's Tower I readings; otherwise the institution's own form (hourly sheets, daily logs, Stage logs, zone logs). |
+| `housing_unit_as_written` | Inside logs: the unit, section or location as written on the page, not cleaned. |
+| `location_as_written` | Outside logs: the thermometer location as written (the form's Thermometer Location line), not cleaned. |
+| `form` | `cdcr_2031` (inside log), `cdcr_2030` (outside log), `ciw_watch_commander_checklist` (CIW's Tower I readings), `local` (an institution's own form: hourly sheets, daily logs, Stage logs, zone logs), or a named local form. |
 | `day`, `date_as_written` | The weekday block and the date as written. |
 | `date`, `date_source` | The date as a calendar date and where it comes from: `written`, `calendar` (from the page's week where the date was missing or outside it), `rule` (a written date that doesn't match its block, settled by a fixed rule), or `user` (checked by the researcher). |
 | `time` | The reading's time, 24-hour; blank where the page gives no time. |
@@ -163,15 +168,66 @@ Each Monthly Summary Report value is saved in its `*_as_stated` column. The form
 | `alt_f` | The other possible reading of an ambiguous cell. |
 | `read_basis` | How the reading was settled (see Methods). |
 
-In `indoor/pages.csv`, `set_aside` is `duplicate_scan` (with `duplicate_of_page`) for a second scan of a sheet, or `no_inside_readings` for a page with no inside readings. `outdoor/pages.csv` has the same columns, with `locations_as_written` and `no_outside_readings`.
+`pages.csv` has one row per page: `package`, `page`, `cdcr_code` and `form` as in the raw files; `housing_units_as_written` (inside logs) or `locations_as_written` (outside logs); `first_date` and `last_date`; `cells` and `readings`; and `set_aside`, which is `duplicate_scan` (with `duplicate_of_page`) for a second scan of a sheet, or `no_inside_readings` or `no_outside_readings` for a page with none. `coverage.csv` has `pages` and `readings` for each `cdcr_code` and `month`.
 
-## Activation fields
+### Indoor locations
+
+`indoor/locations.csv` joins `indoor/raw/` on `package`, `page` and `housing_unit_as_written`.
 
 | Column | Meaning |
 | :-- | :-- |
-| `package`, `page`, `cdcr_code` | As in the raw readings. |
+| `package`, `page`, `cdcr_code`, `form`, `housing_unit_as_written` | As in `indoor/raw/`. |
+| `readings` | Reading cells the location has on the page. |
+| `facility_key` | The unit's facility, else the facility the location names (`data/buildings/locations/facilities.csv`). |
+| `unit_key` | The housing unit (`housing_units.csv`). |
+| `unit_source` | How the unit is known: `written` (the page names it, or a typed cover sheet or another sheet in the package does), `inferred_name` (another spelling or abbreviation of the unit's name) or `inferred_page_order` (the page's place in the package or in the unit's weekly series). |
+| `place_key` | The building (`places.csv`) or set of identical buildings (`place_sets.csv`); `;` separates several. |
+| `part_key` | The part of the building the unit is (`place_parts.csv`); `;` separates several, in the order of `place_key`. |
+| `place_relation` | The unit's link to the place, as `relation` in `unit_links.csv`; `several places` when its links differ, `unit not linked to a place`, or `non-housing place`. |
+| `place_basis` | How the place link is known. For a housing unit, `basis` in `unit_links.csv` (`;`-separated in `place_key` order when its links differ). For a non-housing place: `written` (the place's name or building letter is on the page), `inferred_name` (part of the place's name, or a record whose name names the use), `inferred_numbering` (a CMC room code names the building), `inferred_only_record` (the only record left) or `inferred_page_order`. |
+| `section` | Section, side, wing or zone (`A`–`H`, `EAST`, `WEST`, `ZONE 1`, `ZONE 2`). |
+| `place_type` | `housing`, or a non-housing type: `work/industry`, `education`, `dining`, `program office/admin`, `kitchen`, `chapel`, `canteen`, `health care`, `gym/recreation`, `visiting`, `other non-housing`. |
+| `place_written` | The place as written when the location names no housing unit. |
+| `room_type`, `room_type_source` | The kind of room the reading was taken in (`cell`, `dorm`, `dayroom/common area`, `control booth`, `hallway`, `office`) and how it's known: `written`, `inferred_numbering` (the institution's room numbering) or `inferred_page_order`. |
+| `room_written`, `spot_written` | The room number or name, and the spot in the room (such as "above dayroom TV" or "podium"), as written. |
+| `level`, `level_source` | Floor or tier, and how it's known: `written` on the page; `inferred_name` (the unit name carries the floor); `inferred_heights` (a single-story building, or "top tier" where every housing building at the institution has the same story count); `inferred_same_unit` (every page of the unit that writes a level writes this one, or "top tier" read as the unit's highest written level); or `researcher_review`. |
+| `location_note` | A note on the location, such as two sheets for one section on the same day. |
+
+### Outdoor locations
+
+`outdoor/locations.csv` joins `outdoor/raw/` on `package`, `page` and `location_as_written`.
+
+| Column | Meaning |
+| :-- | :-- |
+| `package`, `page`, `cdcr_code`, `location_as_written` | As in `outdoor/raw/`. |
+| `readings` | Reading cells the location has on the page. |
+| `location` | The written name, made uniform in spelling, case and abbreviation; blank where nothing is written. |
+| `site_key` | The thermometer site, `{cdcr_code}-OUT-{site}`. |
+| `site_basis` | How the site is known: `written`, `inferred_short_name` (a shorter form of the institution's usual name for the site, with no other site at the institution using that word), `inferred_from_pages` (nothing written; the pages on both sides name the same site, or every written page of the package names one site) or `inside_sheet` (an "Outside" row on a CCI inside log, with no site). |
+| `unit_key`, `facility_key` | For `inside_sheet` rows, the housing unit and facility, as in `indoor/locations.csv`; for a site, the facility it's in where that's recorded (always for `in facility` and `near facility`). |
+| `place_key` | The building the site is linked to (`places.csv`). |
+| `place_relation` | `at building`, `on roof of building`, `near building` (the building the site is likely in or beside, by its kind), `at one of group` (a record covering several towers), `in facility` (no building record; the facility the name gives) or `near facility` (no building record; the facility the site likely serves). |
+| `place_basis` | How the link is known: `written` (the place record carries the name on the log), `inferred_name` (a near name, such as Central Operations for Central Control), `inferred_only_record` (the only record of that kind at the institution) or `researcher_review`. |
+| `location_note` | A note on the location, such as another name the institution writes for the site. |
+
+### Cleaned readings
+
+`indoor/clean/` and `outdoor/clean/` have one row per reading, with the location columns of `indoor/locations.csv` or `outdoor/locations.csv` (except `readings`, and in `indoor/clean/` also `place_written` and `room_written`).
+
+| Column | Meaning |
+| :-- | :-- |
+| `package`, `page`, `cdcr_code`, `form`, `housing_unit_as_written` or `location_as_written`, `date`, `time` | As in the raw files. |
+| `day`, `value_label` | `indoor/clean/` only; as in `indoor/raw/`. |
+| `temp_f` | The reading in °F, with the fixes in `scrapers/heat_log_clean/value_fixes.csv`. |
+| `doubtful` | `yes` where the raw `status` is `unsure` or `ambiguous`, else `no`. |
+
+### Activations
+
+| Column | Meaning |
+| :-- | :-- |
+| `package`, `page`, `cdcr_code` | As in `outdoor/raw/`. |
 | `block` | The day-block the entry is written beside: `B1` (left) or `B2` (right). |
-| `date` | The date of that day-block; 4 entries written after midnight beside a block's last row take the next date (researcher). |
+| `date` | The date of that day-block. |
 | `source` | `stage1_line` (the printed Stage 1 activated/deactivated line) or `margin_note` (a note in the margin or a name column). |
 | `event` | `activated`, `deactivated`, or `reading` (a temperature with no event). |
 | `alert` | The alert the words name: `stage_1`, `stage_2`, `stage_3`, `heat_alert` (UHT or heat alert with no stage), `osha` (COR's 80°F OSHA threshold); blank when the entry names none, as in "90° @ 1430". |
@@ -179,69 +235,22 @@ In `indoor/pages.csv`, `set_aside` is `duplicate_scan` (with `duplicate_of_page`
 | `temp_as_written`, `temp_f` | The temperature as written and as a number in °F; blank when the entry gives none. |
 | `status` | `clear` or `unsure`. |
 | `text_as_written` | The whole note or line as read; the readers' remarks are in parentheses or brackets. |
-| `read_basis` | As in the raw readings. |
+| `read_basis` | As in `outdoor/raw/`. |
 
-## Cleaned reading fields
-
-| Column | Meaning |
-| :-- | :-- |
-| `package`, `page`, `cdcr_code`, `form`, `housing_unit_as_written`, `day`, `date`, `time`, `value_label` | As in `indoor/raw/`. |
-| `temp_f` | The reading in °F, with the fixes in `scrapers/heat_log_clean/value_fixes.csv`. |
-| `doubtful` | `yes` where the raw `status` is `unsure` or `ambiguous`, else `no`. |
-| `facility_key`, `unit_key`, `unit_source`, `place_key`, `place_relation`, `place_basis`, `place_type`, `section`, `level`, `level_source`, `part_key`, `location_type`, `room_kind`, `location_note` | As in `indoor/locations.csv`, below. |
-
-## Location fields
-
-`indoor/locations.csv` joins the raw readings on `package`, `page` and `housing_unit_as_written`:
-
-| Column | Meaning |
-| :-- | :-- |
-| `cdcr_code` | Institution code (`data/institutions.csv`). |
-| `form` | The page's form: `cdcr_2031` (CDCR 2031), `local` (an institution's own form), or a named local form. |
-| `readings` | Reading cells the string has in the indoor tables. |
-| `facility_key` | The unit's facility, else the facility the string names (`data/buildings/locations/facilities.csv`). |
-| `unit_key` | The housing unit (`housing_units.csv`). |
-| `unit_source` | How the unit is known: `written` (the page's string names it, or a typed cover sheet or another sheet in the package does), `inferred_name` (another spelling or abbreviation of the unit's name) or `inferred_page_order` (the page's place in the package or in the unit's weekly series). |
-| `place_key` | The building (`places.csv`) or set of identical buildings (`place_sets.csv`); `;` separates several. |
-| `part_key` | The part of the building the unit is (`place_parts.csv`); `;` separates several, in the order of `place_key`. |
-| `place_relation` | The unit's link to the place, as `relation` in `unit_links.csv`; `several places` when its links differ, `unit not linked to a place`, or `non-housing place`. |
-| `place_basis` | How the place link is known. For a housing unit, `basis` in `unit_links.csv` (`;`-separated in `place_key` order when its links differ). For a non-housing place: `written` (the place's name or building letter is on the page), `inferred_name` (part of the place's name, or a record whose name names the use), `inferred_numbering` (a CMC room code names the building), `inferred_only_record` (the only record left) or `inferred_page_order`. |
-| `section` | Section, side, wing or zone (`A`–`H`, `EAST`, `WEST`, `ZONE 1`, `ZONE 2`). |
-| `place_type` | `housing`, or a non-housing type: `work/industry`, `education`, `dining`, `program office/admin`, `kitchen`, `chapel`, `canteen`, `health care`, `gym/recreation`, `visiting`, `other non-housing`. |
-| `place_written` | The place as written when the string names no housing unit. |
-| `location_type` | Where in the unit the reading was taken: `tier`, `dayroom/common area`, `officer podium/desk`, `control booth`, `hallway`, `cell/room`, `office`, `swamp cooler`, or `varies`. |
-| `room_written`, `room_kind`, `room_kind_source` | A room as written, whether it's a `cell` or `dorm`, and whether that's `written` or follows the prison's numbering (`inferred_numbering`). |
-| `level`, `level_source` | Floor or tier, and how it's known: `written` on the page; `inferred_name` (the unit name carries the floor); `inferred_heights` (a single-story building, or "top tier" where every housing building at the prison has the same story count); `inferred_same_unit` (every page of the unit that writes a level writes this one, or "top tier" read as the unit's highest written level); or `researcher_review`. |
-| `location_note` | A note on the page's location, such as two sheets for one section on the same day. |
-
-## Outdoor location and cleaned reading fields
-
-`outdoor/locations.csv` joins `outdoor/raw/` on `package`, `page` and `location_as_written`. The cleaned outdoor tables carry the same location columns, then `date`, `time`, `temp_f` and `doubtful` as in `indoor/clean/`.
-
-| Column | Meaning |
-| :-- | :-- |
-| `package`, `page`, `cdcr_code`, `location_as_written` | As in `outdoor/raw/`. |
-| `readings` | Reading cells the string has on the page. |
-| `location` | The written name, made uniform in spelling, case and abbreviation; blank where nothing is written. |
-| `site_key` | The thermometer site, `{cdcr_code}-OUT-{site}`. |
-| `site_basis` | How the site is known: `written`, `inferred_short_name` (a shorter form of the institution's usual name for the site, with no other site at the institution using that word), `inferred_from_pages` (nothing written; the pages on both sides name the same site, or every written page of the package names one site) or `inside_sheet` (an "Outside" row on a CCI inside-log sheet, with no site). |
-| `unit_key`, `facility_key` | For `inside_sheet` rows, the housing unit and facility from `indoor/locations.csv`; for a site, the facility it's in where that's recorded (always for `in facility` and `near facility`). |
-| `place_key` | The building the site is linked to (`places.csv`). |
-| `place_relation` | `at building`, `on roof of building`, `near building` (the building the site is likely in or beside, by its kind), `at one of group` (a record covering several towers), `in facility` (no building record; the facility the name gives) or `near facility` (no building record; the facility the site likely serves). |
-| `place_basis` | How the link is known: `written` (the place record carries the name on the log), `inferred_name` (a near name, such as Central Operations for Central Control), `inferred_only_record` (the only record of that kind at the prison) or `researcher_review`. |
-| `location_note` | A note on the location, such as another name the institution writes for the site. |
+`outdoor/clean/activations.csv` has the same columns without the written text (`time_as_written`, `temp_as_written`, `text_as_written`), `status` and `read_basis`, and adds `event_basis` (`written`, or `inferred_temp_note` where the event comes from a note giving only a temperature and time) and `doubtful` (as in the cleaned readings).
 
 ## Provenance
 
-| Table | Source | Script and inputs | Covered through |
+| File | Source | Script and inputs | Covered through |
 | :-- | :-- | :-- | :-- |
-| `heat_plan_monthly_summaries_2024` | [Reuters prison-heat-records](https://github.com/reuters-graphics/prison-heat-records) | `extract_reuters_msr.py`, needs `tesseract`; PDFs in `sources/reuters_heat_records/california/responses/` | Oct 2024 |
-| `heat_plan_log_pages_2024` | Same | `index_reuters_heat_pages.py`, needs `tesseract`; units read from page images | Oct 2024 |
-| `indoor/raw/`, `indoor/pages`, `indoor/coverage`, `ac_outage/`, `outdoor/raw/`, `outdoor/pages`, `outdoor/coverage`, `outdoor/activations` | Same | `build_heat_log_raw.py`, from the transcription's working files (not in the repo) | Oct 2024 |
-| `indoor/locations` | `indoor/raw/` and `data/buildings/locations/` | `scrapers/heat_log_locations/` (`build_lookup.py`, `build_locations.py`); rule files in the same folder | Oct 2024 |
-| `indoor/clean/` | `indoor/raw/` and `indoor/locations` | `build_heat_log_clean.py`; `scrapers/heat_log_clean/drops.csv` and `value_fixes.csv` | Oct 2024 |
-| `outdoor/locations` | `outdoor/raw/`, `indoor/locations` and `data/buildings/locations/` | `build_heat_log_clean.py outdoor-locations`; `scrapers/heat_log_clean/outdoor_location_names.csv` and `outdoor_sites.csv` | Oct 2024 |
-| `outdoor/clean/` | `outdoor/raw/` and `outdoor/locations` | `build_heat_log_clean.py outdoor-readings`; `scrapers/heat_log_clean/outdoor_drops.csv` | Oct 2024 |
+| `heat_plan_log_pages_2024.csv` | [Reuters prison-heat-records](https://github.com/reuters-graphics/prison-heat-records) | `scrapers/index_reuters_heat_pages.py`, needs `tesseract`; units read from page images | Oct 2024 |
+| `heat_plan_monthly_summaries_2024.csv` | Reuters prison-heat-records | `scrapers/extract_reuters_msr.py`, needs `tesseract`; PDFs in `sources/reuters_heat_records/california/responses/` | Oct 2024 |
+| `indoor/raw/`, `indoor/pages.csv`, `indoor/coverage.csv`, `ac_outage/`, `outdoor/raw/`, `outdoor/pages.csv`, `outdoor/coverage.csv`, `outdoor/activations.csv` | Reuters prison-heat-records | `scrapers/build_heat_log_raw.py`, from the transcription's working files (not in the repo) | Oct 2024 |
+| `indoor/locations.csv` | `indoor/raw/` and `data/buildings/locations/` | `scrapers/heat_log_locations/` (`build_lookup.py`, `build_locations.py`); rule files in the same folder | Oct 2024 |
+| `indoor/clean/` | `indoor/raw/` and `indoor/locations.csv` | `scrapers/build_heat_log_clean.py indoor`; `scrapers/heat_log_clean/drops.csv` and `value_fixes.csv` | Oct 2024 |
+| `outdoor/locations.csv` | `outdoor/raw/`, `indoor/locations.csv` and `data/buildings/locations/` | `scrapers/build_heat_log_clean.py outdoor-locations`; `scrapers/heat_log_clean/outdoor_location_names.csv` and `outdoor_sites.csv` | Oct 2024 |
+| `outdoor/clean/{cdcr_code}.csv` | `outdoor/raw/` and `outdoor/locations.csv` | `scrapers/build_heat_log_clean.py outdoor-readings`; `scrapers/heat_log_clean/outdoor_drops.csv` | Oct 2024 |
+| `outdoor/clean/activations.csv` | `outdoor/activations.csv` | `scrapers/build_heat_log_clean.py outdoor-activations`; `scrapers/heat_log_clean/outdoor_activation_drops.csv` | Oct 2024 |
 
 ## References
 
