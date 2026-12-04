@@ -242,7 +242,9 @@ def skip_pages():
 
 
 def skip_kind(reason):
-    m = re.search(r"duplicate scan of p(\d+)", reason)
+    # Readers phrased these several ways: "duplicate scan of p12", "duplicate of p57",
+    # "duplicate: second scan of the same sheet as p22", "duplicate: earlier copy of p36".
+    m = re.match(r"duplicate\b\D*?p(\d+)", reason)
     if m:
         return "duplicate_scan", m.group(1)
     return "no_inside_readings", ""

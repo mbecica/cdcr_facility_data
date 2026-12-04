@@ -91,7 +91,7 @@ Of 971,854 readings, 845,994 have a location both first readers agreed on. 104,6
 
 ## Methods: quality checks
 
-Log writers sometimes void an entry by crossing out a single reading (a struck cell) or drawing a line through a whole day-block (a struck day; Figure 4); any struck values are not recorded. A sample of struck days (306 of 7,869, 3.9%) was re-read to confirm none had a reading the writer meant to keep. The release includes 337 inside-log pages and 105 outside-log pages that are a second scan of a sheet already on another page; `indoor/pages.csv` and `outdoor/pages.csv` mark each as `duplicate_scan`, and the raw files count its readings only once. A day that appears in two packages stays in the raw files and is dropped only from the cleaned tables, as described below.
+Log writers sometimes void an entry by crossing out a single reading (a struck cell) or drawing a line through a whole day-block (a struck day; Figure 4); any struck values are not recorded. A sample of struck days (306 of 7,869, 3.9%) was re-read to confirm none had a reading the writer meant to keep. The release includes 345 inside-log pages and 105 outside-log pages that are a second scan of a sheet already on another page; `indoor/pages.csv` and `outdoor/pages.csv` mark each as `duplicate_scan`, and the raw files count its readings only once. A day that appears in two packages stays in the raw files and is dropped only from the cleaned tables, as described below.
 
 ![Examples of a struck cell and a struck day](figures/struck_examples.png)
 
