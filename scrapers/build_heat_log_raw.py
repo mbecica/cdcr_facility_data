@@ -5,11 +5,13 @@ transcripts/, date_fixes.csv, unit_string_notes.csv, unit_string_page_fixes.csv,
 multi_value_cells.csv and the threshold-gate lists in gate/; for the outdoor logs (CDCR 2030 Outside
 Temperature Record, CIW Watch Commander checklists) notes/outdoor_scan/full/final_cells.csv and
 final_pages.csv (written by notes/outdoor_scan/finalize.py) and final_activations.csv (activations.py):
-Stage 1 activation/deactivation times from the printed Stage 1 line and the margin notes. The published starting point is the output of
+Stage 1 activation/deactivation times from the printed Stage 1 line and the margin notes; for the A/C Down Logs,
+notes/heat_log_scan/ac_events/final_ac_events.csv: A/C down and back-up times from the form's A/C Down Time and
+A/C Up Time fields and its notes. The published starting point is the output of
 this script; the location builder (scrapers/heat_log_locations/) and scrapers/build_heat_log_clean.py read
 only the published files.
 Output: OUT/{log_type}/raw/{cdcr_code}.csv, pages.csv and coverage.csv per log type, and
-OUT/outdoor/activations.csv
+OUT/outdoor/activations.csv and OUT/ac_outage/events.csv
 (OUT defaults to data/heat/heat_plan_2024).
 
 Raw means as transcribed and adjudicated, nothing cleaned. Rows left out:
@@ -375,6 +377,15 @@ def main(out_dir):
             w = csv.DictWriter(f, list(acts[0]))
             w.writeheader()
             w.writerows(acts)
+    ac_events = SCAN / "ac_events" / "final_ac_events.csv"
+    if ac_events.exists():
+        with open(ac_events, newline="") as f:
+            evs = list(csv.DictReader(f))
+        (out / "ac_outage").mkdir(parents=True, exist_ok=True)
+        with open(out / "ac_outage" / "events.csv", "w", newline="") as f:
+            w = csv.DictWriter(f, list(evs[0]))
+            w.writeheader()
+            w.writerows(evs)
 
     for (lt, cdcr), rows in sorted(rows_by.items()):
         d = out / lt / "raw"

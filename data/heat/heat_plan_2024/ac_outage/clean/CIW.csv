@@ -1,0 +1,7 @@
+package,page,cdcr_code,form,housing_unit_as_written,facility_key,unit_key,unit_source,place_key,place_relation,place_basis,place_type,section,level,level_source,part_key,room_type,room_type_source,spot_written,location_note,day,date,time,value_label,temp_f,doubtful
+CIW_MSR_0824,106,CIW,local,CTC Room 1310,,CIW-CTC,written,CIW-spi50592,same as building,inferred_name,housing,,1,inferred_heights,,other room,written,,,Sat,2024-08-03,1500,,92,no
+CIW_MSR_0824,106,CIW,local,CTC Room 1310,,CIW-CTC,written,CIW-spi50592,same as building,inferred_name,housing,,1,inferred_heights,,other room,written,,,Sat,2024-08-03,1800,,80,no
+CIW_MSR_0824,106,CIW,local,CTC Room 1318,,CIW-CTC,written,CIW-spi50592,same as building,inferred_name,housing,,1,inferred_heights,,other room,written,,,Sat,2024-08-03,1500,,94,no
+CIW_MSR_0824,106,CIW,local,CTC Room 1318,,CIW-CTC,written,CIW-spi50592,same as building,inferred_name,housing,,1,inferred_heights,,other room,written,,,Sat,2024-08-03,1800,,80,no
+CIW_MSR_0824,106,CIW,local,CTC Room 1320,,CIW-CTC,written,CIW-spi50592,same as building,inferred_name,housing,,1,inferred_heights,,other room,written,,,Sat,2024-08-03,1500,,95,no
+CIW_MSR_0824,106,CIW,local,CTC Room 1320,,CIW-CTC,written,CIW-spi50592,same as building,inferred_name,housing,,1,inferred_heights,,other room,written,,,Sat,2024-08-03,1800,,94,no

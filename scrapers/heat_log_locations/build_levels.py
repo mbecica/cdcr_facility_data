@@ -131,7 +131,7 @@ def pages():
     for r in B.read_readings():
         k = (r['package'], int(r['page']), r['housing_unit_as_written'])
         p = P.setdefault(k, dict(package=k[0], page=k[1], cdcr_code=r['cdcr_code'], form=r['form'],
-                                 housing_unit_as_written=k[2], readings=0))
+                                 housing_unit_as_written=k[2], readings=0, layer=r['layer']))
         p['readings'] += r['temp_f'] != ''  # cells with a temperature only
     for k, p in P.items():
         lk = L.get((p['cdcr_code'], p['form'], p['housing_unit_as_written'])) or {}

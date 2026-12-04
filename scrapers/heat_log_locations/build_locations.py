@@ -105,7 +105,7 @@ PART_KEY = {(r['place_key'], r['part']): r['part_key']
             for r in B.read(os.path.join(REPO, 'data', 'buildings', 'locations', 'place_parts.csv'))}
 
 OUT = B.OUT
-PUB = os.path.join(REPO, 'data', 'heat', 'heat_plan_2024', 'indoor', 'locations.csv')
+PUB = {l: os.path.join(REPO, 'data', 'heat', 'heat_plan_2024', l, 'locations.csv') for l in B.LAYERS}
 
 COLS = ['package', 'page', 'cdcr_code', 'form', 'housing_unit_as_written', 'readings',
         'facility_key', 'unit_key', 'unit_source', 'place_key', 'part_key', 'place_relation', 'place_basis',
@@ -148,7 +148,7 @@ def main():
                    room_type_source=lk.get('room_type_source', ''), room_written=lk.get('room_written', ''),
                    spot_written=p['spot_written'],
                    level=p['level'], level_source=p['level_key'],
-                   location_note=notes.get((p['package'], p['page']), ''))
+                   location_note=notes.get((p['package'], p['page']), ''), layer=p['layer'])
         if u:
             row['facility_key'] = unit_fac.get(u, '')
             t = targets.get(u, [])
@@ -185,11 +185,13 @@ def main():
     if unused:
         sys.exit(f'page_notes.csv rows match no page: {sorted(unused)}')
     out.sort(key=lambda r: (r['cdcr_code'], r['package'], r['page'], r['housing_unit_as_written']))
-    for path in (os.path.join(OUT, 'locations_by_page.csv'), PUB):  # PUB: published copy
+    # working copy: every layer, with its layer column; published: one file per raw folder, without it
+    for path, rows, cols in [(os.path.join(OUT, 'locations_by_page.csv'), out, COLS + ['layer'])] + [
+            (PUB[l], [r for r in out if r['layer'] == l], COLS) for l in B.LAYERS]:
         with open(path, 'w', newline='', encoding='utf-8') as f:
-            w = csv.DictWriter(f, COLS)
+            w = csv.DictWriter(f, cols, extrasaction='ignore')
             w.writeheader()
-            w.writerows(out)
+            w.writerows(rows)
     report(out, mism)
 
 

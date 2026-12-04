@@ -1,6 +1,7 @@
-"""Write the cleaned indoor heat-log readings and the cleaned outdoor activations, locations and readings from the published raw tables.
+"""Write the cleaned indoor and A/C outage heat-log readings and the cleaned outdoor activations, locations and readings from the published raw tables.
 
-Input: data/heat/heat_plan_2024/indoor/raw/{cdcr_code}.csv and indoor/locations.csv, plus two
+Input: data/heat/heat_plan_2024/indoor/raw/{cdcr_code}.csv and indoor/locations.csv (and the same two in ac_outage/,
+the logs kept while the air conditioning was down), plus two
 manual review inputs in scrapers/heat_log_clean/:
 - drops.csv: page-days whose readings are left out (package, page, housing_unit_as_written, date, reason).
   reason is one of
@@ -10,7 +11,9 @@ manual review inputs in scrapers/heat_log_clean/:
     repeated_day         the same readings are repeated on a later sheet
     overlapping_sheet    two sheets for one unit cover the same week; each day is kept from one sheet
 - value_fixes.csv: readings whose written value is a clear writing slip (temp_f_raw -> temp_f).
-Output: OUT/indoor/clean/{cdcr_code}.csv (OUT defaults to data/heat/heat_plan_2024).
+Output: OUT/indoor/clean/{cdcr_code}.csv (layer indoor) or OUT/ac_outage/clean/{cdcr_code}.csv (layer ac-outage);
+OUT defaults to data/heat/heat_plan_2024. Both folders get the same rules from the same rule files; a run applies
+the rule rows for its own folder's pages and stops on a rule row whose page is in neither folder.
 
 Rules:
 - Only cells with a reading; blank, illegible and redacted cells are left out.
@@ -22,6 +25,26 @@ Rules:
   hourly sheets, or two real logs for one section); `form` and `location_note` tell them apart.
 - Doubtful readings keep their published value; `doubtful` = yes where raw status is unsure or
   ambiguous. raw keeps status, alt_f and read_basis.
+
+A/C events (ac_events(), run with the ac-outage layer; input ac_outage/events.csv and ac_outage/locations.csv,
+output OUT/ac_outage/clean/events.csv, one row per location, event (ac_down, ac_up), date and time):
+- Each written statement (the form's A/C Down Time or A/C Up Time field, or a note) names the units it covers;
+  a location is the unit and its written name ("G1" = "G-1"; CIW's CTC rooms 1310, 1318, 1320 apart, as in the readings);
+  statements of the same location, event, date and time are one event (pages lists every page that gives it).
+- A statement with a time but no date takes the date of a dated statement of the same unit, event and time in
+  the package (CMF's Down Time field "1800" on the 7/6 and 7/7 sheets is G3's 7/5/24 1800, written in the notes);
+  date_basis = inferred_same_time. A statement with no date and no time (a note that the A/C is working) is the
+  event another statement on the same page gives for that unit. A note with no date and no time on a sheet
+  whose readings are all on one day takes that day, time blank (CIW Aug p106, 8/3/24); date_basis =
+  inferred_page_date. A statement that still has no date is left out and printed; raw keeps it.
+- A unit with a back-up event and no down event before it (since its previous event) goes down at its first
+  A/C Down Log reading after that previous event: the form says temperatures are recorded hourly once an A/C goes
+  down. date_basis = inferred_first_reading (CMF G1 and G2: first readings 7/6/24 1000; the sheets' undated
+  Down Time "1800" is G3's 7/5 start).
+- Location columns from ac_outage/locations.csv for the statement's page and unit; a note naming a unit the page
+  has no row for (CMF Jul p119, a G3 sheet, notes G1 and G2) takes the row of the same unit on another page.
+  package, page and housing_unit_as_written are the statement that gives the date (a page that lists the unit first).
+- doubtful = yes when every statement of the event is unsure or ambiguous.
 
 Outdoor activations (outdoor_activations(); input outdoor/activations.csv, output OUT/outdoor/clean/activations.csv):
 - Left out: thermometer calibration notes (32 F ice-water checks) and the rows listed in
@@ -86,6 +109,7 @@ scrapers/heat_log_clean/; output outdoor/clean/{cdcr_code}.csv, one row per read
 
 Usage (builds only the layer named; the others are left as they are):
     python3 scrapers/build_heat_log_clean.py indoor [OUT_DIR]
+    python3 scrapers/build_heat_log_clean.py ac-outage [OUT_DIR]
     python3 scrapers/build_heat_log_clean.py outdoor-activations [OUT_DIR]
     python3 scrapers/build_heat_log_clean.py outdoor-locations [OUT_DIR]
     python3 scrapers/build_heat_log_clean.py outdoor-readings [OUT_DIR]
@@ -99,10 +123,11 @@ from datetime import date, timedelta
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-LAYERS = ('indoor', 'outdoor-activations', 'outdoor-locations', 'outdoor-readings')
+LAYERS = ('indoor', 'ac-outage', 'outdoor-activations', 'outdoor-locations', 'outdoor-readings')
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else REPO / 'data/heat/heat_plan_2024'
 IND = REPO / 'data/heat/heat_plan_2024/indoor'
 OUTD = REPO / 'data/heat/heat_plan_2024/outdoor'
+ACD = REPO / 'data/heat/heat_plan_2024/ac_outage'
 RULES = Path(__file__).resolve().parent / 'heat_log_clean'
 
 LOC_COLS = ['facility_key', 'unit_key', 'unit_source', 'place_key', 'place_relation', 'place_basis', 'place_type', 'section',
@@ -116,17 +141,25 @@ def rd(p):
         return list(csv.DictReader(f))
 
 
-def main():
-    loc = {(r['package'], r['page'], r['housing_unit_as_written']): r
-           for r in rd(IND / 'locations.csv')}
-    drops = {(r['package'], r['page'], r['housing_unit_as_written'], r['date']): r['reason']
-             for r in rd(RULES / 'drops.csv')}
-    fixes = {(r['package'], r['page'], r['housing_unit_as_written'], r['date'], r['time'], r['value_label']): r
-             for r in rd(RULES / 'value_fixes.csv')}
+def main(d):
+    """Clean the readings in folder d (indoor/ or ac_outage/): raw/ + locations.csv -> clean/."""
+    loc = {(r['package'], r['page'], r['housing_unit_as_written']): r for r in rd(d / 'locations.csv')}
+    own = {(r['package'], r['page']) for r in rd(d / 'pages.csv')}
+    known = {(r['package'], r['page']) for x in (IND, ACD) for r in rd(x / 'pages.csv')}
+    drops, fixes = {}, {}
+    for r in rd(RULES / 'drops.csv'):
+        drops[(r['package'], r['page'], r['housing_unit_as_written'], r['date'])] = r['reason']
+    for r in rd(RULES / 'value_fixes.csv'):
+        fixes[(r['package'], r['page'], r['housing_unit_as_written'], r['date'], r['time'], r['value_label'])] = r
+    stray = [k for k in list(drops) + list(fixes) if k[:2] not in known]
+    if stray:
+        sys.exit(f'rule rows whose page is in neither indoor/ nor ac_outage/: {stray[:5]}')
+    drops = {k: v for k, v in drops.items() if k[:2] in own}
+    fixes = {k: v for k, v in fixes.items() if k[:2] in own}
     used_drops, used_fixes, n = set(), set(), Counter()
-    out_dir = OUT / 'indoor/clean'
+    out_dir = OUT / d.name / 'clean'
     out_dir.mkdir(parents=True, exist_ok=True)
-    for f in sorted((IND / 'raw').glob('*.csv')):
+    for f in sorted((d / 'raw').glob('*.csv')):
         rows, seen = [], set()
         for r in rd(f):
             if r['temp_f'] == '':
@@ -166,6 +199,98 @@ def main():
         sys.exit(f'rules that matched no raw rows: {len(missing_d)} drops, {len(missing_f)} value fixes')
     for k, v in sorted(n.items()):
         print(f'{k}: {v:,}')
+
+
+EV_COLS = (['package', 'page', 'cdcr_code', 'housing_unit_as_written'] + LOC_COLS
+           + ['event', 'date', 'time', 'date_basis', 'doubtful', 'pages'])
+
+
+def ac_events():
+    loc = {(r['package'], r['page'], r['housing_unit_as_written']): r for r in rd(ACD / 'locations.csv')}
+    norm = lambda s: s.replace('-', '').replace(' ', '').upper()
+    by_norm = {}
+    for (pkg, _, s), r in sorted(loc.items(), key=lambda kv: (kv[0][0], int(kv[0][1]))):
+        by_norm.setdefault((pkg, norm(s)), r)
+    st = rd(ACD / 'events.csv')
+    for s in st:
+        l = loc.get((s['package'], s['page'], s['housing_unit_as_written'])) or by_norm.get((s['package'], norm(s['housing_unit_as_written'])))
+        if l is None:
+            sys.exit(f'no ac_outage/locations.csv row for {s["package"]} p{s["page"]} {s["housing_unit_as_written"]!r}')
+        s['_direct'] = (s['package'], s['page'], s['housing_unit_as_written']) in loc
+        s['_loc'], s['_unit'] = l, (l['unit_key'], norm(s['housing_unit_as_written']))  # a room of a unit is its own location
+    dated = {(s['package'], s['_unit'], s['event'], s['time']): s['date'] for s in st if s['date'] and s['time']}
+    on_page = {(s['package'], s['page'], s['_unit'], s['event']): (s['date'], s['time'])
+               for s in st if s['date'] and s['time']}
+    raw = [r for f in sorted((ACD / 'raw').glob('*.csv')) for r in rd(f) if r['temp_f'] != '']
+    page_days = defaultdict(set)
+    for r in raw:
+        page_days[(r['package'], r['page'])].add(r['date'])
+    ev, left = {}, []
+    for s in sorted(st, key=lambda s: (s['package'], int(s['page']))):
+        basis = 'written'
+        d, t = s['date'], s['time']
+        if not d and t:
+            d, basis = dated.get((s['package'], s['_unit'], s['event'], t), ''), 'inferred_same_time'
+        elif not d and not t:
+            d, t = on_page.get((s['package'], s['page'], s['_unit'], s['event'])) or ('', '')
+            if not d:  # the page's own undated field: its time matched to a dated event above
+                u = [x for x in st if (x['package'], x['page'], x['_unit'], x['event']) == (s['package'], s['page'], s['_unit'], s['event']) and x['time']]
+                if u:
+                    t = u[0]['time']
+                    d = dated.get((s['package'], s['_unit'], s['event'], t), '')
+            basis = 'inferred_same_time'
+            if not d and len(page_days.get((s['package'], s['page']), ())) == 1:
+                d, basis = next(iter(page_days[(s['package'], s['page'])])), 'inferred_page_date'
+        if not d:
+            left.append(s)
+            continue
+        k = (s['_unit'], s['event'], d, t)
+        e = ev.setdefault(k, dict(first=None, basis=basis, pages=[], doubt=[]))
+        rank = lambda x, b: (b == 'written', x['_direct'])  # a written date first, then a page that lists the unit
+        if e['first'] is None or rank(s, basis) > rank(e['first'], e['basis']):
+            e['first'], e['basis'] = s, basis
+        if s['page'] not in e['pages']:
+            e['pages'].append(s['page'])
+        e['doubt'].append(s['status'] in ('unsure', 'ambiguous'))
+    # first-reading rule: an up event with no down event since the unit's previous event
+    first = defaultdict(list)  # unit -> its readings in time order
+    for r in raw:
+        l = loc[(r['package'], r['page'], r['housing_unit_as_written'])]
+        first[(l['unit_key'], norm(r['housing_unit_as_written']))].append((r['date'], r['time'], r))
+    for unit in first:
+        first[unit].sort(key=lambda x: (x[0], x[1]))
+    for (unit, event, d, t), e in sorted(ev.items(), key=lambda kv: (kv[0][2], kv[0][3])):
+        if event != 'ac_up':
+            continue
+        before = [(k[2], k[3]) for k in ev if k[0] == unit and (k[2], k[3]) < (d, t)]
+        prev = max(before) if before else ('', '')
+        if any(k[0] == unit and k[1] == 'ac_down' and prev <= (k[2], k[3]) < (d, t) for k in ev):
+            continue
+        rs = [x for x in first.get(unit, []) if prev < (x[0], x[1]) < (d, t)]
+        if not rs:
+            continue
+        r = rs[0][2]
+        l = loc[(r['package'], r['page'], r['housing_unit_as_written'])]
+        ev[(unit, 'ac_down', r['date'], r['time'])] = dict(
+            first=dict(r, _loc=l, _direct=True), basis='inferred_first_reading', pages=[r['page']],
+            doubt=[False])
+    out = []
+    for (unit, event, d, t), e in ev.items():
+        s = e['first']
+        o = dict(package=s['package'], page=s['page'], cdcr_code=s['cdcr_code'], housing_unit_as_written=s['housing_unit_as_written'],
+                 event=event, date=d, time=t, date_basis=e['basis'], doubtful='yes' if all(e['doubt']) else 'no',
+                 pages=';'.join(sorted(e['pages'], key=int)))
+        o.update({c: s['_loc'][c] for c in LOC_COLS})
+        out.append(o)
+    out.sort(key=lambda o: (o['cdcr_code'], o['date'], o['time'], o['event'], o['unit_key']))
+    (OUT / 'ac_outage/clean').mkdir(parents=True, exist_ok=True)
+    with open(OUT / 'ac_outage/clean/events.csv', 'w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=EV_COLS)
+        w.writeheader()
+        w.writerows(out)
+    print(f'A/C events: {len(st)} statements -> {len(out)} events; left out (no dated event to match):')
+    for s in left:
+        print(f'  {s["package"]} p{s["page"]} {s["housing_unit_as_written"]} {s["event"]} {s["source"]} {s["time_as_written"] or s["text_as_written"]!r}')
 
 
 ACT_COLS = ['cdcr_code', 'date', 'event', 'event_basis', 'alert', 'time', 'temp_f', 'doubtful', 'source', 'package', 'page', 'block']
@@ -508,5 +633,5 @@ def outdoor_readings():
 if __name__ == '__main__':
     if len(sys.argv) < 2 or sys.argv[1] not in LAYERS:
         sys.exit(f'usage: build_heat_log_clean.py {{{",".join(LAYERS)}}} [OUT_DIR]')
-    {'indoor': main, 'outdoor-activations': outdoor_activations, 'outdoor-locations': outdoor_locations,
+    {'indoor': lambda: main(IND), 'ac-outage': lambda: (main(ACD), ac_events()), 'outdoor-activations': outdoor_activations, 'outdoor-locations': outdoor_locations,
      'outdoor-readings': outdoor_readings}[sys.argv[1]]()

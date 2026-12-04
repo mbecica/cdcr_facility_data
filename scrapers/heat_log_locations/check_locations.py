@@ -1,8 +1,8 @@
 """Checks to run after every lookup / levels / locations rebuild.
 
 python3 scrapers/heat_log_locations/check_locations.py   -> prints each check; exit 1 if any fails.
-1. keys: every key in the place tables, indoor/locations.csv, footprint_places.csv and the cooling table points at a row that exists.
-2. rows: locations.csv has exactly one row per indoor/raw page string; readings = the string's cells with a temperature.
+1. keys: every key in the place tables, indoor/ and ac_outage/locations.csv, footprint_places.csv and the cooling table points at a row that exists.
+2. rows: the two locations.csv files have exactly one row per indoor/raw and ac_outage/raw page string; readings = the string's cells with a temperature.
 3. lookup parity: a string the lookup links to a unit is never published without a unit (the SQRC bug).
 4. golden strings: known cases keep their known answer.
 """
@@ -15,7 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 XW = os.path.join(REPO, 'data', 'buildings', 'locations')
 OUT = os.path.join(REPO, '.cache', 'heat_log_locations')
-IND = os.path.join(REPO, 'data', 'heat', 'heat_plan_2024', 'indoor')
+HEAT = os.path.join(REPO, 'data', 'heat', 'heat_plan_2024')
+LAYERS = ('indoor', 'ac_outage')
 FAIL = []
 if not os.path.exists(os.path.join(OUT, 'location_lookup.csv')):
     sys.exit(f'No lookup in {os.path.relpath(OUT, REPO)}. Run build_lookup.py, then build_locations.py, first.')
@@ -70,7 +71,7 @@ cool = rd(os.path.join(REPO, 'data', 'heat', 'cooling', 'housing_cooling_equipme
 check('cooling place_key in places (rerun link_cooling_places.py if not)',
       [(r['cdcr_code'], r['building'], r.get('place_key')) for r in cool if r.get('place_key') not in places])
 
-loc = rd(os.path.join(IND, 'locations.csv'))
+loc = [r for l in LAYERS for r in rd(os.path.join(HEAT, l, 'locations.csv'))]
 cil = rd(os.path.join(XW, 'cooling_id_links.csv'))
 partkeys = {r['part_key'] for r in rd(os.path.join(XW, 'place_parts.csv'))}
 check('cooling_id_links keys in places or parts', [(r['cdcr_code'], r['cooling_building_id'], k) for r in cil
@@ -101,11 +102,12 @@ check('locations.part_key in place_parts, on its place', [(r['package'], r['page
 # 2. rows
 raw = collections.Counter()
 rawcode = {}  # the code in raw (SQ for SQRC packages)
-for f in sorted(os.listdir(os.path.join(IND, 'raw'))):
-    if f.endswith('.csv'):
-        for r in rd(os.path.join(IND, 'raw', f)):
-            raw[(r['package'], r['page'], r['housing_unit_as_written'])] += r['temp_f'] != ''
-            rawcode[(r['package'], r['page'], r['housing_unit_as_written'])] = r['cdcr_code']
+for l in LAYERS:
+    for f in sorted(os.listdir(os.path.join(HEAT, l, 'raw'))):
+        if f.endswith('.csv'):
+            for r in rd(os.path.join(HEAT, l, 'raw', f)):
+                raw[(r['package'], r['page'], r['housing_unit_as_written'])] += r['temp_f'] != ''
+                rawcode[(r['package'], r['page'], r['housing_unit_as_written'])] = r['cdcr_code']
 keys = collections.Counter((r['package'], r['page'], r['housing_unit_as_written']) for r in loc)
 check('locations: one row per key', [k for k, n in keys.items() if n > 1])
 check('locations: every raw page string has a row', [k for k in raw if k not in keys])

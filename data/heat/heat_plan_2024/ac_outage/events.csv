@@ -1,0 +1,48 @@
+package,page,cdcr_code,housing_unit_as_written,source,event,date_as_written,date,time_as_written,time,status,text_as_written,read_basis
+CMF_MSR_0724,27,CMF,G1,down_time_field,ac_down,7/14/24,2024-07-14,0600 hrs,0600,clear,7/14/24 0600 hrs,two_reads_agree
+CMF_MSR_0724,27,CMF,G2,down_time_field,ac_down,7/14/24,2024-07-14,0600 hrs,0600,clear,7/14/24 0600 hrs,two_reads_agree
+CMF_MSR_0724,27,CMF,G3,down_time_field,ac_down,7/14/24,2024-07-14,0600 hrs,0600,clear,7/14/24 0600 hrs,two_reads_agree
+CMF_MSR_0724,27,CMF,G1,up_time_field,ac_up,7/18/24,2024-07-18,0100 hrs,0100,clear,7/18/24 0100 hrs,two_reads_agree
+CMF_MSR_0724,27,CMF,G2,up_time_field,ac_up,7/18/24,2024-07-18,0100 hrs,0100,clear,7/18/24 0100 hrs,two_reads_agree
+CMF_MSR_0724,27,CMF,G3,up_time_field,ac_up,7/18/24,2024-07-18,0100 hrs,0100,clear,7/18/24 0100 hrs,two_reads_agree
+CMF_MSR_0724,28,CMF,G1,down_time_field,ac_down,7/14/24,2024-07-14,0600 hrs,0600,clear,7/14/24 0600 hrs,two_reads_agree
+CMF_MSR_0724,28,CMF,G2,down_time_field,ac_down,7/14/24,2024-07-14,0600 hrs,0600,clear,7/14/24 0600 hrs,two_reads_agree
+CMF_MSR_0724,28,CMF,G3,down_time_field,ac_down,7/14/24,2024-07-14,0600 hrs,0600,clear,7/14/24 0600 hrs,two_reads_agree
+CMF_MSR_0724,28,CMF,G1,up_time_field,ac_up,7/18/24,2024-07-18,0100,0100,clear,7/18/24 0100,two_reads_agree
+CMF_MSR_0724,28,CMF,G2,up_time_field,ac_up,7/18/24,2024-07-18,0100,0100,clear,7/18/24 0100,two_reads_agree
+CMF_MSR_0724,28,CMF,G3,up_time_field,ac_up,7/18/24,2024-07-18,0100,0100,clear,7/18/24 0100,two_reads_agree
+CMF_MSR_0724,29,CMF,G-1,down_time_field,ac_down,7/14/24,2024-07-14,0600 hrs,0600,clear,7/14/24 0600 hrs,two_reads_agree
+CMF_MSR_0724,29,CMF,G-2,down_time_field,ac_down,7/14/24,2024-07-14,0600 hrs,0600,clear,7/14/24 0600 hrs,two_reads_agree
+CMF_MSR_0724,29,CMF,G-3,down_time_field,ac_down,7/14/24,2024-07-14,0600 hrs,0600,clear,7/14/24 0600 hrs,two_reads_agree
+CMF_MSR_0724,29,CMF,G-1,up_time_field,ac_up,7/18/24,2024-07-18,0100 hrs,0100,clear,7/18/24 0100 hrs,two_reads_agree
+CMF_MSR_0724,29,CMF,G-2,up_time_field,ac_up,7/18/24,2024-07-18,0100 hrs,0100,clear,7/18/24 0100 hrs,two_reads_agree
+CMF_MSR_0724,29,CMF,G-3,up_time_field,ac_up,7/18/24,2024-07-18,0100 hrs,0100,clear,7/18/24 0100 hrs,two_reads_agree
+CMF_MSR_0724,30,CMF,G-1,down_time_field,ac_down,7/14/24,2024-07-14,0600 hrs,0600,clear,7/14/24 0600 hrs,two_reads_agree
+CMF_MSR_0724,30,CMF,G-2,down_time_field,ac_down,7/14/24,2024-07-14,0600 hrs,0600,clear,7/14/24 0600 hrs,two_reads_agree
+CMF_MSR_0724,30,CMF,G-3,down_time_field,ac_down,7/14/24,2024-07-14,0600 hrs,0600,clear,7/14/24 0600 hrs,two_reads_agree
+CMF_MSR_0724,30,CMF,G-1,up_time_field,ac_up,,,0100,0100,clear,0100,two_reads_agree
+CMF_MSR_0724,30,CMF,G-2,up_time_field,ac_up,,,0100,0100,clear,0100,two_reads_agree
+CMF_MSR_0724,30,CMF,G-3,up_time_field,ac_up,,,0100,0100,clear,0100,two_reads_agree
+CMF_MSR_0724,30,CMF,G-1,note,ac_up,,,,,clear,G-1 AC IS WORKING 74.6,two_reads_agree
+CMF_MSR_0724,30,CMF,G-2,note,ac_up,,,,,clear,G-2 AC IS WORKING 75,two_reads_agree
+CMF_MSR_0724,30,CMF,G-3,note,ac_up,,,,,clear,G-3 AC IS WORKING 78,two_reads_agree
+CMF_MSR_0724,158,CMF,G3,down_time_field,ac_down,,,1800,1800,clear,1800,two_reads_agree
+CMF_MSR_0724,159,CMF,G1,down_time_field,ac_down,,,1800,1800,clear,1800,two_reads_agree
+CMF_MSR_0724,159,CMF,G2,down_time_field,ac_down,,,1800,1800,clear,1800,two_reads_agree
+CMF_MSR_0724,159,CMF,G3,down_time_field,ac_down,,,1800,1800,clear,1800,two_reads_agree
+CMF_MSR_0724,160,CMF,G1,down_time_field,ac_down,,,1800,1800,clear,1800,two_reads_agree
+CMF_MSR_0724,160,CMF,G2,down_time_field,ac_down,,,1800,1800,clear,1800,two_reads_agree
+CMF_MSR_0724,160,CMF,G3,down_time_field,ac_down,,,1800,1800,clear,1800,two_reads_agree
+CMF_MSR_0724,119,CMF,G3,down_time_field,ac_down,,,1800,1800,clear,1800,two_reads_agree
+CMF_MSR_0724,119,CMF,G3,note,ac_down,7/5/24,2024-07-05,1800,1800,clear,A/C NOT WORKING IN G3 SINCE 7/5/24 AT 1800 HOURS.,two_reads_agree
+CMF_MSR_0724,120,CMF,G3,note,ac_down,7/5/24,2024-07-05,1800,1800,clear,A/C not working in G3 Since 7/5/24 @ 1800 hours,two_reads_agree
+CMF_MSR_0724,121,CMF,G3,note,ac_down,7/5/29,2024-07-05,1800,1800,clear,A/C NOT WORKING IN G3 SINCE 7/5/29 @ 1800 HOURS.,two_reads_agree
+CMF_MSR_0724,122,CMF,G3,note,ac_down,7/5/24,2024-07-05,1800,1800,clear,A/C Not working in G3 Since 7/5/24 @ 1800 hours.,two_reads_agree
+CMF_MSR_0724,123,CMF,G3,note,ac_down,7/5/24,2024-07-05,1800,1800,unsure,A/C is not working in G3 since 7/5/24 @ 1800,two_reads_agree
+CMF_MSR_0724,119,CMF,G1,note,ac_up,7/7/24,2024-07-07,1600 HOURS,1600,clear,AC BACK ON AND WORKING IN UNITS G1 & G2 ON 7/7/24 AT 1600 HOURS,two_reads_agree
+CMF_MSR_0724,119,CMF,G2,note,ac_up,7/7/24,2024-07-07,1600 HOURS,1600,clear,AC BACK ON AND WORKING IN UNITS G1 & G2 ON 7/7/24 AT 1600 HOURS,two_reads_agree
+CMF_MSR_0724,160,CMF,G1,note,ac_up,,,1600 hrs,1600,clear,G-1 & G-2 AC BACK ON & COOLING @ 1600 hrs,two_reads_agree
+CMF_MSR_0724,160,CMF,G2,note,ac_up,,,1600 hrs,1600,clear,G-1 & G-2 AC BACK ON & COOLING @ 1600 hrs,two_reads_agree
+CIW_MSR_0824,106,CIW,CTC Room 1310,note,ac_down,,,,,clear,Central AC malfunctioned.,two_reads_agree
+CIW_MSR_0824,106,CIW,CTC Room 1318,note,ac_down,,,,,clear,Central AC malfunctioned.,two_reads_agree
+CIW_MSR_0824,106,CIW,CTC Room 1320,note,ac_down,,,,,clear,Central AC malfunctioned.,two_reads_agree

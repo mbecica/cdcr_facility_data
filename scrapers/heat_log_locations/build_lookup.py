@@ -1,6 +1,7 @@
 """Readings lookup: heat-log location strings -> crosswalk units and places.
 
-One row per (cdcr_code, form, housing_unit_as_written) in data/heat/heat_plan_2024/indoor/raw/*.csv.
+One row per (cdcr_code, form, housing_unit_as_written) in data/heat/heat_plan_2024/indoor/raw/*.csv and
+ac_outage/raw/*.csv (logs kept while the air conditioning was down; same strings, same rules).
 The rule files in this folder win over the automatic stages: page rows (page_overrides_hand.csv,
 cci_review_decisions.csv) over the string row for that page, and string rows (string_overrides.csv)
 over the automatic stages. Raw strings are never changed. Each rule row has a `basis`; `written` is
@@ -37,17 +38,21 @@ import csv, collections, datetime, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
-RAW = os.path.join(REPO, 'data', 'heat', 'heat_plan_2024', 'indoor', 'raw')
-OUT = os.path.join(REPO, '.cache', 'heat_log_locations')  # working outputs; only indoor/locations.csv is published
+LAYERS = ('indoor', 'ac_outage')  # data/heat/heat_plan_2024/{layer}/raw/ in, {layer}/locations.csv out
+RAWS = {l: os.path.join(REPO, 'data', 'heat', 'heat_plan_2024', l, 'raw') for l in LAYERS}
+OUT = os.path.join(REPO, '.cache', 'heat_log_locations')  # working outputs; only {layer}/locations.csv is published
 os.makedirs(OUT, exist_ok=True)
 
 
 def read_readings():
-    """Every row of the published indoor/raw/*.csv."""
-    for f in sorted(os.listdir(RAW)):
-        if f.endswith('.csv'):
-            with open(os.path.join(RAW, f), newline='', encoding='utf-8') as fh:
-                yield from csv.DictReader(fh)
+    """Every row of the published indoor/raw/*.csv and ac_outage/raw/*.csv, with `layer` set to its folder."""
+    for layer, raw in RAWS.items():
+        for f in sorted(os.listdir(raw)):
+            if f.endswith('.csv'):
+                with open(os.path.join(raw, f), newline='', encoding='utf-8') as fh:
+                    for r in csv.DictReader(fh):
+                        r['layer'] = layer
+                        yield r
 
 
 REPO_XW = os.path.join(REPO, 'data', 'buildings', 'locations')
