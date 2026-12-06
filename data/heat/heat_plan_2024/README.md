@@ -2,7 +2,7 @@
 
 Tables from CDCR's 2024 Heat Plan monthly packages, May–October, were released under the California Public Records Act to Reuters and published with "[Scorching cells](https://www.reuters.com/graphics/USA-TEMPERATURE/PRISONS/jnpwbejwlvw/)" (July 2025, [Reuters methodology](https://talkingbiznews.com/media-news/how-reuters-collected-data-for-a-story/)). There are 189 packages and 28,651 scanned pages. Reuters counted 20,326 pages as indoor temperature records, extracted them with Gemini 2.5 Pro, cleaned them by hand and kept June–August 2024 ([prison-heat-records](https://github.com/reuters-graphics/prison-heat-records)). The story used them to chart daily indoor temperatures at 29 California prisons that summer, many regularly above 80°F.
 
-The data files published here covers more of the release: all packages and every month of CDCR's monthly heat day summary reports, the handwritten indoor and outdoor temperature readings transcribed from the inside and outside temperature logs (the standard CDCR 2031 and 2030 forms and institutions' own forms), the Stage I activations written on the outside logs, and an index of every page. This data set also records where each reading was taken, so indoor temperatures can be mapped to buildings. The indoor tables have 1,096,822 cells from 22,525 pages at 30 institutions, 971,854 of them with a reading. The outdoor tables have 143,554 cells from 3,212 pages at 32 institutions, 135,663 of them with a reading, and 3,403 activation entries.
+The data files published here covers more of the release: all packages and every month of CDCR's monthly heat day summary reports, the handwritten indoor and outdoor temperature readings transcribed from the inside and outside temperature logs (the standard CDCR 2031 and 2030 forms and institutions' own forms), the Stage I activations written on the outside logs, readings and A/C down and back-up times from the logs kept during air-conditioning outages, and an index of every page. This data set also records where each reading was taken, so indoor temperatures can be mapped to buildings. The indoor tables have 1,096,822 cells from 22,525 pages at 30 institutions, 971,854 of them with a reading. The outdoor tables have 143,554 cells from 3,212 pages at 32 institutions, 135,663 of them with a reading, and 3,403 activation entries.
 
 The temperature logs are published at two levels:
 
@@ -119,6 +119,10 @@ The cleaned tables in `outdoor/clean/` follow the same rules as the indoor ones:
 
 The thermometer locations written on each page were cleaned and grouped into 36 outside thermometer sites, and each site is linked to a building or facility in `data/buildings/locations/`. Outdoor links are looser than indoor ones: the goal was to place each thermometer in the general area of the prison where it was read, not at a specific building.
 
+## Methods: A/C outage logs
+
+CMF (12 pages, July 2024) and CIW (one page, August 2024) filed hourly logs kept while a housing unit's air conditioning was down. Their readings are in `ac_outage/` and go through the same location and cleaning steps as the indoor readings (472 cleaned readings). `ac_outage/events.csv` records each A/C down or back-up time written on these pages, in the form's A/C Down Time and A/C Up Time fields or its notes; `ac_outage/clean/events.csv` has each event once per location (14 events). Where a page gives a time but no date, the date comes from another statement of the same event. Where a unit's down time is not written, it is the unit's first reading on the A/C Down Log, since the form requires hourly readings once the air conditioning goes down.
+
 ## Files
 
 | File | One row is | Coverage | Source |
@@ -130,7 +134,9 @@ The thermometer locations written on each page were cleaned and grouped into 36 
 | `indoor/coverage.csv` | An institution and month: pages and readings | May–Oct 2024 | Built from `indoor/raw/` |
 | `indoor/locations.csv` | A location as written on an inside log page: its facility, housing unit, building, room and level | May–Oct 2024 | Built from `indoor/raw/` and `data/buildings/locations/` |
 | `indoor/clean/{cdcr_code}.csv` | A reading: one place, date and time, with its linked location | May–Oct 2024, plus days at the month edges | Built from `indoor/raw/` and `indoor/locations.csv` |
-| `ac_outage/raw/{cdcr_code}.csv`, `ac_outage/pages.csv`, `ac_outage/coverage.csv` | As in `indoor/`, for logs kept during air-conditioning outages | Jul–Aug 2024 | Reuters packages, transcribed from the page images |
+| `ac_outage/raw/{cdcr_code}.csv`, `ac_outage/pages.csv`, `ac_outage/coverage.csv`, `ac_outage/locations.csv`, `ac_outage/clean/{cdcr_code}.csv` | As in `indoor/`, for logs kept during air-conditioning outages | Jul–Aug 2024 | Reuters packages, transcribed from the page images |
+| `ac_outage/events.csv` | An A/C down or back-up time as written on an A/C outage log, for one housing unit | Jul–Aug 2024 | Reuters packages, transcribed from the page images |
+| `ac_outage/clean/events.csv` | An A/C down or back-up event at one location, each event once | Jul–Aug 2024 | Built from `ac_outage/events.csv`, `ac_outage/raw/` and `ac_outage/locations.csv` |
 | `outdoor/raw/{cdcr_code}.csv` | A cell of an outside log: one thermometer location, date and hour, with the reading as written | May–Oct 2024, plus days at the month edges | Reuters packages, transcribed from the page images |
 | `outdoor/pages.csv` | A page of an outside log: its form, locations as written, date range, cell and reading counts | May–Oct 2024 | Built from `outdoor/raw/` |
 | `outdoor/coverage.csv` | An institution and month: pages and readings | May–Oct 2024 | Built from `outdoor/raw/` |
@@ -179,7 +185,7 @@ The raw files in `indoor/raw/`, `ac_outage/raw/` and `outdoor/raw/` have the sam
 
 ### Indoor locations
 
-`indoor/locations.csv` joins `indoor/raw/` on `package`, `page` and `housing_unit_as_written`.
+`indoor/locations.csv` joins `indoor/raw/` on `package`, `page` and `housing_unit_as_written`; `ac_outage/locations.csv` has the same columns for `ac_outage/raw/`.
 
 | Column | Meaning |
 | :-- | :-- |
@@ -219,7 +225,7 @@ The raw files in `indoor/raw/`, `ac_outage/raw/` and `outdoor/raw/` have the sam
 
 ### Cleaned readings
 
-`indoor/clean/` and `outdoor/clean/` have one row per reading, with the location columns of `indoor/locations.csv` or `outdoor/locations.csv` (except `readings`, and in `indoor/clean/` also `place_written` and `room_written`).
+`indoor/clean/`, `ac_outage/clean/{cdcr_code}.csv` and `outdoor/clean/` have one row per reading, with the location columns of their folder's `locations.csv` (except `readings`, and in `indoor/clean/` and `ac_outage/clean/` also `place_written` and `room_written`).
 
 | Column | Meaning |
 | :-- | :-- |
@@ -246,15 +252,30 @@ The raw files in `indoor/raw/`, `ac_outage/raw/` and `outdoor/raw/` have the sam
 
 `outdoor/clean/activations.csv` has the same columns without the written text (`time_as_written`, `temp_as_written`, `text_as_written`), `status` and `read_basis`, and adds `event_basis` (`written`, or `inferred_temp_note` where the event comes from a note giving only a temperature and time) and `doubtful` (as in the cleaned readings).
 
+### A/C events
+
+| Column | Meaning |
+| :-- | :-- |
+| `package`, `page`, `cdcr_code`, `housing_unit_as_written` | As in `ac_outage/raw/`. |
+| `source` | `down_time_field` or `up_time_field` (the form's A/C Down Time or A/C Up Time field), or `note`. |
+| `event` | `ac_down` or `ac_up`. |
+| `date_as_written`, `date` | The date as written and as `YYYY-MM-DD`; blank when the entry gives none. |
+| `time_as_written`, `time` | The time as written and as 24-hour `HHMM`; blank when the entry gives none. |
+| `status`, `read_basis` | As in `ac_outage/raw/`. |
+| `text_as_written` | The whole field or note as read. |
+
+`ac_outage/clean/events.csv` has `package`, `page`, `cdcr_code`, `housing_unit_as_written` (the entry that gives the date), the location columns of `ac_outage/clean/`, `event`, `date`, `time`, `doubtful` (as in the cleaned readings), `pages` (every page that gives the event) and `date_basis`: `written`, `inferred_same_time` (a time with no date, dated by another entry for the same event), `inferred_page_date` (no date or time; the only day with readings on its page) or `inferred_first_reading` (no down time written; the unit's first A/C outage reading).
+
 ## Provenance
 
 | File | Source | Script and inputs | Covered through |
 | :-- | :-- | :-- | :-- |
 | `heat_plan_log_pages_2024.csv` | [Reuters prison-heat-records](https://github.com/reuters-graphics/prison-heat-records) | `scrapers/index_reuters_heat_pages.py`, needs `tesseract`; units read from page images | Oct 2024 |
 | `heat_plan_monthly_summaries_2024.csv` | Reuters prison-heat-records | `scrapers/extract_reuters_msr.py`, needs `tesseract`; PDFs in `sources/reuters_heat_records/california/responses/` | Oct 2024 |
-| `indoor/raw/`, `indoor/pages.csv`, `indoor/coverage.csv`, `ac_outage/`, `outdoor/raw/`, `outdoor/pages.csv`, `outdoor/coverage.csv`, `outdoor/activations.csv` | Reuters prison-heat-records | `scrapers/build_heat_log_raw.py`, from the transcription's working files (not in the repo) | Oct 2024 |
-| `indoor/locations.csv` | `indoor/raw/` and `data/buildings/locations/` | `scrapers/heat_log_locations/` (`build_lookup.py`, `build_locations.py`); rule files in the same folder | Oct 2024 |
+| `indoor/raw/`, `indoor/pages.csv`, `indoor/coverage.csv`, `ac_outage/raw/`, `ac_outage/pages.csv`, `ac_outage/coverage.csv`, `ac_outage/events.csv`, `outdoor/raw/`, `outdoor/pages.csv`, `outdoor/coverage.csv`, `outdoor/activations.csv` | Reuters prison-heat-records | `scrapers/build_heat_log_raw.py`, from the transcription's working files (not in the repo) | Oct 2024 |
+| `indoor/locations.csv`, `ac_outage/locations.csv` | `indoor/raw/`, `ac_outage/raw/` and `data/buildings/locations/` | `scrapers/heat_log_locations/` (`build_lookup.py`, `build_locations.py`); rule files in the same folder | Oct 2024 |
 | `indoor/clean/` | `indoor/raw/` and `indoor/locations.csv` | `scrapers/build_heat_log_clean.py indoor`; `scrapers/heat_log_clean/drops.csv` and `value_fixes.csv` | Oct 2024 |
+| `ac_outage/clean/` | `ac_outage/raw/`, `ac_outage/events.csv` and `ac_outage/locations.csv` | `scrapers/build_heat_log_clean.py ac-outage`; same rule files as `indoor/clean/` | Oct 2024 |
 | `outdoor/locations.csv` | `outdoor/raw/`, `indoor/locations.csv` and `data/buildings/locations/` | `scrapers/build_heat_log_clean.py outdoor-locations`; `scrapers/heat_log_clean/outdoor_location_names.csv` and `outdoor_sites.csv` | Oct 2024 |
 | `outdoor/clean/{cdcr_code}.csv` | `outdoor/raw/` and `outdoor/locations.csv` | `scrapers/build_heat_log_clean.py outdoor-readings`; `scrapers/heat_log_clean/outdoor_drops.csv` | Oct 2024 |
 | `outdoor/clean/activations.csv` | `outdoor/activations.csv` | `scrapers/build_heat_log_clean.py outdoor-activations`; `scrapers/heat_log_clean/outdoor_activation_drops.csv` | Oct 2024 |
