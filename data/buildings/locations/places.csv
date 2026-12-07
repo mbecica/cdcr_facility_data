@@ -999,6 +999,7 @@ CMC-Q2,CMC,Q2,D-Quad Dispensary Unit - Bldg Q2,building,,,,,,,,,,1961,1387,HOSPI
 CMC-X1,CMC,X1,Kitchen Storage - Bldg X1,building,,,,,,,,,,1961,256,STORAGE BUILDING,14961,14961-X1,46,,1,SPI
 CMC-central-health-services,CMC,,Central Health Services,building,,,East,December2025QuarterlyReport-ADAFinal p14;MPAR2022:P-1213-00224 p91;Sep_2020_Quarterly-ADA_Final p40;September2021QuarterlyReport-ADA p36;September_2025_Quarterly_Report-ADA p13,CMC-East,,health_care,,,,,,,,,,5,December2025QuarterlyReport-ADAFinal;MPAR2022:P-1213-00224;Sep_2020_Quarterly-ADA_Final;September2021QuarterlyReport-ADA;September_2025_Quarterly_Report-ADA
 CMC-central-kitchen,CMC,,Central Kitchen,building,,,West,MPAR2022:P-1011-00346 p91,CMC-West,,kitchen,,,,,,,,,,1,MPAR2022:P-1011-00346
+CMC-dorm-30,CMC,,Dorm 30,building,,,M,CMC_MSR_0524_Redacted.pdf p40,CMC-M,,housing,,,,,,,,,,1,CMC_MSR_0524_Redacted.pdf
 CMC-health-care-administration-building,CMC,,Health Care Administration building,building,,,East,MPAR2022:P-1213-00224 p91,CMC-East,,admin,,,,,,,,,,1,MPAR2022:P-1213-00224
 CMC-main-kitchen,CMC,,Main Kitchen,building,,,East,MPAR2022:P-2122-00102 p96,CMC-East,,kitchen,,,,,,,,,,1,MPAR2022:P-2122-00102
 CMC-pharmacy-and-laboratory-building,CMC,,Pharmacy and Laboratory building;pharmacy and laboratory building,building,,,,,,,health_care,,,,,,,,,,5,MPAR2022:P-1213-00224;December2025QuarterlyReport-ADAFinal;Sep_2020_Quarterly-ADA_Final;September2021QuarterlyReport-ADA;September_2025_Quarterly_Report-ADA
@@ -3431,8 +3432,8 @@ SVSP-I 002C1,SVSP,I 002C1,,building,,,I,coleman_ecf7833-1_iflex_pip_beds_2023-05
 SVSP-I 002D1,SVSP,I 002D1,,building,,,I,coleman_ecf7833-1_iflex_pip_beds_2023-05-11 p61,,,health_care,ICF (2023-05),16 (2023-05),,,,,,,,1,coleman_ecf7833-1_iflex_pip_beds_2023-05-11
 SVSP-spi51573,SVSP,,10 Small Management Exercise Yards,other structure,,,,,,,,,,2009,1500,SMALL MANAGEMENT EXERCISE YARDS,51573,,10154,,1,SPI
 SVSP-spi51575,SVSP,,64-Bed Mental Health Facility - Coleman,building,,,,,,,,,,2009,34300,HOSPITAL/CLINIC/TREATMENT CENTER,51575,,10154,,1,SPI
-SVSP-treatment-center-2,SVSP,,Treatment Center 2,building,,,,,,,,,,,,,,,,,1,plata_ecf3963_receiver_triannual_59_2025-06-02
 SVSP-tc1,SVSP,,TC1,building,,,,,,,,,56 (2023-05),,,,,,,,1,coleman_ecf7833_30th_round_part_a_pip_report_2023-05-11
+SVSP-treatment-center-2,SVSP,,Treatment Center 2,building,,,,,,,,,,,,,,,,,1,plata_ecf3963_receiver_triannual_59_2025-06-02
 VSP-1101,VSP,1101,Bldg 1101 - Central Health Facility,building,,,,,,,,,,1995,30646,HOSPITAL/CLINIC/TREATMENT CENTER,43806,,10103,,1,SPI
 VSP-201,VSP,201,Bldg 201-Water Storage Tank/Pump Station,building,,,,,,,,,,1995,875,PUMP/WELL HOUSE,43755,,10103,,1,SPI
 VSP-301,VSP,301,Bldg 301-General Population Housing D-1,building,,,,,,,housing,,,1995,20820,DORMITORY,43756,,10103,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
@@ -3517,7 +3518,6 @@ WSP-403,WSP,403,"Reception Center Housing-Cells, D-3",building,,,,,,,housing,,,1
 WSP-404,WSP,404,"Reception Center Housing-Cells, D-4",building,,,,,,,housing,,,1991,12987,DORMITORY,37728,BUILDING 404,9647,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
 WSP-405,WSP,405,"Reception Center Housing Cells, D-5",building,,,,,,,housing,,,1991,12987,DORMITORY,37729,BUILDING 405,9647,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
 WSP-406,WSP,406,"Reception Center Housing-Cells, D-6",building,,,,,,,housing,,,1991,12987,DORMITORY,37730,BUILDING 406,9647,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
-WSP-d7,WSP,,D7,building,,,D,WSP_MSR_0524_Redacted.pdf p213,WSP-D,,housing,,,,,,,,,,1,WSP_MSR_0524_Redacted.pdf
 WSP-407,WSP,407,"Reception Center Housing Cells, B-1",building,,,,,,,housing,,,1991,12987,DORMITORY,37731,BUILDING 407,9647,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
 WSP-408,WSP,408,"Reception Center Housing-Cells, B-2",building,,,,,,,housing,,,1991,12987,DORMITORY,37732,BUILDING 408,9647,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
 WSP-409,WSP,409,"Reception Center Housing-Cells, B-3",building,,,,,,,housing,,,1991,12987,DORMITORY,37733,BUILDING 409,9647,,2,SPI;plata_ecf3952-1_cms_exhibits_2025-03-10
@@ -3594,6 +3594,7 @@ WSP-central-health-services,WSP,,Central Health Services,building,,,,,,,health_c
 WSP-central-health-services-building,WSP,,Central Health Services Building,building,,,,,,,health_care,,,,,,,,,,1,MPAR2023:P-2324-00060
 WSP-correctional-case-management-and-health-care-administration-building,WSP,,Correctional Case Management and Health Care Administration building;correctional case management and health care administration building,building,,,,,,,admin,,,,,,,,,,3,MPAR2022:P-1213-00221;Sep_2020_Quarterly-ADA_Final;September2021QuarterlyReport-ADA
 WSP-correctional-treatment-center,WSP,,Correctional Treatment Center,building,,,,,,,health_care,,,,,,,,,,1,MPAR2022:P-1516-00295
+WSP-d7,WSP,,D7,building,,,D,WSP_MSR_0524_Redacted.pdf p213,WSP-D,,housing,,,,,,,,,,1,WSP_MSR_0524_Redacted.pdf
 WSP-new-pharmacy-building,WSP,,New Pharmacy Building,building,,,,,,,health_care,,,,,,,,,,1,MPAR2023:P-2324-00060
 WSP-spi37776,WSP,,Facility B Chapel,building,,,Facility B,SPI name,WSP-B,,,,,1991,1864,CHAPEL,37776,BUILDING 702 B-1,9647,,1,SPI
 WSP-spi37777,WSP,,Medical Facilities B,building,,,,,,,,,,1991,800,HOSPITAL/CLINIC/TREATMENT CENTER,37777,BUILDING 702 B-2,9647,,1,SPI
@@ -3614,4 +3615,3 @@ WSP-spi51578,WSP,,20 Small Management Exercise Yards,other structure,,,,,,,,,,20
 CMC-303,CMC,303,Dormitory 31 (303),building,,,,,,,housing,,,,,,,,,,1,OSM way/204437395
 CMC-305,CMC,305,Dormitory 33 (305),building,,,,,,,housing,,,,,,,,,,1,OSM way/204437394
 CMC-308,CMC,308,Dormitory 34 (308),building,,,,,,,housing,,,,,,,,,,1,OSM way/204435962
-CMC-dorm-30,CMC,,Dorm 30,building,,,M,CMC_MSR_0524_Redacted.pdf p40,CMC-M,,housing,,,,,,,,,,1,CMC_MSR_0524_Redacted.pdf

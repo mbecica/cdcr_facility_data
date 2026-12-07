@@ -5,17 +5,19 @@ Each folder holds one topic and has its own README with file coverage, field def
 ## Conventions
 
 - **Time series** are long: one row per period and measure or group. `month` is `YYYY-MM`.
-- **Institutions** are identified by `cdcr_code`, with the name as published beside it wherever possible. [`institutions.csv`](institutions.csv) lists the codes, FEMA facility IDs, and the alias codes sources use.
-- **Source wording** stays in `_as_stated` columns. Source identifiers are kept as entered, and normalized keys go in separate columns.
+- **Institutions** are identified by `cdcr_code`, with the name as published beside it wherever possible. `cdcr_code` is blank for places that aren't CDCR institutions. [`institutions.csv`](institutions.csv) lists the codes, FEMA facility IDs, and the alias codes sources use.
+- **Source wording** stays in `_as_stated` columns (`_as_written` for handwritten logs). Source identifiers are kept as entered, and normalized keys go in separate columns.
 - **Numbers** are stored without commas or `%` and `$` signs. Blanks stay blank and aren't converted to 0.
 - **Suppressed values** stay as published (`*`, `**`) unless a table's README says otherwise.
+- **Basis columns** (`basis`, `*_basis`, `*_source`) say `written` when a source states the value and start with `inferred_` when it was inferred. Each README defines its keys.
 
 ## How data is joined
 
 - [`facilities_summary/`](facilities_summary/) summarizes the other folders, one row per institution, and is built by `build_cdcr_facilities.py`.
 - Tables with a `cdcr_code` or `institution` column join on institution code.
 - [`buildings/locations/`](buildings/locations/) links facilities (`facility_key`), housing units (`unit_key`), buildings (`place_key`), parts of buildings (`part_key`) and sets of identical buildings (`set_key`). `unit_links.csv` joins units to buildings; `footprint_places.csv` and `footprint_sets.csv` join buildings to `footprint_id` in `buildings/building_heights.csv`.
-- `heat/cooling/housing_cooling_equipment_2024.csv` joins buildings on `place_key`; condition ratings join on `cdcr_code` and `system`.
+- `heat/cooling/housing_cooling_equipment_2024.csv` joins buildings on `place_key`; `buildings/locations/place_cooling_types.csv` gives one cooling type per `place_key`, with dates where the type changed. Condition ratings join on `cdcr_code` and `system`.
+- The cleaned heat logs in [`heat/heat_plan_2024/`](heat/heat_plan_2024/) carry `facility_key`, `unit_key` and `place_key` from `buildings/locations/`. Within a log folder, raw readings, cleaned readings, `pages.csv` and `locations.csv` join on `package` and `page`, plus the location as written (`housing_unit_as_written` or `location_as_written`) where a page has more than one.
 
 ## Revisions
 
