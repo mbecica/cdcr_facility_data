@@ -5,10 +5,13 @@ python3 scrapers/heat_log_locations/check_locations.py   -> prints each check; e
 2. rows: the two locations.csv files have exactly one row per indoor/raw and ac_outage/raw page string; readings = the string's cells with a temperature.
 3. lookup parity: a string the lookup links to a unit is never published without a unit (the SQRC bug).
 4. golden strings: known cases keep their known answer.
+5. status_events.csv: keys, values and quotes are filled in; no heat-log page is dated after its unit, facility or prison closed.
 """
 import collections
 import csv
+import datetime
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,6 +20,9 @@ XW = os.path.join(REPO, 'data', 'buildings', 'locations')
 OUT = os.path.join(REPO, '.cache', 'heat_log_locations')
 HEAT = os.path.join(REPO, 'data', 'heat', 'heat_plan_2024')
 LAYERS = ('indoor', 'ac_outage')
+sys.path.insert(0, os.path.dirname(HERE))
+from institution_codes import load_codes  # noqa: E402
+from partial_dates import bounds  # noqa: E402
 FAIL = []
 if not os.path.exists(os.path.join(OUT, 'location_lookup.csv')):
     sys.exit(f'No lookup in {os.path.relpath(OUT, REPO)}. Run build_lookup.py, then build_locations.py, first.')
@@ -73,7 +79,6 @@ check('cooling place_key in places (rerun link_cooling_places.py if not)',
 
 loc = [r for l in LAYERS for r in rd(os.path.join(HEAT, l, 'locations.csv'))]
 cil = rd(os.path.join(XW, 'cooling_id_links.csv'))
-partkeys = {r['part_key'] for r in rd(os.path.join(XW, 'place_parts.csv'))}
 check('cooling_id_links keys in places or parts', [(r['cdcr_code'], r['cooling_building_id'], k) for r in cil
                                           for k in [r['cooling_place_key']] + r['candidate_place_keys'].split(';')
                                           if k not in places and k not in partkeys])
@@ -102,12 +107,15 @@ check('locations.part_key in place_parts, on its place', [(r['package'], r['page
 # 2. rows
 raw = collections.Counter()
 rawcode = {}  # the code in raw (SQ for SQRC packages)
+rawdates = collections.defaultdict(set)  # page string -> dates of its readings (for check 5)
 for l in LAYERS:
     for f in sorted(os.listdir(os.path.join(HEAT, l, 'raw'))):
         if f.endswith('.csv'):
             for r in rd(os.path.join(HEAT, l, 'raw', f)):
                 raw[(r['package'], r['page'], r['housing_unit_as_written'])] += r['temp_f'] != ''
                 rawcode[(r['package'], r['page'], r['housing_unit_as_written'])] = r['cdcr_code']
+                if r['temp_f'] != '' and r['date']:
+                    rawdates[(r['package'], r['page'], r['housing_unit_as_written'])].add(r['date'])
 keys = collections.Counter((r['package'], r['page'], r['housing_unit_as_written']) for r in loc)
 check('locations: one row per key', [k for k, n in keys.items() if n > 1])
 check('locations: every raw page string has a row', [k for k in raw if k not in keys])
@@ -151,6 +159,41 @@ for t in ('SWAMP COOLER', 'VARIES', 'ABOVE PODIUM', 'ABOVE T.V.'):
 if not any(r['level'] == '2' and r['housing_unit_as_written'].upper().startswith('C4 FLR 2') for r in loc if r['cdcr_code'] == 'WSP'):
     bad.append(('WSP "C4 FLR 2 ..." has no level 2',))
 check('golden strings', bad)
+
+# 5. status_events (opened/closed/reopened dates as written; one row per transition)
+ev = rd(os.path.join(XW, 'status_events.csv'))
+code_of = {'institution': {c: c for c in set(load_codes().values())},
+           'facility': {r['facility_key']: r['cdcr_code'] for r in rd(os.path.join(XW, 'facilities.csv'))},
+           'unit': {r['unit_key']: r['cdcr_code'] for r in rd(os.path.join(XW, 'housing_units.csv'))},
+           'place': {r['place_key']: r['cdcr_code'] for r in rd(os.path.join(XW, 'places.csv'))},
+           'part': {r['part_key']: r['part_key'].split('-')[0] for r in parts}}
+def date_ok(s):
+    try:
+        return bool(bounds(s))
+    except ValueError:
+        return False
+check('status_events keys exist with their cdcr_code, values known, quote given', [(r['level'], r['key']) for r in ev
+      if r['key'] not in code_of.get(r['level'], {}) or code_of[r['level']][r['key']] != r['cdcr_code']
+      or r['event'] not in ('opened', 'closed', 'reopened') or not date_ok(r['date']) or not r['quote'] or not r['source']])
+seq = collections.defaultdict(list)  # key -> [(first day the event holds, event)]
+for r in ev:
+    if date_ok(r['date']):
+        lo, hi = bounds(r['date'])  # a closing holds from the day after its period, an opening from its first day
+        seq[r['key']].append((hi + datetime.timedelta(days=1) if r['event'] == 'closed' else lo, r['event']))
+check('status_events: one row per transition (no repeated event in a row)', [k for k, es in seq.items()
+      if any(a[1] == b[1] for a, b in zip(sorted(es), sorted(es)[1:]))])
+def is_closed(key, day):  # the last event by that day is a closing, or the first event is a later opening
+    evs = sorted(seq.get(key, ()))
+    past = [e for e in evs if e[0] <= day]
+    return (past[-1][1] == 'closed') if past else bool(evs) and evs[0][1] == 'opened'
+bad = set()
+for r in loc:
+    k = (r['package'], r['page'], r['housing_unit_as_written'])
+    ents = [r['cdcr_code'], r['facility_key'], r['unit_key']] + r['place_key'].split(';') + r['part_key'].split(';')
+    for d in rawdates.get(k, ()):
+        day = datetime.date.fromisoformat(d)
+        bad |= {(r['package'], e, d) for e in ents if e and e in seq and is_closed(e, day)}
+check('no heat-log reading dated while its unit, facility, place or prison was closed', sorted(bad))
 
 print(f'{len(loc)} rows, {sum(int(r["readings"]) for r in loc)} readings')
 sys.exit(1 if FAIL else 0)

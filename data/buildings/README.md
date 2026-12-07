@@ -24,9 +24,13 @@ The model is an estimate of the current infrastructure, with data that is source
 
 The source tables also have date fields. Each row of `mpar_projects.csv` has its report year, the start and end month of the project's phase and, once finished, the month it was completed; `mpar_envelope_last_completed.csv` has the year of the last roof or envelope project; SPI and `places.csv` have the year built; and each row of `building_mentions.csv` has the date of its source (`as_of`).
 
+### Openings and closures
+
+`locations/status_events.csv` lists 67 openings, closures and reopenings of institutions, facilities, housing units and places at 35 institutions. It includes facilities and units that closed before 2024. Dates are as precise as the source (`2021`, `2024-07`, `2022-11-07`); `date_as_written` keeps the source's wording. Where sources disagree, the row uses the most precise date and `note` names the other sources.
+
 ### Places
 
-`places.csv` lists 3,616 places at 32 institutions: 3,560 buildings and 56 other structures. 3,333 are structure records from the Department of General Services' [Statewide Property Inventory](https://services8.arcgis.com/a4GMqC2tQHvYiVtK/arcgis/rest/services/SPIPublicMapViewer/FeatureServer/1) (SPI); the other 283 are buildings that MPARs, quarterly reports, PREA audits, court filings or CDCR pages name but SPI lacks or numbers differently (`building_mentions.csv`). OpenStreetMap names add aliases.
+`places.csv` lists 3,617 places at 32 institutions: 3,561 buildings and 56 other structures. 3,333 are structure records from the Department of General Services' [Statewide Property Inventory](https://services8.arcgis.com/a4GMqC2tQHvYiVtK/arcgis/rest/services/SPIPublicMapViewer/FeatureServer/1) (SPI); the other 284 are buildings that MPARs, quarterly reports, PREA audits, court filings or CDCR pages name but SPI lacks or numbers differently (`building_mentions.csv`). OpenStreetMap names add aliases.
 
 Most places are not housing. 3,019 have no housing unit linked to them: guard towers, offices, classrooms, kitchens, health buildings, warehouses and plants. `use` records what sources other than SPI say a place is for (744 places); SPI's own structure type stays in `spi_structure_type`.
 
@@ -38,7 +42,7 @@ Most places are not housing. 3,019 have no housing unit linked to them: guard to
 
 `housing_units.csv` lists 785 housing units at 32 institutions. Units come from PREA audits, *Coleman* Receiver CQIT audits, the CDCR Facility Locator, SPI and the MPARs. A unit named only in CDCR's 2024 indoor temperature logs (`data/heat/heat_plan_2024/`) also gets a row, with the log page as its source. The `names` column keeps every way sources write a unit (A-1, A1, AFB1), so a unit is found however a source writes it.
 
-`facilities.csv` lists 161 facilities: the yards, complexes and minimum support facilities that sources name. A unit's facility is `written` when a source names the unit together with its facility (256 units). Otherwise it is inferred from the facility letter in the unit's name (319), from units numbered in blocks by facility (73), or from SPI's Level I housing (13); 19 were decided by researcher review. 105 units have no facility, often institution-wide units such as a treatment center or restricted housing unit that no source places in a yard. 680 of the 785 units have a facility.
+`facilities.csv` lists 162 facilities: the yards, complexes and minimum support facilities that sources name. A unit's facility is `written` when a source names the unit together with its facility (256 units). Otherwise it is inferred from the facility letter in the unit's name (319), from units numbered in blocks by facility (73), or from SPI's Level I housing (13); 19 were decided by researcher review. 105 units have no facility, often institution-wide units such as a treatment center or restricted housing unit that no source places in a yard. 680 of the 785 units have a facility.
 
 ### Linking housing units to places
 
@@ -135,9 +139,9 @@ The data model built from the source data: facilities, housing units and places,
 
 | File | One row is | Coverage | Source |
 | :--- | :--- | :--- | :--- |
-| `locations/facilities.csv` | A facility, yard or complex within an institution | 161 facilities, 32 institutions | PREA audits, *Coleman* Receiver CQIT audits, CDCR Facility Locator, heat-log headers |
+| `locations/facilities.csv` | A facility, yard or complex within an institution | 162 facilities, 32 institutions | PREA audits, *Coleman* Receiver CQIT audits, CDCR Facility Locator, heat-log headers |
 | `locations/housing_units.csv` | A housing unit | 785 units, 32 institutions | Same, plus SPI, MPARs and the 2024 heat logs |
-| `locations/places.csv` | A building or other structure | 3,616 places, 32 institutions | SPI, `building_mentions.csv`, OpenStreetMap, heat-log headers |
+| `locations/places.csv` | A building or other structure | 3,617 places, 32 institutions | SPI, `building_mentions.csv`, OpenStreetMap, heat-log headers |
 | `locations/place_parts.csv` | A wing, side, section or post of a place | 215 parts | Heat-log headers, PREA audits, SPI |
 | `locations/place_sets.csv` | A place in a set of buildings of one design | 24 sets, 198 places, 13 institutions | SPI, `building_heights.csv` |
 | `locations/unit_links.csv` | A link from a housing unit to a place, part or set | 764 links | The sources above |
@@ -145,6 +149,7 @@ The data model built from the source data: facilities, housing units and places,
 | `locations/footprint_sets.csv` | A place set and its candidate footprints in `building_heights.csv` | 23 sets | `building_heights.csv`, `place_sets.csv` |
 | `locations/cooling_id_links.csv` | A building ID in CDCR's Aug 2024 cooling table linked to the place or places it may be | 94 IDs, 11 institutions | The cooling table (`data/heat/cooling/`), SPI, court filings, MPARs, Cal eProcure bid documents, heat logs |
 | `locations/cooling_types.csv` | A building's cooling type from a source other than the Aug 2024 cooling table | 50 buildings, 17 institutions | CDCR's Jan 2026 air-cooling report, *Coleman* and *Plata* filings, Cal eProcure bid documents, MPARs, heat logs |
+| `locations/status_events.csv` | An opening, closure or reopening of an institution, facility, housing unit or place | 67 events, 35 institutions | Infrastructure Master Plan Appendix 1, MPARs, CDCR Facility Locator, PREA audits, *Coleman* filings and CQIT audits, Senate Budget Subcommittee 5 agenda |
 | `locations/place_cooling_types.csv` | A place's cooling type, from the cooling table, `cooling_id_links.csv` and `cooling_types.csv` together | 686 places, 694 rows | The three tables |
 
 ## Fields
@@ -183,8 +188,18 @@ Keys in `locations/`: `facility_key` is `{cdcr_code}-{facility}`, `unit_key` is 
 | `facility` | The facility's letter or name (`A`, `MSF`, `East`). |
 | `within` | `facility_key` of the facility or complex that contains this one. |
 | `names` | Names sources use for the facility. |
-| `status_as_written`, `status_source` | A source's statement that the facility was closed or deactivated, and its source. |
 | `sources`, `quotes` | Sources and quoted text naming the facility; `\|\|` separates quotes. |
+
+`locations/status_events.csv`:
+
+| Column | Meaning |
+| :--- | :--- |
+| `level` | `institution`, `facility`, `unit`, `place` or `part`. |
+| `key` | The `cdcr_code`, `facility_key`, `unit_key`, `place_key` or `part_key` of the thing that opened or closed. |
+| `event` | `opened`, `closed` or `reopened`. |
+| `date` | `YYYY`, `YYYY-MM` or `YYYY-MM-DD`, as precise as the source. |
+| `date_as_written` | The date in the source's words. |
+| `note` | Other sources for the same event, or conflicting dates. |
 
 `locations/housing_units.csv`:
 
