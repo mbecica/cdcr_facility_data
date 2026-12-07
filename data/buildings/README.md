@@ -36,7 +36,7 @@ Most places are not housing. 3,019 have no housing unit linked to them: guard to
 
 574 places have a facility (`facility_as_written`), most often taken from the SPI name (433, such as "D Yard"), otherwise from an MPAR, a court filing or a quarterly report. `facility_key` names the matching row of `facilities.csv` (501); a facility no table row matches keeps only its written form.
 
-`place_parts.csv` lists 215 wings, sides, sections and posts of places, and `place_sets.csv` groups 198 places into 24 sets of one design.
+`place_parts.csv` lists 215 wings, sides, sections and posts of places, and `place_sets.csv` groups 230 places into 25 sets.
 
 ### Housing units and facilities
 
@@ -46,11 +46,11 @@ Most places are not housing. 3,019 have no housing unit linked to them: guard to
 
 ### Linking housing units to places
 
-745 of the 785 housing units link to a place. A unit links to one of three kinds of target:
+779 of the 785 housing units link to a place. A unit links to one of three kinds of target:
 
 - **A place** (`places.csv`): a building or structure, or an SPI record that covers several buildings.
 - **A part of a place** (`place_parts.csv`, 215): a wing, side, section or post, such as a wing of CMF's Main Building.
-- **A set of places** (`place_sets.csv`, 24 sets): places of one design, where sources say which yard a unit is in but not which of its identical buildings.
+- **A set of places** (`place_sets.csv`, 25 sets): places of one design, where sources say which yard a unit is in but not which of its identical buildings. At CRC, one set holds the 32 dormitory buildings that any of its numbered dorms could be in.
 
 Each link records how the unit relates to its target and how the link is known.
 
@@ -58,7 +58,7 @@ Each link records how the unit relates to its target and how the link is known.
 | :--- | ---: |
 | Same as building | 482 |
 | Part of building (a wing, side or floor) | 90 |
-| One of these buildings (a set) | 84 |
+| One of these buildings (a set) | 118 |
 | Part of group (an SPI record covering several buildings) | 80 |
 | One of several buildings | 28 |
 
@@ -66,14 +66,14 @@ Each link records how the unit relates to its target and how the link is known.
 | :--- | ---: |
 | `written`: a source names the unit with the place | 572 |
 | `inferred_name`: the unit's name or number matches the record | 105 |
-| `inferred_count`: unit counts fit only one design | 54 |
+| `inferred_count`: unit counts fit only one design or set of buildings | 88 |
 | `inferred_only_record`: the only record that could hold the unit | 26 |
 | `researcher_review`: sources conflict; decided by the researcher | 6 |
 | `inferred_page_order`: the unit's temperature log sheets take another unit's place in the weekly run of pages | 1 |
 
-Links are made only where a source pairs the unit and the place, or one of the inferred bases above applies. 40 units have no links: 34 CRC dorms, and six others at CMF, SCC, CIW and FOL.
+Links are made only where a source pairs the unit and the place, or one of the inferred bases above applies. Six units have no links, at CMF, SCC, CIW and FOL.
 
-The researcher decided 26 calls where sources conflict (`researcher_review`): 6 of the 764 unit links, the facility of 19 of the 785 housing units, and 1 of the 215 place parts. Every other link is `written` or follows one of the inferred rules above.
+The researcher decided 26 calls where sources conflict (`researcher_review`): 6 of the 798 unit links, the facility of 19 of the 785 housing units, and 1 of the 215 place parts. Every other link is `written` or follows one of the inferred rules above.
 
 ![CMC heat-log header naming Building 6](figures/link_written_heat_log.png)
 
@@ -100,9 +100,9 @@ Figure 4. Two count-matched sets at WSP. SPI lists five Level III housing buildi
 
 1. **CDCR's Aug 2024 cooling table** (`data/heat/cooling/housing_cooling_equipment_2024.csv`, filed in *Plata*): cooling equipment for 563 housing building IDs at 31 institutions. Where CDCR's ID is the SPI building number, the place takes the table's type directly.
 2. **Cooling ID links** (`cooling_id_links.csv`, 94 IDs): CDCR IDs that match no SPI number, linked to the place or places they may be. Most are set links: at SAC, 14 evaporative IDs are matched to the 14 housing buildings with no other row, without saying which is which. A place takes the type of the IDs linked to it.
-3. **Other sources** (`cooling_types.csv`, 50 buildings): types from *Coleman* heat reports, CDCR's Dec 2025 air-cooling counts, bid documents and the heat logs, for places the first two give no type. A statement about a whole institution ("every WSP housing unit uses evaporative cooling") is written as one row per place. A dated row holds only between its dates: for example, CIM's Facility A dorms changed to air conditioning one at a time during summer 2024.
+3. **Other sources** (`cooling_types.csv`, 81 buildings): types from *Coleman* heat reports, CDCR's Dec 2025 air-cooling counts, bid documents and the heat logs, for places the first two give no type. A statement about a whole institution ("every WSP housing unit uses evaporative cooling") is written as one row per place. A dated row holds only between its dates: for example, CIM's Facility A dorms changed to air conditioning one at a time during summer 2024.
 
-`scrapers/link_cooling_places.py` applies the three tables and writes the result to `place_cooling_types.csv`: one row per place, cooling type and date window, with the table each type came from. It covers 672 places (686 keys, counting parts separately): the 552 above and 120 places in the cooling table that no housing unit links to.
+`scrapers/link_cooling_places.py` applies the three tables and writes the result to `place_cooling_types.csv`: one row per place, cooling type and date window, with the table each type came from. It covers 704 places (718 keys, counting parts separately): the 584 above and 120 places in the cooling table that no housing unit links to.
 
 A place with types from more than one ID, or a set whose IDs differ, is counted as several types. Units with no place get no type.
 
@@ -110,7 +110,7 @@ A place with types from more than one ID, or a set whose IDs differ, is counted 
 | :--- | ---: |
 | Aug 2024 cooling table | 441 |
 | Cooling ID links | 74 |
-| Other sources | 37 |
+| Other sources | 69 |
 | No type | 45 |
 
 Housing buildings with no type of cooling are still being worked on.
@@ -143,14 +143,14 @@ The data model built from the source data: facilities, housing units and places,
 | `locations/housing_units.csv` | A housing unit | 785 units, 32 institutions | Same, plus SPI, MPARs and the 2024 heat logs |
 | `locations/places.csv` | A building or other structure | 3,617 places, 32 institutions | SPI, `building_mentions.csv`, OpenStreetMap, heat-log headers |
 | `locations/place_parts.csv` | A wing, side, section or post of a place | 215 parts | Heat-log headers, PREA audits, SPI |
-| `locations/place_sets.csv` | A place in a set of buildings of one design | 24 sets, 198 places, 13 institutions | SPI, `building_heights.csv` |
-| `locations/unit_links.csv` | A link from a housing unit to a place, part or set | 764 links | The sources above |
+| `locations/place_sets.csv` | A place in a set of buildings that a unit could be in | 25 sets, 230 places, 14 institutions | SPI, `building_heights.csv`, CDCR's Jan 2026 air-cooling report |
+| `locations/unit_links.csv` | A link from a housing unit to a place, part or set | 798 links | The sources above |
 | `locations/footprint_places.csv` | A place matched to a footprint in `building_heights.csv` | 76 places, 44 footprints (CMC, CMF, COR, SQ) | OpenStreetMap building names |
 | `locations/footprint_sets.csv` | A place set and its candidate footprints in `building_heights.csv` | 23 sets | `building_heights.csv`, `place_sets.csv` |
 | `locations/cooling_id_links.csv` | A building ID in CDCR's Aug 2024 cooling table linked to the place or places it may be | 94 IDs, 11 institutions | The cooling table (`data/heat/cooling/`), SPI, court filings, MPARs, Cal eProcure bid documents, heat logs |
-| `locations/cooling_types.csv` | A building's cooling type from a source other than the Aug 2024 cooling table | 50 buildings, 17 institutions | CDCR's Jan 2026 air-cooling report, *Coleman* and *Plata* filings, Cal eProcure bid documents, MPARs, heat logs |
+| `locations/cooling_types.csv` | A building's cooling type from a source other than the Aug 2024 cooling table | 81 buildings, 18 institutions | CDCR's Jan 2026 air-cooling report, *Coleman* and *Plata* filings, Cal eProcure bid documents, MPARs, heat logs |
 | `locations/status_events.csv` | An opening, closure or reopening of an institution, facility, housing unit or place | 67 events, 35 institutions | Infrastructure Master Plan Appendix 1, MPARs, CDCR Facility Locator, PREA audits, *Coleman* filings and CQIT audits, Senate Budget Subcommittee 5 agenda |
-| `locations/place_cooling_types.csv` | A place's cooling type, from the cooling table, `cooling_id_links.csv` and `cooling_types.csv` together | 686 places, 694 rows | The three tables |
+| `locations/place_cooling_types.csv` | A place's cooling type, from the cooling table, `cooling_id_links.csv` and `cooling_types.csv` together | 718 places, 726 rows | The three tables |
 
 ## Fields
 
@@ -239,7 +239,7 @@ Keys in `locations/`: `facility_key` is `{cdcr_code}-{facility}`, `unit_key` is 
 | `basis` | How the part is known. Written: `written` (a source names the part). Inferred: `inferred_name` (read from unit names, e.g. COR 4A1L and 4A1R), `inferred_only_record` (the wing is written, and the one large SPI record is the only one that could hold it). `researcher_review`: decided by the researcher; see `note`. |
 | `from_building_key` | Key of a building-inventory record that is this part. |
 
-`locations/place_sets.csv`: one row per place in a set of buildings of one design. `basis` is `written` when SPI describes the buildings identically and its name gives the yard or design, or `inferred_count` when SPI's records differ by up to 3% in floor area and the institution has as many footprints of the design as records in the set.
+`locations/place_sets.csv`: one row per place in a set of buildings that a unit could be in, most often buildings of one design. `basis` is `written` when SPI describes the buildings identically and its name gives the yard or design, or `inferred_count` when SPI's records differ by up to 3% in floor area and the institution has as many footprints of the design as records in the set, or (CRC) when CDCR's count of the institution's housing units matches SPI's dormitory records.
 
 `locations/unit_links.csv`:
 
@@ -248,7 +248,7 @@ Keys in `locations/`: `facility_key` is `{cdcr_code}-{facility}`, `unit_key` is 
 | `target_key`, `target_table` | The place, part or set the unit links to, and its table (`places`, `place_parts`, `place_sets`). |
 | `level` | The floor of the building the unit occupies, where a source gives it. |
 | `relation` | `same as building` (the unit is the building), `part of building` (a wing, side or floor of it), `part of group` (the target record covers several buildings, the unit's among them), `one of these buildings` (the unit is in one building of the set), or `one of several buildings` (one of several places). |
-| `basis` | How the link is known. Written: `written` (a source names the unit with the building, group, yard or design). Inferred: `inferred_name` (the unit's name, abbreviation or number matches the record's; no source writes them together), `inferred_count` (each yard's unit count fits only one design), `inferred_only_record` (the only record that could hold the unit), `inferred_page_order` (the unit's log sheets take another unit's place in the weekly run of pages). `researcher_review`: the sources conflict and the researcher decided; see `note`. |
+| `basis` | How the link is known. Written: `written` (a source names the unit with the building, group, yard or design). Inferred: `inferred_name` (the unit's name, abbreviation or number matches the record's; no source writes them together), `inferred_count` (each yard's unit count fits only one design or set of buildings), `inferred_only_record` (the only record that could hold the unit), `inferred_page_order` (the unit's log sheets take another unit's place in the weekly run of pages). `researcher_review`: the sources conflict and the researcher decided; see `note`. |
 
 `locations/footprint_places.csv`:
 
