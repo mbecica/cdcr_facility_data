@@ -32,4 +32,4 @@ python3 scrapers/heat_log_locations/check_locations.py
 
 After updating any table the main table uses, rerun `build_cdcr_facilities.py`. Some scrapers have a `LATEST_YEAR`, `FISCAL_YEAR`, or file list near the top of the script to change at refresh.
 
-`tidy.js` and `institution_codes.py` hold the output formatting and institution code lookups the scripts share. `powerbi.js` and `powerbi_query.py` hold the Power BI browser and query code.
+`tidy.js` and `institution_codes.py` have the output formatting and institution code lookups the scripts share; `powerbi.js` and `powerbi_query.py` have the Power BI browser and query code.

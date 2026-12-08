@@ -12,13 +12,17 @@ SB 601 reporting, grievances, violent incidents, and restricted housing.
 | `cdcr_violent_incidents_by_facility.csv` | An institution and month: violent incidents by category | Jan 2021 – Dec 2025 | CompStat and public incident reports |
 | `restricted_housing.csv` | An institution and month: restricted housing population and share | Dec 2024 – Feb 2026 | STA429 monthly reports |
 
-## Caveats
+## Fields
 
-- **SB 601 tables:** these match the dashboard's Institution Table but are read through its query endpoint, so they include months before the fiscal years its slicers offer (FY 2022-23 on). Start dates vary by category. A row exists where the dashboard publishes a value. Contraband starts in Jul 2024 here; earlier contraband is in the open data download.
-- **SB 601 contraband:** the report now holds some seizure counts without a date, which can't be placed in a month and aren't in these tables. Monthly FY 2024-25 values that the report no longer gives are kept from an earlier refresh.
-- **Grievances:** counts are claims, and one grievance can contain several claims. The file has no grievance subject. `source` says where each row came from: `dashboard` for every month the dashboard covers, Jul 2021 on plus a few Jan 2021 values, and `open_data` for Jan 2020 – Jun 2021. The two sources group statuses differently, and CDCR notes that counts are subject to restatement. `institution` and `report_date` are as published; `month` groups report dates that aren't the month's last day with the rest of that month. The counting rules in `sources/sb601_open_data/` define each metric.
-- **Violent incidents:** `violent_incidents` sums assault and battery on staff or non-incarcerated people, assault and battery on incarcerated people, cell extractions, fighting, and riots, as incident counts rather than people involved. `inmate_on_inmate` and `staff_involved` split that total. Controlled substance and use-of-force rows aren't included. Where reports overlap, the most recent is used.
-- **Restricted housing:** each report reflects the last day of the prior month, and `month` is that month.
+| File | Column | Meaning |
+| :--- | :--- | :--- |
+| `sb601_programs.csv` | `category` | Contraband rows start in Jul 2024. |
+| `sb601_grievances.csv` | `value` | Counts are claims; one grievance can contain several claims. The counting rules in `sources/sb601_open_data/` define each metric. |
+| | `source` | `dashboard` for every month the dashboard covers (Jul 2021 on, plus a few Jan 2021 values), `open_data` for Jan 2020 – Jun 2021. |
+| | `institution`, `report_date`, `month` | Institution and report date as published; `month` puts a report date that isn't the month's last day with the rest of that month. |
+| `cdcr_violent_incidents_by_facility.csv` | `violent_incidents` | Incidents, not people involved: assault and battery on staff or non-incarcerated people, assault and battery on incarcerated people, cell extractions, fighting, and riots. Where reports overlap, the most recent is used. |
+| | `inmate_on_inmate`, `staff_involved` | The two parts of `violent_incidents`. |
+| `restricted_housing.csv` | `month` | The month whose last day the report gives (the month before the report). |
 
 ## Provenance
 

@@ -13,11 +13,14 @@ Inpatient and crisis bed census, waitlists, forecast bed need, and mental health
 | `mhsds_programs_by_facility.csv` | A facility: programs offered | July 2021 | MHSDS map |
 | `iflex_inpatient_beds_2023.csv` | An inpatient bed designated as an Inpatient Flex bed: facility, building, bed number, current and new use | May 2023 | *Coleman* ECF 7833-1, Attachment B |
 
-## Caveats
+## Fields
 
-- In `pip_census.csv`, the `Out of LRH`, `PC 1370`, and `WIC 7301` rows are subsets of the census, not additional patients.
-- In `pip_coleman_waitlist.csv`, referral and waitlist columns are reported only on section total rows.
-- In `bed_need_study_actuals.csv`, `Total ADC` is average census plus average pending list, and `is_forecast` marks FY 2026 onward.
+| File | Column | Meaning |
+| :--- | :--- | :--- |
+| `pip_census.csv` | `measure` | `Out of LRH`, `PC 1370` and `WIC 7301` are subsets of the census, not additional patients. |
+| `pip_coleman_waitlist.csv` | `pending_referrals`, `accepted_referrals`, `total_waitlist` | Given only on section total rows. |
+| `bed_need_study_actuals.csv` | `measure` | `Total ADC` is average census plus average pending list. |
+| | `is_forecast` | Marks FY 2026 onward. |
 
 ## Provenance
 

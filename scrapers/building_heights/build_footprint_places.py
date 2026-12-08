@@ -205,7 +205,7 @@ def main():
     cnt = collections.Counter(r['footprint_id'] for r in out)
     for r in out:
         if cnt[r['footprint_id']] > 1:
-            r['relation'] = 'footprint holds several places'
+            r['relation'] = 'footprint covers several places'
     sets_out = set_rows(fp)
     BRIDGE.mkdir(parents=True, exist_ok=True)
     write(LOC / 'footprint_places.csv', out)

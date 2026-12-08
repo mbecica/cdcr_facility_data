@@ -4,8 +4,8 @@ Raw inputs to the tables in `data/`, as published. Most are large PDFs and aren'
 
 [`powerbi_query_api.md`](powerbi_query_api.md) describes how to read CDCR's Power BI dashboards through their query endpoint, without a browser.
 
-`sb601_open_data/` is stored here: the SB 601 data download, data dictionary, and counting rules from [data.ca.gov](https://data.ca.gov/dataset/sb601-reporting).
+`sb601_open_data/` is kept here: the SB 601 data download, data dictionary, and counting rules from [data.ca.gov](https://data.ca.gov/dataset/sb601-reporting).
 
-`imagery/naip_2024_rgb/` stores JPEG-compressed RGB GeoTIFF tiles for all 34 adult CDCR institutions (`2024` USDA NAIP aerials clipped to the institutional boundary + 300 m buffer) used for [`scrapers/building_heights/`](../scrapers/building_heights/README.md).
+`imagery/naip_2024_rgb/` has the 2024 USDA NAIP aerial images of the 34 adult institutions, each clipped to the prison boundary plus 300 m and compressed, used by [`scrapers/building_heights/`](../scrapers/building_heights/README.md).
 
-`openstreetmap/osm_cdcr_buildings.csv` stores raw OpenStreetMap `building=*` elements extracted via Overpass inside CDCR institution RAPT boundaries (`1,595` features across `32` institutions; `193` named buildings concentrated in `CMC`, `COR`, and `SQ`, plus `CMF` and `PBSP`).
+`openstreetmap/osm_cdcr_buildings.csv` has the OpenStreetMap buildings inside the prison boundaries, as downloaded; their names link footprints to places in `data/buildings/locations/`.

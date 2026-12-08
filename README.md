@@ -12,13 +12,13 @@ The California Department of Corrections and Rehabilitation (CDCR) releases most
 | [`data/mental_health_beds/`](data/mental_health_beds/) | Inpatient and crisis bed census, waitlists, bed need, and programs by facility | 2014–2026; forecasts to 2030 |
 | [`data/operations/`](data/operations/) | SB 601 reporting, grievances, violent incidents, and restricted housing | 2019–2026 |
 | [`data/staffing/`](data/staffing/) | Active state employees by facility | 2021–2026 |
-| [`data/buildings/`](data/buildings/) | Capital projects, condition ratings, property inventory, building mentions, building heights, and location tables that link housing units to buildings and cooling types | 2020–2026 |
+| [`data/buildings/`](data/buildings/) | Capital projects, condition ratings, property inventory, building mentions, building heights, and location tables that link housing units to buildings and cooling types | 2018–2026 |
 | [`data/heat/`](data/heat/) | Cooling infrastructure and court monitoring of the Heat Plan | 2015–2026 |
 | [`data/heat/heat_plan_2024/`](data/heat/heat_plan_2024/) | CDCR's 2024 Heat Plan monthly summaries, a page index, and indoor, outdoor and A/C outage temperature logs transcribed from the page images, raw and cleaned | May–Oct 2024 |
 
 Coverage varies by table within each folder; each folder's README provides specifics of the fields and sources. [`data/README.md`](data/README.md) describes the conventions the tables share.
 
-`sources/` holds raw inputs. Most PDFs are too large to keep on GitHub, so they aren't in this repository; each topic README names where to get them. `scrapers/` is the code that scrapes PDFs or online dashboards and produces the tables in `data/`.
+`sources/` is for raw inputs. Most PDFs are too large to keep on GitHub, so they aren't in this repository; each topic README names where to get them. `scrapers/` is the code that scrapes PDFs or online dashboards and produces the tables in `data/`.
 
 ## License and citation
 

@@ -1,6 +1,6 @@
 # Staffing
 
-Active state employee counts for CDCR facilities from the State Controller's Office (SCO).
+Active state employee counts for CDCR institutions from the State Controller's Office (SCO). Regional offices, training academies, parole, and administrative units aren't included.
 
 ## Files
 
@@ -9,11 +9,13 @@ Active state employee counts for CDCR facilities from the State Controller's Off
 | `sco_staffing.csv` | A report and SCO facility line: full-time, part-time, intermittent, indeterminate, and total employees | 8 reports, Apr 2021 – Feb 2026 | SCO, Active State Employees by Department |
 | `sco_staffing_avg.csv` | An institution and SCO facility line, averaged across the year's reports | 3 reports, 2025 | Built from `sco_staffing.csv` |
 
-## Caveats
+## Fields
 
-- Reports were retrieved through Wayback Machine snapshots, so the months depend on what was archived.
-- Regional offices, training academies, parole, and administrative units aren't included.
-- Prison Industry Authority (PIA) sub-entries are separate rows ending in `- PIA`. PIA workers are incarcerated people. `is_pia` and `is_cchcs` mark these and CCHCS rows, and `n_snapshots` is how many of the year's reports a line appears in.
+| File | Column | Meaning |
+| :--- | :--- | :--- |
+| Both | `sco_facility_name` | The facility line as SCO prints it. Prison Industry Authority (PIA) sub-entries are separate lines ending in `- PIA`; PIA workers are incarcerated people. |
+| `sco_staffing_avg.csv` | `is_pia`, `is_cchcs` | `True` for PIA lines and for CCHCS lines. |
+| | `n_snapshots` | How many of the year's reports the line appears in. |
 
 ## Provenance
 

@@ -1,6 +1,6 @@
 # Data
 
-Each folder holds one topic and has its own README with file coverage, field definitions, and sources.
+Each folder covers one topic and has its own README with file coverage, field definitions, and sources.
 
 ## Conventions
 
@@ -21,7 +21,7 @@ Each folder holds one topic and has its own README with file coverage, field def
 
 ## Revisions
 
-CDCR changes some published values later. A refresh replaces the old value with the current one. In the creation of this data set, the following data points have been observed as revised:
+CDCR changes some published values later. A refresh replaces the old value with the current one. These revisions have been seen so far:
 
 | Series | Refreshes compared | What changed |
 | :--- | :--- | :--- |
