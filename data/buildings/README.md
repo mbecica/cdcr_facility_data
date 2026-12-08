@@ -96,9 +96,13 @@ Figure 4. Two count-matched sets at WSP. SPI lists five Level III housing buildi
 
 584 of the 629 places with housing units have a cooling type. Cooling types come from three tables, applied in order:
 
-1. **CDCR's Aug 2024 cooling table** (`data/heat/cooling/housing_cooling_equipment_2024.csv`, filed in *Plata*): cooling equipment for 563 housing building IDs at 31 institutions. Where CDCR's ID is the SPI building number, the place takes the table's type directly.
-2. **Cooling ID links** (`cooling_id_links.csv`, 94 IDs): CDCR IDs that match no SPI number, linked to the place or places they may be. Most are set links: at SAC, 14 evaporative IDs are matched to the 14 housing buildings with no other row, without saying which is which. A place takes the type of the IDs linked to it.
+1. **CDCR's Aug 2024 cooling table** (`data/heat/cooling/housing_cooling_equipment_2024.csv`, filed in *Plata*): cooling equipment for 563 housing building IDs at 31 institutions. Where CDCR's ID is the SPI building number, the place takes the table's type directly (Figure 5, blue).
+2. **Cooling ID links** (`cooling_id_links.csv`, 94 IDs): CDCR IDs that match no SPI number, linked to the place or places they may be. Most are set links: at SAC, 14 evaporative IDs are matched to the 14 housing buildings with no other row, without saying which is which (Figure 5, orange). A place takes the type of the IDs linked to it.
 3. **Other sources** (`cooling_types.csv`, 81 buildings): types from *Coleman* heat reports, CDCR's Dec 2025 air-cooling counts, bid documents and the heat logs, for places the first two give no type. A statement about a whole institution ("every WSP housing unit uses evaporative cooling") is written as one row per place. A dated row applies only between its dates: for example, CIM's Facility A dorms changed to air conditioning one at a time during summer 2024.
+
+![CDCR's cooling table with SAC building IDs H51 to H76 and SATF building IDs 321 to 323 boxed](figures/cooling_table_ids.png)
+
+Figure 5. Building IDs in CDCR's Aug 2024 cooling table (*Plata* ECF 3952-1, p68). Orange: SAC IDs that match no SPI number. Blue: SATF IDs that are SPI building numbers.
 
 `scrapers/link_cooling_places.py` applies the three tables and writes the result to `place_cooling_types.csv`: one row per place, cooling type and date window, with the table each type came from. It covers 704 places (718 keys, counting parts separately): the 584 above and 120 places in the cooling table that no housing unit links to.
 
