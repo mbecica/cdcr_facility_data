@@ -1,0 +1,13 @@
+package,page,cdcr_code,form,block,field,value_as_written,alt_value,read_basis
+COR_MSR_0624,84,COR,temperature_sheet,page,kind,handwritten_sheet,,two_reads_agree
+COR_MSR_0624,84,COR,temperature_sheet,page,page_of,-,,two_reads_agree
+COR_MSR_0624,84,COR,temperature_sheet,line,1,Sgt Notified,,two_reads_agree
+COR_MSR_0624,84,COR,temperature_sheet,line,2,4A3L 06-27-24 2000 hrs 90.1,,two_reads_agree
+COR_MSR_0624,84,COR,temperature_sheet,line,3,2027 hrs 89.4 Building is now under 90.0,,two_reads_agree
+COR_MSR_0624,84,COR,temperature_sheet,line,4,4A3L 6-28 1830 hrs. 90.1 Sgt. notified.,,two_reads_agree
+COR_MSR_0624,84,COR,temperature_sheet,line,5,1945 hrs. 90.1,,two_reads_agree
+COR_MSR_0624,84,COR,temperature_sheet,line,6,2045 hrs. 89.2,,eye
+COR_MSR_0624,84,COR,temperature_sheet,line,7,4A3L 6-29 1804 hrs 90.0 Sgt notified.,,two_reads_agree_one_unsure
+COR_MSR_0624,84,COR,temperature_sheet,line,8,1904 hrs 90.0,,two_reads_agree
+COR_MSR_0624,84,COR,temperature_sheet,line,9,2004 hrs 88.9,,two_reads_agree
+COR_MSR_0624,84,COR,temperature_sheet,line,10,2104 hrs 88.0,,two_reads_agree
