@@ -96,15 +96,15 @@ Figure 4. Two count-matched sets at WSP. SPI lists five Level III housing buildi
 
 584 of the 629 places with housing units have a cooling type. Cooling types come from three tables, applied in order:
 
-1. **CDCR's Aug 2024 cooling table** (`data/heat/cooling/housing_cooling_equipment_2024.csv`, filed in *Plata*): cooling equipment for 563 housing building IDs at 31 institutions. Where CDCR's ID is the SPI building number, the place takes the table's type directly (Figure 5, blue).
-2. **Cooling ID links** (`cooling_id_links.csv`, 94 IDs): CDCR IDs that match no SPI number, linked to the place or places they may be. Most are set links: at SAC, 14 evaporative IDs are matched to the 14 housing buildings with no other row, without saying which is which (Figure 5, orange). A place takes the type of the IDs linked to it.
+1. **CDCR's Aug 2024 cooling table** (`data/heat/cooling/housing_cooling_equipment_2024.csv`, filed in *Plata*): cooling equipment for 563 housing building IDs at 31 institutions. Where CDCR's ID is the SPI building number, the place takes the table's type directly (Figure 5, WSP).
+2. **Cooling ID links** (`cooling_id_links.csv`, 94 IDs): CDCR IDs that match no SPI number, linked to the place or places they may be. Most are set links: at SAC, 14 evaporative IDs are matched to the 14 housing buildings with no other row, without saying which is which (Figure 5, SAC). A place takes the type of the IDs linked to it.
 3. **Other sources** (`cooling_types.csv`, 81 buildings): types from *Coleman* heat reports, CDCR's Dec 2025 air-cooling counts, bid documents and the heat logs, for places the first two give no type. A statement about a whole institution ("every WSP housing unit uses evaporative cooling") is written as one row per place. A dated row applies only between its dates: for example, CIM's Facility A dorms changed to air conditioning one at a time during summer 2024.
 
-![CDCR's cooling table with SAC building IDs H51 to H76 and SATF building IDs 321 to 323 boxed](figures/cooling_table_ids.png)
+![CDCR's cooling table with WSP building IDs 301 to 305 and 418 to 423 and SAC building IDs H51 to H76 boxed](figures/cooling_table_ids.png)
 
-Figure 5. Building IDs in CDCR's Aug 2024 cooling table (*Plata* ECF 3952-1, p68). Orange: SAC IDs that match no SPI number. Blue: SATF IDs that are SPI building numbers.
+Figure 5. Building IDs in CDCR's Aug 2024 cooling table (*Plata* ECF 3952-1, pp68, 78–79). The WSP IDs are SPI building numbers: the orange and blue buildings in Figure 4 (A-1 to A-5 and H-1 to H-5). The SAC IDs (dashed) match no SPI number and are linked as a set.
 
-`scrapers/link_cooling_places.py` applies the three tables and writes the result to `place_cooling_types.csv`: one row per place, cooling type and date window, with the table each type came from. It covers 704 places (718 keys, counting parts separately): the 584 above and 120 places in the cooling table that no housing unit links to.
+`scrapers/link_cooling_places.py` applies the three tables and writes the result to `place_cooling_types.csv`: one row per place or housing unit, cooling type and date window, with the table each type came from. It covers 704 places (718 keys, counting parts separately): the 584 above and 120 places in the cooling table that no housing unit links to.
 
 A place with types from more than one ID, or a set whose IDs differ, is counted as several types. Units with no place get no type.
 
@@ -150,9 +150,9 @@ The data model built from the source data: facilities, housing units and places,
 | `locations/footprint_places.csv` | A place matched to a footprint in `building_heights.csv` | 76 places, 44 footprints (CMC, CMF, COR, SQ) | OpenStreetMap building names |
 | `locations/footprint_sets.csv` | A place set and its candidate footprints in `building_heights.csv` | 23 sets | `building_heights.csv`, `place_sets.csv` |
 | `locations/cooling_id_links.csv` | A building ID in CDCR's Aug 2024 cooling table linked to the place or places it may be | 94 IDs, 11 institutions | The cooling table (`data/heat/cooling/`), SPI, court filings, MPARs, Cal eProcure bid documents, heat logs |
-| `locations/cooling_types.csv` | A building's cooling type from a source other than the Aug 2024 cooling table | 81 buildings, 18 institutions | CDCR's Jan 2026 air-cooling report, *Coleman* and *Plata* filings, Cal eProcure bid documents, MPARs, heat logs |
+| `locations/cooling_types.csv` | A building's cooling type from a source other than the Aug 2024 cooling table | 81 buildings and 2 housing units, 18 institutions | CDCR's Jan 2026 air-cooling report, *Coleman* and *Plata* filings, Cal eProcure bid documents, MPARs, heat logs |
 | `locations/status_events.csv` | An opening, closure or reopening of an institution, facility, housing unit or place | 67 events, 35 institutions | Infrastructure Master Plan Appendix 1, MPARs, CDCR Facility Locator, PREA audits, *Coleman* filings and CQIT audits, Senate Budget Subcommittee 5 agenda |
-| `locations/place_cooling_types.csv` | A place's cooling type, from the cooling table, `cooling_id_links.csv` and `cooling_types.csv` together | 704 places (718 with parts counted separately), 726 rows | The three tables |
+| `locations/place_cooling_types.csv` | A place's cooling type, from the cooling table, `cooling_id_links.csv` and `cooling_types.csv` together | 704 places (718 with parts counted separately), 728 rows | The three tables |
 
 ## Fields
 
@@ -281,21 +281,23 @@ Keys in `locations/`: `facility_key` is `{cdcr_code}-{facility}`, `unit_key` is 
 | `relation` | `same as building` (the ID is the place), `part of group` (the place is an SPI record covering several buildings, the ID's among them), or `one of these buildings` (the ID is one of the candidates; the IDs and candidates are matched as a set, not one to one). |
 | `basis` | Written: `written` (a source names the ID with the building). Inferred: `inferred_count` (the prison's unlinked IDs of a type match its unlinked buildings in number), `inferred_name` (the equipment description or a source's name matches the building's), `inferred_numbering` (the ID falls inside the SPI record's number range), `inferred_only_record` (the only building it could be), `inferred_readings` (the heat-log temperatures pick out the cooled buildings: they stay cooler than the institution's other buildings on the same days and hours). |
 
-`locations/cooling_types.csv`: one row per building or part given a cooling type by a source other than the Aug 2024 cooling table. A statement about a whole institution or facility is written as one row per building it covers.
+`locations/cooling_types.csv`: one row per building or part given a cooling type by a source other than the Aug 2024 cooling table. A statement about a whole institution or facility is written as one row per building it covers. A statement about a housing unit linked to a set of buildings is written as one row for that unit.
 
 | Column | Meaning |
 | :--- | :--- |
-| `place_key` | The place, or the part (`{place_key}:{part}`), the type applies to. |
+| `place_key` | The place, or the part (`{place_key}:{part}`), the type applies to; blank for a unit row. |
+| `unit_key` | The housing unit the type applies to, for a unit linked only to a set of buildings; blank otherwise. Its type replaces the set's types for that unit. |
 | `cooling_type` | `evaporative`, `mechanical` or `ventilation only`, as in the cooling table. |
 | `relation` | `fills gap` (applies only where the cooling table and `cooling_id_links.csv` give the building no type) or `replaces table type` (the table's equipment serves only a small part of the building, such as one window unit; see `note`). |
 | `applies_from`, `applies_to` | First and last date the type applies, for a building whose cooling changed in 2024; blank when it applied all year. |
 | `basis` | As in `cooling_id_links.csv`. |
 
-`locations/place_cooling_types.csv`: one row per place (or part), cooling type and date window. A place with several types has a row for each.
+`locations/place_cooling_types.csv`: one row per place (or part) or housing unit, cooling type and date window. A place with several types has a row for each.
 
 | Column | Meaning |
 | :--- | :--- |
-| `place_key` | The place, or the part (`{place_key}:{part}`). |
+| `place_key` | The place, or the part (`{place_key}:{part}`); blank for a unit row. |
+| `unit_key` | The housing unit, for a `cooling_types.csv` unit row; blank otherwise. Join a reading on `unit_key` first, and on `place_key` (rows where it is not blank) when its unit has no row. |
 | `cooling_type` | `evaporative`, `mechanical` or `ventilation only`. |
 | `type_from` | The table the type comes from, the first that gives one: `cooling_table` (`data/heat/cooling/housing_cooling_equipment_2024.csv`, by `place_key`), `cooling_id_links` (the place is a candidate of a cooling ID; it takes the ID's types), or `cooling_types` (a `fills gap` row, or a `replaces table type` row). |
 | `applies_from`, `applies_to` | As in `cooling_types.csv`; blank when the type applied all year. |

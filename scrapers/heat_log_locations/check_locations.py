@@ -83,19 +83,43 @@ check('cooling_id_links keys in places or parts', [(r['cdcr_code'], r['cooling_b
                                           for k in [r['cooling_place_key']] + r['candidate_place_keys'].split(';')
                                           if k not in places and k not in partkeys])
 ctt = rd(os.path.join(XW, 'cooling_types.csv'))
-check('cooling_types keys in places or parts, values known', [(r['cdcr_code'], r['place_key']) for r in ctt
-      if (r['place_key'] not in places and r['place_key'] not in partkeys)
-      or r['cooling_type'] not in ('evaporative', 'mechanical', 'ventilation only')
-      or r['relation'] not in ('fills gap', 'replaces table type')])
-check('cooling_types: one row per place_key and source', [k for k, n in collections.Counter(
-      (r['place_key'], r['source'], r['applies_from']) for r in ctt).items() if n > 1])
-pct = rd(os.path.join(XW, 'place_cooling_types.csv'))  # scrapers/link_cooling_places.py
-check('place_cooling_types keys in places or parts, values known (rerun link_cooling_places.py if not)',
-      [(r['cdcr_code'], r['place_key']) for r in pct if (r['place_key'] not in places and r['place_key'] not in partkeys)
+ucode = {r['unit_key']: r['cdcr_code'] for r in rd(os.path.join(XW, 'housing_units.csv'))}
+pcode = {r['place_key']: r['cdcr_code'] for r in rd(os.path.join(XW, 'places.csv'))}
+pcode.update({r['part_key']: pcode.get(r['place_key']) for r in parts})
+ulink = collections.defaultdict(set)
+for r in links:
+    ulink[r['unit_key']].add(r['target_key'])
+
+
+def cool_key_bad(r):
+    """A cooling row names exactly one of place_key (a place or part) or unit_key (a housing unit), and its
+    cdcr_code is that key's institution."""
+    if bool(r['place_key']) == bool(r['unit_key']):
+        return True
+    if r['unit_key']:
+        return ucode.get(r['unit_key']) != r['cdcr_code']
+    return pcode.get(r['place_key']) != r['cdcr_code']
+
+
+check('cooling_types: one of place_key (place or part) or unit_key, with its cdcr_code; values known',
+      [(r['cdcr_code'], r['place_key'] or r['unit_key']) for r in ctt if cool_key_bad(r)
        or r['cooling_type'] not in ('evaporative', 'mechanical', 'ventilation only')
-       or r['type_from'] not in ('cooling_table', 'cooling_id_links', 'cooling_types')])
-check('place_cooling_types: one row per place, type and window', [k for k, n in collections.Counter(
-      (r['place_key'], r['cooling_type'], r['applies_from']) for r in pct).items() if n > 1])
+       or r['relation'] not in ('fills gap', 'replaces table type')])
+check('cooling_types: one row per key and source', [k for k, n in collections.Counter(
+      (r['place_key'], r['unit_key'], r['source'], r['applies_from']) for r in ctt).items() if n > 1])
+check('cooling_types unit rows: unit links to one place set and nothing else; undated; replaces table type',
+      [(r['cdcr_code'], r['unit_key']) for r in ctt if r['unit_key'] and (
+          len(ulink[r['unit_key']]) != 1 or not ulink[r['unit_key']] <= setkeys
+          or r['applies_from'] or r['applies_to'] or r['relation'] != 'replaces table type')])
+pct = rd(os.path.join(XW, 'place_cooling_types.csv'))  # scrapers/link_cooling_places.py
+check('place_cooling_types: one of place_key (place or part) or unit_key, with its cdcr_code; values known '
+      '(rerun link_cooling_places.py if not)',
+      [(r['cdcr_code'], r['place_key'] or r['unit_key']) for r in pct if cool_key_bad(r)
+       or r['cooling_type'] not in ('evaporative', 'mechanical', 'ventilation only')
+       or r['type_from'] not in ('cooling_table', 'cooling_id_links', 'cooling_types')
+       or (r['unit_key'] and r['type_from'] != 'cooling_types')])
+check('place_cooling_types: one row per key, type and window', [k for k, n in collections.Counter(
+      (r['place_key'], r['unit_key'], r['cooling_type'], r['applies_from']) for r in pct).items() if n > 1])
 check('locations.facility_key in facilities', [(r['package'], r['page']) for r in loc if r['facility_key'] and r['facility_key'] not in fac])
 check('locations.unit_key in housing_units', [(r['package'], r['page'], r['unit_key']) for r in loc if r['unit_key'] and r['unit_key'] not in units])
 check('locations.place_key parts exist', [(r['package'], r['page'], k) for r in loc for k in r['place_key'].split(';')

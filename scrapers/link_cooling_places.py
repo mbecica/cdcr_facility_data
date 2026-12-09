@@ -13,6 +13,14 @@ Run after extract_housing_cooling_types.py (which rewrites the cooling table wit
      cooling_types     types from other sources; `fills gap` applies only where the first two give no type,
                        `replaces table type` replaces the table's type before the ID links read it
    A cooling_types row with applies_from/applies_to holds only inside that window.
+   A cooling_types row with a unit_key (place_key blank) types that housing unit, not a building: allowed only when
+   the unit links to one set of buildings and nothing else, the source names the unit, the row is undated and its
+   relation is `replaces table type` (checked in heat_log_locations/check_locations.py). It wins over the set's
+   types for that unit's readings and leaves the set's buildings as they are. Written to place_cooling_types.csv
+   with place_key blank and unit_key = the unit; every other row there has a place_key and no unit_key.
+
+resolve_cooling() is the one precedence rule for typing a reading: unit row, else the parts with their own type,
+else the places.
 
 building_types(start, end) gives the same result for one date range, for scripts that type dated records.
 """
@@ -25,8 +33,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COOL = os.path.join(ROOT, 'data', 'heat', 'cooling', 'housing_cooling_equipment_2024.csv')
 LOC = os.path.join(ROOT, 'data', 'buildings', 'locations')
 PLACES = os.path.join(LOC, 'places.csv')
+UNITS = os.path.join(LOC, 'housing_units.csv')
 OUT = os.path.join(LOC, 'place_cooling_types.csv')
-OUT_COLS = ['cdcr_code', 'place_key', 'cooling_type', 'type_from', 'applies_from', 'applies_to']
+OUT_COLS = ['cdcr_code', 'place_key', 'unit_key', 'cooling_type', 'type_from', 'applies_from', 'applies_to']
 FROM = {'table': 'cooling_table', 'id link': 'cooling_id_links', 'other source': 'cooling_types'}
 
 
@@ -82,8 +91,13 @@ def _applies(r, start, end):
 
 
 class Types(dict):
-    """building_types() result; `.partly` = keys whose dated row only partly covers the range asked."""
-    partly = frozenset()
+    """building_types() result; `.partly` = keys whose dated row only partly covers the range asked;
+    `.units` = unit_key -> set of cooling types from unit rows of cooling_types.csv (they win over the place's types)."""
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self.partly = frozenset()
+        self.units = {}
 
 
 def building_types(start=None, end=None):
@@ -92,7 +106,14 @@ def building_types(start=None, end=None):
     own = collections.defaultdict(set)
     for r in read(COOL):
         own[r['place_key']].add(r['cooling_type'])
-    rows = [(r, _applies(r, start, end or start)) for r in read(os.path.join(LOC, 'cooling_types.csv'))]
+    allrows = read(os.path.join(LOC, 'cooling_types.csv'))
+    units = collections.defaultdict(set)
+    for r in allrows:
+        if r['unit_key']:
+            if r['applies_from'] or r['applies_to'] or r['relation'] != 'replaces table type' or r['place_key']:
+                raise ValueError(f"unit row {r['unit_key']}: must be undated, 'replaces table type', place_key blank")
+            units[r['unit_key']].add(r['cooling_type'])
+    rows = [(r, _applies(r, start, end or start)) for r in allrows if not r['unit_key']]
     other = [r for r, a in rows if a == 'yes']
     repl = collections.defaultdict(set)
     for r in other:  # before the ID links read the cooling place's types
@@ -115,7 +136,19 @@ def building_types(start=None, end=None):
     out.update({k: (v, 'other source') for k, v in gap.items()})
     res = Types(out)
     res.partly = frozenset(r['place_key'] for r, a in rows if a == 'partly' and r['place_key'] not in out)
+    res.units = dict(units)
     return res
+
+
+def resolve_cooling(btp, unit_key, place_keys, part_keys=()):
+    """One precedence rule for a reading's cooling type. btp: building_types() for the reading's dates; place_keys:
+    its places with sets expanded; part_keys: its parts. Returns (keys, types, from_unit): keys = the parts that
+    have their own type, else the places; types = the unit row's types when the unit has one, else every type
+    of the keys that have one; from_unit = True when a unit row decided."""
+    keys = {k for k in part_keys if k in btp} or set(place_keys)
+    if unit_key in btp.units:
+        return keys, set(btp.units[unit_key]), True
+    return keys, set().union(*(btp[k][0] for k in keys if k in btp)), False
 
 
 def write_place_types():
@@ -126,23 +159,33 @@ def write_place_types():
     rows = []
     for k, (types, origin) in undated.items():
         for t in sorted(types):
-            rows.append({'cdcr_code': code.get(k.split(':')[0], ''), 'place_key': k, 'cooling_type': t,
+            rows.append({'cdcr_code': code.get(k.split(':')[0], ''), 'place_key': k, 'unit_key': '', 'cooling_type': t,
                          'type_from': FROM[origin],
                          'applies_from': '', 'applies_to': ''})
+    ucode = {r['unit_key']: r['cdcr_code'] for r in read(UNITS)}
+    for u, types in undated.units.items():
+        if u not in ucode:
+            sys.exit(f'unit row {u}: not in housing_units.csv')
+        for t in sorted(types):
+            rows.append({'cdcr_code': ucode[u], 'place_key': '', 'unit_key': u, 'cooling_type': t,
+                         'type_from': 'cooling_types', 'applies_from': '', 'applies_to': ''})
     for r in read(os.path.join(LOC, 'cooling_types.csv')):
+        if r['unit_key']:
+            continue
         if not (r['applies_from'] or r['applies_to']):
             continue
         if r['relation'] != 'fills gap':
             sys.exit(f"dated '{r['relation']}' row for {r['place_key']}: not handled")
         if r['place_key'] not in undated:
-            rows.append({'cdcr_code': r['cdcr_code'], 'place_key': r['place_key'], 'cooling_type': r['cooling_type'],
+            rows.append({'cdcr_code': r['cdcr_code'], 'place_key': r['place_key'], 'unit_key': '', 'cooling_type': r['cooling_type'],
                          'type_from': 'cooling_types', 'applies_from': r['applies_from'], 'applies_to': r['applies_to']})
     missing = [r['place_key'] for r in rows if not r['cdcr_code']]
     if missing:
         sys.exit(f'{len(missing)} keys not in places.csv, e.g. {missing[:5]}')
-    rows.sort(key=lambda r: (r['cdcr_code'], r['place_key'], r['applies_from'], r['cooling_type']))
+    rows.sort(key=lambda r: (r['cdcr_code'], r['place_key'], r['unit_key'], r['applies_from'], r['cooling_type']))
     write(OUT, OUT_COLS, rows)
-    print(f'{OUT}: {len(rows)} rows, {len({r["place_key"] for r in rows})} places')
+    print(f'{OUT}: {len(rows)} rows, {len({r["place_key"] for r in rows if r["place_key"]})} places and parts, '
+          f'{len({r["unit_key"] for r in rows if r["unit_key"]})} units')
 
 
 def main():
