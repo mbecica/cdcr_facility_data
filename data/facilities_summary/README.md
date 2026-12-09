@@ -16,16 +16,18 @@ One row for each of the 34 adult institutions, summarizing the other topic folde
 | `facilityid` | FEMA facility ID. Joins to the facility list in [ca_prison_climate_justice](https://github.com/mbecica/ca_prison_climate_justice) for address, coordinates, security level, and boundaries. |
 | `data_year` | Calendar year of the annual figures. |
 | `average_population` | Mean of the monthly in-custody counts. Blank, with the demographic fields, where the institution had no population in `data_year`. |
-| `design_capacity` | Design capacity in the last TPOP-1 report of `data_year`. |
+| `design_capacity` | Design capacity in the last TPOP-1 report dated on or before the end of `data_year`. Blank where the institution had no population in `data_year`. |
+| `design_capacity_date` | Date of that TPOP-1 report. |
 | `capacity_percent` | `average_population` ÷ `design_capacity`, as a 0–1 value. |
 | `age_over_50_pct`, `age_over_55_pct`, `age_50_59_pct`, `age_60_69_pct`, `age_70_79_pct`, `age_80plus_pct` | Share of the population in each age group: the mean monthly count in the group divided by `average_population`. Suppressed counts are counted as 5 (`*`, under 10) and 25 (`**`, under 50), and blanks as 0; the tables in `population/` keep the values as published. The gender and race shares are computed the same way. |
 | `gender_female_pct`, `gender_male_pct` | Share of the population by gender. |
 | `race_white_pct`, `race_peopleofcolor_pct` | Share of the population recorded as White, and as any other race. |
 | `n_housing_units` | Active housing units as of December 2025. |
 | `pct_hu_mechanical`, `pct_hu_evaporative`, `pct_hu_air_handlers` | Share of housing units with mechanical cooling, evaporative cooling, and air handlers only. A unit with more than one cooling type is counted under each, so the three can sum to slightly more than 1. |
+| `design_capacity_infrastructure_plan` | Design capacity in the Infrastructure Master Plan, as of April 2026. |
 | `building_sqft` | Square feet of buildings at the institution, all uses. |
 | `cell_beds`, `dorm_beds` | Design capacity split into cell and dormitory beds, as of April 2026. |
-| `building_sqft_per_design_bed` | `building_sqft` ÷ design capacity. Blank where design capacity includes conservation camp beds, which no source separates. |
+| `building_sqft_per_design_bed` | `building_sqft` ÷ `design_capacity_infrastructure_plan`. Blank where design capacity includes conservation camp beds, which no source separates. |
 | `condition_source_year` | Year of the assessment behind the `cond_` columns and `condition_rank`. |
 | `cond_cooling_mechanical`, `cond_cooling_evaporative`, `cond_hydronic_loops`, `cond_boilers`, `cond_automated_controls`, `cond_emergency_electrical`, `cond_roofs` | Condition rating of the system across the whole institution, non-housing buildings included: Plus, Good, Fair, Poor, Failing, or N/A. |
 | `cooling_types_outside_housing` | Cooling types with a condition rating at the institution but in none of its housing units. |

@@ -48,13 +48,19 @@ def population(aliases):
 
 
 def design_capacity(aliases):
-    """Design capacity for YEAR, from its latest TPOP-1 report. Some reports split an institution
-    into male and female sections, so those are added together."""
+    """Design capacity from the latest TPOP-1 report dated on or before the end of YEAR, with that report's
+    date in design_capacity_date (TPOP-1 ends Mar 2026; no new reports). Some reports split an institution
+    into male and female sections, so those are added together. The Infrastructure Master Plan's own design
+    capacity is kept beside it (infrastructure()), not in place of it."""
     tpop = pd.read_csv(DATA / 'population' / 'tpop1_institutions.csv')
     tpop['cdcr_code'] = tpop['cdcr_code'].replace(aliases)
-    tpop = tpop[tpop['report_date'].str.startswith(str(YEAR))]
+    tpop = tpop[tpop['report_date'] <= f'{YEAR}-12-31']
+    if tpop.empty:
+        raise ValueError(f'no TPOP-1 report on or before {YEAR}-12-31')
     tpop = tpop[tpop['report_date'] == tpop['report_date'].max()]
-    return tpop.groupby('cdcr_code')['design_capacity'].sum().rename('design_capacity')
+    out = tpop.groupby('cdcr_code')['design_capacity'].sum().to_frame()
+    out['design_capacity_date'] = tpop['report_date'].iloc[0]
+    return out
 
 
 def clean_counts(df):
@@ -148,6 +154,7 @@ def infrastructure(aliases):
     prof['institution'] = prof['institution'].replace(aliases)
     prof = prof.set_index('institution')
     out = prof[['building_sqft', 'cell_beds', 'dorm_beds']].copy()
+    out.insert(0, 'design_capacity_infrastructure_plan', prof['design_capacity_apr2026'])
     # Design capacity includes conservation camp beds at SCC, CIW and CMC, which no source
     # separates out, so square feet per bed is left blank there
     per_bed = (prof['building_sqft'] / prof['design_capacity_apr2026']).round(1)
@@ -253,7 +260,8 @@ def main():
     df = df[['facilityid', 'cdcr_code', 'name']].set_index('cdcr_code')
 
     pop = population(aliases).reindex(df.index)
-    df = df.join(pop).join(design_capacity(aliases))
+    # an institution with no population in YEAR (closed) gets no design capacity either, as in demographics()
+    df = df.join(pop).join(design_capacity(aliases).reindex(df.index).where(pop.notna(), axis=0))
     df['capacity_percent'] = (df['average_population'] / df['design_capacity']).round(4)
     df = df.join(demographics(pop))
     df = df.join(cooling(aliases))
