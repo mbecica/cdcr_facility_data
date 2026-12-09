@@ -88,21 +88,21 @@ Figure 3. A `written` link from a capital project. The title names both building
 - **OpenStreetMap names** (`footprint_places.csv`): 76 places on 44 footprints at CMC, CMF, COR and SQ, where an OSM building name is the SPI building code (`written`) or carries its letter, number or name (`inferred_name`).
 - **Count matching** (`footprint_sets.csv`, 23 sets): SPI housing records built the same year, of the same structure type and within 3% in floor area form a group. A group matches the footprints of one housing design at the institution when the counts are equal, SPI's floor area fits the footprint area times its stories (0.60–1.15 for one story, 1.10–1.60 for two), and no other group competes for the same footprints. The set says the buildings are those footprints, not which building is which footprint.
 
-![WSP footprints in two count-matched sets over the 2024 aerial image](figures/footprint_sets_wsp.png)
+![SOL footprints in a count-matched set over the 2024 aerial image](figures/footprint_sets_sol.png)
 
-Figure 4. Two count-matched sets at WSP. SPI lists five Level III housing buildings of the 270 design (A-1 to A-5) and five Facility H reception dorms (H-1 to H-5); the institution has five footprints of each design (orange: 270 design; blue: one-story dorm design). Each set links its five records to its five footprints, not one to one. NAIP 2024.
+Figure 4. A count-matched set at SOL. SPI lists five identical dormitory housing buildings (Buildings 16–19 and 24, built 1997, 13,244 sq ft each); the institution has five footprints of the one-story dorm design (orange). The set links the five records to the five footprints, not one to one. NAIP 2024.
 
 ### Cooling types
 
 584 of the 629 places with housing units have a cooling type. Cooling types come from three tables, applied in order:
 
-1. **CDCR's Aug 2024 cooling table** (`data/heat/cooling/housing_cooling_equipment_2024.csv`, filed in *Plata*): cooling equipment for 563 housing building IDs at 31 institutions. Where CDCR's ID is the SPI building number, the place takes the table's type directly (Figure 5, WSP).
-2. **Cooling ID links** (`cooling_id_links.csv`, 94 IDs): CDCR IDs that match no SPI number, linked to the place or places they may be. Most are set links: at SAC, 14 evaporative IDs are matched to the 14 housing buildings with no other row, without saying which is which (Figure 5, SAC). A place takes the type of the IDs linked to it.
+1. **CDCR's Aug 2024 cooling table** (`data/heat/cooling/housing_cooling_equipment_2024.csv`, filed in *Plata*): cooling equipment for 563 housing building IDs at 31 institutions. Where CDCR's ID is the SPI building number, the place takes the table's type directly (Figure 5, orange).
+2. **Cooling ID links** (`cooling_id_links.csv`, 94 IDs): CDCR IDs that match no SPI number, linked to the place or places they may be. Most are set links: for example, at SOL, 16 ventilation-only IDs, such as 301 and 303, are matched to 16 housing buildings, without saying which is which (Figure 5, dashed box). A place takes the type of the IDs linked to it.
 3. **Other sources** (`cooling_types.csv`, 81 buildings): types from *Coleman* heat reports, CDCR's Dec 2025 air-cooling counts, bid documents and the heat logs, for places the first two give no type. A statement about a whole institution ("every WSP housing unit uses evaporative cooling") is written as one row per place. A dated row applies only between its dates: for example, CIM's Facility A dorms changed to air conditioning one at a time during summer 2024.
 
-![CDCR's cooling table with WSP building IDs 301 to 305 and 418 to 423 and SAC building IDs H51 to H76 boxed](figures/cooling_table_ids.png)
+![CDCR's cooling table with SOL building IDs 16 to 24 and 301 to 303 boxed](figures/cooling_table_ids.png)
 
-Figure 5. Building IDs in CDCR's Aug 2024 cooling table (*Plata* ECF 3952-1, pp68, 78–79). The WSP IDs are SPI building numbers: the orange and blue buildings in Figure 4 (A-1 to A-5 and H-1 to H-5). The SAC IDs (dashed) match no SPI number and are linked as a set.
+Figure 5. Building IDs for SOL in CDCR's Aug 2024 cooling table (*Plata* ECF 3952-1, p72). Orange: IDs that are SPI building numbers, the dorms in Figure 4 (Buildings 16–19 and 24). Dashed box: IDs that match no SPI number, linked to buildings as a set.
 
 `scrapers/link_cooling_places.py` applies the three tables and writes the result to `place_cooling_types.csv`: one row per place or housing unit, cooling type and date window, with the table each type came from. It covers 704 places (718 keys, counting parts separately): the 584 above and 120 places in the cooling table that no housing unit links to.
 
