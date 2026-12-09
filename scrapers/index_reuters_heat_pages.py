@@ -287,6 +287,7 @@ FORM_BY_EYE = {
         'CIW_MSR_0524_Redacted.pdf': '100-130',  # 106 + 121 Watch Commander checklists too (by eye Dec 2)
         'NKSP_MSR_0724_Redacted.pdf': '31, 122, 324',
         'SCC_MSR_0524_Redacted.pdf': '2', 'SCC_MSR_0624_Redacted_R.pdf': '2',
+        'WSP_MSR_0524_Redacted.pdf': '2',  # CCHCS cover memo for the incident log, OCR'd as mh_7711_2 (by eye Dec 8)
         # page 2 of the daily "Heat Plan Expectation Meeting" minutes, OCR'd as mh_7711_3 (checked by eye Nov 18)
         'CEN_MSR_0924_Redacted.pdf': '64, 68, 72, 76, 80, 84, 88, 92, 96, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140',
         'CEN_MSR_1024_Redacted.pdf': '63, 67, 71, 75, 79, 83, 87, 91, 95, 99, 103, 107, 111, 115, 119, 123, 127, 131, 135, 139, 143, 147, 151',
