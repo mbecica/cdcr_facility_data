@@ -58,15 +58,15 @@ CIW_MSR_0524,100,CIW,ciw_checklist,sign_2w,date,5/1/2024,,two_reads_agree
 CIW_MSR_0524,100,CIW,ciw_checklist,sign_3w,signature,sig,,two_reads_agree
 CIW_MSR_0524,100,CIW,ciw_checklist,sign_3w,date,5-1-24,,two_reads_agree
 CIW_MSR_0524,100,CIW,ciw_checklist,comments,value,-,,two_reads_agree
-CIW_MSR_0524,100,CIW,ciw_checklist,wc_print,print_name,[name],[name],eye_unsure
-CIW_MSR_0524,100,CIW,ciw_checklist,wc_print,signature,sig,sig,eye_unsure
+CIW_MSR_0524,100,CIW,ciw_checklist,wc_print,print_name,[name],,eye
+CIW_MSR_0524,100,CIW,ciw_checklist,wc_print,signature,sig,,eye
 CIW_MSR_0524,100,CIW,ciw_checklist,wc_print,date,5.1.28,5.1.24,eye_unsure
 CIW_MSR_0524,101,CIW,ciw_checklist,page,form,ciw_wc,,two_reads_agree
 CIW_MSR_0524,101,CIW,ciw_checklist,day,value,Thursday,,two_reads_agree
 CIW_MSR_0524,101,CIW,ciw_checklist,date,value,5-2-24,,two_reads_agree
 CIW_MSR_0524,101,CIW,ciw_checklist,w1_2300,value,59,,two_reads_agree
 CIW_MSR_0524,101,CIW,ciw_checklist,w1_2400,value,58,,two_reads_agree
-CIW_MSR_0524,101,CIW,ciw_checklist,w1_0100,value,57,,two_reads_agree
+CIW_MSR_0524,101,CIW,ciw_checklist,w1_0100,value,52,,eye
 CIW_MSR_0524,101,CIW,ciw_checklist,w1_0200,value,56,,two_reads_agree
 CIW_MSR_0524,101,CIW,ciw_checklist,w1_0300,value,55,,two_reads_agree
 CIW_MSR_0524,101,CIW,ciw_checklist,w1_0400,value,55,,two_reads_agree
@@ -237,7 +237,7 @@ CIW_MSR_0524,103,CIW,ciw_checklist,b_off_stage1,value,-,,two_reads_agree
 CIW_MSR_0524,103,CIW,ciw_checklist,injuries,yes_no,-,,two_reads_agree
 CIW_MSR_0524,103,CIW,ciw_checklist,injuries,text,-,,two_reads_agree
 CIW_MSR_0524,103,CIW,ciw_checklist,injury_docs,value,-,,two_reads_agree
-CIW_MSR_0524,103,CIW,ciw_checklist,sign_1w,signature,sig,sig,eye_unsure
+CIW_MSR_0524,103,CIW,ciw_checklist,sign_1w,signature,sig,,eye
 CIW_MSR_0524,103,CIW,ciw_checklist,sign_1w,date,5.4.24,5-4 24,eye_unsure
 CIW_MSR_0524,103,CIW,ciw_checklist,sign_2w,signature,sig,,two_reads_agree
 CIW_MSR_0524,103,CIW,ciw_checklist,sign_2w,date,5-4-24,,two_reads_agree
@@ -303,7 +303,7 @@ CIW_MSR_0524,104,CIW,ciw_checklist,sign_1w,signature,sig,,eye
 CIW_MSR_0524,104,CIW,ciw_checklist,sign_1w,date,5.5.24,,eye
 CIW_MSR_0524,104,CIW,ciw_checklist,sign_2w,signature,sig,,two_reads_agree
 CIW_MSR_0524,104,CIW,ciw_checklist,sign_2w,date,5-5-24,,two_reads_agree
-CIW_MSR_0524,104,CIW,ciw_checklist,sign_3w,signature,sig,sig,eye_unsure
+CIW_MSR_0524,104,CIW,ciw_checklist,sign_3w,signature,sig,,eye
 CIW_MSR_0524,104,CIW,ciw_checklist,sign_3w,date,5-5-24,5.5.24,eye_unsure
 CIW_MSR_0524,104,CIW,ciw_checklist,comments,value,-,,two_reads_agree
 CIW_MSR_0524,104,CIW,ciw_checklist,wc_print,print_name,[name],,two_reads_agree
@@ -567,7 +567,7 @@ CIW_MSR_0524,109,CIW,ciw_checklist,w1_0200,value,56,,eye
 CIW_MSR_0524,109,CIW,ciw_checklist,w1_0300,value,56,,two_reads_agree
 CIW_MSR_0524,109,CIW,ciw_checklist,w1_0400,value,55,,two_reads_agree
 CIW_MSR_0524,109,CIW,ciw_checklist,w1_0500,value,54,,two_reads_agree
-CIW_MSR_0524,109,CIW,ciw_checklist,w1_0600,value,54,57,eye_unsure
+CIW_MSR_0524,109,CIW,ciw_checklist,w1_0600,value,54,,eye
 CIW_MSR_0524,109,CIW,ciw_checklist,w2_0700,value,61,,two_reads_agree
 CIW_MSR_0524,109,CIW,ciw_checklist,w2_0800,value,61,,two_reads_agree
 CIW_MSR_0524,109,CIW,ciw_checklist,w2_0900,value,62,,two_reads_agree
@@ -678,16 +678,16 @@ CIW_MSR_0524,110,CIW,ciw_checklist,sign_2w,date,5-11-24,,two_reads_agree
 CIW_MSR_0524,110,CIW,ciw_checklist,sign_3w,signature,sig,,two_reads_agree
 CIW_MSR_0524,110,CIW,ciw_checklist,sign_3w,date,5-11-24,,two_reads_agree
 CIW_MSR_0524,110,CIW,ciw_checklist,comments,value,-,,two_reads_agree
-CIW_MSR_0524,110,CIW,ciw_checklist,wc_print,print_name,[name],[name],eye_unsure
-CIW_MSR_0524,110,CIW,ciw_checklist,wc_print,signature,sig,sig,eye_unsure
+CIW_MSR_0524,110,CIW,ciw_checklist,wc_print,print_name,[name],,eye
+CIW_MSR_0524,110,CIW,ciw_checklist,wc_print,signature,sig,,eye
 CIW_MSR_0524,110,CIW,ciw_checklist,wc_print,date,5.11.28,5.11.24,eye_unsure
 CIW_MSR_0524,111,CIW,ciw_checklist,page,form,ciw_wc,,two_reads_agree
 CIW_MSR_0524,111,CIW,ciw_checklist,day,value,Sunday,,two_reads_agree
 CIW_MSR_0524,111,CIW,ciw_checklist,date,value,5-12-24,,two_reads_agree
-CIW_MSR_0524,111,CIW,ciw_checklist,w1_2300,value,59,57,eye_unsure
+CIW_MSR_0524,111,CIW,ciw_checklist,w1_2300,value,57,59,eye_unsure
 CIW_MSR_0524,111,CIW,ciw_checklist,w1_2400,value,58,,two_reads_agree
 CIW_MSR_0524,111,CIW,ciw_checklist,w1_0100,value,57,,two_reads_agree
-CIW_MSR_0524,111,CIW,ciw_checklist,w1_0200,value,56,,two_reads_agree
+CIW_MSR_0524,111,CIW,ciw_checklist,w1_0200,value,54,,eye
 CIW_MSR_0524,111,CIW,ciw_checklist,w1_0300,value,56,,two_reads_agree
 CIW_MSR_0524,111,CIW,ciw_checklist,w1_0400,value,56,,two_reads_agree
 CIW_MSR_0524,111,CIW,ciw_checklist,w1_0500,value,57,,two_reads_agree
@@ -924,7 +924,7 @@ CIW_MSR_0524,114,CIW,ciw_checklist,sign_1w,signature,sig,,eye
 CIW_MSR_0524,114,CIW,ciw_checklist,sign_1w,date,5.15.24,,eye
 CIW_MSR_0524,114,CIW,ciw_checklist,sign_2w,signature,sig,,two_reads_agree
 CIW_MSR_0524,114,CIW,ciw_checklist,sign_2w,date,5-15-24,,two_reads_agree
-CIW_MSR_0524,114,CIW,ciw_checklist,sign_3w,signature,sig,sig,eye_unsure
+CIW_MSR_0524,114,CIW,ciw_checklist,sign_3w,signature,sig,,eye
 CIW_MSR_0524,114,CIW,ciw_checklist,sign_3w,date,5.15-24,5 15-24,eye_unsure
 CIW_MSR_0524,114,CIW,ciw_checklist,comments,value,-,,two_reads_agree
 CIW_MSR_0524,114,CIW,ciw_checklist,wc_print,print_name,[name],,eye
@@ -982,15 +982,15 @@ CIW_MSR_0524,115,CIW,ciw_checklist,b_off_stage1,value,-,,two_reads_agree
 CIW_MSR_0524,115,CIW,ciw_checklist,injuries,yes_no,-,,two_reads_agree
 CIW_MSR_0524,115,CIW,ciw_checklist,injuries,text,-,,two_reads_agree
 CIW_MSR_0524,115,CIW,ciw_checklist,injury_docs,value,-,,two_reads_agree
-CIW_MSR_0524,115,CIW,ciw_checklist,sign_1w,signature,sig,sig,eye_unsure
+CIW_MSR_0524,115,CIW,ciw_checklist,sign_1w,signature,sig,,eye
 CIW_MSR_0524,115,CIW,ciw_checklist,sign_1w,date,5.16.24,5.16.27,eye_unsure
 CIW_MSR_0524,115,CIW,ciw_checklist,sign_2w,signature,sig,,eye
 CIW_MSR_0524,115,CIW,ciw_checklist,sign_2w,date,5.16.24,,eye
 CIW_MSR_0524,115,CIW,ciw_checklist,sign_3w,signature,sig,,two_reads_agree
 CIW_MSR_0524,115,CIW,ciw_checklist,sign_3w,date,5-16-24,,two_reads_agree
 CIW_MSR_0524,115,CIW,ciw_checklist,comments,value,-,,two_reads_agree
-CIW_MSR_0524,115,CIW,ciw_checklist,wc_print,print_name,[name],[name],eye_unsure
-CIW_MSR_0524,115,CIW,ciw_checklist,wc_print,signature,sig,sig,eye_unsure
+CIW_MSR_0524,115,CIW,ciw_checklist,wc_print,print_name,[name],,eye
+CIW_MSR_0524,115,CIW,ciw_checklist,wc_print,signature,sig,,eye
 CIW_MSR_0524,115,CIW,ciw_checklist,wc_print,date,5.16.24,5.16.28,eye_unsure
 CIW_MSR_0524,116,CIW,ciw_checklist,page,form,ciw_wc,,two_reads_agree
 CIW_MSR_0524,116,CIW,ciw_checklist,day,value,Friday,,two_reads_agree
@@ -1108,7 +1108,7 @@ CIW_MSR_0524,117,CIW,ciw_checklist,injuries,text,-,,two_reads_agree
 CIW_MSR_0524,117,CIW,ciw_checklist,injury_docs,value,-,,two_reads_agree
 CIW_MSR_0524,117,CIW,ciw_checklist,sign_1w,signature,sig,,two_reads_agree
 CIW_MSR_0524,117,CIW,ciw_checklist,sign_1w,date,5-18-24,,two_reads_agree
-CIW_MSR_0524,117,CIW,ciw_checklist,sign_2w,signature,sig,sig,eye_unsure
+CIW_MSR_0524,117,CIW,ciw_checklist,sign_2w,signature,sig,,eye
 CIW_MSR_0524,117,CIW,ciw_checklist,sign_2w,date,518-24,5/18-24,eye_unsure
 CIW_MSR_0524,117,CIW,ciw_checklist,sign_3w,signature,sig,,two_reads_agree
 CIW_MSR_0524,117,CIW,ciw_checklist,sign_3w,date,5-18-24,,two_reads_agree
@@ -1313,7 +1313,7 @@ CIW_MSR_0524,121,CIW,ciw_checklist,w1_0300,value,55,,two_reads_agree
 CIW_MSR_0524,121,CIW,ciw_checklist,w1_0400,value,54,,two_reads_agree
 CIW_MSR_0524,121,CIW,ciw_checklist,w1_0500,value,54,,two_reads_agree
 CIW_MSR_0524,121,CIW,ciw_checklist,w1_0600,value,55,,two_reads_agree
-CIW_MSR_0524,121,CIW,ciw_checklist,w2_0700,value,56,,two_reads_agree
+CIW_MSR_0524,121,CIW,ciw_checklist,w2_0700,value,54,,eye
 CIW_MSR_0524,121,CIW,ciw_checklist,w2_0800,value,57,,two_reads_agree
 CIW_MSR_0524,121,CIW,ciw_checklist,w2_0900,value,58,,two_reads_agree
 CIW_MSR_0524,121,CIW,ciw_checklist,w2_1000,value,59,,two_reads_agree
@@ -1378,7 +1378,7 @@ CIW_MSR_0524,122,CIW,ciw_checklist,w1_0600,value,54,,two_reads_agree
 CIW_MSR_0524,122,CIW,ciw_checklist,w2_0700,value,55,,two_reads_agree
 CIW_MSR_0524,122,CIW,ciw_checklist,w2_0800,value,55,,two_reads_agree
 CIW_MSR_0524,122,CIW,ciw_checklist,w2_0900,value,56,,two_reads_agree
-CIW_MSR_0524,122,CIW,ciw_checklist,w2_1000,value,56,54,eye_unsure
+CIW_MSR_0524,122,CIW,ciw_checklist,w2_1000,value,54,,eye
 CIW_MSR_0524,122,CIW,ciw_checklist,w2_1100,value,61,,two_reads_agree
 CIW_MSR_0524,122,CIW,ciw_checklist,w2_1200,value,61,,two_reads_agree
 CIW_MSR_0524,122,CIW,ciw_checklist,w2_1300,value,61,,two_reads_agree
@@ -1420,11 +1420,11 @@ CIW_MSR_0524,122,CIW,ciw_checklist,sign_1w,signature,sig,,eye
 CIW_MSR_0524,122,CIW,ciw_checklist,sign_1w,date,5.23.24,,eye
 CIW_MSR_0524,122,CIW,ciw_checklist,sign_2w,signature,sig,,two_reads_agree
 CIW_MSR_0524,122,CIW,ciw_checklist,sign_2w,date,5/23/2024,,two_reads_agree
-CIW_MSR_0524,122,CIW,ciw_checklist,sign_3w,signature,sig,sig,eye_unsure
+CIW_MSR_0524,122,CIW,ciw_checklist,sign_3w,signature,sig,,eye
 CIW_MSR_0524,122,CIW,ciw_checklist,sign_3w,date,5.23.24,5 23 24,eye_unsure
 CIW_MSR_0524,122,CIW,ciw_checklist,comments,value,-,,two_reads_agree
-CIW_MSR_0524,122,CIW,ciw_checklist,wc_print,print_name,[name],[name],eye_unsure
-CIW_MSR_0524,122,CIW,ciw_checklist,wc_print,signature,sig,sig,eye_unsure
+CIW_MSR_0524,122,CIW,ciw_checklist,wc_print,print_name,[name],,eye
+CIW_MSR_0524,122,CIW,ciw_checklist,wc_print,signature,sig,,eye
 CIW_MSR_0524,122,CIW,ciw_checklist,wc_print,date,5.23.24,5.23.28,eye_unsure
 CIW_MSR_0524,123,CIW,ciw_checklist,page,form,ciw_wc,,two_reads_agree
 CIW_MSR_0524,123,CIW,ciw_checklist,day,value,Friday,,two_reads_agree
@@ -1482,7 +1482,7 @@ CIW_MSR_0524,123,CIW,ciw_checklist,sign_1w,signature,sig,,eye
 CIW_MSR_0524,123,CIW,ciw_checklist,sign_1w,date,5.24.24,,eye
 CIW_MSR_0524,123,CIW,ciw_checklist,sign_2w,signature,sig,,two_reads_agree
 CIW_MSR_0524,123,CIW,ciw_checklist,sign_2w,date,5-24-24,,two_reads_agree
-CIW_MSR_0524,123,CIW,ciw_checklist,sign_3w,signature,sig,sig,eye_unsure
+CIW_MSR_0524,123,CIW,ciw_checklist,sign_3w,signature,sig,,eye
 CIW_MSR_0524,123,CIW,ciw_checklist,sign_3w,date,5 24 24,5.24.24,eye_unsure
 CIW_MSR_0524,123,CIW,ciw_checklist,comments,value,-,,two_reads_agree
 CIW_MSR_0524,123,CIW,ciw_checklist,wc_print,print_name,[name],,eye
@@ -1604,7 +1604,7 @@ CIW_MSR_0524,125,CIW,ciw_checklist,injuries,text,-,,two_reads_agree
 CIW_MSR_0524,125,CIW,ciw_checklist,injury_docs,value,-,,two_reads_agree
 CIW_MSR_0524,125,CIW,ciw_checklist,sign_1w,signature,sig,,two_reads_agree
 CIW_MSR_0524,125,CIW,ciw_checklist,sign_1w,date,5-25-24,,two_reads_agree
-CIW_MSR_0524,125,CIW,ciw_checklist,sign_2w,signature,sig,sig,eye_unsure
+CIW_MSR_0524,125,CIW,ciw_checklist,sign_2w,signature,sig,,eye
 CIW_MSR_0524,125,CIW,ciw_checklist,sign_2w,date,5 25-24,5 25.24,eye_unsure
 CIW_MSR_0524,125,CIW,ciw_checklist,sign_3w,signature,sig,,two_reads_agree
 CIW_MSR_0524,125,CIW,ciw_checklist,sign_3w,date,5-25-24,,two_reads_agree
@@ -1619,7 +1619,7 @@ CIW_MSR_0524,126,CIW,ciw_checklist,w1_2300,value,59,,two_reads_agree
 CIW_MSR_0524,126,CIW,ciw_checklist,w1_2400,value,58,,two_reads_agree
 CIW_MSR_0524,126,CIW,ciw_checklist,w1_0100,value,57,,two_reads_agree
 CIW_MSR_0524,126,CIW,ciw_checklist,w1_0200,value,56,,two_reads_agree
-CIW_MSR_0524,126,CIW,ciw_checklist,w1_0300,value,53,55,eye_unsure
+CIW_MSR_0524,126,CIW,ciw_checklist,w1_0300,value,59,53,eye_unsure
 CIW_MSR_0524,126,CIW,ciw_checklist,w1_0400,value,54,,two_reads_agree
 CIW_MSR_0524,126,CIW,ciw_checklist,w1_0500,value,52,,two_reads_agree
 CIW_MSR_0524,126,CIW,ciw_checklist,w1_0600,value,54,,two_reads_agree
@@ -1733,8 +1733,8 @@ CIW_MSR_0524,127,CIW,ciw_checklist,sign_2w,date,5/27/2024,,two_reads_agree
 CIW_MSR_0524,127,CIW,ciw_checklist,sign_3w,signature,sig,,two_reads_agree
 CIW_MSR_0524,127,CIW,ciw_checklist,sign_3w,date,5-27-24,,two_reads_agree
 CIW_MSR_0524,127,CIW,ciw_checklist,comments,value,-,,two_reads_agree
-CIW_MSR_0524,127,CIW,ciw_checklist,wc_print,print_name,[name],[name],eye_unsure
-CIW_MSR_0524,127,CIW,ciw_checklist,wc_print,signature,sig,sig,eye_unsure
+CIW_MSR_0524,127,CIW,ciw_checklist,wc_print,print_name,[name],,eye
+CIW_MSR_0524,127,CIW,ciw_checklist,wc_print,signature,sig,,eye
 CIW_MSR_0524,127,CIW,ciw_checklist,wc_print,date,5/28/24,5/29/24,eye_unsure
 CIW_MSR_0524,127,CIW,ciw_checklist,page,note,circled 4 left of the watch commander signature,,eye
 CIW_MSR_0524,128,CIW,ciw_checklist,page,form,ciw_wc,,two_reads_agree
@@ -1750,7 +1750,7 @@ CIW_MSR_0524,128,CIW,ciw_checklist,w1_0500,value,54,,two_reads_agree
 CIW_MSR_0524,128,CIW,ciw_checklist,w1_0600,value,58,,two_reads_agree
 CIW_MSR_0524,128,CIW,ciw_checklist,w2_0700,value,59,,two_reads_agree
 CIW_MSR_0524,128,CIW,ciw_checklist,w2_0800,value,60,,two_reads_agree
-CIW_MSR_0524,128,CIW,ciw_checklist,w2_0900,value,60,66,eye_unsure
+CIW_MSR_0524,128,CIW,ciw_checklist,w2_0900,value,66,,eye
 CIW_MSR_0524,128,CIW,ciw_checklist,w2_1000,value,62,,two_reads_agree
 CIW_MSR_0524,128,CIW,ciw_checklist,w2_1100,value,64,,two_reads_agree
 CIW_MSR_0524,128,CIW,ciw_checklist,w2_1200,value,69,,two_reads_agree
@@ -1913,11 +1913,11 @@ CIW_MSR_0524,130,CIW,ciw_checklist,b_off_stage1,value,-,,two_reads_agree
 CIW_MSR_0524,130,CIW,ciw_checklist,injuries,yes_no,-,,two_reads_agree
 CIW_MSR_0524,130,CIW,ciw_checklist,injuries,text,-,,two_reads_agree
 CIW_MSR_0524,130,CIW,ciw_checklist,injury_docs,value,-,,two_reads_agree
-CIW_MSR_0524,130,CIW,ciw_checklist,sign_1w,signature,sig,sig,eye_unsure
+CIW_MSR_0524,130,CIW,ciw_checklist,sign_1w,signature,sig,,eye
 CIW_MSR_0524,130,CIW,ciw_checklist,sign_1w,date,5-31.24,5.31.24,eye_unsure
 CIW_MSR_0524,130,CIW,ciw_checklist,sign_2w,signature,sig,,two_reads_agree
 CIW_MSR_0524,130,CIW,ciw_checklist,sign_2w,date,5-31-24,,two_reads_agree
-CIW_MSR_0524,130,CIW,ciw_checklist,sign_3w,signature,sig,sig,eye_unsure
+CIW_MSR_0524,130,CIW,ciw_checklist,sign_3w,signature,sig,,eye
 CIW_MSR_0524,130,CIW,ciw_checklist,sign_3w,date,5-31-24,5-3/24,eye_unsure
 CIW_MSR_0524,130,CIW,ciw_checklist,comments,value,-,,two_reads_agree
 CIW_MSR_0524,130,CIW,ciw_checklist,wc_print,print_name,[name],,two_reads_agree

@@ -1439,6 +1439,54 @@ NKSP_MSR_0624,311,NKSP,Control Rooftop,cdcr_2030,,6-19,2024-06-19,written,2100,,
 NKSP_MSR_0624,311,NKSP,Control Rooftop,cdcr_2030,,6-19,2024-06-19,written,2200,,76,76,clear,,two_reads_agree
 NKSP_MSR_0624,311,NKSP,Control Rooftop,cdcr_2030,,6-19,2024-06-19,written,2300,,73,73,clear,,two_reads_agree
 NKSP_MSR_0624,311,NKSP,Control Rooftop,cdcr_2030,,6-19,2024-06-19,written,2400,,69,69,clear,,two_reads_agree
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,0100,,68,68,clear,,two_reads_agree
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,0200,,67,67,clear,,two_reads_agree
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,0300,,63,63,clear,,dispute_decided
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,0400,,62,62,clear,,two_reads_agree
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,0500,,60,60,clear,,two_reads_agree_after_doubt
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,0600,,59,59,clear,,two_reads_agree_after_doubt
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,0700,,61,61,clear,,two_reads_agree
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,0800,,68,68,clear,,two_reads_agree_after_doubt
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,0900,,74,74,clear,,two_reads_agree
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,1000,,77,77,clear,,two_reads_agree
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,1100,,79,79,clear,,two_reads_agree
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,1200,,82,82,clear,,two_reads_agree_after_doubt
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,1300,,72,72,ambiguous,82,adjudicated
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,1400,,86,86,ambiguous,88,adjudicated
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,1500,,85,85,ambiguous,65,adjudicated
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,1600,,90,90,clear,,dispute_decided
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,1700,,90,90,clear,,two_reads_agree_after_doubt
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,1800,,90,90,clear,,two_reads_agree_after_doubt
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,1900,,85,85,unsure,,adjudicated
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,2000,,86,86,clear,,two_reads_agree_after_doubt
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,2100,,83,83,clear,,dispute_decided
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,2200,,79,79,clear,,two_reads_agree
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,2300,,76,76,clear,,two_reads_agree
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6 20,2024-06-20,written,2400,,72,72,clear,,two_reads_agree
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,0100,,72,72,clear,,two_reads_agree
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,0200,,70,70,clear,,dispute_decided
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,0300,,65,65,clear,,two_reads_agree
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,0400,,65,65,clear,,two_reads_agree
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,0500,,62,62,clear,,two_reads_agree_after_doubt
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,0600,,61,61,clear,,two_reads_agree
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,0700,,64,64,clear,,two_reads_agree
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,0800,,72,72,clear,,two_reads_agree_after_doubt
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,0900,,76,76,ambiguous,78,adjudicated
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,1000,,80,80,clear,,two_reads_agree_after_doubt
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,1100,,85,85,ambiguous,75,adjudicated
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,1200,,85,85,ambiguous,75,adjudicated
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,1300,,79,79,ambiguous,89,adjudicated
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,1400,,80,80,ambiguous,81,adjudicated
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,1500,,x,,illegible,,
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,1600,,95,95,clear,,researcher_review
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,1700,,94,94,clear,,researcher_review
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,1800,,94,94,clear,,researcher_review
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,1900,,94,94,unsure,,adjudicated
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,2000,,72,72,ambiguous,82,adjudicated
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,2100,,68,68,ambiguous,88,adjudicated
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,2200,,x,,illegible,,
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,2300,,80,80,unsure,,adjudicated
+NKSP_MSR_0624,320,NKSP,Central Rooftop,cdcr_2030,,6/21,2024-06-21,written,2400,,71,71,ambiguous,77,adjudicated
 NKSP_MSR_0624,329,NKSP,Central Control Rooftop,cdcr_2030,,06/22,2024-06-22,written,0100,,74,74,clear,,two_reads_agree
 NKSP_MSR_0624,329,NKSP,Central Control Rooftop,cdcr_2030,,06/22,2024-06-22,written,0200,,70,70,clear,,two_reads_agree
 NKSP_MSR_0624,329,NKSP,Central Control Rooftop,cdcr_2030,,06/22,2024-06-22,written,0300,,68,68,clear,,two_reads_agree

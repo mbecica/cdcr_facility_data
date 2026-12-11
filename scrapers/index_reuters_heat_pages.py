@@ -263,6 +263,7 @@ DUPLICATES = {
 # plus the console's own In Temp/Hum), filed after each CDCR 2030 outside record. Identified
 # Nov 2026 from whole-page OCR (rotated for August) and page order; titles don't OCR.
 WEATHER_STATION_EXPORTS = {
+    'NKSP_MSR_0524_Redacted.pdf': '43-50, 52-59, 101-108, 110-117, 119-126, 128-135, 177-184, 186-189, 191-194, 236-243, 245-252, 254-260, 303-306, 308-311, 313-316, 318-321',  # printouts scanned upside down or sideways; were other_form or blank until checked by eye Dec 9
     'NKSP_MSR_0624_Redacted.pdf': '43-46, 48-55, 97-104, 106-113, 115-122, 164-171, 173-180, 182-189, 191-198, 240-247, 249-256, 258-265, 267-270, 312-319, 321-328, 330-337',
     'NKSP_MSR_0724_Redacted.pdf': '52-59, 61-68, 70-77, 134-141, 143-150, 152-159, 161-168, 210-217, 219-226, 228-235, 237-244, 298-305, 307-314, 316-323, 326-333, 375-382',
     'NKSP_MSR_0824_Redaction.pdf': '42-49, 51-58, 104-111, 113-120, 122-129, 131-138, 178-185, 187-194, 196-203, 245-252, 254-261, 263-270, 317-324, 326-333, 335-342, 344-351',
@@ -296,6 +297,7 @@ FORM_BY_EYE = {
         'CIM_MSR_0524_Redacted.pdf': '105-112', 'CIM_MSR_0624_Redacted.pdf': '7',
         'CIM_MSR_0924_Redacted.pdf': '123, 125',
         'CEN_MSR_0724_Redacted.pdf': '32',
+        'NKSP_MSR_0624_Redacted.pdf': '320',  # Attachment 10 outside record between two printout runs (by eye Dec 9)
     },
 }
 INDOOR_PAGES = ROOT / 'data' / 'heat' / 'heat_plan_2024' / 'indoor' / 'pages.csv'

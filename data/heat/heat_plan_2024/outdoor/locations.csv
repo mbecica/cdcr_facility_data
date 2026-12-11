@@ -853,6 +853,7 @@ CIW_MSR_0524,97,CIW,TOWER-1,48,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at
 CIW_MSR_0524,98,CIW,TOWER-1,48,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
 CIW_MSR_0524,99,CIW,TOWER 1,48,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
 CIW_MSR_0524,100,CIW,TOWER I,24,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
+CIW_MSR_0524,101,CIW,TOWER I,24,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
 CIW_MSR_0524,102,CIW,TOWER I,24,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
 CIW_MSR_0524,103,CIW,TOWER I,24,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
 CIW_MSR_0524,104,CIW,TOWER I,24,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures)
@@ -2075,6 +2076,7 @@ NKSP_MSR_0624,248,NKSP,Control Roof Top,47,Central Control Rooftop,NKSP-OUT-CENT
 NKSP_MSR_0624,257,NKSP,Central Control Rooftop,48,Central Control Rooftop,NKSP-OUT-CENTRAL-CONTROL-ROOFTOP,written,,,NKSP-309,on roof of building,written,
 NKSP_MSR_0624,266,NKSP,CENTRAL CONTROL ROOFTOP,48,Central Control Rooftop,NKSP-OUT-CENTRAL-CONTROL-ROOFTOP,written,,,NKSP-309,on roof of building,written,
 NKSP_MSR_0624,311,NKSP,Control Rooftop,48,Central Control Rooftop,NKSP-OUT-CENTRAL-CONTROL-ROOFTOP,written,,,NKSP-309,on roof of building,written,
+NKSP_MSR_0624,320,NKSP,Central Rooftop,46,Central Control Rooftop,NKSP-OUT-CENTRAL-CONTROL-ROOFTOP,written,,,NKSP-309,on roof of building,written,
 NKSP_MSR_0624,329,NKSP,Central Control Rooftop,48,Central Control Rooftop,NKSP-OUT-CENTRAL-CONTROL-ROOFTOP,written,,,NKSP-309,on roof of building,written,
 NKSP_MSR_0724,51,NKSP,Central Rooftop,48,Central Control Rooftop,NKSP-OUT-CENTRAL-CONTROL-ROOFTOP,written,,,NKSP-309,on roof of building,written,
 NKSP_MSR_0724,60,NKSP,Central Control Rooftop,48,Central Control Rooftop,NKSP-OUT-CENTRAL-CONTROL-ROOFTOP,written,,,NKSP-309,on roof of building,written,
