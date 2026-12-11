@@ -20,7 +20,7 @@ COR_MSR_0624,34,COR,nouo,inmates_1,row,none,,two_reads_agree
 COR_MSR_0624,34,COR,nouo,page,contraband,N/A,,two_reads_agree
 COR_MSR_0624,34,COR,nouo,page,analysis,This is an isolated incident.,,two_reads_agree
 COR_MSR_0624,34,COR,nouo,page,footer,"Original: Watch Commander ; CC: Warden, Chief Deputy Warden, Associate Wardens, Correctional Captain, Facility Captains",,two_reads_agree
-COR_MSR_0624,34,COR,nouo,staff_1,row,-,,eye
+COR_MSR_0624,34,COR,nouo,staff_1,row,-,,dispute_decided
 COR_MSR_0624,85,COR,nouo,page,kind,report,,two_reads_agree
 COR_MSR_0624,85,COR,nouo,page,page_of,-,,two_reads_agree
 COR_MSR_0624,85,COR,nouo,page,to,WARDEN (A) / Corcoran State Prison,,two_reads_agree
@@ -58,7 +58,7 @@ COR_MSR_0624,86,COR,nouo,page,notify_aod,no,,two_reads_agree
 COR_MSR_0624,86,COR,nouo,page,notify_warden,no,,two_reads_agree
 COR_MSR_0624,86,COR,nouo,page,notify_hq_aod,no,,two_reads_agree
 COR_MSR_0624,86,COR,nouo,page,notify_oig,no,,two_reads_agree
-COR_MSR_0624,86,COR,nouo,page,description,"On June 25, 2024, at approximately 1800 hours, 4A3L Building inside (sections) temperature reached 90 degrees, per Operational Procedure (OP) 208, Stage II Heat Alert has been activated. Per OP 208, staff has been informed to increase their observation of inmates on heat risk medications. Medical staff has been notified of Stage II activation; Medical staff will conduct welfare checks on inmates as well. All inmates were reminded section showers are available if needed, cold water and spray bottles are available if needed. // UHT Stage II protocols has been activated in accordance with Operational Procedures (OP) 208, all procedures will be adhered too. // Plant Ops will be contacted and made aware of conditions in 4A3L Building. // UPDATE: At 1900 hours 4A3L's inside temperate dropped below 90 degrees and Stage II was deactivated.",,eye
+COR_MSR_0624,86,COR,nouo,page,description,"On June 25, 2024, at approximately 1800 hours, 4A3L Building inside (sections) temperature reached 90 degrees, per Operational Procedure (OP) 208, Stage II Heat Alert has been activated. Per OP 208, staff has been informed to increase their observation of inmates on heat risk medications. Medical staff has been notified of Stage II activation; Medical staff will conduct welfare checks on inmates as well. All inmates were reminded section showers are available if needed, cold water and spray bottles are available if needed. // UHT Stage II protocols has been activated in accordance with Operational Procedures (OP) 208, all procedures will be adhered too. // Plant Ops will be contacted and made aware of conditions in 4A3L Building. // UPDATE: At 1900 hours 4A3L's inside temperate dropped below 90 degrees and Stage II was deactivated.",,dispute_decided
 COR_MSR_0624,86,COR,nouo,page,location,4A3L BUIDLING,,two_reads_agree
 COR_MSR_0624,86,COR,nouo,staff_1,row,SGT ; N/A,,two_reads_agree
 COR_MSR_0624,86,COR,nouo,inmates_1,row,none,,two_reads_agree
@@ -104,7 +104,7 @@ COR_MSR_0624,90,COR,nouo,page,notify_aod,no,,two_reads_agree
 COR_MSR_0624,90,COR,nouo,page,notify_warden,no,,two_reads_agree
 COR_MSR_0624,90,COR,nouo,page,notify_hq_aod,no,,two_reads_agree
 COR_MSR_0624,90,COR,nouo,page,notify_oig,no,,two_reads_agree
-COR_MSR_0624,90,COR,nouo,page,description,"STAGE II HEAT ALERT // On June 27, 2024, at approximately 20:00 hours, 4A3L Building inside (sections) temperature reached 90.1 degrees, per Operational Procedure (OP) 208, Stage II Heat Alert has been activated. // Per OP 208, staff has been informed to increase their observation of inmates on heat risk medications. Medical staff has been notified of Stage II activation; Medical staff will conduct welfare checks on inmates as well. // All inmates were reminded section showers are available if needed, cold water and spray bottles are available if needed. // UHT Stage II protocols has been activated in accordance with Operational Procedures (OP) 208, all procedures will be adhered too. // Plant Ops will be contacted and made aware of conditions in 4A3L Building. // Staff Injuries: None / Inmate Injuries: None / Forced used: None",,eye
+COR_MSR_0624,90,COR,nouo,page,description,"STAGE II HEAT ALERT // On June 27, 2024, at approximately 20:00 hours, 4A3L Building inside (sections) temperature reached 90.1 degrees, per Operational Procedure (OP) 208, Stage II Heat Alert has been activated. // Per OP 208, staff has been informed to increase their observation of inmates on heat risk medications. Medical staff has been notified of Stage II activation; Medical staff will conduct welfare checks on inmates as well. // All inmates were reminded section showers are available if needed, cold water and spray bottles are available if needed. // UHT Stage II protocols has been activated in accordance with Operational Procedures (OP) 208, all procedures will be adhered too. // Plant Ops will be contacted and made aware of conditions in 4A3L Building. // Staff Injuries: None / Inmate Injuries: None / Forced used: None",,dispute_decided
 COR_MSR_0624,90,COR,nouo,page,location,RHU,,two_reads_agree
 COR_MSR_0624,90,COR,nouo,staff_1,row,Sgt. ; N/A,,two_reads_agree
 COR_MSR_0624,90,COR,nouo,staff_2,row,- ; N/A,,two_reads_agree
@@ -199,7 +199,7 @@ COR_MSR_0724,19,COR,nouo,inmates_1,row,none,,two_reads_agree
 COR_MSR_0724,19,COR,nouo,page,contraband,N/A,,two_reads_agree
 COR_MSR_0724,19,COR,nouo,page,analysis,Isolated Incident,,two_reads_agree
 COR_MSR_0724,19,COR,nouo,page,footer,"Original: Watch Commander ; CC: Warden, Chief Deputy Warden, Associate Wardens, Correctional Captain, Facility Captains",,two_reads_agree
-COR_MSR_0724,19,COR,nouo,staff_1,row,-,,eye
+COR_MSR_0724,19,COR,nouo,staff_1,row,-,,dispute_decided
 COR_MSR_0724,30,COR,nouo,page,kind,report,,two_reads_agree
 COR_MSR_0724,30,COR,nouo,page,page_of,-,,two_reads_agree
 COR_MSR_0724,30,COR,nouo,page,to,WARDEN / Corcoran State Prison,,two_reads_agree
@@ -239,7 +239,7 @@ COR_MSR_0724,36,COR,nouo,page,description,"On July 7, 2024, at approximately 150
 COR_MSR_0724,36,COR,nouo,page,location,Building 3B04,,two_reads_agree
 COR_MSR_0724,36,COR,nouo,inmates_1,row,none,,two_reads_agree
 COR_MSR_0724,36,COR,nouo,page,contraband,N/A,,two_reads_agree
-COR_MSR_0724,36,COR,nouo,staff_1,row,-,,eye
+COR_MSR_0724,36,COR,nouo,staff_1,row,-,,dispute_decided
 COR_MSR_0724,41,COR,nouo,page,kind,report,,two_reads_agree
 COR_MSR_0724,41,COR,nouo,page,page_of,-,,two_reads_agree
 COR_MSR_0724,41,COR,nouo,page,to,WARDEN / Corcoran State Prison,,two_reads_agree
@@ -349,7 +349,7 @@ COR_MSR_0724,62,COR,nouo,inmates_1,row,none,,two_reads_agree
 COR_MSR_0724,62,COR,nouo,page,contraband,N/A,,two_reads_agree
 COR_MSR_0724,62,COR,nouo,page,analysis,Isolated Incident,,two_reads_agree
 COR_MSR_0724,62,COR,nouo,page,footer,"Original: Watch Commander ; CC: Warden, Chief Deputy Warden, Associate Wardens, Correctional Captain, Facility Captains",,two_reads_agree
-COR_MSR_0724,62,COR,nouo,staff_1,row,-,,eye
+COR_MSR_0724,62,COR,nouo,staff_1,row,-,,dispute_decided
 COR_MSR_0724,83,COR,nouo,page,kind,report,,two_reads_agree
 COR_MSR_0724,83,COR,nouo,page,page_of,-,,two_reads_agree
 COR_MSR_0724,83,COR,nouo,page,to,WARDEN / Corcoran State Prison,,two_reads_agree

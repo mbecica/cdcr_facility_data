@@ -66,7 +66,7 @@ LAC_MSR_0524,11,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0524,11,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0524,11,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
 LAC_MSR_0524,13,LAC,lac_checklist,page,form,lac,,two_reads_agree
-LAC_MSR_0524,13,LAC,lac_checklist,unit,value,KHU,RHU,eye_unsure
+LAC_MSR_0524,13,LAC,lac_checklist,unit,value,KHU,RHU,dispute_decided_unsure
 LAC_MSR_0524,13,LAC,lac_checklist,date,value,5-1-24,,two_reads_agree
 LAC_MSR_0524,13,LAC,lac_checklist,o90_1,left,-,,two_reads_agree
 LAC_MSR_0524,13,LAC,lac_checklist,o90_1,notified_by,-,,two_reads_agree
@@ -165,7 +165,7 @@ LAC_MSR_0524,17,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0524,17,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0524,17,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
 LAC_MSR_0524,19,LAC,lac_checklist,page,form,lac,,two_reads_agree
-LAC_MSR_0524,19,LAC,lac_checklist,unit,value,KHU,RHU,eye_unsure
+LAC_MSR_0524,19,LAC,lac_checklist,unit,value,KHU,RHU,dispute_decided_unsure
 LAC_MSR_0524,19,LAC,lac_checklist,date,value,5/4/24,,two_reads_agree
 LAC_MSR_0524,19,LAC,lac_checklist,o90_1,left,-,,two_reads_agree
 LAC_MSR_0524,19,LAC,lac_checklist,o90_1,notified_by,-,,two_reads_agree
@@ -362,7 +362,7 @@ LAC_MSR_0524,47,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_0524,47,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0524,47,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0524,47,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
-LAC_MSR_0524,47,LAC,lac_checklist,page,note,diagonal line across 95 DEGREES INSIDE items 1-3,,eye
+LAC_MSR_0524,47,LAC,lac_checklist,page,note,diagonal line across 95 DEGREES INSIDE items 1-3,,dispute_decided
 LAC_MSR_0524,49,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_0524,49,LAC,lac_checklist,unit,value,ASU,,two_reads_agree
 LAC_MSR_0524,49,LAC,lac_checklist,date,value,5.8.24,,two_reads_agree
@@ -429,7 +429,7 @@ LAC_MSR_0524,51,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_0524,51,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0524,51,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0524,51,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
-LAC_MSR_0524,51,LAC,lac_checklist,page,note,1/W by 1st/W signature ; 2/w by 2nd/W signature,,eye
+LAC_MSR_0524,51,LAC,lac_checklist,page,note,1/W by 1st/W signature ; 2/w by 2nd/W signature,,dispute_decided
 LAC_MSR_0524,53,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_0524,53,LAC,lac_checklist,unit,value,ASU,,two_reads_agree
 LAC_MSR_0524,53,LAC,lac_checklist,date,value,05/06/24,,two_reads_agree
@@ -497,7 +497,7 @@ LAC_MSR_0524,77,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0524,77,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0524,77,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
 LAC_MSR_0524,80,LAC,lac_checklist,page,form,lac,,two_reads_agree
-LAC_MSR_0524,80,LAC,lac_checklist,unit,value,ASU,,two_reads_agree_one_unsure
+LAC_MSR_0524,80,LAC,lac_checklist,unit,value,ASU,,two_reads_agree_after_doubt
 LAC_MSR_0524,80,LAC,lac_checklist,date,value,5.15.24,,two_reads_agree
 LAC_MSR_0524,80,LAC,lac_checklist,o90_1,left,-,,two_reads_agree
 LAC_MSR_0524,80,LAC,lac_checklist,o90_1,notified_by,-,,two_reads_agree
@@ -729,7 +729,7 @@ LAC_MSR_0524,133,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0524,133,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
 LAC_MSR_0524,135,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_0524,135,LAC,lac_checklist,unit,value,RHU,,two_reads_agree
-LAC_MSR_0524,135,LAC,lac_checklist,date,value,5/27/24,5/22/24,eye_unsure
+LAC_MSR_0524,135,LAC,lac_checklist,date,value,5/27/24,5/22/24,dispute_decided_unsure
 LAC_MSR_0524,135,LAC,lac_checklist,o90_1,left,-,,two_reads_agree
 LAC_MSR_0524,135,LAC,lac_checklist,o90_1,notified_by,-,,two_reads_agree
 LAC_MSR_0524,135,LAC,lac_checklist,o90_1,at_hours,-,,two_reads_agree
@@ -893,11 +893,11 @@ LAC_MSR_0524,143,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0524,143,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0524,143,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
 LAC_MSR_0524,155,LAC,lac_checklist,page,form,lac,,two_reads_agree
-LAC_MSR_0524,155,LAC,lac_checklist,unit,value,RHU,,two_reads_agree_one_unsure
-LAC_MSR_0524,155,LAC,lac_checklist,date,value,5-31-24,,two_reads_agree_one_unsure
-LAC_MSR_0524,155,LAC,lac_checklist,o90_1,left,init,,eye
-LAC_MSR_0524,155,LAC,lac_checklist,o90_1,notified_by,Central Control,x,eye_unsure
-LAC_MSR_0524,155,LAC,lac_checklist,o90_1,at_hours,1100,,eye
+LAC_MSR_0524,155,LAC,lac_checklist,unit,value,RHU,,two_reads_agree_after_doubt
+LAC_MSR_0524,155,LAC,lac_checklist,date,value,5-31-24,,two_reads_agree_after_doubt
+LAC_MSR_0524,155,LAC,lac_checklist,o90_1,left,init,,dispute_decided
+LAC_MSR_0524,155,LAC,lac_checklist,o90_1,notified_by,Central Control,x,dispute_decided_unsure
+LAC_MSR_0524,155,LAC,lac_checklist,o90_1,at_hours,1100,,dispute_decided
 LAC_MSR_0524,155,LAC,lac_checklist,o90_2,value,-,,two_reads_agree
 LAC_MSR_0524,155,LAC,lac_checklist,o90_3,value,-,,two_reads_agree
 LAC_MSR_0524,155,LAC,lac_checklist,o90_4,value,-,,two_reads_agree
@@ -964,9 +964,9 @@ LAC_MSR_0524,159,LAC,lac_checklist,date,value,5-29-24,,two_reads_agree
 LAC_MSR_0524,159,LAC,lac_checklist,o90_1,left,init,,two_reads_agree
 LAC_MSR_0524,159,LAC,lac_checklist,o90_1,notified_by,Central Control,,two_reads_agree
 LAC_MSR_0524,159,LAC,lac_checklist,o90_1,at_hours,1500,,two_reads_agree
-LAC_MSR_0524,159,LAC,lac_checklist,o90_2,value,-,,eye
-LAC_MSR_0524,159,LAC,lac_checklist,o90_3,value,-,,eye
-LAC_MSR_0524,159,LAC,lac_checklist,o90_4,value,-,,eye
+LAC_MSR_0524,159,LAC,lac_checklist,o90_2,value,-,,dispute_decided
+LAC_MSR_0524,159,LAC,lac_checklist,o90_3,value,-,,dispute_decided
+LAC_MSR_0524,159,LAC,lac_checklist,o90_4,value,-,,dispute_decided
 LAC_MSR_0524,159,LAC,lac_checklist,i90_1,left,-,,two_reads_agree
 LAC_MSR_0524,159,LAC,lac_checklist,i90_1,notified_lt_sgt,-,,two_reads_agree
 LAC_MSR_0524,159,LAC,lac_checklist,i90_1,at_hours,-,,two_reads_agree
@@ -991,7 +991,7 @@ LAC_MSR_0524,159,LAC,lac_checklist,b90o_2,value,init,,two_reads_agree
 LAC_MSR_0524,159,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0524,159,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0524,159,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
-LAC_MSR_0524,159,LAC,lac_checklist,page,note,down arrow from o90_1 initials through o90_2 to o90_4,,eye
+LAC_MSR_0524,159,LAC,lac_checklist,page,note,down arrow from o90_1 initials through o90_2 to o90_4,,dispute_decided
 LAC_MSR_0524,161,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_0524,161,LAC,lac_checklist,unit,value,RHU,,two_reads_agree
 LAC_MSR_0524,161,LAC,lac_checklist,date,value,"May 28, 2024",,two_reads_agree
@@ -1130,8 +1130,8 @@ LAC_MSR_0624,11,LAC,lac_checklist,date,value,6-7-2024,,two_reads_agree
 LAC_MSR_0624,11,LAC,lac_checklist,o90_1,left,init,,two_reads_agree
 LAC_MSR_0624,11,LAC,lac_checklist,o90_1,notified_by,Central Control,,two_reads_agree
 LAC_MSR_0624,11,LAC,lac_checklist,o90_1,at_hours,0945,,two_reads_agree
-LAC_MSR_0624,11,LAC,lac_checklist,o90_2,value,-,,eye
-LAC_MSR_0624,11,LAC,lac_checklist,o90_3,value,-,,eye
+LAC_MSR_0624,11,LAC,lac_checklist,o90_2,value,-,,dispute_decided
+LAC_MSR_0624,11,LAC,lac_checklist,o90_3,value,-,,dispute_decided
 LAC_MSR_0624,11,LAC,lac_checklist,o90_4,value,init,,two_reads_agree
 LAC_MSR_0624,11,LAC,lac_checklist,i90_1,left,-,,two_reads_agree
 LAC_MSR_0624,11,LAC,lac_checklist,i90_1,notified_lt_sgt,-,,two_reads_agree
@@ -1150,16 +1150,16 @@ LAC_MSR_0624,11,LAC,lac_checklist,b90i_1,left,-,,two_reads_agree
 LAC_MSR_0624,11,LAC,lac_checklist,b90i_1,notified_lt_sgt,-,,two_reads_agree
 LAC_MSR_0624,11,LAC,lac_checklist,b90i_1,at_hours,-,,two_reads_agree
 LAC_MSR_0624,11,LAC,lac_checklist,b90i_2,value,-,,two_reads_agree
-LAC_MSR_0624,11,LAC,lac_checklist,b90o_1,left,init,,eye
-LAC_MSR_0624,11,LAC,lac_checklist,b90o_1,notified_lt_sgt,Central Contro,,eye
-LAC_MSR_0624,11,LAC,lac_checklist,b90o_1,at_hours,-,,eye
+LAC_MSR_0624,11,LAC,lac_checklist,b90o_1,left,init,,dispute_decided
+LAC_MSR_0624,11,LAC,lac_checklist,b90o_1,notified_lt_sgt,Central Contro,,dispute_decided
+LAC_MSR_0624,11,LAC,lac_checklist,b90o_1,at_hours,-,,dispute_decided
 LAC_MSR_0624,11,LAC,lac_checklist,b90o_2,value,init,,two_reads_agree
 LAC_MSR_0624,11,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0624,11,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0624,11,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
-LAC_MSR_0624,11,LAC,lac_checklist,page,note,vertical line from o90_1 to o90_4 through left blanks of o90_2 and o90_3,,eye
+LAC_MSR_0624,11,LAC,lac_checklist,page,note,vertical line from o90_1 to o90_4 through left blanks of o90_2 and o90_3,,dispute_decided
 LAC_MSR_0624,13,LAC,lac_checklist,page,form,lac,,two_reads_agree
-LAC_MSR_0624,13,LAC,lac_checklist,unit,value,ASU-1,,two_reads_agree_one_unsure
+LAC_MSR_0624,13,LAC,lac_checklist,unit,value,ASU-1,,two_reads_agree_after_doubt
 LAC_MSR_0624,13,LAC,lac_checklist,date,value,6/6/24,,two_reads_agree
 LAC_MSR_0624,13,LAC,lac_checklist,o90_1,left,-,,two_reads_agree
 LAC_MSR_0624,13,LAC,lac_checklist,o90_1,notified_by,-,,two_reads_agree
@@ -1217,9 +1217,9 @@ LAC_MSR_0624,15,LAC,lac_checklist,b90i_1,left,-,,two_reads_agree
 LAC_MSR_0624,15,LAC,lac_checklist,b90i_1,notified_lt_sgt,-,,two_reads_agree
 LAC_MSR_0624,15,LAC,lac_checklist,b90i_1,at_hours,-,,two_reads_agree
 LAC_MSR_0624,15,LAC,lac_checklist,b90i_2,value,-,,two_reads_agree
-LAC_MSR_0624,15,LAC,lac_checklist,b90o_1,left,init,,eye
-LAC_MSR_0624,15,LAC,lac_checklist,b90o_1,notified_lt_sgt,Central Control,,eye
-LAC_MSR_0624,15,LAC,lac_checklist,b90o_1,at_hours,7000,2000,eye_unsure
+LAC_MSR_0624,15,LAC,lac_checklist,b90o_1,left,init,,dispute_decided
+LAC_MSR_0624,15,LAC,lac_checklist,b90o_1,notified_lt_sgt,Central Control,,dispute_decided
+LAC_MSR_0624,15,LAC,lac_checklist,b90o_1,at_hours,7000,2000,dispute_decided_unsure
 LAC_MSR_0624,15,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_0624,15,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0624,15,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
@@ -1257,7 +1257,7 @@ LAC_MSR_0624,17,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_0624,17,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0624,17,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0624,17,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
-LAC_MSR_0624,17,LAC,lac_checklist,page,note,1/W c/o [name] on 1st watch signature line,,eye
+LAC_MSR_0624,17,LAC,lac_checklist,page,note,1/W c/o [name] on 1st watch signature line,,dispute_decided
 LAC_MSR_0624,19,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_0624,19,LAC,lac_checklist,unit,value,ASU,,two_reads_agree
 LAC_MSR_0624,19,LAC,lac_checklist,date,value,06/03/24,,two_reads_agree
@@ -1284,9 +1284,9 @@ LAC_MSR_0624,19,LAC,lac_checklist,b90i_1,left,-,,two_reads_agree
 LAC_MSR_0624,19,LAC,lac_checklist,b90i_1,notified_lt_sgt,-,,two_reads_agree
 LAC_MSR_0624,19,LAC,lac_checklist,b90i_1,at_hours,-,,two_reads_agree
 LAC_MSR_0624,19,LAC,lac_checklist,b90i_2,value,-,,two_reads_agree
-LAC_MSR_0624,19,LAC,lac_checklist,b90o_1,left,init,,eye
-LAC_MSR_0624,19,LAC,lac_checklist,b90o_1,notified_lt_sgt,Central Control,,eye
-LAC_MSR_0624,19,LAC,lac_checklist,b90o_1,at_hours,1760,1700,eye_unsure
+LAC_MSR_0624,19,LAC,lac_checklist,b90o_1,left,init,,dispute_decided
+LAC_MSR_0624,19,LAC,lac_checklist,b90o_1,notified_lt_sgt,Central Control,,dispute_decided
+LAC_MSR_0624,19,LAC,lac_checklist,b90o_1,at_hours,1760,1700,dispute_decided_unsure
 LAC_MSR_0624,19,LAC,lac_checklist,b90o_2,value,init,,two_reads_agree
 LAC_MSR_0624,19,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0624,19,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
@@ -1357,7 +1357,7 @@ LAC_MSR_0624,49,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_0624,49,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0624,49,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0624,49,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
-LAC_MSR_0624,49,LAC,lac_checklist,page,note,1/W by 1st watch signature,,eye
+LAC_MSR_0624,49,LAC,lac_checklist,page,note,1/W by 1st watch signature,,dispute_decided
 LAC_MSR_0624,51,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_0624,51,LAC,lac_checklist,unit,value,-,,two_reads_agree
 LAC_MSR_0624,51,LAC,lac_checklist,date,value,-,,two_reads_agree
@@ -1450,9 +1450,9 @@ LAC_MSR_0624,55,LAC,lac_checklist,b90i_1,left,-,,two_reads_agree
 LAC_MSR_0624,55,LAC,lac_checklist,b90i_1,notified_lt_sgt,-,,two_reads_agree
 LAC_MSR_0624,55,LAC,lac_checklist,b90i_1,at_hours,-,,two_reads_agree
 LAC_MSR_0624,55,LAC,lac_checklist,b90i_2,value,-,,two_reads_agree
-LAC_MSR_0624,55,LAC,lac_checklist,b90o_1,left,-,,eye
-LAC_MSR_0624,55,LAC,lac_checklist,b90o_1,notified_lt_sgt,Central Contr,,eye
-LAC_MSR_0624,55,LAC,lac_checklist,b90o_1,at_hours,2015,,eye
+LAC_MSR_0624,55,LAC,lac_checklist,b90o_1,left,-,,dispute_decided
+LAC_MSR_0624,55,LAC,lac_checklist,b90o_1,notified_lt_sgt,Central Contr,,dispute_decided
+LAC_MSR_0624,55,LAC,lac_checklist,b90o_1,at_hours,2015,,dispute_decided
 LAC_MSR_0624,55,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_0624,55,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0624,55,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
@@ -1526,9 +1526,9 @@ LAC_MSR_0624,59,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
 LAC_MSR_0624,87,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_0624,87,LAC,lac_checklist,unit,value,ASU,,two_reads_agree
 LAC_MSR_0624,87,LAC,lac_checklist,date,value,062324,,two_reads_agree
-LAC_MSR_0624,87,LAC,lac_checklist,o90_1,left,-,,two_reads_agree_one_unsure
-LAC_MSR_0624,87,LAC,lac_checklist,o90_1,notified_by,Central Control,,two_reads_agree_one_unsure
-LAC_MSR_0624,87,LAC,lac_checklist,o90_1,at_hours,0905,,two_reads_agree_one_unsure
+LAC_MSR_0624,87,LAC,lac_checklist,o90_1,left,-,,two_reads_agree_after_doubt
+LAC_MSR_0624,87,LAC,lac_checklist,o90_1,notified_by,Central Control,,two_reads_agree_after_doubt
+LAC_MSR_0624,87,LAC,lac_checklist,o90_1,at_hours,0905,,two_reads_agree_after_doubt
 LAC_MSR_0624,87,LAC,lac_checklist,o90_2,value,-,,two_reads_agree
 LAC_MSR_0624,87,LAC,lac_checklist,o90_3,value,-,,two_reads_agree
 LAC_MSR_0624,87,LAC,lac_checklist,o90_4,value,-,,two_reads_agree
@@ -1615,16 +1615,16 @@ LAC_MSR_0624,91,LAC,lac_checklist,b90i_1,left,-,,two_reads_agree
 LAC_MSR_0624,91,LAC,lac_checklist,b90i_1,notified_lt_sgt,-,,two_reads_agree
 LAC_MSR_0624,91,LAC,lac_checklist,b90i_1,at_hours,-,,two_reads_agree
 LAC_MSR_0624,91,LAC,lac_checklist,b90i_2,value,-,,two_reads_agree
-LAC_MSR_0624,91,LAC,lac_checklist,b90o_1,left,-,,eye
-LAC_MSR_0624,91,LAC,lac_checklist,b90o_1,notified_lt_sgt,Central Control,,eye
-LAC_MSR_0624,91,LAC,lac_checklist,b90o_1,at_hours,7040,2040,eye_unsure
+LAC_MSR_0624,91,LAC,lac_checklist,b90o_1,left,-,,dispute_decided
+LAC_MSR_0624,91,LAC,lac_checklist,b90o_1,notified_lt_sgt,Central Control,,dispute_decided
+LAC_MSR_0624,91,LAC,lac_checklist,b90o_1,at_hours,7040,2040,dispute_decided_unsure
 LAC_MSR_0624,91,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_0624,91,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0624,91,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0624,91,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
 LAC_MSR_0624,93,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_0624,93,LAC,lac_checklist,unit,value,RHU,,two_reads_agree
-LAC_MSR_0624,93,LAC,lac_checklist,date,value,6/20/24,6/30/24,eye_unsure
+LAC_MSR_0624,93,LAC,lac_checklist,date,value,6/20/24,6/30/24,dispute_decided_unsure
 LAC_MSR_0624,93,LAC,lac_checklist,o90_1,left,90°,,two_reads_agree
 LAC_MSR_0624,93,LAC,lac_checklist,o90_1,notified_by,[name],,two_reads_agree
 LAC_MSR_0624,93,LAC,lac_checklist,o90_1,at_hours,1145,,two_reads_agree
@@ -1648,9 +1648,9 @@ LAC_MSR_0624,93,LAC,lac_checklist,b90i_1,left,-,,two_reads_agree
 LAC_MSR_0624,93,LAC,lac_checklist,b90i_1,notified_lt_sgt,-,,two_reads_agree
 LAC_MSR_0624,93,LAC,lac_checklist,b90i_1,at_hours,-,,two_reads_agree
 LAC_MSR_0624,93,LAC,lac_checklist,b90i_2,value,-,,two_reads_agree
-LAC_MSR_0624,93,LAC,lac_checklist,b90o_1,left,-,,eye
-LAC_MSR_0624,93,LAC,lac_checklist,b90o_1,notified_lt_sgt,Central Control,,eye
-LAC_MSR_0624,93,LAC,lac_checklist,b90o_1,at_hours,7000,2000,eye_unsure
+LAC_MSR_0624,93,LAC,lac_checklist,b90o_1,left,-,,dispute_decided
+LAC_MSR_0624,93,LAC,lac_checklist,b90o_1,notified_lt_sgt,Central Control,,dispute_decided
+LAC_MSR_0624,93,LAC,lac_checklist,b90o_1,at_hours,7000,2000,dispute_decided_unsure
 LAC_MSR_0624,93,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_0624,93,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0624,93,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
@@ -1690,12 +1690,12 @@ LAC_MSR_0624,95,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0624,95,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
 LAC_MSR_0624,97,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_0624,97,LAC,lac_checklist,unit,value,ASU / RHU,,two_reads_agree
-LAC_MSR_0624,97,LAC,lac_checklist,date,value,6.18-24,,eye
+LAC_MSR_0624,97,LAC,lac_checklist,date,value,6.18-24,,dispute_decided
 LAC_MSR_0624,97,LAC,lac_checklist,o90_1,left,init,,two_reads_agree
 LAC_MSR_0624,97,LAC,lac_checklist,o90_1,notified_by,Central Control,,two_reads_agree
 LAC_MSR_0624,97,LAC,lac_checklist,o90_1,at_hours,1400,,two_reads_agree
-LAC_MSR_0624,97,LAC,lac_checklist,o90_2,value,-,,eye
-LAC_MSR_0624,97,LAC,lac_checklist,o90_3,value,-,,eye
+LAC_MSR_0624,97,LAC,lac_checklist,o90_2,value,-,,dispute_decided
+LAC_MSR_0624,97,LAC,lac_checklist,o90_3,value,-,,dispute_decided
 LAC_MSR_0624,97,LAC,lac_checklist,o90_4,value,-,,two_reads_agree
 LAC_MSR_0624,97,LAC,lac_checklist,i90_1,left,-,,two_reads_agree
 LAC_MSR_0624,97,LAC,lac_checklist,i90_1,notified_lt_sgt,-,,two_reads_agree
@@ -1721,7 +1721,7 @@ LAC_MSR_0624,97,LAC,lac_checklist,b90o_2,value,init,,two_reads_agree
 LAC_MSR_0624,97,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0624,97,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0624,97,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
-LAC_MSR_0624,97,LAC,lac_checklist,page,note,vertical line from o90_1 blank down through o90_2 and o90_3 blanks ; 1/W by 1st/W signature ; 2/w by 2nd/W signature,,eye
+LAC_MSR_0624,97,LAC,lac_checklist,page,note,vertical line from o90_1 blank down through o90_2 and o90_3 blanks ; 1/W by 1st/W signature ; 2/w by 2nd/W signature,,dispute_decided
 LAC_MSR_0624,99,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_0624,99,LAC,lac_checklist,unit,value,RHU,,two_reads_agree
 LAC_MSR_0624,99,LAC,lac_checklist,date,value,6-17-2024,,two_reads_agree
@@ -1888,7 +1888,7 @@ LAC_MSR_0724,118,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0724,118,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0724,118,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
 LAC_MSR_0724,119,LAC,lac_checklist,page,form,lac,,two_reads_agree
-LAC_MSR_0724,119,LAC,lac_checklist,unit,value,PIHU,RHU,eye_unsure
+LAC_MSR_0724,119,LAC,lac_checklist,unit,value,PIHU,RHU,dispute_decided_unsure
 LAC_MSR_0724,119,LAC,lac_checklist,date,value,7/24/24,,two_reads_agree
 LAC_MSR_0724,119,LAC,lac_checklist,o90_1,left,-,,two_reads_agree
 LAC_MSR_0724,119,LAC,lac_checklist,o90_1,notified_by,Central Control,,two_reads_agree
@@ -1956,9 +1956,9 @@ LAC_MSR_0724,120,LAC,lac_checklist,sign_3w,value,-,,two_reads_agree
 LAC_MSR_0724,121,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_0724,121,LAC,lac_checklist,unit,value,RHU,,two_reads_agree
 LAC_MSR_0724,121,LAC,lac_checklist,date,value,7-26-2024,,two_reads_agree
-LAC_MSR_0724,121,LAC,lac_checklist,o90_1,left,-,,eye
-LAC_MSR_0724,121,LAC,lac_checklist,o90_1,notified_by,Central Control,,eye
-LAC_MSR_0724,121,LAC,lac_checklist,o90_1,at_hours,840,,eye
+LAC_MSR_0724,121,LAC,lac_checklist,o90_1,left,-,,dispute_decided
+LAC_MSR_0724,121,LAC,lac_checklist,o90_1,notified_by,Central Control,,dispute_decided
+LAC_MSR_0724,121,LAC,lac_checklist,o90_1,at_hours,840,,dispute_decided
 LAC_MSR_0724,121,LAC,lac_checklist,o90_2,value,-,,two_reads_agree
 LAC_MSR_0724,121,LAC,lac_checklist,o90_3,value,-,,two_reads_agree
 LAC_MSR_0724,121,LAC,lac_checklist,o90_4,value,-,,two_reads_agree
@@ -2118,7 +2118,7 @@ LAC_MSR_0824,41,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_0824,41,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0824,41,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0824,41,LAC,lac_checklist,sign_3w,value,-,,two_reads_agree
-LAC_MSR_0824,41,LAC,lac_checklist,page,note,1/W by 1st/W signature,,eye
+LAC_MSR_0824,41,LAC,lac_checklist,page,note,1/W by 1st/W signature,,dispute_decided
 LAC_MSR_0824,42,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_0824,42,LAC,lac_checklist,unit,value,RHU,,two_reads_agree
 LAC_MSR_0824,42,LAC,lac_checklist,date,value,8/7/24,,two_reads_agree
@@ -2145,9 +2145,9 @@ LAC_MSR_0824,42,LAC,lac_checklist,b90i_1,left,-,,two_reads_agree
 LAC_MSR_0824,42,LAC,lac_checklist,b90i_1,notified_lt_sgt,-,,two_reads_agree
 LAC_MSR_0824,42,LAC,lac_checklist,b90i_1,at_hours,-,,two_reads_agree
 LAC_MSR_0824,42,LAC,lac_checklist,b90i_2,value,-,,two_reads_agree
-LAC_MSR_0824,42,LAC,lac_checklist,b90o_1,left,-,,two_reads_agree_one_unsure
-LAC_MSR_0824,42,LAC,lac_checklist,b90o_1,notified_lt_sgt,Central Control,,two_reads_agree_one_unsure
-LAC_MSR_0824,42,LAC,lac_checklist,b90o_1,at_hours,2100,,two_reads_agree_one_unsure
+LAC_MSR_0824,42,LAC,lac_checklist,b90o_1,left,-,,two_reads_agree_after_doubt
+LAC_MSR_0824,42,LAC,lac_checklist,b90o_1,notified_lt_sgt,Central Control,,two_reads_agree_after_doubt
+LAC_MSR_0824,42,LAC,lac_checklist,b90o_1,at_hours,2100,,two_reads_agree_after_doubt
 LAC_MSR_0824,42,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_0824,42,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0824,42,LAC,lac_checklist,sign_2w,value,-,,two_reads_agree
@@ -2188,9 +2188,9 @@ LAC_MSR_0824,43,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
 LAC_MSR_0824,44,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_0824,44,LAC,lac_checklist,unit,value,RHU,,two_reads_agree
 LAC_MSR_0824,44,LAC,lac_checklist,date,value,8-9-2024,,two_reads_agree
-LAC_MSR_0824,44,LAC,lac_checklist,o90_1,left,init,,two_reads_agree_one_unsure
-LAC_MSR_0824,44,LAC,lac_checklist,o90_1,notified_by,CENTRAL Control,,two_reads_agree_one_unsure
-LAC_MSR_0824,44,LAC,lac_checklist,o90_1,at_hours,0900,,two_reads_agree_one_unsure
+LAC_MSR_0824,44,LAC,lac_checklist,o90_1,left,init,,two_reads_agree_after_doubt
+LAC_MSR_0824,44,LAC,lac_checklist,o90_1,notified_by,CENTRAL Control,,two_reads_agree_after_doubt
+LAC_MSR_0824,44,LAC,lac_checklist,o90_1,at_hours,0900,,two_reads_agree_after_doubt
 LAC_MSR_0824,44,LAC,lac_checklist,o90_2,value,-,,two_reads_agree
 LAC_MSR_0824,44,LAC,lac_checklist,o90_3,value,-,,two_reads_agree
 LAC_MSR_0824,44,LAC,lac_checklist,o90_4,value,-,,two_reads_agree
@@ -2376,9 +2376,9 @@ LAC_MSR_0824,83,LAC,lac_checklist,b90i_1,left,-,,two_reads_agree
 LAC_MSR_0824,83,LAC,lac_checklist,b90i_1,notified_lt_sgt,-,,two_reads_agree
 LAC_MSR_0824,83,LAC,lac_checklist,b90i_1,at_hours,-,,two_reads_agree
 LAC_MSR_0824,83,LAC,lac_checklist,b90i_2,value,-,,two_reads_agree
-LAC_MSR_0824,83,LAC,lac_checklist,b90o_1,left,-,,eye
-LAC_MSR_0824,83,LAC,lac_checklist,b90o_1,notified_lt_sgt,CENTRAL,,eye
-LAC_MSR_0824,83,LAC,lac_checklist,b90o_1,at_hours,2000,2200,eye_unsure
+LAC_MSR_0824,83,LAC,lac_checklist,b90o_1,left,-,,dispute_decided
+LAC_MSR_0824,83,LAC,lac_checklist,b90o_1,notified_lt_sgt,CENTRAL,,dispute_decided
+LAC_MSR_0824,83,LAC,lac_checklist,b90o_1,at_hours,2000,2200,dispute_decided_unsure
 LAC_MSR_0824,83,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_0824,83,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0824,83,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
@@ -2582,7 +2582,7 @@ LAC_MSR_0824,122,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0824,122,LAC,lac_checklist,sign_2w,value,-,,two_reads_agree
 LAC_MSR_0824,122,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
 LAC_MSR_0824,123,LAC,lac_checklist,page,form,lac,,two_reads_agree
-LAC_MSR_0824,123,LAC,lac_checklist,unit,value,ASU-1,,eye
+LAC_MSR_0824,123,LAC,lac_checklist,unit,value,ASU-1,,dispute_decided
 LAC_MSR_0824,123,LAC,lac_checklist,date,value,8/21/24,,two_reads_agree
 LAC_MSR_0824,123,LAC,lac_checklist,o90_1,left,-,,two_reads_agree
 LAC_MSR_0824,123,LAC,lac_checklist,o90_1,notified_by,-,,two_reads_agree
@@ -3077,7 +3077,7 @@ LAC_MSR_0924,32,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0924,32,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0924,32,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
 LAC_MSR_0924,33,LAC,lac_checklist,page,form,lac,,two_reads_agree
-LAC_MSR_0924,33,LAC,lac_checklist,unit,value,RHU,Rew,eye_unsure
+LAC_MSR_0924,33,LAC,lac_checklist,unit,value,RHU,Rew,dispute_decided_unsure
 LAC_MSR_0924,33,LAC,lac_checklist,date,value,9/4/24,,two_reads_agree
 LAC_MSR_0924,33,LAC,lac_checklist,o90_1,left,-,,two_reads_agree
 LAC_MSR_0924,33,LAC,lac_checklist,o90_1,notified_by,-,,two_reads_agree
@@ -3102,9 +3102,9 @@ LAC_MSR_0924,33,LAC,lac_checklist,b90i_1,left,-,,two_reads_agree
 LAC_MSR_0924,33,LAC,lac_checklist,b90i_1,notified_lt_sgt,-,,two_reads_agree
 LAC_MSR_0924,33,LAC,lac_checklist,b90i_1,at_hours,-,,two_reads_agree
 LAC_MSR_0924,33,LAC,lac_checklist,b90i_2,value,-,,two_reads_agree
-LAC_MSR_0924,33,LAC,lac_checklist,b90o_1,left,init,,eye
-LAC_MSR_0924,33,LAC,lac_checklist,b90o_1,notified_lt_sgt,Central Control,,eye
-LAC_MSR_0924,33,LAC,lac_checklist,b90o_1,at_hours,2200,,eye
+LAC_MSR_0924,33,LAC,lac_checklist,b90o_1,left,init,,dispute_decided
+LAC_MSR_0924,33,LAC,lac_checklist,b90o_1,notified_lt_sgt,Central Control,,dispute_decided
+LAC_MSR_0924,33,LAC,lac_checklist,b90o_1,at_hours,2200,,dispute_decided
 LAC_MSR_0924,33,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_0924,33,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0924,33,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
@@ -3145,9 +3145,9 @@ LAC_MSR_0924,34,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
 LAC_MSR_0924,35,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_0924,35,LAC,lac_checklist,unit,value,RHU,,two_reads_agree
 LAC_MSR_0924,35,LAC,lac_checklist,date,value,9-2-2024,,two_reads_agree
-LAC_MSR_0924,35,LAC,lac_checklist,o90_1,left,init v,,eye
-LAC_MSR_0924,35,LAC,lac_checklist,o90_1,notified_by,Central Control,,eye
-LAC_MSR_0924,35,LAC,lac_checklist,o90_1,at_hours,1003,,eye
+LAC_MSR_0924,35,LAC,lac_checklist,o90_1,left,init v,,dispute_decided
+LAC_MSR_0924,35,LAC,lac_checklist,o90_1,notified_by,Central Control,,dispute_decided
+LAC_MSR_0924,35,LAC,lac_checklist,o90_1,at_hours,1003,,dispute_decided
 LAC_MSR_0924,35,LAC,lac_checklist,o90_2,value,-,,two_reads_agree
 LAC_MSR_0924,35,LAC,lac_checklist,o90_3,value,-,,two_reads_agree
 LAC_MSR_0924,35,LAC,lac_checklist,o90_4,value,-,,two_reads_agree
@@ -3244,9 +3244,9 @@ LAC_MSR_0924,136,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
 LAC_MSR_0924,137,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_0924,137,LAC,lac_checklist,unit,value,RHU,,two_reads_agree
 LAC_MSR_0924,137,LAC,lac_checklist,date,value,9-27-2024,,two_reads_agree
-LAC_MSR_0924,137,LAC,lac_checklist,o90_1,left,init,,eye
-LAC_MSR_0924,137,LAC,lac_checklist,o90_1,notified_by,Central Control,,eye
-LAC_MSR_0924,137,LAC,lac_checklist,o90_1,at_hours,1230,,eye
+LAC_MSR_0924,137,LAC,lac_checklist,o90_1,left,init,,dispute_decided
+LAC_MSR_0924,137,LAC,lac_checklist,o90_1,notified_by,Central Control,,dispute_decided
+LAC_MSR_0924,137,LAC,lac_checklist,o90_1,at_hours,1230,,dispute_decided
 LAC_MSR_0924,137,LAC,lac_checklist,o90_2,value,-,,two_reads_agree
 LAC_MSR_0924,137,LAC,lac_checklist,o90_3,value,-,,two_reads_agree
 LAC_MSR_0924,137,LAC,lac_checklist,o90_4,value,-,,two_reads_agree
@@ -3333,9 +3333,9 @@ LAC_MSR_0924,139,LAC,lac_checklist,b90i_1,left,-,,two_reads_agree
 LAC_MSR_0924,139,LAC,lac_checklist,b90i_1,notified_lt_sgt,-,,two_reads_agree
 LAC_MSR_0924,139,LAC,lac_checklist,b90i_1,at_hours,-,,two_reads_agree
 LAC_MSR_0924,139,LAC,lac_checklist,b90i_2,value,-,,two_reads_agree
-LAC_MSR_0924,139,LAC,lac_checklist,b90o_1,left,-,,eye
-LAC_MSR_0924,139,LAC,lac_checklist,b90o_1,notified_lt_sgt,Cental control,Central control,eye_unsure
-LAC_MSR_0924,139,LAC,lac_checklist,b90o_1,at_hours,1720,1920,eye_unsure
+LAC_MSR_0924,139,LAC,lac_checklist,b90o_1,left,-,,dispute_decided
+LAC_MSR_0924,139,LAC,lac_checklist,b90o_1,notified_lt_sgt,Cental control,Central control,dispute_decided_unsure
+LAC_MSR_0924,139,LAC,lac_checklist,b90o_1,at_hours,1720,1920,dispute_decided_unsure
 LAC_MSR_0924,139,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_0924,139,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0924,139,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
@@ -3373,7 +3373,7 @@ LAC_MSR_0924,140,LAC,lac_checklist,b90o_2,value,init,,two_reads_agree
 LAC_MSR_0924,140,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_0924,140,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_0924,140,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
-LAC_MSR_0924,140,LAC,lac_checklist,page,note,1/W by 1st/W signature,,eye
+LAC_MSR_0924,140,LAC,lac_checklist,page,note,1/W by 1st/W signature,,dispute_decided
 LAC_MSR_0924,141,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_0924,141,LAC,lac_checklist,unit,value,RHU,,two_reads_agree
 LAC_MSR_0924,141,LAC,lac_checklist,date,value,09/23/24,,two_reads_agree
@@ -3433,9 +3433,9 @@ LAC_MSR_1024,8,LAC,lac_checklist,b90i_1,left,-,,two_reads_agree
 LAC_MSR_1024,8,LAC,lac_checklist,b90i_1,notified_lt_sgt,-,,two_reads_agree
 LAC_MSR_1024,8,LAC,lac_checklist,b90i_1,at_hours,-,,two_reads_agree
 LAC_MSR_1024,8,LAC,lac_checklist,b90i_2,value,-,,two_reads_agree
-LAC_MSR_1024,8,LAC,lac_checklist,b90o_1,left,-,,eye
-LAC_MSR_1024,8,LAC,lac_checklist,b90o_1,notified_lt_sgt,Cental control,,eye
-LAC_MSR_1024,8,LAC,lac_checklist,b90o_1,at_hours,2020,2000,eye_unsure
+LAC_MSR_1024,8,LAC,lac_checklist,b90o_1,left,-,,dispute_decided
+LAC_MSR_1024,8,LAC,lac_checklist,b90o_1,notified_lt_sgt,Cental control,,dispute_decided
+LAC_MSR_1024,8,LAC,lac_checklist,b90o_1,at_hours,2020,2000,dispute_decided_unsure
 LAC_MSR_1024,8,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_1024,8,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_1024,8,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
@@ -3499,9 +3499,9 @@ LAC_MSR_1024,12,LAC,lac_checklist,b90i_1,left,-,,two_reads_agree
 LAC_MSR_1024,12,LAC,lac_checklist,b90i_1,notified_lt_sgt,-,,two_reads_agree
 LAC_MSR_1024,12,LAC,lac_checklist,b90i_1,at_hours,-,,two_reads_agree
 LAC_MSR_1024,12,LAC,lac_checklist,b90i_2,value,-,,two_reads_agree
-LAC_MSR_1024,12,LAC,lac_checklist,b90o_1,left,-,,eye
-LAC_MSR_1024,12,LAC,lac_checklist,b90o_1,notified_lt_sgt,Cetal contro,Cental control,eye_unsure
-LAC_MSR_1024,12,LAC,lac_checklist,b90o_1,at_hours,850 (struck) 2050,1830 (struck) 2030,eye_unsure
+LAC_MSR_1024,12,LAC,lac_checklist,b90o_1,left,-,,dispute_decided
+LAC_MSR_1024,12,LAC,lac_checklist,b90o_1,notified_lt_sgt,Cetal contro,Cental control,dispute_decided_unsure
+LAC_MSR_1024,12,LAC,lac_checklist,b90o_1,at_hours,850 (struck) 2050,1830 (struck) 2030,dispute_decided_unsure
 LAC_MSR_1024,12,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_1024,12,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_1024,12,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
@@ -3671,7 +3671,7 @@ LAC_MSR_1024,48,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_1024,48,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_1024,48,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_1024,48,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
-LAC_MSR_1024,48,LAC,lac_checklist,page,note,1/W by 1st/W signature,,eye
+LAC_MSR_1024,48,LAC,lac_checklist,page,note,1/W by 1st/W signature,,dispute_decided
 LAC_MSR_1024,50,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_1024,50,LAC,lac_checklist,unit,value,RHU,,two_reads_agree
 LAC_MSR_1024,50,LAC,lac_checklist,date,value,10/09/24,,two_reads_agree
@@ -3705,7 +3705,7 @@ LAC_MSR_1024,50,LAC,lac_checklist,b90o_2,value,-,,two_reads_agree
 LAC_MSR_1024,50,LAC,lac_checklist,sign_1w,value,sig,,two_reads_agree
 LAC_MSR_1024,50,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_1024,50,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
-LAC_MSR_1024,50,LAC,lac_checklist,page,note,vertical line drawn down from o90_1 initials through o90_4,,eye
+LAC_MSR_1024,50,LAC,lac_checklist,page,note,vertical line drawn down from o90_1 initials through o90_4,,dispute_decided
 LAC_MSR_1024,52,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_1024,52,LAC,lac_checklist,unit,value,RHU,,two_reads_agree
 LAC_MSR_1024,52,LAC,lac_checklist,date,value,10/10/24,,two_reads_agree
@@ -3741,7 +3741,7 @@ LAC_MSR_1024,52,LAC,lac_checklist,sign_2w,value,sig,,two_reads_agree
 LAC_MSR_1024,52,LAC,lac_checklist,sign_3w,value,sig,,two_reads_agree
 LAC_MSR_1024,54,LAC,lac_checklist,page,form,lac,,two_reads_agree
 LAC_MSR_1024,54,LAC,lac_checklist,unit,value,RHU,,two_reads_agree
-LAC_MSR_1024,54,LAC,lac_checklist,date,value,10-11-2024,10-17-2024,eye_unsure
+LAC_MSR_1024,54,LAC,lac_checklist,date,value,10-11-2024,10-17-2024,dispute_decided_unsure
 LAC_MSR_1024,54,LAC,lac_checklist,o90_1,left,-,,two_reads_agree
 LAC_MSR_1024,54,LAC,lac_checklist,o90_1,notified_by,-,,two_reads_agree
 LAC_MSR_1024,54,LAC,lac_checklist,o90_1,at_hours,-,,two_reads_agree

@@ -76,7 +76,7 @@ Activations (layer activations; output OUT/activations.csv, which replaced outdo
 - A form event is left out when the table already has the same prison, event and scope, an alert that agrees,
   the same unit (or one side names no place) and a time within 60 minutes, across midnight too; preference:
   outdoor logs, COR NOUOs, COR temperature sheet, SCC, checklists, and within one source unit-linked, clear rows. form_event_drops.csv lists events the researcher called duplicates.
-- doubtful = yes for eye_unsure / one_read_unsure cells, except SCC marks whose other reading is only another
+- doubtful = yes for dispute_decided_unsure / single_read_unsure cells, except SCC marks whose other reading is only another
   mark shape (X / x / v): the doubt cannot change the event.
 Medical (layer medical; input medical/raw/; output OUT/medical/clean/):
 - incidents.csv: one row per MH 7711-2 entry with a complaint, diagnosis, treatment or disposition (slots with only
@@ -658,7 +658,7 @@ MRAW = REPO / 'data/heat/heat_plan_2024/medical/raw'
 ACT_COLS = ['cdcr_code', 'date', 'scope', 'event', 'event_basis', 'alert', 'time', 'temp_f', 'doubtful',
             'location_as_written', 'unit_key', 'unit_source', 'source', 'package', 'page', 'block']
 MONTHS = {m: i for i, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split(), 1)}
-UNSURE = ('eye_unsure', 'one_read_unsure')
+UNSURE = ('dispute_decided_unsure', 'single_read_unsure')
 BLANK = {'-', '—', '', 'n/a', 'na', 'none', 'nm'}
 
 
