@@ -1266,7 +1266,7 @@ CEN_MSR_0624,2,CEN,mh_7711_2,E1,location_of_incident,#,,two_reads_agree
 CEN_MSR_0624,2,CEN,mh_7711_2,E1,change_in_level_of_care,-,,two_reads_agree
 CEN_MSR_0624,2,CEN,mh_7711_2,E1,heat_risk_medications,-,,two_reads_agree
 CEN_MSR_0624,2,CEN,mh_7711_2,E1,chief_medical_complaint,"""SOB & Dizziness""",,two_reads_agree
-CEN_MSR_0624,2,CEN,mh_7711_2,E1,diagnosis,"Per MD Ortega notes ""Heat Stroke"" & ""Concerns for heat related illness"" sent to HLOC for ""SOB""",,two_reads_agree
+CEN_MSR_0624,2,CEN,mh_7711_2,E1,diagnosis,"Per MD notes ""Heat Stroke"" & ""Concerns for heat related illness"" sent to HLOC for ""SOB""",,two_reads_agree
 CEN_MSR_0624,2,CEN,mh_7711_2,E1,treatment_rendered,"IV access, IV fluids, monitoring, VS, Nuero checks",,two_reads_agree
 CEN_MSR_0624,2,CEN,mh_7711_2,E1,medication_changes,none,,two_reads_agree
 CEN_MSR_0624,2,CEN,mh_7711_2,E1,disposition,Higher Level of Care to ECRMC,,two_reads_agree

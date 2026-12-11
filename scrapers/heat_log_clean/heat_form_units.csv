@@ -1,0 +1,19 @@
+cdcr_code,location_as_written,unit_key,unit_source,note
+ASP,120,ASP-120,written,
+ASP,140,ASP-140,written,
+ASP,430,ASP-430,written,
+COR,3A SAP Classroom,,,Facility 3A Substance Abuse Program classroom; not a housing unit
+COR,3B02 Dayroom,COR-3B02,written,
+COR,3B04,COR-3B04,written,
+COR,4A3L,COR-4A3L,written,
+COR,4A4L,COR-4A4L,written,
+COR,4B1L,COR-4B1L,written,
+COR,4B3L,COR-4B3L,written,
+COR,4B3R,COR-4B3R,written,
+NKSP,C-WEST,NKSP-C-WEST,written,
+NKSP,C1-A,NKSP-C1,written,section A
+NKSP,CW,NKSP-C-WEST,inferred_short_name,C West; NKSP has no other unit abbreviated CW
+NKSP,FAC C - WEST,NKSP-C-WEST,written,
+NKSP,Facility D Building 4,NKSP-D4,written,
+NKSP,WEST,NKSP-C-WEST,inferred_short_name,NKSP's only West unit is Facility C West
+SATF,E-3,SATF-E3,written,

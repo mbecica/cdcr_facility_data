@@ -1,0 +1,26 @@
+package,page,block,date,time,event,alert,temp_f,location_as_written,source,event_basis,note
+COR_MSR_0624,34,,2024-06-05,1905,activated,stage_2,90,4A3L,cor_nouo,written,
+COR_MSR_0624,85,,2024-06-24,1800,activated,stage_2,90,4A3L,cor_nouo,written,
+COR_MSR_0624,86,,2024-06-25,1800,activated,stage_2,90,4A3L,cor_nouo,written,
+COR_MSR_0624,86,,2024-06-25,1900,deactivated,stage_2,,4A3L,cor_nouo,written,UPDATE in the description
+COR_MSR_0624,89,,2024-06-26,1800,activated,stage_2,90.5,4A3L,cor_nouo,written,
+COR_MSR_0624,90,,2024-06-27,2000,activated,stage_2,90.1,4A3L,cor_nouo,written,time from the description (the header Time field says 0805)
+COR_MSR_0624,91,,2024-06-28,1831,activated,stage_2,90,4A3L,cor_nouo,written,
+COR_MSR_0624,91,,2024-06-28,2107,deactivated,stage_2,87.4,4A3L,cor_nouo,written,UPDATE in the description
+COR_MSR_0624,150,,2024-06-22,1830,activated,stage_2,90,4A3L,cor_nouo,written,building from the description and Area (the Location field says 4B3R)
+COR_MSR_0624,151,,2024-06-23,1644,activated,stage_2,90,4A3L,cor_nouo,written,building from the description and Area (the Location field says 4B3R)
+COR_MSR_0724,19,,2024-07-01,1255,activated,stage_2,90,3A SAP Classroom,cor_nouo,written,
+COR_MSR_0724,30,,2024-07-07,1155,activated,stage_2,90,3B02 Dayroom,cor_nouo,written,
+COR_MSR_0724,36,,2024-07-07,1500,activated,stage_2,90,3B04,cor_nouo,written,
+COR_MSR_0724,41,,2024-07-02,1630,activated,stage_2,90,4A3L,cor_nouo,written,
+COR_MSR_0724,54,,2024-07-04,1800,activated,stage_2,90,4B3L,cor_nouo,written,one report for 4B3L and 4B3R
+COR_MSR_0724,54,,2024-07-04,1800,activated,stage_2,90,4B3R,cor_nouo,written,one report for 4B3L and 4B3R
+COR_MSR_0724,56,,2024-07-02,1706,activated,stage_2,90.2,4B3R,cor_nouo,written,building from the description and Area (the Location field says 4A3L)
+COR_MSR_0724,57,,2024-07-07,1340,activated,stage_2,90,4B3L,cor_nouo,written,
+COR_MSR_0724,62,,2024-07-08,1000,activated,stage_2,90,3A SAP Classroom,cor_nouo,written,
+COR_MSR_0724,83,,2024-07-09,1730,activated,stage_2,90.3,4A4L,cor_nouo,written,
+COR_MSR_0724,92,,2024-07-12,1250,activated,stage_2,90,4B1L,cor_nouo,written,
+COR_MSR_0724,97,,2024-07-08,1320,activated,stage_2,90,4B3L,cor_nouo,written,building from the description and Area (the Location field says 4B3R)
+COR_MSR_0724,99,,2024-07-09,1319,activated,stage_2,90,4B3R,cor_nouo,written,
+COR_MSR_0624,84,L3,2024-06-27,2027,deactivated,stage_2,89.4,4A3L,cor_temperature_sheet,written,"""Building is now under 90.0"""
+COR_MSR_0624,84,L7,2024-06-29,1804,activated,stage_2,90.0,4A3L,cor_temperature_sheet,inferred_temp_note,"90.0 ""Sgt notified""; no NOUO that day"
