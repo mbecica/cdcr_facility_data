@@ -1,6 +1,6 @@
 # Heat
 
-This folder has data on heat and cooling in CDCR prisons, gathered from several sources. The `cooling/` tables digitize tables CDCR published, in its Air Cooling report and a *Plata* court exhibit, and collect cooling conditions described in court filings. The `monitoring/` tables collect Heat Plan findings and counts from *Coleman* monitoring reports and Receiver audits. `heat_plan_2024/` transcribes CDCR's 2024 Heat Plan records, released to Reuters. The 2024 records have their own README in [`heat_plan_2024/`](heat_plan_2024/).
+This folder has data on heat and cooling in CDCR prisons, gathered from several sources. The `cooling/` tables digitize tables CDCR published, in its Air Cooling report and a *Plata* court exhibit, and collect cooling conditions described in court filings. The `monitoring/` tables collect Heat Plan findings and counts from *Coleman* monitoring reports and Receiver audits, and statements in those reports, *Plata* filings and an OIG audit about how temperatures were measured and recorded. `heat_plan_2024/` transcribes CDCR's 2024 Heat Plan records, released to Reuters. The 2024 records have their own README in [`heat_plan_2024/`](heat_plan_2024/).
 
 ## Files
 
@@ -13,6 +13,7 @@ This folder has data on heat and cooling in CDCR prisons, gathered from several 
 | `cooling/cooling_observations.csv` | Cooling as stated or observed in housing units, health care units and program spaces. One row is a space. | 2024 tours, stated in 2025–2026 filings | *Coleman* ECF 8558, *Plata* ECF 4013 |
 | `monitoring/coleman_heat_plan_findings.csv` | Compliance findings on the Heat Plan. One row is a report, institution and Heat Plan area. | Heat seasons 2015–2025, audits to May 2026 | *Coleman* monitoring reports and Receiver audits |
 | `monitoring/coleman_heat_plan_counts.csv` | Counts of heat alerts, illnesses and training. One row is a report, institution, period and measure. | Oct 2015–May 2026 | *Coleman* monitoring reports, CDCR and *Plata* ECF 4013 |
+| `monitoring/temperature_log_statements.csv` | Statements about how temperatures were measured or recorded: how logs are kept, and problems found with thermometers, their placement and the entries. One row is a statement. | 2018–2026 reports, mostly on the 2024 heat season | *Coleman* monitoring reports and filings, Receiver CQIT audits, *Plata* filings, OIG audit 24-02 |
 | `heat_plan_2024/` | CDCR's 2024 Heat Plan records; see its README. | May–Oct 2024 | Reuters packages of CDCR's 2024 Heat Plan records |
 
 The Air Cooling report tables are transcribed as printed; `../verification_flags.csv` lists values that conflict with the report's totals or other sources.
@@ -37,7 +38,13 @@ The Air Cooling report tables are transcribed as printed; `../verification_flags
 | | `value` | The count; blank where the report describes the event without one. |
 | | `recorded_in` | The CDCR record the count comes from, `not_stated`, or `cqit_indicator` (Receiver audit indicator). Where monitors and a Summary Report give different counts for a month, both are rows. |
 | | `scope` | `institution`, `statewide`, `PIP`, `MHSDS` or `non-MHSDS` where the report says; else blank. |
-| Both `coleman_*` | `report`, `page`, `quote` | The report, its PDF page, and the text each value comes from, checked against the PDF. `cdcr_code` is `ALL` for statewide rows. |
+| `temperature_log_statements.csv` | `log_type` | `indoor`, `outdoor`, `both`, `summary` (monthly Summary Reports and alert records) or `sensor` (electronic sensors). |
+| | `category` | `method_described` for how logs are kept; otherwise the problem, such as `device_broken_missing`, `device_placement`, `missing_entries`, `pre_recorded_or_fabricated`, `one_reading_many_sections` or `discrepancy_vs_other_record`. |
+| | `statement` | The statement in plain words; `quote` is the source's text, with `...` where words are left out. |
+| | `period_as_stated` | The time the statement covers, as the source gives it. |
+| | `cdcr_code` | `ALL` for statewide statements; several codes are joined with `;`; blank where the source doesn't name the prison. `unit_as_stated` keeps the source's code. |
+| | `quote_check` | `matched` on the cited page, `matched_adjacent_page`, or `partial` (not matched automatically; to check by eye). |
+| All three `monitoring/` files | `report`, `page`, `quote` | The report, its PDF page, and the text each value comes from, checked against the PDF. `cdcr_code` is `ALL` for statewide rows. |
 
 ## Provenance
 
@@ -47,6 +54,7 @@ The Air Cooling report tables are transcribed as printed; `../verification_flags
 | `cooling/housing_cooling_equipment_2024.csv` | [Plata ECF 3952-1](https://storage.courtlistener.com/recap/gov.uscourts.cand.76/gov.uscourts.cand.76.3952.1.pdf) | `scrapers/extract_housing_cooling_types.py`, needs `tesseract`; PDF in `sources/heat_cooling/`; `scrapers/link_cooling_places.py` adds `place_key` | Aug 2024 |
 | `cooling/cooling_observations.csv` | *Coleman* ECF 8558, *Plata* ECF 4013 | Transcribed by hand | May 2026 |
 | `monitoring/coleman_heat_plan_*.csv` | [Coleman docket](https://www.courtlistener.com/docket/4161512/pc-coleman-v-newsom/), [CCHCS reports](https://cchcs.ca.gov/reports/) | `scrapers/extract_coleman_heat.py`; PDFs in `sources/heat_cooling/` | May 2026 |
+| `monitoring/temperature_log_statements.csv` | Coleman and Plata dockets, CCHCS reports, OIG audit 24-02 | Extracted with AI assistance from the PDFs in `sources/heat_cooling/` (Dec 2026); each quote checked against its PDF page by script, 25 also by hand | Sept 2026 |
 
 ## References
 
