@@ -16,7 +16,7 @@ PREFIXES = ('LVN', 'RN')  # titles the readers glued to a name (LVN + surname as
 
 
 def tables(out):
-    return [p for p in [out / 'activations.csv'] if p.exists()] + [p for d in ('medical', 'activation_reports') for p in sorted((out / d).glob('*/*.csv'))]  # a layer built alone into a fresh OUT has only its own tables
+    return [p for d in ('medical', 'activations') for p in sorted((out / d).glob('*/*.csv'))]  # a layer built alone into a fresh OUT has only its own tables
 
 
 def tokens():

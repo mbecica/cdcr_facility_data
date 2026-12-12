@@ -47,7 +47,7 @@ output OUT/ac_outage/clean/events.csv, one row per location, event (ac_down, ac_
   package, page and housing_unit_as_written are the statement that gives the date (a page that lists the unit first).
 - doubtful = yes when every statement of the event is unsure or ambiguous.
 
-Outdoor activations (outdoor_activations(), part of the activations layer; input outdoor/activations.csv):
+Outdoor activations (outdoor_activations(), part of the activations layer; input activations/raw/outside_logs.csv):
 - Left out: thermometer calibration notes (32 F ice-water checks) and the rows listed in
   outdoor_activation_drops.csv (time_cell_overwrite: a time written over the printed hour, already a raw reading).
 - Midnight: a deactivation before 0600 written in the same note or Stage 1 line as a later activation or reading
@@ -61,8 +61,8 @@ Outdoor activations (outdoor_activations(), part of the activations layer; input
   from whichever has it), repeated_event (same prison, date, event and time). Differing times are all kept.
 - doubtful = yes where raw status is unsure or ambiguous.
 
-Activations (layer activations; output OUT/activations.csv, which replaced outdoor/clean/activations.csv on Dec 11):
-- The outdoor activations above, then events from the heat forms (activation_reports/raw/):
+Activations (layer activations; output OUT/activations/clean/activations.csv, which replaced outdoor/clean/activations.csv on Dec 11):
+- The outdoor activations above, then events from the heat forms (activations/raw/):
   SCC Heat Plan Activation Reports: a mark (X, v, x) in a stage cell is an event at the row's hour; a run of marks in
   consecutive hours of one column is one event at its first hour; "." is not a mark. activation_form_fixes.csv reads
   cells written as words (SCC Jun 5 2100 "Stage II" in the D III column = Stage II activated).
@@ -76,7 +76,7 @@ Activations (layer activations; output OUT/activations.csv, which replaced outdo
 - A form event is left out when the table already has the same prison, event and scope, an alert that agrees,
   the same unit (or one side names no place) and a time within 60 minutes, across midnight too; preference:
   outdoor logs, COR NOUOs, COR temperature sheet, SCC, checklists, and within one source unit-linked, clear rows. form_event_drops.csv lists events the researcher called duplicates.
-- doubtful = yes for dispute_decided_unsure / single_read_unsure cells, except SCC marks whose other reading is only another
+- doubtful = yes for cells with an alt_value (another possible reading), except SCC marks whose other reading is only another
   mark shape (X / x / v): the doubt cannot change the event.
 Medical (layer medical; input medical/raw/; output OUT/medical/clean/):
 - incidents.csv: one row per MH 7711-2 entry with a complaint, diagnosis, treatment or disposition (slots with only
@@ -335,7 +335,7 @@ def _bare(text):
 
 
 def outdoor_activations():
-    rows = rd(OUTD / 'activations.csv')
+    rows = rd(ARAW / 'outside_logs.csv')
     man = {(r['package'], r['page'], r['block'], r['event'], r['time_as_written']): r['reason']
            for r in rd(RULES / 'outdoor_activation_drops.csv')}
     n, used = Counter(), set()
@@ -524,7 +524,7 @@ def _outdoor_blocks(n, quiet=False):
     """Raw outdoor cells as day-blocks with their dates settled by date_slip_page_order (the researcher's date calls
     are reads, made in raw).
     Returns (loc, where, raw, blocks); every row gets date_raw (as published) and date (settled). Blocks are
-    (key, rows, 'B1'/'B2' in page order on the page), the same numbering as outdoor/activations.csv."""
+    (key, rows, 'B1'/'B2' in page order on the page), the same numbering as activations/raw/outside_logs.csv."""
     loc = {(r['package'], r['page'], r['location_as_written']): r for r in rd(OUTD / 'locations.csv')}
 
     def where(r):  # the thermometer the reading belongs to: site, else the unit of an inside sheet, else the written name
@@ -653,12 +653,14 @@ def outdoor_readings():
 
 
 # ---- heat forms: activation reports, checklists, COR NOUOs (layer activations) and medical logs (layer medical) ----
-ARAW = REPO / 'data/heat/heat_plan_2024/activation_reports/raw'
+ARAW = REPO / 'data/heat/heat_plan_2024/activations/raw'
 MRAW = REPO / 'data/heat/heat_plan_2024/medical/raw'
 ACT_COLS = ['cdcr_code', 'date', 'scope', 'event', 'event_basis', 'alert', 'time', 'temp_f', 'doubtful',
             'location_as_written', 'unit_key', 'unit_source', 'source', 'package', 'page', 'block']
 MONTHS = {m: i for i, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split(), 1)}
-UNSURE = ('dispute_decided_unsure', 'single_read_unsure')
+def unsure(cell):
+    """A heat-form cell is in doubt when the readers left another possible reading (alt_value), as alt_f in the logs."""
+    return bool(cell and cell.get('alt_value'))
 BLANK = {'-', '—', '', 'n/a', 'na', 'none', 'nm'}
 
 
@@ -743,7 +745,7 @@ def scc_events(n):
             alt = r['alt_value']
             # doubt that can change the event: a blank, another row, or doubt with no alternative given
             shape_only = alt in ('X', 'x', 'v', '+', 'D') or alt.startswith('x (')
-            doubtful = 'yes' if r['read_basis'] in UNSURE and not shape_only else 'no'
+            doubtful = 'yes' if unsure(r) and not shape_only else 'no'
             t = temp.get((pkg, page, r['block']), '')
             out.append(_ev('SCC', pdate[(pkg, page)], 'outdoor' if stage == '1' else 'indoor',
                            ev or ('activated' if col[0] == 'a' else 'deactivated'), f'stage_{stage}', r['block'],
@@ -790,7 +792,7 @@ def checklist_events(n, units):
                              and (form_time(cells[k]['value_as_written']) or form_time(cells[k]['alt_value']))), None)
                 if cell is None: continue
                 tw = cell['value_as_written']
-                t, doubt = form_time(tw), cell['read_basis'] in UNSURE
+                t, doubt = form_time(tw), unsure(cell)
                 if not t:  # written value is no clock time (LAC Jun p15 "7000"): the other reading, doubtful
                     t, doubt = form_time(cell['alt_value']), True
                 if not d:
@@ -865,11 +867,12 @@ def activations():
         keep.append(e); by[(e['cdcr_code'], e['event'], e['scope'])].append(e)
     if set(drops) - hit: sys.exit(f'form_event_drops.csv rows that matched no event: {sorted(set(drops) - hit)}')
     keep.sort(key=lambda r: (r['cdcr_code'], r['date'], r['time'] or '9999', r['package'], int(r['page']), r['block'], r['event']))
-    with open(OUT / 'activations.csv', 'w', newline='') as fh:
+    (OUT / 'activations/clean').mkdir(parents=True, exist_ok=True)
+    with open(OUT / 'activations/clean/activations.csv', 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=ACT_COLS, extrasaction='ignore')
         w.writeheader(); w.writerows(keep)
-    old = OUT / 'outdoor/clean/activations.csv'  # moved to the heat_plan_2024 root (Dec 11)
-    if old.exists(): old.unlink(); print(f'  removed {old}')
+    for old in (OUT / 'outdoor/clean/activations.csv', OUT / 'activations.csv'):  # moved to activations/clean/ (Dec 11)
+        if old.exists(): old.unlink(); print(f'  removed {old}')
     n['kept'] = len(keep)
     n.update(f"kept {r['scope']} {r['event']} {r['event_basis'] or '-'}" for r in keep)
     print('activations:')
@@ -935,7 +938,7 @@ def medical():
             d, src = form_date(dw), 'written'
             if not d and form_date(hd): d, src = form_date(hd), 'page_date'
             row = dict(package=pkg, page=page, cdcr_code=cdcr, block=b, date_as_written=dw, date=d, date_source=src if d else '',
-                       doubtful='yes' if any(c.get(f, {}).get('read_basis') in UNSURE for f in ('date_of_heat_incident', *INC_FIELDS)) else 'no')
+                       doubtful='yes' if any(unsure(c.get(f)) for f in ('date_of_heat_incident', *INC_FIELDS)) else 'no')
             row.update({f: v(c, f) for f in INC_FIELDS})
             inc.append(row)
         ipages.append(dict(package=pkg, page=page, cdcr_code=cdcr, page_of=v(blocks.get('page', {}), 'page_of'),
@@ -952,13 +955,13 @@ def medical():
             c = blocks[b]
             note = ' ; '.join(v(c, f'incident{i}') for i in range(1, 5) if v(c, f'incident{i}').strip().lower() not in BLANK)
             cand.append((b, v(c, 'date'), v(c, 'time'), v(c, 'housing_unit'), v(c, 'staff'), v(c, 'illness_identified'), note,
-                         any(x['read_basis'] in UNSURE for x in c.values())))
+                         any(unsure(x) for x in c.values())))
         for b, c in blocks.items():  # CIW Attachment H: a 30-day table, "Date ; Time ; Housing ; Clinician" per row
             if b == 'T':
                 for k, x in sorted(c.items(), key=lambda kv: int(kv[0][3:]) if re.fullmatch(r'ROW\d+', kv[0]) else 0):
                     if re.fullmatch(r'ROW\d+', k):
                         p = [s.strip() for s in x['value_as_written'].split(' ; ')] + ['-'] * 4
-                        cand.append((k, p[0], p[1], p[2], p[3], '-', '', x['read_basis'] in UNSURE))
+                        cand.append((k, p[0], p[1], p[2], p[3], '-', '', unsure(x)))
         for b, dw, tw, uw, staff, ill, note, doubt in cand:
             if all(s.strip().lower() in BLANK for s in (tw, uw)):
                 if dw.strip().lower() not in BLANK or note: nil.append(f'{dw}: {note or "N/A"}' if dw.strip().lower() not in BLANK else note)

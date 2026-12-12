@@ -11,7 +11,7 @@ A/C Up Time fields and its notes. The published starting point is the output of
 this script; the location builder (scrapers/heat_log_locations/) and scrapers/build_heat_log_clean.py read
 only the published files.
 Output: OUT/{log_type}/raw/{cdcr_code}.csv, pages.csv and coverage.csv per log type, and
-OUT/outdoor/activations.csv and OUT/ac_outage/events.csv
+OUT/activations/raw/outside_logs.csv and OUT/ac_outage/events.csv
 (OUT defaults to data/heat/heat_plan_2024).
 
 Raw means as transcribed and adjudicated, nothing cleaned. Rows left out:
@@ -368,12 +368,12 @@ def main(out_dir):
 
     outdoor_skips = outdoor_scan(rows_by, pages)
     if (OUTDOOR / "final_activations.csv").exists():
-        (out / "outdoor").mkdir(parents=True, exist_ok=True)
+        (out / "activations" / "raw").mkdir(parents=True, exist_ok=True)
         with open(OUTDOOR / "final_activations.csv", newline="") as f:
             acts = list(csv.DictReader(f))
         for a in acts:
             a["cdcr_code"] = code(a["cdcr_code"])
-        with open(out / "outdoor" / "activations.csv", "w", newline="") as f:
+        with open(out / "activations" / "raw" / "outside_logs.csv", "w", newline="") as f:
             w = csv.DictWriter(f, list(acts[0]))
             w.writeheader()
             w.writerows(acts)

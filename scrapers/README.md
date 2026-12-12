@@ -28,7 +28,7 @@ python3 scrapers/build_heat_log_clean.py indoor
 python3 scrapers/heat_log_locations/check_locations.py
 ```
 
-`build_heat_log_clean.py` builds one folder at a time: `indoor`, `ac-outage`, `outdoor-activations`, `outdoor-locations` (after `indoor`) or `outdoor-readings` (after `outdoor-locations`). `build_places.py` uses `build_buildings.py` to read the building inventory.
+`build_heat_log_clean.py` builds one folder at a time: `indoor`, `ac-outage`, `activations`, `outdoor-locations` (after `indoor`) or `outdoor-readings` (after `outdoor-locations`). `medical` builds the medical heat-form tables. `heat_form_name_check.py` fails a build when a published heat-form table names a person; it needs the gitignored name list and skips without it. `build_places.py` uses `build_buildings.py` to read the building inventory.
 
 After updating any table the main table uses, rerun `build_cdcr_facilities.py`. Some scrapers have a `LATEST_YEAR`, `FISCAL_YEAR`, or file list near the top of the script to change at refresh.
 

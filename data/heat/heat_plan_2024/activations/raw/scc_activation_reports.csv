@@ -85,7 +85,7 @@ SCC_MSR_0524,3,SCC,scc_activation_report,0700,cme,-,,two_reads_agree
 SCC_MSR_0524,3,SCC,scc_activation_report,0700,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,3,SCC,scc_activation_report,0700,yard,-,,two_reads_agree
 SCC_MSR_0524,3,SCC,scc_activation_report,0700,clinic,-,,two_reads_agree
-SCC_MSR_0524,3,SCC,scc_activation_report,0800,temp,-90,-70,dispute_decided_unsure
+SCC_MSR_0524,3,SCC,scc_activation_report,0800,temp,-90,-70,dispute_decided
 SCC_MSR_0524,3,SCC,scc_activation_report,0800,a1,-,,two_reads_agree
 SCC_MSR_0524,3,SCC,scc_activation_report,0800,d1,-,,two_reads_agree
 SCC_MSR_0524,3,SCC,scc_activation_report,0800,a2,-,,two_reads_agree
@@ -293,7 +293,7 @@ SCC_MSR_0524,3,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_deci
 SCC_MSR_0524,3,SCC,scc_activation_report,page,captain,sig ; 6-11-24,,two_reads_agree
 SCC_MSR_0524,3,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,two_reads_agree
 SCC_MSR_0524,3,SCC,scc_activation_report,page,comment,-,,two_reads_agree
-SCC_MSR_0524,4,SCC,scc_activation_report,page,date,"MAY 3, 2024","MAY 7, 2024",dispute_decided_unsure
+SCC_MSR_0524,4,SCC,scc_activation_report,page,date,"MAY 3, 2024","MAY 7, 2024",dispute_decided
 SCC_MSR_0524,4,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
 SCC_MSR_0524,4,SCC,scc_activation_report,0100,temp,-90,,two_reads_agree
 SCC_MSR_0524,4,SCC,scc_activation_report,0100,a1,-,,two_reads_agree
@@ -583,7 +583,7 @@ SCC_MSR_0524,4,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0524,4,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,4,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0524,4,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0524,4,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0524,4,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0524,4,SCC,scc_activation_report,page,captain,sig ; 6-11-24,,dispute_decided
 SCC_MSR_0524,4,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,two_reads_agree
 SCC_MSR_0524,4,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -697,7 +697,7 @@ SCC_MSR_0524,5,SCC,scc_activation_report,0900,cme,-,,two_reads_agree
 SCC_MSR_0524,5,SCC,scc_activation_report,0900,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,5,SCC,scc_activation_report,0900,yard,-,,two_reads_agree
 SCC_MSR_0524,5,SCC,scc_activation_report,0900,clinic,-,,two_reads_agree
-SCC_MSR_0524,5,SCC,scc_activation_report,1000,temp,-90,row 0900,dispute_decided_unsure
+SCC_MSR_0524,5,SCC,scc_activation_report,1000,temp,-90,row 0900,dispute_decided
 SCC_MSR_0524,5,SCC,scc_activation_report,1000,a1,-,,two_reads_agree
 SCC_MSR_0524,5,SCC,scc_activation_report,1000,d1,-,,two_reads_agree
 SCC_MSR_0524,5,SCC,scc_activation_report,1000,a2,-,,two_reads_agree
@@ -877,7 +877,7 @@ SCC_MSR_0524,5,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0524,5,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,5,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0524,5,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0524,5,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0524,5,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0524,5,SCC,scc_activation_report,page,captain,sig ; 6-11-24,,two_reads_agree
 SCC_MSR_0524,5,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,two_reads_agree
 SCC_MSR_0524,5,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -1178,7 +1178,7 @@ SCC_MSR_0524,6,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,two_re
 SCC_MSR_0524,6,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_0524,7,SCC,scc_activation_report,page,date,"MAY 6, 2024",,two_reads_agree
 SCC_MSR_0524,7,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
-SCC_MSR_0524,7,SCC,scc_activation_report,0100,temp,-90,90,dispute_decided_unsure
+SCC_MSR_0524,7,SCC,scc_activation_report,0100,temp,-90,90,dispute_decided
 SCC_MSR_0524,7,SCC,scc_activation_report,0100,a1,-,,two_reads_agree
 SCC_MSR_0524,7,SCC,scc_activation_report,0100,d1,-,,two_reads_agree
 SCC_MSR_0524,7,SCC,scc_activation_report,0100,a2,-,,two_reads_agree
@@ -1430,7 +1430,7 @@ SCC_MSR_0524,7,SCC,scc_activation_report,2100,cme,-,,two_reads_agree
 SCC_MSR_0524,7,SCC,scc_activation_report,2100,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,7,SCC,scc_activation_report,2100,yard,-,,two_reads_agree
 SCC_MSR_0524,7,SCC,scc_activation_report,2100,clinic,-,,two_reads_agree
-SCC_MSR_0524,7,SCC,scc_activation_report,2200,temp,-96,-90,dispute_decided_unsure
+SCC_MSR_0524,7,SCC,scc_activation_report,2200,temp,-96,-90,dispute_decided
 SCC_MSR_0524,7,SCC,scc_activation_report,2200,a1,-,,two_reads_agree
 SCC_MSR_0524,7,SCC,scc_activation_report,2200,d1,-,,two_reads_agree
 SCC_MSR_0524,7,SCC,scc_activation_report,2200,a2,-,,two_reads_agree
@@ -2054,8 +2054,8 @@ SCC_MSR_0524,9,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0524,9,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,9,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0524,9,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0524,9,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
-SCC_MSR_0524,9,SCC,scc_activation_report,page,captain,sig ; 6-11-24,sig ; 6.11.24,dispute_decided_unsure
+SCC_MSR_0524,9,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
+SCC_MSR_0524,9,SCC,scc_activation_report,page,captain,sig ; 6-11-24,sig ; 6.11.24,dispute_decided
 SCC_MSR_0524,9,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,two_reads_agree
 SCC_MSR_0524,9,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_0524,9,SCC,scc_activation_report,page,note,diagonal line across WATCH COMMANDER SIGNATURE column from 0700 to 2100 with a signature along it,,dispute_decided
@@ -2427,7 +2427,7 @@ SCC_MSR_0524,11,SCC,scc_activation_report,0600,cme,-,,two_reads_agree
 SCC_MSR_0524,11,SCC,scc_activation_report,0600,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,11,SCC,scc_activation_report,0600,yard,-,,two_reads_agree
 SCC_MSR_0524,11,SCC,scc_activation_report,0600,clinic,-,,two_reads_agree
-SCC_MSR_0524,11,SCC,scc_activation_report,0700,temp,-90,row 0800,dispute_decided_unsure
+SCC_MSR_0524,11,SCC,scc_activation_report,0700,temp,-90,row 0800,dispute_decided
 SCC_MSR_0524,11,SCC,scc_activation_report,0700,a1,-,,two_reads_agree
 SCC_MSR_0524,11,SCC,scc_activation_report,0700,d1,-,,two_reads_agree
 SCC_MSR_0524,11,SCC,scc_activation_report,0700,a2,-,,two_reads_agree
@@ -2583,7 +2583,7 @@ SCC_MSR_0524,11,SCC,scc_activation_report,1900,cme,-,,two_reads_agree
 SCC_MSR_0524,11,SCC,scc_activation_report,1900,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,11,SCC,scc_activation_report,1900,yard,-,,two_reads_agree
 SCC_MSR_0524,11,SCC,scc_activation_report,1900,clinic,-,,two_reads_agree
-SCC_MSR_0524,11,SCC,scc_activation_report,2000,temp,↑,-90,dispute_decided_unsure
+SCC_MSR_0524,11,SCC,scc_activation_report,2000,temp,↑,-90,dispute_decided
 SCC_MSR_0524,11,SCC,scc_activation_report,2000,a1,-,,two_reads_agree
 SCC_MSR_0524,11,SCC,scc_activation_report,2000,d1,-,,two_reads_agree
 SCC_MSR_0524,11,SCC,scc_activation_report,2000,a2,-,,two_reads_agree
@@ -2938,7 +2938,7 @@ SCC_MSR_0524,12,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0524,12,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,12,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0524,12,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0524,12,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0524,12,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0524,12,SCC,scc_activation_report,page,captain,sig ; 6-11-24,,two_reads_agree
 SCC_MSR_0524,12,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,two_reads_agree
 SCC_MSR_0524,12,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -3124,7 +3124,7 @@ SCC_MSR_0524,13,SCC,scc_activation_report,1500,cme,v,,two_reads_agree
 SCC_MSR_0524,13,SCC,scc_activation_report,1500,unit_lt,v,,two_reads_agree
 SCC_MSR_0524,13,SCC,scc_activation_report,1500,yard,v,,two_reads_agree
 SCC_MSR_0524,13,SCC,scc_activation_report,1500,clinic,v,,two_reads_agree
-SCC_MSR_0524,13,SCC,scc_activation_report,1600,temp,-90,90,dispute_decided_unsure
+SCC_MSR_0524,13,SCC,scc_activation_report,1600,temp,-90,90,dispute_decided
 SCC_MSR_0524,13,SCC,scc_activation_report,1600,a1,-,,two_reads_agree
 SCC_MSR_0524,13,SCC,scc_activation_report,1600,d1,-,,two_reads_agree
 SCC_MSR_0524,13,SCC,scc_activation_report,1600,a2,-,,two_reads_agree
@@ -3232,7 +3232,7 @@ SCC_MSR_0524,13,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0524,13,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,13,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0524,13,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0524,13,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0524,13,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0524,13,SCC,scc_activation_report,page,captain,sig ; 6-11-24,,two_reads_agree
 SCC_MSR_0524,13,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,two_reads_agree
 SCC_MSR_0524,13,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -3820,7 +3820,7 @@ SCC_MSR_0524,15,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0524,15,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,15,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0524,15,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0524,15,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0524,15,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0524,15,SCC,scc_activation_report,page,captain,sig ; 6-11-24,,two_reads_agree
 SCC_MSR_0524,15,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,two_reads_agree
 SCC_MSR_0524,15,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -4114,7 +4114,7 @@ SCC_MSR_0524,16,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0524,16,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,16,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0524,16,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0524,16,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0524,16,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0524,16,SCC,scc_activation_report,page,captain,sig ; 6-11-24,,two_reads_agree
 SCC_MSR_0524,16,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,two_reads_agree
 SCC_MSR_0524,16,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -4702,7 +4702,7 @@ SCC_MSR_0524,18,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0524,18,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,18,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0524,18,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0524,18,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0524,18,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0524,18,SCC,scc_activation_report,page,captain,sig ; 6-11-24,,two_reads_agree
 SCC_MSR_0524,18,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,two_reads_agree
 SCC_MSR_0524,18,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -6137,7 +6137,7 @@ SCC_MSR_0524,23,SCC,scc_activation_report,2100,cme,-,,two_reads_agree
 SCC_MSR_0524,23,SCC,scc_activation_report,2100,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,23,SCC,scc_activation_report,2100,yard,-,,two_reads_agree
 SCC_MSR_0524,23,SCC,scc_activation_report,2100,clinic,-,,two_reads_agree
-SCC_MSR_0524,23,SCC,scc_activation_report,2200,temp,-90,-98,dispute_decided_unsure
+SCC_MSR_0524,23,SCC,scc_activation_report,2200,temp,-90,-98,dispute_decided
 SCC_MSR_0524,23,SCC,scc_activation_report,2200,a1,-,,two_reads_agree
 SCC_MSR_0524,23,SCC,scc_activation_report,2200,d1,-,,two_reads_agree
 SCC_MSR_0524,23,SCC,scc_activation_report,2200,a2,-,,two_reads_agree
@@ -6173,7 +6173,7 @@ SCC_MSR_0524,23,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0524,23,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,23,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0524,23,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0524,23,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0524,23,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0524,23,SCC,scc_activation_report,page,captain,sig ; 6-11-24,,two_reads_agree
 SCC_MSR_0524,23,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,two_reads_agree
 SCC_MSR_0524,23,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -6761,7 +6761,7 @@ SCC_MSR_0524,25,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0524,25,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,25,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0524,25,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0524,25,SCC,scc_activation_report,page,signatures,0100-0500 ; 0900-1500 ; 2200-2400,,dispute_decided_unsure
+SCC_MSR_0524,25,SCC,scc_activation_report,page,signatures,0100-0500 ; 0900-1500 ; 2200-2400,,dispute_decided
 SCC_MSR_0524,25,SCC,scc_activation_report,page,captain,sig ; 6-11-24,,two_reads_agree
 SCC_MSR_0524,25,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,two_reads_agree
 SCC_MSR_0524,25,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -6851,7 +6851,7 @@ SCC_MSR_0524,26,SCC,scc_activation_report,0700,cme,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,0700,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,0700,yard,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,0700,clinic,-,,two_reads_agree
-SCC_MSR_0524,26,SCC,scc_activation_report,0800,temp,/,-,dispute_decided_unsure
+SCC_MSR_0524,26,SCC,scc_activation_report,0800,temp,/,-,dispute_decided
 SCC_MSR_0524,26,SCC,scc_activation_report,0800,a1,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,0800,d1,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,0800,a2,-,,two_reads_agree
@@ -6863,7 +6863,7 @@ SCC_MSR_0524,26,SCC,scc_activation_report,0800,cme,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,0800,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,0800,yard,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,0800,clinic,-,,two_reads_agree
-SCC_MSR_0524,26,SCC,scc_activation_report,0900,temp,/,-,dispute_decided_unsure
+SCC_MSR_0524,26,SCC,scc_activation_report,0900,temp,/,-,dispute_decided
 SCC_MSR_0524,26,SCC,scc_activation_report,0900,a1,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,0900,d1,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,0900,a2,-,,two_reads_agree
@@ -6875,7 +6875,7 @@ SCC_MSR_0524,26,SCC,scc_activation_report,0900,cme,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,0900,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,0900,yard,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,0900,clinic,-,,two_reads_agree
-SCC_MSR_0524,26,SCC,scc_activation_report,1000,temp,/,-,dispute_decided_unsure
+SCC_MSR_0524,26,SCC,scc_activation_report,1000,temp,/,-,dispute_decided
 SCC_MSR_0524,26,SCC,scc_activation_report,1000,a1,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1000,d1,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1000,a2,-,,two_reads_agree
@@ -6887,7 +6887,7 @@ SCC_MSR_0524,26,SCC,scc_activation_report,1000,cme,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1000,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1000,yard,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1000,clinic,-,,two_reads_agree
-SCC_MSR_0524,26,SCC,scc_activation_report,1100,temp,/,-,dispute_decided_unsure
+SCC_MSR_0524,26,SCC,scc_activation_report,1100,temp,/,-,dispute_decided
 SCC_MSR_0524,26,SCC,scc_activation_report,1100,a1,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1100,d1,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1100,a2,-,,two_reads_agree
@@ -6899,7 +6899,7 @@ SCC_MSR_0524,26,SCC,scc_activation_report,1100,cme,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1100,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1100,yard,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1100,clinic,-,,two_reads_agree
-SCC_MSR_0524,26,SCC,scc_activation_report,1200,temp,/,-,dispute_decided_unsure
+SCC_MSR_0524,26,SCC,scc_activation_report,1200,temp,/,-,dispute_decided
 SCC_MSR_0524,26,SCC,scc_activation_report,1200,a1,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1200,d1,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1200,a2,-,,two_reads_agree
@@ -6911,7 +6911,7 @@ SCC_MSR_0524,26,SCC,scc_activation_report,1200,cme,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1200,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1200,yard,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1200,clinic,-,,two_reads_agree
-SCC_MSR_0524,26,SCC,scc_activation_report,1300,temp,/,-,dispute_decided_unsure
+SCC_MSR_0524,26,SCC,scc_activation_report,1300,temp,/,-,dispute_decided
 SCC_MSR_0524,26,SCC,scc_activation_report,1300,a1,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1300,d1,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,1300,a2,-,,two_reads_agree
@@ -7055,7 +7055,7 @@ SCC_MSR_0524,26,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0524,26,SCC,scc_activation_report,page,signatures,0100-0500 ; 0700-2400,,dispute_decided_unsure
+SCC_MSR_0524,26,SCC,scc_activation_report,page,signatures,0100-0500 ; 0700-2400,,dispute_decided
 SCC_MSR_0524,26,SCC,scc_activation_report,page,captain,sig ; 6-11-24,,two_reads_agree
 SCC_MSR_0524,26,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,dispute_decided
 SCC_MSR_0524,26,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -7644,7 +7644,7 @@ SCC_MSR_0524,28,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0524,28,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,28,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0524,28,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0524,28,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0524,28,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0524,28,SCC,scc_activation_report,page,captain,sig ; 6-11-24,,two_reads_agree
 SCC_MSR_0524,28,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,two_reads_agree
 SCC_MSR_0524,28,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -7938,7 +7938,7 @@ SCC_MSR_0524,29,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0524,29,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,29,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0524,29,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0524,29,SCC,scc_activation_report,page,signatures,0100-1300 ; 1500-2400,,dispute_decided_unsure
+SCC_MSR_0524,29,SCC,scc_activation_report,page,signatures,0100-1300 ; 1500-2400,,dispute_decided
 SCC_MSR_0524,29,SCC,scc_activation_report,page,captain,sig ; 6-11-24,,two_reads_agree
 SCC_MSR_0524,29,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,two_reads_agree
 SCC_MSR_0524,29,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -8233,7 +8233,7 @@ SCC_MSR_0524,30,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0524,30,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,30,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0524,30,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0524,30,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0524,30,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0524,30,SCC,scc_activation_report,page,captain,sig ; 6-11-24,,two_reads_agree
 SCC_MSR_0524,30,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,two_reads_agree
 SCC_MSR_0524,30,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -8419,7 +8419,7 @@ SCC_MSR_0524,31,SCC,scc_activation_report,1500,cme,-,,two_reads_agree
 SCC_MSR_0524,31,SCC,scc_activation_report,1500,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,31,SCC,scc_activation_report,1500,yard,-,,two_reads_agree
 SCC_MSR_0524,31,SCC,scc_activation_report,1500,clinic,-,,two_reads_agree
-SCC_MSR_0524,31,SCC,scc_activation_report,1600,temp,90,-90,dispute_decided_unsure
+SCC_MSR_0524,31,SCC,scc_activation_report,1600,temp,90,-90,dispute_decided
 SCC_MSR_0524,31,SCC,scc_activation_report,1600,a1,X,,two_reads_agree
 SCC_MSR_0524,31,SCC,scc_activation_report,1600,d1,-,,two_reads_agree
 SCC_MSR_0524,31,SCC,scc_activation_report,1600,a2,-,,two_reads_agree
@@ -8821,7 +8821,7 @@ SCC_MSR_0524,32,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0524,32,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0524,32,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0524,32,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0524,32,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0524,32,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0524,32,SCC,scc_activation_report,page,captain,sig ; 6-11-24,,two_reads_agree
 SCC_MSR_0524,32,SCC,scc_activation_report,page,assoc_warden,sig ; 6/11/24,,two_reads_agree
 SCC_MSR_0524,32,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -9019,7 +9019,7 @@ SCC_MSR_0624,3,SCC,scc_activation_report,1600,cme,A,,two_reads_agree
 SCC_MSR_0624,3,SCC,scc_activation_report,1600,unit_lt,A,,two_reads_agree
 SCC_MSR_0624,3,SCC,scc_activation_report,1600,yard,A,,two_reads_agree
 SCC_MSR_0624,3,SCC,scc_activation_report,1600,clinic,A,,two_reads_agree
-SCC_MSR_0624,3,SCC,scc_activation_report,1700,temp,-90,88,dispute_decided_unsure
+SCC_MSR_0624,3,SCC,scc_activation_report,1700,temp,-90,88,dispute_decided
 SCC_MSR_0624,3,SCC,scc_activation_report,1700,a1,-,,two_reads_agree
 SCC_MSR_0624,3,SCC,scc_activation_report,1700,d1,-,,two_reads_agree
 SCC_MSR_0624,3,SCC,scc_activation_report,1700,a2,-,,two_reads_agree
@@ -9031,7 +9031,7 @@ SCC_MSR_0624,3,SCC,scc_activation_report,1700,cme,-,,two_reads_agree
 SCC_MSR_0624,3,SCC,scc_activation_report,1700,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,3,SCC,scc_activation_report,1700,yard,-,,two_reads_agree
 SCC_MSR_0624,3,SCC,scc_activation_report,1700,clinic,-,,two_reads_agree
-SCC_MSR_0624,3,SCC,scc_activation_report,1800,temp,-90,88,dispute_decided_unsure
+SCC_MSR_0624,3,SCC,scc_activation_report,1800,temp,-90,88,dispute_decided
 SCC_MSR_0624,3,SCC,scc_activation_report,1800,a1,-,,two_reads_agree
 SCC_MSR_0624,3,SCC,scc_activation_report,1800,d1,-,,two_reads_agree
 SCC_MSR_0624,3,SCC,scc_activation_report,1800,a2,-,,two_reads_agree
@@ -9704,7 +9704,7 @@ SCC_MSR_0624,5,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0624,5,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,5,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0624,5,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0624,5,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0624,5,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0624,5,SCC,scc_activation_report,page,captain,sig ; 7.3.24,,two_reads_agree
 SCC_MSR_0624,5,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,,two_reads_agree
 SCC_MSR_0624,5,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -9890,7 +9890,7 @@ SCC_MSR_0624,6,SCC,scc_activation_report,1500,cme,-,,two_reads_agree
 SCC_MSR_0624,6,SCC,scc_activation_report,1500,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,6,SCC,scc_activation_report,1500,yard,-,,two_reads_agree
 SCC_MSR_0624,6,SCC,scc_activation_report,1500,clinic,-,,two_reads_agree
-SCC_MSR_0624,6,SCC,scc_activation_report,1600,temp,94,98,dispute_decided_unsure
+SCC_MSR_0624,6,SCC,scc_activation_report,1600,temp,94,98,dispute_decided
 SCC_MSR_0624,6,SCC,scc_activation_report,1600,a1,-,,two_reads_agree
 SCC_MSR_0624,6,SCC,scc_activation_report,1600,d1,-,,two_reads_agree
 SCC_MSR_0624,6,SCC,scc_activation_report,1600,a2,-,,two_reads_agree
@@ -9902,7 +9902,7 @@ SCC_MSR_0624,6,SCC,scc_activation_report,1600,cme,-,,two_reads_agree
 SCC_MSR_0624,6,SCC,scc_activation_report,1600,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,6,SCC,scc_activation_report,1600,yard,-,,two_reads_agree
 SCC_MSR_0624,6,SCC,scc_activation_report,1600,clinic,-,,two_reads_agree
-SCC_MSR_0624,6,SCC,scc_activation_report,1700,temp,94,98,dispute_decided_unsure
+SCC_MSR_0624,6,SCC,scc_activation_report,1700,temp,94,98,dispute_decided
 SCC_MSR_0624,6,SCC,scc_activation_report,1700,a1,-,,two_reads_agree
 SCC_MSR_0624,6,SCC,scc_activation_report,1700,d1,-,,two_reads_agree_after_doubt
 SCC_MSR_0624,6,SCC,scc_activation_report,1700,a2,X,,two_reads_agree
@@ -9998,7 +9998,7 @@ SCC_MSR_0624,6,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0624,6,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,6,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0624,6,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0624,6,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0624,6,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0624,6,SCC,scc_activation_report,page,captain,sig ; 7.3.24,,two_reads_agree
 SCC_MSR_0624,6,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,,two_reads_agree
 SCC_MSR_0624,6,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -10323,7 +10323,7 @@ SCC_MSR_0624,8,SCC,scc_activation_report,0200,cme,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,0200,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,0200,yard,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,0200,clinic,-,,two_reads_agree
-SCC_MSR_0624,8,SCC,scc_activation_report,0300,temp,-98,-90,dispute_decided_unsure
+SCC_MSR_0624,8,SCC,scc_activation_report,0300,temp,-98,-90,dispute_decided
 SCC_MSR_0624,8,SCC,scc_activation_report,0300,a1,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,0300,d1,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,0300,a2,-,,two_reads_agree
@@ -10467,7 +10467,7 @@ SCC_MSR_0624,8,SCC,scc_activation_report,1400,cme,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,1400,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,1400,yard,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,1400,clinic,-,,two_reads_agree
-SCC_MSR_0624,8,SCC,scc_activation_report,1500,temp,103,102,dispute_decided_unsure
+SCC_MSR_0624,8,SCC,scc_activation_report,1500,temp,103,102,dispute_decided
 SCC_MSR_0624,8,SCC,scc_activation_report,1500,a1,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,1500,d1,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,1500,a2,-,,two_reads_agree
@@ -10539,7 +10539,7 @@ SCC_MSR_0624,8,SCC,scc_activation_report,2000,cme,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,2000,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,2000,yard,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,2000,clinic,-,,two_reads_agree
-SCC_MSR_0624,8,SCC,scc_activation_report,2100,temp,86,84,dispute_decided_unsure
+SCC_MSR_0624,8,SCC,scc_activation_report,2100,temp,86,84,dispute_decided
 SCC_MSR_0624,8,SCC,scc_activation_report,2100,a1,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,2100,d1,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,2100,a2,-,,two_reads_agree
@@ -10587,8 +10587,8 @@ SCC_MSR_0624,8,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0624,8,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
-SCC_MSR_0624,8,SCC,scc_activation_report,page,captain,sig ; 7-3.24,sig ; 7-3-24,dispute_decided_unsure
+SCC_MSR_0624,8,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
+SCC_MSR_0624,8,SCC,scc_activation_report,page,captain,sig ; 7-3.24,sig ; 7-3-24,dispute_decided
 SCC_MSR_0624,8,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,,dispute_decided
 SCC_MSR_0624,8,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_0624,8,SCC,scc_activation_report,page,note,diagonal line across WATCH COMMANDER SIGNATURE column from 0500 down to 1400 with signatures along it,,dispute_decided
@@ -10678,7 +10678,7 @@ SCC_MSR_0624,9,SCC,scc_activation_report,0700,cme,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,0700,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,0700,yard,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,0700,clinic,-,,two_reads_agree
-SCC_MSR_0624,9,SCC,scc_activation_report,0800,temp,-90,-98,dispute_decided_unsure
+SCC_MSR_0624,9,SCC,scc_activation_report,0800,temp,-90,-98,dispute_decided
 SCC_MSR_0624,9,SCC,scc_activation_report,0800,a1,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,0800,d1,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,0800,a2,X,,two_reads_agree
@@ -10798,7 +10798,7 @@ SCC_MSR_0624,9,SCC,scc_activation_report,1700,cme,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,1700,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,1700,yard,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,1700,clinic,-,,two_reads_agree
-SCC_MSR_0624,9,SCC,scc_activation_report,1800,temp,96,92,dispute_decided_unsure
+SCC_MSR_0624,9,SCC,scc_activation_report,1800,temp,96,92,dispute_decided
 SCC_MSR_0624,9,SCC,scc_activation_report,1800,a1,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,1800,d1,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,1800,a2,-,,two_reads_agree
@@ -10822,7 +10822,7 @@ SCC_MSR_0624,9,SCC,scc_activation_report,1900,cme,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,1900,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,1900,yard,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,1900,clinic,-,,two_reads_agree
-SCC_MSR_0624,9,SCC,scc_activation_report,2000,temp,84,89,dispute_decided_unsure
+SCC_MSR_0624,9,SCC,scc_activation_report,2000,temp,84,89,dispute_decided
 SCC_MSR_0624,9,SCC,scc_activation_report,2000,a1,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,2000,d1,X,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,2000,a2,-,,two_reads_agree
@@ -10870,7 +10870,7 @@ SCC_MSR_0624,9,SCC,scc_activation_report,2300,cme,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,2300,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,2300,yard,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,2300,clinic,-,,two_reads_agree
-SCC_MSR_0624,9,SCC,scc_activation_report,2400,temp,-98,-90,dispute_decided_unsure
+SCC_MSR_0624,9,SCC,scc_activation_report,2400,temp,-98,-90,dispute_decided
 SCC_MSR_0624,9,SCC,scc_activation_report,2400,a1,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,2400,d1,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,2400,a2,-,,two_reads_agree
@@ -10882,8 +10882,8 @@ SCC_MSR_0624,9,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0624,9,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
-SCC_MSR_0624,9,SCC,scc_activation_report,page,captain,sig ; 7-3.24,sig ; 7.3.24,dispute_decided_unsure
+SCC_MSR_0624,9,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
+SCC_MSR_0624,9,SCC,scc_activation_report,page,captain,sig ; 7-3.24,sig ; 7.3.24,dispute_decided
 SCC_MSR_0624,9,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_0624,9,SCC,scc_activation_report,page,note,X in the A II stage heading above the 0100 row ; diagonal line across WATCH COMMANDER SIGNATURE column from 1400 up to 0600 with a signature along it,,dispute_decided
@@ -11153,7 +11153,7 @@ SCC_MSR_0624,10,SCC,scc_activation_report,2200,cme,-,,two_reads_agree
 SCC_MSR_0624,10,SCC,scc_activation_report,2200,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,10,SCC,scc_activation_report,2200,yard,-,,two_reads_agree
 SCC_MSR_0624,10,SCC,scc_activation_report,2200,clinic,-,,two_reads_agree
-SCC_MSR_0624,10,SCC,scc_activation_report,2300,temp,-90,-98,dispute_decided_unsure
+SCC_MSR_0624,10,SCC,scc_activation_report,2300,temp,-90,-98,dispute_decided
 SCC_MSR_0624,10,SCC,scc_activation_report,2300,a1,-,,two_reads_agree
 SCC_MSR_0624,10,SCC,scc_activation_report,2300,d1,-,,two_reads_agree
 SCC_MSR_0624,10,SCC,scc_activation_report,2300,a2,-,,two_reads_agree
@@ -11177,7 +11177,7 @@ SCC_MSR_0624,10,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0624,10,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,10,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0624,10,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0624,10,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0624,10,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0624,10,SCC,scc_activation_report,page,captain,sig ; 7.3.24,,two_reads_agree
 SCC_MSR_0624,10,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,,two_reads_agree
 SCC_MSR_0624,10,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -12012,7 +12012,7 @@ SCC_MSR_0624,13,SCC,scc_activation_report,2000,cme,-,,two_reads_agree
 SCC_MSR_0624,13,SCC,scc_activation_report,2000,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,13,SCC,scc_activation_report,2000,yard,-,,two_reads_agree
 SCC_MSR_0624,13,SCC,scc_activation_report,2000,clinic,-,,two_reads_agree
-SCC_MSR_0624,13,SCC,scc_activation_report,2100,temp,-89,89,dispute_decided_unsure
+SCC_MSR_0624,13,SCC,scc_activation_report,2100,temp,-89,89,dispute_decided
 SCC_MSR_0624,13,SCC,scc_activation_report,2100,a1,-,,two_reads_agree
 SCC_MSR_0624,13,SCC,scc_activation_report,2100,d1,-,,two_reads_agree
 SCC_MSR_0624,13,SCC,scc_activation_report,2100,a2,-,,two_reads_agree
@@ -12330,7 +12330,7 @@ SCC_MSR_0624,14,SCC,scc_activation_report,2200,cme,-,,two_reads_agree
 SCC_MSR_0624,14,SCC,scc_activation_report,2200,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,14,SCC,scc_activation_report,2200,yard,-,,two_reads_agree
 SCC_MSR_0624,14,SCC,scc_activation_report,2200,clinic,-,,two_reads_agree
-SCC_MSR_0624,14,SCC,scc_activation_report,2300,temp,-96,-90,dispute_decided_unsure
+SCC_MSR_0624,14,SCC,scc_activation_report,2300,temp,-96,-90,dispute_decided
 SCC_MSR_0624,14,SCC,scc_activation_report,2300,a1,-,,two_reads_agree
 SCC_MSR_0624,14,SCC,scc_activation_report,2300,d1,-,,two_reads_agree
 SCC_MSR_0624,14,SCC,scc_activation_report,2300,a2,-,,two_reads_agree
@@ -12649,10 +12649,10 @@ SCC_MSR_0624,15,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0624,15,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,15,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0624,15,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0624,15,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0624,15,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0624,15,SCC,scc_activation_report,page,captain,sig ; 7.3.24,,two_reads_agree
 SCC_MSR_0624,15,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,,two_reads_agree_after_doubt
-SCC_MSR_0624,15,SCC,scc_activation_report,page,comment,STATE II ACTIVATED FROM PREVIOUS DAY,STAGE II ACTIVATED FROM PREVIOUS DAY,dispute_decided_unsure
+SCC_MSR_0624,15,SCC,scc_activation_report,page,comment,STATE II ACTIVATED FROM PREVIOUS DAY,STAGE II ACTIVATED FROM PREVIOUS DAY,dispute_decided
 SCC_MSR_0624,16,SCC,scc_activation_report,page,date,06/14/24,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,0100,temp,-90,,two_reads_agree
@@ -12667,7 +12667,7 @@ SCC_MSR_0624,16,SCC,scc_activation_report,0100,cme,-,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,0100,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,0100,yard,-,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,0100,clinic,-,,two_reads_agree
-SCC_MSR_0624,16,SCC,scc_activation_report,0200,temp,-96,-90,dispute_decided_unsure
+SCC_MSR_0624,16,SCC,scc_activation_report,0200,temp,-96,-90,dispute_decided
 SCC_MSR_0624,16,SCC,scc_activation_report,0200,a1,-,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,0200,d1,-,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,0200,a2,-,,two_reads_agree
@@ -12679,7 +12679,7 @@ SCC_MSR_0624,16,SCC,scc_activation_report,0200,cme,-,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,0200,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,0200,yard,-,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,0200,clinic,-,,two_reads_agree
-SCC_MSR_0624,16,SCC,scc_activation_report,0300,temp,-96,-90,dispute_decided_unsure
+SCC_MSR_0624,16,SCC,scc_activation_report,0300,temp,-96,-90,dispute_decided
 SCC_MSR_0624,16,SCC,scc_activation_report,0300,a1,-,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,0300,d1,-,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,0300,a2,-,,two_reads_agree
@@ -12691,7 +12691,7 @@ SCC_MSR_0624,16,SCC,scc_activation_report,0300,cme,X,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,0300,unit_lt,X,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,0300,yard,X,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,0300,clinic,X,,two_reads_agree
-SCC_MSR_0624,16,SCC,scc_activation_report,0400,temp,-90,-98,dispute_decided_unsure
+SCC_MSR_0624,16,SCC,scc_activation_report,0400,temp,-90,-98,dispute_decided
 SCC_MSR_0624,16,SCC,scc_activation_report,0400,a1,-,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,0400,d1,-,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,0400,a2,-,,two_reads_agree
@@ -12944,7 +12944,7 @@ SCC_MSR_0624,16,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
-SCC_MSR_0624,16,SCC,scc_activation_report,page,captain,sig ; 7-3 24,7-3.24,dispute_decided_unsure
+SCC_MSR_0624,16,SCC,scc_activation_report,page,captain,sig ; 7-3 24,7-3.24,dispute_decided
 SCC_MSR_0624,16,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,,two_reads_agree_after_doubt
 SCC_MSR_0624,16,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_0624,16,SCC,scc_activation_report,page,note,x beside STAGES heading above A II,,dispute_decided
@@ -13240,7 +13240,7 @@ SCC_MSR_0624,17,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0624,17,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0624,17,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0624,17,SCC,scc_activation_report,page,captain,sig ; 7.3.24,,two_reads_agree
-SCC_MSR_0624,17,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,sig ; 7/10/24,dispute_decided_unsure
+SCC_MSR_0624,17,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,sig ; 7/10/24,dispute_decided
 SCC_MSR_0624,17,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_0624,18,SCC,scc_activation_report,page,date,6-16-24,,two_reads_agree
 SCC_MSR_0624,18,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
@@ -13532,9 +13532,9 @@ SCC_MSR_0624,18,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0624,18,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,18,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0624,18,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0624,18,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0624,18,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0624,18,SCC,scc_activation_report,page,captain,sig ; 7-3 24,,dispute_decided
-SCC_MSR_0624,18,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,sig ; 7/0/24,dispute_decided_unsure
+SCC_MSR_0624,18,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,sig ; 7/0/24,dispute_decided
 SCC_MSR_0624,18,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_0624,19,SCC,scc_activation_report,page,date,6/17/2024,,two_reads_agree
 SCC_MSR_0624,19,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
@@ -14120,8 +14120,8 @@ SCC_MSR_0624,20,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0624,20,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,20,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0624,20,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0624,20,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
-SCC_MSR_0624,20,SCC,scc_activation_report,page,captain,sig ; 7-3 24,sig ; 7-3-24,dispute_decided_unsure
+SCC_MSR_0624,20,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
+SCC_MSR_0624,20,SCC,scc_activation_report,page,captain,sig ; 7-3 24,sig ; 7-3-24,dispute_decided
 SCC_MSR_0624,20,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,,two_reads_agree_after_doubt
 SCC_MSR_0624,20,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_0624,21,SCC,scc_activation_report,page,date,6/19/24,,two_reads_agree
@@ -15002,7 +15002,7 @@ SCC_MSR_0624,23,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0624,23,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,23,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0624,23,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0624,23,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0624,23,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0624,23,SCC,scc_activation_report,page,captain,sig ; 7.3.24,,two_reads_agree
 SCC_MSR_0624,23,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,,two_reads_agree
 SCC_MSR_0624,23,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -15260,7 +15260,7 @@ SCC_MSR_0624,24,SCC,scc_activation_report,2100,cme,X,,two_reads_agree
 SCC_MSR_0624,24,SCC,scc_activation_report,2100,unit_lt,X,,two_reads_agree
 SCC_MSR_0624,24,SCC,scc_activation_report,2100,yard,X,,two_reads_agree
 SCC_MSR_0624,24,SCC,scc_activation_report,2100,clinic,X,,two_reads_agree
-SCC_MSR_0624,24,SCC,scc_activation_report,2200,temp,88,85,dispute_decided_unsure
+SCC_MSR_0624,24,SCC,scc_activation_report,2200,temp,88,85,dispute_decided
 SCC_MSR_0624,24,SCC,scc_activation_report,2200,a1,-,,two_reads_agree
 SCC_MSR_0624,24,SCC,scc_activation_report,2200,d1,-,,two_reads_agree
 SCC_MSR_0624,24,SCC,scc_activation_report,2200,a2,-,,two_reads_agree
@@ -15350,7 +15350,7 @@ SCC_MSR_0624,25,SCC,scc_activation_report,0400,cme,-,,dispute_decided
 SCC_MSR_0624,25,SCC,scc_activation_report,0400,unit_lt,-,,dispute_decided
 SCC_MSR_0624,25,SCC,scc_activation_report,0400,yard,-,,dispute_decided
 SCC_MSR_0624,25,SCC,scc_activation_report,0400,clinic,-,,dispute_decided
-SCC_MSR_0624,25,SCC,scc_activation_report,0500,temp,-90,-98,dispute_decided_unsure
+SCC_MSR_0624,25,SCC,scc_activation_report,0500,temp,-90,-98,dispute_decided
 SCC_MSR_0624,25,SCC,scc_activation_report,0500,a1,-,,two_reads_agree
 SCC_MSR_0624,25,SCC,scc_activation_report,0500,d1,-,,two_reads_agree
 SCC_MSR_0624,25,SCC,scc_activation_report,0500,a2,-,,two_reads_agree
@@ -15590,7 +15590,7 @@ SCC_MSR_0624,25,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0624,25,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,25,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0624,25,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0624,25,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0624,25,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0624,25,SCC,scc_activation_report,page,captain,sig ; 7.3.24,,two_reads_agree
 SCC_MSR_0624,25,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,,dispute_decided
 SCC_MSR_0624,25,SCC,scc_activation_report,page,comment,STAGE II STILL ACTIVATED.,,dispute_decided
@@ -15801,7 +15801,7 @@ SCC_MSR_0624,26,SCC,scc_activation_report,1700,cme,-,,two_reads_agree
 SCC_MSR_0624,26,SCC,scc_activation_report,1700,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,26,SCC,scc_activation_report,1700,yard,-,,two_reads_agree
 SCC_MSR_0624,26,SCC,scc_activation_report,1700,clinic,-,,two_reads_agree
-SCC_MSR_0624,26,SCC,scc_activation_report,1800,temp,104,100,dispute_decided_unsure
+SCC_MSR_0624,26,SCC,scc_activation_report,1800,temp,104,100,dispute_decided
 SCC_MSR_0624,26,SCC,scc_activation_report,1800,a1,-,,two_reads_agree
 SCC_MSR_0624,26,SCC,scc_activation_report,1800,d1,-,,two_reads_agree
 SCC_MSR_0624,26,SCC,scc_activation_report,1800,a2,-,,two_reads_agree
@@ -16180,7 +16180,7 @@ SCC_MSR_0624,27,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,27,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0624,27,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0624,27,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
-SCC_MSR_0624,27,SCC,scc_activation_report,page,captain,sig ; 7-3.24,sig ; 7-3-24,dispute_decided_unsure
+SCC_MSR_0624,27,SCC,scc_activation_report,page,captain,sig ; 7-3.24,sig ; 7-3-24,dispute_decided
 SCC_MSR_0624,27,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,,two_reads_agree
 SCC_MSR_0624,27,SCC,scc_activation_report,page,comment,Stage II still active from previous day.,,two_reads_agree
 SCC_MSR_0624,28,SCC,scc_activation_report,page,date,6/26/24,,two_reads_agree
@@ -16768,7 +16768,7 @@ SCC_MSR_0624,29,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,29,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0624,29,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0624,29,SCC,scc_activation_report,page,signatures,0100-2000 ; 2200-2400,,dispute_decided
-SCC_MSR_0624,29,SCC,scc_activation_report,page,captain,sig ; 7-7-24,sig ; 7-3-24,dispute_decided_unsure
+SCC_MSR_0624,29,SCC,scc_activation_report,page,captain,sig ; 7-7-24,sig ; 7-3-24,dispute_decided
 SCC_MSR_0624,29,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,,two_reads_agree
 SCC_MSR_0624,29,SCC,scc_activation_report,page,comment,STILL ON STAGE 2,,two_reads_agree
 SCC_MSR_0624,30,SCC,scc_activation_report,page,date,6/28/2024,,two_reads_agree
@@ -16905,7 +16905,7 @@ SCC_MSR_0624,30,SCC,scc_activation_report,1100,cme,-,,two_reads_agree
 SCC_MSR_0624,30,SCC,scc_activation_report,1100,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,30,SCC,scc_activation_report,1100,yard,-,,two_reads_agree
 SCC_MSR_0624,30,SCC,scc_activation_report,1100,clinic,-,,two_reads_agree
-SCC_MSR_0624,30,SCC,scc_activation_report,1200,temp,93,97,dispute_decided_unsure
+SCC_MSR_0624,30,SCC,scc_activation_report,1200,temp,93,97,dispute_decided
 SCC_MSR_0624,30,SCC,scc_activation_report,1200,a1,X,,two_reads_agree
 SCC_MSR_0624,30,SCC,scc_activation_report,1200,d1,-,,two_reads_agree
 SCC_MSR_0624,30,SCC,scc_activation_report,1200,a2,-,,two_reads_agree
@@ -17061,13 +17061,13 @@ SCC_MSR_0624,30,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0624,30,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,30,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0624,30,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0624,30,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0624,30,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0624,30,SCC,scc_activation_report,page,captain,sig ; 7-3.24,,dispute_decided
 SCC_MSR_0624,30,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,,dispute_decided
-SCC_MSR_0624,30,SCC,scc_activation_report,page,comment,STILL ON STAGE II - DEActivated @ 0500 hrs,STILL ON STAGE II - DEActivated @ 0900 hrs,dispute_decided_unsure
+SCC_MSR_0624,30,SCC,scc_activation_report,page,comment,STILL ON STAGE II - DEActivated @ 0500 hrs,STILL ON STAGE II - DEActivated @ 0900 hrs,dispute_decided
 SCC_MSR_0624,31,SCC,scc_activation_report,page,date,6/29/2024,,two_reads_agree
 SCC_MSR_0624,31,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
-SCC_MSR_0624,31,SCC,scc_activation_report,0100,temp,(-90,<-90,dispute_decided_unsure
+SCC_MSR_0624,31,SCC,scc_activation_report,0100,temp,(-90,<-90,dispute_decided
 SCC_MSR_0624,31,SCC,scc_activation_report,0100,a1,-,,two_reads_agree
 SCC_MSR_0624,31,SCC,scc_activation_report,0100,d1,-,,two_reads_agree
 SCC_MSR_0624,31,SCC,scc_activation_report,0100,a2,-,,two_reads_agree
@@ -17271,7 +17271,7 @@ SCC_MSR_0624,31,SCC,scc_activation_report,1700,cme,-,,two_reads_agree
 SCC_MSR_0624,31,SCC,scc_activation_report,1700,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,31,SCC,scc_activation_report,1700,yard,-,,two_reads_agree
 SCC_MSR_0624,31,SCC,scc_activation_report,1700,clinic,-,,two_reads_agree
-SCC_MSR_0624,31,SCC,scc_activation_report,1800,temp,98,99,dispute_decided_unsure
+SCC_MSR_0624,31,SCC,scc_activation_report,1800,temp,98,99,dispute_decided
 SCC_MSR_0624,31,SCC,scc_activation_report,1800,a1,-,,two_reads_agree
 SCC_MSR_0624,31,SCC,scc_activation_report,1800,d1,-,,two_reads_agree
 SCC_MSR_0624,31,SCC,scc_activation_report,1800,a2,-,,two_reads_agree
@@ -17295,7 +17295,7 @@ SCC_MSR_0624,31,SCC,scc_activation_report,1900,cme,-,,two_reads_agree
 SCC_MSR_0624,31,SCC,scc_activation_report,1900,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,31,SCC,scc_activation_report,1900,yard,-,,two_reads_agree
 SCC_MSR_0624,31,SCC,scc_activation_report,1900,clinic,-,,two_reads_agree
-SCC_MSR_0624,31,SCC,scc_activation_report,2000,temp,-89,89,dispute_decided_unsure
+SCC_MSR_0624,31,SCC,scc_activation_report,2000,temp,-89,89,dispute_decided
 SCC_MSR_0624,31,SCC,scc_activation_report,2000,a1,-,,two_reads_agree
 SCC_MSR_0624,31,SCC,scc_activation_report,2000,d1,-,,two_reads_agree
 SCC_MSR_0624,31,SCC,scc_activation_report,2000,a2,-,,two_reads_agree
@@ -17596,11 +17596,11 @@ SCC_MSR_0624,32,SCC,scc_activation_report,2000,a2,-,,two_reads_agree
 SCC_MSR_0624,32,SCC,scc_activation_report,2000,d2,X,,dispute_decided
 SCC_MSR_0624,32,SCC,scc_activation_report,2000,a3,-,,two_reads_agree
 SCC_MSR_0624,32,SCC,scc_activation_report,2000,d3,-,,two_reads_agree
-SCC_MSR_0624,32,SCC,scc_activation_report,2000,warden,/,—,dispute_decided_unsure
-SCC_MSR_0624,32,SCC,scc_activation_report,2000,cme,/,—,dispute_decided_unsure
-SCC_MSR_0624,32,SCC,scc_activation_report,2000,unit_lt,/,—,dispute_decided_unsure
-SCC_MSR_0624,32,SCC,scc_activation_report,2000,yard,/,—,dispute_decided_unsure
-SCC_MSR_0624,32,SCC,scc_activation_report,2000,clinic,/,—,dispute_decided_unsure
+SCC_MSR_0624,32,SCC,scc_activation_report,2000,warden,/,—,dispute_decided
+SCC_MSR_0624,32,SCC,scc_activation_report,2000,cme,/,—,dispute_decided
+SCC_MSR_0624,32,SCC,scc_activation_report,2000,unit_lt,/,—,dispute_decided
+SCC_MSR_0624,32,SCC,scc_activation_report,2000,yard,/,—,dispute_decided
+SCC_MSR_0624,32,SCC,scc_activation_report,2000,clinic,/,—,dispute_decided
 SCC_MSR_0624,32,SCC,scc_activation_report,2100,temp,-90,,two_reads_agree_after_doubt
 SCC_MSR_0624,32,SCC,scc_activation_report,2100,a1,-,,two_reads_agree
 SCC_MSR_0624,32,SCC,scc_activation_report,2100,d1,-,,two_reads_agree
@@ -17650,7 +17650,7 @@ SCC_MSR_0624,32,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0624,32,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0624,32,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0624,32,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
-SCC_MSR_0624,32,SCC,scc_activation_report,page,captain,sig ; 7-3 24,sig ; 7-3.24,dispute_decided_unsure
+SCC_MSR_0624,32,SCC,scc_activation_report,page,captain,sig ; 7-3 24,sig ; 7-3.24,dispute_decided
 SCC_MSR_0624,32,SCC,scc_activation_report,page,assoc_warden,sig ; 7/8/24,,two_reads_agree_after_doubt
 SCC_MSR_0624,32,SCC,scc_activation_report,page,comment,SCC still on Stage II @ 0000 hours,,dispute_decided
 SCC_MSR_0724,2,SCC,scc_activation_report,page,date,7/1/2024,,two_reads_agree
@@ -18221,7 +18221,7 @@ SCC_MSR_0724,3,SCC,scc_activation_report,2300,d2,-,,two_reads_agree
 SCC_MSR_0724,3,SCC,scc_activation_report,2300,a3,-,,two_reads_agree
 SCC_MSR_0724,3,SCC,scc_activation_report,2300,d3,-,,two_reads_agree
 SCC_MSR_0724,3,SCC,scc_activation_report,2300,warden,X,,two_reads_agree_after_doubt
-SCC_MSR_0724,3,SCC,scc_activation_report,2300,cme,x,X,dispute_decided_unsure
+SCC_MSR_0724,3,SCC,scc_activation_report,2300,cme,x,X,dispute_decided
 SCC_MSR_0724,3,SCC,scc_activation_report,2300,unit_lt,X,,two_reads_agree_after_doubt
 SCC_MSR_0724,3,SCC,scc_activation_report,2300,yard,X,,two_reads_agree_after_doubt
 SCC_MSR_0724,3,SCC,scc_activation_report,2300,clinic,X,,two_reads_agree_after_doubt
@@ -18238,7 +18238,7 @@ SCC_MSR_0724,3,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,3,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0724,3,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0724,3,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
-SCC_MSR_0724,3,SCC,scc_activation_report,page,captain,sig ; 8-2.24,sig ; 8.2.24,dispute_decided_unsure
+SCC_MSR_0724,3,SCC,scc_activation_report,page,captain,sig ; 8-2.24,sig ; 8.2.24,dispute_decided
 SCC_MSR_0724,3,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,two_reads_agree
 SCC_MSR_0724,3,SCC,scc_activation_report,page,comment,Stage 2 still active. ; Stage 3 still active.,,two_reads_agree
 SCC_MSR_0724,4,SCC,scc_activation_report,page,date,7/3/2024,,two_reads_agree
@@ -18533,7 +18533,7 @@ SCC_MSR_0724,4,SCC,scc_activation_report,2400,yard,X,,two_reads_agree
 SCC_MSR_0724,4,SCC,scc_activation_report,2400,clinic,X,,two_reads_agree
 SCC_MSR_0724,4,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0724,4,SCC,scc_activation_report,page,captain,sig ; 8-2-24,,two_reads_agree_after_doubt
-SCC_MSR_0724,4,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,sig ; 8/2/24,dispute_decided_unsure
+SCC_MSR_0724,4,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,sig ; 8/2/24,dispute_decided
 SCC_MSR_0724,4,SCC,scc_activation_report,page,comment,2400 hours stage II & III active,,two_reads_agree
 SCC_MSR_0724,4,SCC,scc_activation_report,page,note,"X just left of the STAGES heading, above A II ; X in the STAGES heading above A III",,dispute_decided
 SCC_MSR_0724,5,SCC,scc_activation_report,page,date,7-4-24,,two_reads_agree
@@ -18826,7 +18826,7 @@ SCC_MSR_0724,5,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0724,5,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,5,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0724,5,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0724,5,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0724,5,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0724,5,SCC,scc_activation_report,page,captain,sig ; 8-2-24,,dispute_decided
 SCC_MSR_0724,5,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,dispute_decided
 SCC_MSR_0724,5,SCC,scc_activation_report,page,comment,"AS OF 0300 HOURS, STAGE III IS ACTIVE",,two_reads_agree
@@ -18893,7 +18893,7 @@ SCC_MSR_0724,6,SCC,scc_activation_report,0500,cme,-,,two_reads_agree
 SCC_MSR_0724,6,SCC,scc_activation_report,0500,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,6,SCC,scc_activation_report,0500,yard,-,,two_reads_agree
 SCC_MSR_0724,6,SCC,scc_activation_report,0500,clinic,-,,two_reads_agree
-SCC_MSR_0724,6,SCC,scc_activation_report,0600,temp,-70,-90,dispute_decided_unsure
+SCC_MSR_0724,6,SCC,scc_activation_report,0600,temp,-70,-90,dispute_decided
 SCC_MSR_0724,6,SCC,scc_activation_report,0600,a1,-,,two_reads_agree
 SCC_MSR_0724,6,SCC,scc_activation_report,0600,d1,-,,two_reads_agree
 SCC_MSR_0724,6,SCC,scc_activation_report,0600,a2,-,,two_reads_agree
@@ -19061,7 +19061,7 @@ SCC_MSR_0724,6,SCC,scc_activation_report,1900,cme,-,,two_reads_agree
 SCC_MSR_0724,6,SCC,scc_activation_report,1900,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,6,SCC,scc_activation_report,1900,yard,-,,two_reads_agree
 SCC_MSR_0724,6,SCC,scc_activation_report,1900,clinic,-,,two_reads_agree
-SCC_MSR_0724,6,SCC,scc_activation_report,2000,temp,100,103,dispute_decided_unsure
+SCC_MSR_0724,6,SCC,scc_activation_report,2000,temp,100,103,dispute_decided
 SCC_MSR_0724,6,SCC,scc_activation_report,2000,a1,-,,two_reads_agree
 SCC_MSR_0724,6,SCC,scc_activation_report,2000,d1,-,,two_reads_agree
 SCC_MSR_0724,6,SCC,scc_activation_report,2000,a2,-,,two_reads_agree
@@ -19121,7 +19121,7 @@ SCC_MSR_0724,6,SCC,scc_activation_report,2400,cme,X,,two_reads_agree
 SCC_MSR_0724,6,SCC,scc_activation_report,2400,unit_lt,X,,two_reads_agree
 SCC_MSR_0724,6,SCC,scc_activation_report,2400,yard,X,,two_reads_agree
 SCC_MSR_0724,6,SCC,scc_activation_report,2400,clinic,X,,two_reads_agree
-SCC_MSR_0724,6,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0724,6,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0724,6,SCC,scc_activation_report,page,captain,sig ; 8.2.24,,dispute_decided
 SCC_MSR_0724,6,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,two_reads_agree
 SCC_MSR_0724,6,SCC,scc_activation_report,page,comment,0300 STAGE 3,,dispute_decided
@@ -19175,7 +19175,7 @@ SCC_MSR_0724,7,SCC,scc_activation_report,0400,cme,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,0400,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,0400,yard,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,0400,clinic,-,,two_reads_agree
-SCC_MSR_0724,7,SCC,scc_activation_report,0500,temp,-80,-90,dispute_decided_unsure
+SCC_MSR_0724,7,SCC,scc_activation_report,0500,temp,-80,-90,dispute_decided
 SCC_MSR_0724,7,SCC,scc_activation_report,0500,a1,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,0500,d1,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,0500,a2,-,,two_reads_agree
@@ -19259,7 +19259,7 @@ SCC_MSR_0724,7,SCC,scc_activation_report,1100,cme,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,1100,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,1100,yard,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,1100,clinic,-,,two_reads_agree
-SCC_MSR_0724,7,SCC,scc_activation_report,1200,temp,105,103,dispute_decided_unsure
+SCC_MSR_0724,7,SCC,scc_activation_report,1200,temp,105,103,dispute_decided
 SCC_MSR_0724,7,SCC,scc_activation_report,1200,a1,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,1200,d1,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,1200,a2,-,,two_reads_agree
@@ -19403,7 +19403,7 @@ SCC_MSR_0724,7,SCC,scc_activation_report,2300,cme,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,2300,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,2300,yard,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,2300,clinic,-,,two_reads_agree
-SCC_MSR_0724,7,SCC,scc_activation_report,2400,temp,95,93,dispute_decided_unsure
+SCC_MSR_0724,7,SCC,scc_activation_report,2400,temp,95,93,dispute_decided
 SCC_MSR_0724,7,SCC,scc_activation_report,2400,a1,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,2400,d1,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,2400,a2,-,,two_reads_agree
@@ -19415,7 +19415,7 @@ SCC_MSR_0724,7,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0724,7,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0724,7,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0724,7,SCC,scc_activation_report,page,captain,sig ; 8.2.24,,dispute_decided
 SCC_MSR_0724,7,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,two_reads_agree
 SCC_MSR_0724,7,SCC,scc_activation_report,page,comment,CURRENTLY ON STAGE III AT MIDNIGHT,,dispute_decided
@@ -19445,7 +19445,7 @@ SCC_MSR_0724,8,SCC,scc_activation_report,0200,cme,-,,two_reads_agree
 SCC_MSR_0724,8,SCC,scc_activation_report,0200,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,8,SCC,scc_activation_report,0200,yard,-,,two_reads_agree
 SCC_MSR_0724,8,SCC,scc_activation_report,0200,clinic,-,,two_reads_agree
-SCC_MSR_0724,8,SCC,scc_activation_report,0300,temp,-90,-70,dispute_decided_unsure
+SCC_MSR_0724,8,SCC,scc_activation_report,0300,temp,-90,-70,dispute_decided
 SCC_MSR_0724,8,SCC,scc_activation_report,0300,a1,-,,two_reads_agree
 SCC_MSR_0724,8,SCC,scc_activation_report,0300,d1,-,,two_reads_agree
 SCC_MSR_0724,8,SCC,scc_activation_report,0300,a2,-,,two_reads_agree
@@ -19469,7 +19469,7 @@ SCC_MSR_0724,8,SCC,scc_activation_report,0400,cme,-,,two_reads_agree
 SCC_MSR_0724,8,SCC,scc_activation_report,0400,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,8,SCC,scc_activation_report,0400,yard,-,,two_reads_agree
 SCC_MSR_0724,8,SCC,scc_activation_report,0400,clinic,-,,two_reads_agree
-SCC_MSR_0724,8,SCC,scc_activation_report,0500,temp,-90,-70,dispute_decided_unsure
+SCC_MSR_0724,8,SCC,scc_activation_report,0500,temp,-90,-70,dispute_decided
 SCC_MSR_0724,8,SCC,scc_activation_report,0500,a1,-,,two_reads_agree
 SCC_MSR_0724,8,SCC,scc_activation_report,0500,d1,-,,two_reads_agree
 SCC_MSR_0724,8,SCC,scc_activation_report,0500,a2,-,,two_reads_agree
@@ -19709,7 +19709,7 @@ SCC_MSR_0724,8,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0724,8,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,8,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0724,8,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0724,8,SCC,scc_activation_report,page,signatures,0100-0500 ; 0700-2400,,dispute_decided_unsure
+SCC_MSR_0724,8,SCC,scc_activation_report,page,signatures,0100-0500 ; 0700-2400,,dispute_decided
 SCC_MSR_0724,8,SCC,scc_activation_report,page,captain,sig ; 8-2-24,,two_reads_agree_after_doubt
 SCC_MSR_0724,8,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,two_reads_agree
 SCC_MSR_0724,8,SCC,scc_activation_report,page,comment,Cont. on Stage III,,two_reads_agree
@@ -20006,7 +20006,7 @@ SCC_MSR_0724,9,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0724,9,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0724,9,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0724,9,SCC,scc_activation_report,page,captain,sig ; 8.2.24,,dispute_decided
-SCC_MSR_0724,9,SCC,scc_activation_report,page,assoc_warden,sig ; 8/02/24,sig ; 0/02/24 (first character an ink blot),dispute_decided_unsure
+SCC_MSR_0724,9,SCC,scc_activation_report,page,assoc_warden,sig ; 8/02/24,sig ; 0/02/24 (first character an ink blot),dispute_decided
 SCC_MSR_0724,9,SCC,scc_activation_report,page,comment,CURRENT ON STAGE II R.J,,dispute_decided
 SCC_MSR_0724,10,SCC,scc_activation_report,page,date,7-9-24,,two_reads_agree
 SCC_MSR_0724,10,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
@@ -20190,7 +20190,7 @@ SCC_MSR_0724,10,SCC,scc_activation_report,1500,cme,-,,two_reads_agree
 SCC_MSR_0724,10,SCC,scc_activation_report,1500,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,10,SCC,scc_activation_report,1500,yard,-,,two_reads_agree
 SCC_MSR_0724,10,SCC,scc_activation_report,1500,clinic,-,,two_reads_agree
-SCC_MSR_0724,10,SCC,scc_activation_report,1600,temp,116,110,dispute_decided_unsure
+SCC_MSR_0724,10,SCC,scc_activation_report,1600,temp,116,110,dispute_decided
 SCC_MSR_0724,10,SCC,scc_activation_report,1600,a1,-,,two_reads_agree
 SCC_MSR_0724,10,SCC,scc_activation_report,1600,d1,-,,two_reads_agree
 SCC_MSR_0724,10,SCC,scc_activation_report,1600,a2,-,,two_reads_agree
@@ -20301,7 +20301,7 @@ SCC_MSR_0724,10,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0724,10,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0724,10,SCC,scc_activation_report,page,captain,sig ; 8.2-24,,dispute_decided
 SCC_MSR_0724,10,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,two_reads_agree
-SCC_MSR_0724,10,SCC,scc_activation_report,page,comment,STILL ON STAGE III,STILL ON STAGE II,dispute_decided_unsure
+SCC_MSR_0724,10,SCC,scc_activation_report,page,comment,STILL ON STAGE III,STILL ON STAGE II,dispute_decided
 SCC_MSR_0724,10,SCC,scc_activation_report,page,note,scribble after STILL ON STAGE II in the comment line,,dispute_decided
 SCC_MSR_0724,11,SCC,scc_activation_report,page,date,7-10-24,,two_reads_agree
 SCC_MSR_0724,11,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
@@ -20876,7 +20876,7 @@ SCC_MSR_0724,12,SCC,scc_activation_report,2300,cme,-,,two_reads_agree
 SCC_MSR_0724,12,SCC,scc_activation_report,2300,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,12,SCC,scc_activation_report,2300,yard,-,,two_reads_agree
 SCC_MSR_0724,12,SCC,scc_activation_report,2300,clinic,-,,two_reads_agree
-SCC_MSR_0724,12,SCC,scc_activation_report,2400,temp,86,88,dispute_decided_unsure
+SCC_MSR_0724,12,SCC,scc_activation_report,2400,temp,86,88,dispute_decided
 SCC_MSR_0724,12,SCC,scc_activation_report,2400,a1,-,,two_reads_agree
 SCC_MSR_0724,12,SCC,scc_activation_report,2400,d1,-,,two_reads_agree
 SCC_MSR_0724,12,SCC,scc_activation_report,2400,a2,-,,two_reads_agree
@@ -21476,7 +21476,7 @@ SCC_MSR_0724,14,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0724,14,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,14,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0724,14,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0724,14,SCC,scc_activation_report,page,signatures,0100-0500 ; 0700-2400,,dispute_decided_unsure
+SCC_MSR_0724,14,SCC,scc_activation_report,page,signatures,0100-0500 ; 0700-2400,,dispute_decided
 SCC_MSR_0724,14,SCC,scc_activation_report,page,captain,sig ; 8-2-24,,two_reads_agree
 SCC_MSR_0724,14,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,two_reads_agree
 SCC_MSR_0724,14,SCC,scc_activation_report,page,comment,"0000 HOURS. STAGE I AND III 0200 HOURS, STAGE III",,dispute_decided
@@ -21908,7 +21908,7 @@ SCC_MSR_0724,16,SCC,scc_activation_report,1100,cme,-,,two_reads_agree
 SCC_MSR_0724,16,SCC,scc_activation_report,1100,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,16,SCC,scc_activation_report,1100,yard,-,,two_reads_agree
 SCC_MSR_0724,16,SCC,scc_activation_report,1100,clinic,-,,two_reads_agree
-SCC_MSR_0724,16,SCC,scc_activation_report,1200,temp,98,78,dispute_decided_unsure
+SCC_MSR_0724,16,SCC,scc_activation_report,1200,temp,98,78,dispute_decided
 SCC_MSR_0724,16,SCC,scc_activation_report,1200,a1,-,,two_reads_agree
 SCC_MSR_0724,16,SCC,scc_activation_report,1200,d1,-,,two_reads_agree
 SCC_MSR_0724,16,SCC,scc_activation_report,1200,a2,-,,two_reads_agree
@@ -22064,7 +22064,7 @@ SCC_MSR_0724,16,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0724,16,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,16,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0724,16,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0724,16,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0724,16,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0724,16,SCC,scc_activation_report,page,captain,sig ; 8.2.24,,two_reads_agree
 SCC_MSR_0724,16,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,two_reads_agree
 SCC_MSR_0724,16,SCC,scc_activation_report,page,comment,STILL STAGE 3 ; STAGE 2 AS OF 0300,,two_reads_agree
@@ -22359,10 +22359,10 @@ SCC_MSR_0724,17,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0724,17,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,17,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0724,17,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0724,17,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0724,17,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0724,17,SCC,scc_activation_report,page,captain,sig ; 8.2.24,,two_reads_agree
 SCC_MSR_0724,17,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,two_reads_agree
-SCC_MSR_0724,17,SCC,scc_activation_report,page,comment,STAGE III STILL ACTIVE FROM PREVOUS DAY (DORMS STILL OVER 95°),STAGE III STILL ACTIVE FROM PREVIOUS DAY (DORMS STILL OVER 95°),dispute_decided_unsure
+SCC_MSR_0724,17,SCC,scc_activation_report,page,comment,STAGE III STILL ACTIVE FROM PREVOUS DAY (DORMS STILL OVER 95°),STAGE III STILL ACTIVE FROM PREVIOUS DAY (DORMS STILL OVER 95°),dispute_decided
 SCC_MSR_0724,18,SCC,scc_activation_report,page,date,7/17/2024,,two_reads_agree
 SCC_MSR_0724,18,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
 SCC_MSR_0724,18,SCC,scc_activation_report,0100,temp,-90,,two_reads_agree
@@ -22839,7 +22839,7 @@ SCC_MSR_0724,19,SCC,scc_activation_report,1500,cme,-,,two_reads_agree
 SCC_MSR_0724,19,SCC,scc_activation_report,1500,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,19,SCC,scc_activation_report,1500,yard,-,,two_reads_agree
 SCC_MSR_0724,19,SCC,scc_activation_report,1500,clinic,-,,two_reads_agree
-SCC_MSR_0724,19,SCC,scc_activation_report,1600,temp,98,96,dispute_decided_unsure
+SCC_MSR_0724,19,SCC,scc_activation_report,1600,temp,98,96,dispute_decided
 SCC_MSR_0724,19,SCC,scc_activation_report,1600,a1,-,,two_reads_agree
 SCC_MSR_0724,19,SCC,scc_activation_report,1600,d1,-,,two_reads_agree
 SCC_MSR_0724,19,SCC,scc_activation_report,1600,a2,-,,two_reads_agree
@@ -23244,7 +23244,7 @@ SCC_MSR_0724,20,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0724,20,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0724,20,SCC,scc_activation_report,page,captain,sig ; 8.2.24,,two_reads_agree
 SCC_MSR_0724,20,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,two_reads_agree
-SCC_MSR_0724,20,SCC,scc_activation_report,page,comment,STILL ON STAGE II @ 0100.,STILL ON STAGE II @ 0100. sig (a signature scrawl follows the text),dispute_decided_unsure
+SCC_MSR_0724,20,SCC,scc_activation_report,page,comment,STILL ON STAGE II @ 0100.,STILL ON STAGE II @ 0100. sig (a signature scrawl follows the text),dispute_decided
 SCC_MSR_0724,21,SCC,scc_activation_report,page,date,7/20/2024,,two_reads_agree
 SCC_MSR_0724,21,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
 SCC_MSR_0724,21,SCC,scc_activation_report,0100,temp,82,,two_reads_agree
@@ -23463,7 +23463,7 @@ SCC_MSR_0724,21,SCC,scc_activation_report,1800,cme,-,,two_reads_agree
 SCC_MSR_0724,21,SCC,scc_activation_report,1800,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,21,SCC,scc_activation_report,1800,yard,-,,two_reads_agree
 SCC_MSR_0724,21,SCC,scc_activation_report,1800,clinic,-,,two_reads_agree
-SCC_MSR_0724,21,SCC,scc_activation_report,1900,temp,104,100,dispute_decided_unsure
+SCC_MSR_0724,21,SCC,scc_activation_report,1900,temp,104,100,dispute_decided
 SCC_MSR_0724,21,SCC,scc_activation_report,1900,a1,-,,two_reads_agree
 SCC_MSR_0724,21,SCC,scc_activation_report,1900,d1,-,,two_reads_agree
 SCC_MSR_0724,21,SCC,scc_activation_report,1900,a2,-,,two_reads_agree
@@ -23601,7 +23601,7 @@ SCC_MSR_0724,22,SCC,scc_activation_report,0500,cme,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0500,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0500,yard,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0500,clinic,-,,two_reads_agree
-SCC_MSR_0724,22,SCC,scc_activation_report,0600,temp,/,-,dispute_decided_unsure
+SCC_MSR_0724,22,SCC,scc_activation_report,0600,temp,/,-,dispute_decided
 SCC_MSR_0724,22,SCC,scc_activation_report,0600,a1,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0600,d1,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0600,a2,-,,two_reads_agree
@@ -23613,7 +23613,7 @@ SCC_MSR_0724,22,SCC,scc_activation_report,0600,cme,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0600,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0600,yard,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0600,clinic,-,,two_reads_agree
-SCC_MSR_0724,22,SCC,scc_activation_report,0700,temp,/,-,dispute_decided_unsure
+SCC_MSR_0724,22,SCC,scc_activation_report,0700,temp,/,-,dispute_decided
 SCC_MSR_0724,22,SCC,scc_activation_report,0700,a1,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0700,d1,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0700,a2,-,,two_reads_agree
@@ -23625,7 +23625,7 @@ SCC_MSR_0724,22,SCC,scc_activation_report,0700,cme,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0700,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0700,yard,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0700,clinic,-,,two_reads_agree
-SCC_MSR_0724,22,SCC,scc_activation_report,0800,temp,/,-,dispute_decided_unsure
+SCC_MSR_0724,22,SCC,scc_activation_report,0800,temp,/,-,dispute_decided
 SCC_MSR_0724,22,SCC,scc_activation_report,0800,a1,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0800,d1,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0800,a2,-,,two_reads_agree
@@ -23637,7 +23637,7 @@ SCC_MSR_0724,22,SCC,scc_activation_report,0800,cme,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0800,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0800,yard,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0800,clinic,-,,two_reads_agree
-SCC_MSR_0724,22,SCC,scc_activation_report,0900,temp,/,-,dispute_decided_unsure
+SCC_MSR_0724,22,SCC,scc_activation_report,0900,temp,/,-,dispute_decided
 SCC_MSR_0724,22,SCC,scc_activation_report,0900,a1,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0900,d1,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0900,a2,-,,two_reads_agree
@@ -23649,7 +23649,7 @@ SCC_MSR_0724,22,SCC,scc_activation_report,0900,cme,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0900,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0900,yard,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,0900,clinic,-,,two_reads_agree
-SCC_MSR_0724,22,SCC,scc_activation_report,1000,temp,/,-,dispute_decided_unsure
+SCC_MSR_0724,22,SCC,scc_activation_report,1000,temp,/,-,dispute_decided
 SCC_MSR_0724,22,SCC,scc_activation_report,1000,a1,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,1000,d1,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,1000,a2,-,,two_reads_agree
@@ -23733,7 +23733,7 @@ SCC_MSR_0724,22,SCC,scc_activation_report,1600,cme,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,1600,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,1600,yard,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,1600,clinic,-,,two_reads_agree
-SCC_MSR_0724,22,SCC,scc_activation_report,1700,temp,107,103,dispute_decided_unsure
+SCC_MSR_0724,22,SCC,scc_activation_report,1700,temp,107,103,dispute_decided
 SCC_MSR_0724,22,SCC,scc_activation_report,1700,a1,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,1700,d1,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,1700,a2,-,,two_reads_agree
@@ -23745,7 +23745,7 @@ SCC_MSR_0724,22,SCC,scc_activation_report,1700,cme,—,,dispute_decided
 SCC_MSR_0724,22,SCC,scc_activation_report,1700,unit_lt,—,,dispute_decided
 SCC_MSR_0724,22,SCC,scc_activation_report,1700,yard,—,,dispute_decided
 SCC_MSR_0724,22,SCC,scc_activation_report,1700,clinic,—,,dispute_decided
-SCC_MSR_0724,22,SCC,scc_activation_report,1800,temp,103,107,dispute_decided_unsure
+SCC_MSR_0724,22,SCC,scc_activation_report,1800,temp,103,107,dispute_decided
 SCC_MSR_0724,22,SCC,scc_activation_report,1800,a1,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,1800,d1,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,1800,a2,-,,two_reads_agree
@@ -23813,10 +23813,10 @@ SCC_MSR_0724,22,SCC,scc_activation_report,2300,d2,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,2300,a3,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,2300,d3,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,2300,warden,X,,two_reads_agree_after_doubt
-SCC_MSR_0724,22,SCC,scc_activation_report,2300,cme,X,v,dispute_decided_unsure
-SCC_MSR_0724,22,SCC,scc_activation_report,2300,unit_lt,X,D,dispute_decided_unsure
+SCC_MSR_0724,22,SCC,scc_activation_report,2300,cme,X,v,dispute_decided
+SCC_MSR_0724,22,SCC,scc_activation_report,2300,unit_lt,X,D,dispute_decided
 SCC_MSR_0724,22,SCC,scc_activation_report,2300,yard,X,,two_reads_agree_after_doubt
-SCC_MSR_0724,22,SCC,scc_activation_report,2300,clinic,X,v,dispute_decided_unsure
+SCC_MSR_0724,22,SCC,scc_activation_report,2300,clinic,X,v,dispute_decided
 SCC_MSR_0724,22,SCC,scc_activation_report,2400,temp,-90,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,2400,a1,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,2400,d1,-,,two_reads_agree
@@ -23830,12 +23830,12 @@ SCC_MSR_0724,22,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
-SCC_MSR_0724,22,SCC,scc_activation_report,page,captain,sig ; 8.2.24,sig ; 8-2.24,dispute_decided_unsure
+SCC_MSR_0724,22,SCC,scc_activation_report,page,captain,sig ; 8.2.24,sig ; 8-2.24,dispute_decided
 SCC_MSR_0724,22,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,two_reads_agree
 SCC_MSR_0724,22,SCC,scc_activation_report,page,comment,"STILL ON STAGE III @ 0100, 0400 - STAGE III DEACTIVATED STAGE I - Deactivated @ 2200, STAGE III Deactivated @ 0100 7/22/2024",,dispute_decided
 SCC_MSR_0724,23,SCC,scc_activation_report,page,date,7/22/2024,,two_reads_agree
 SCC_MSR_0724,23,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
-SCC_MSR_0724,23,SCC,scc_activation_report,0100,temp,-95,-90,dispute_decided_unsure
+SCC_MSR_0724,23,SCC,scc_activation_report,0100,temp,-95,-90,dispute_decided
 SCC_MSR_0724,23,SCC,scc_activation_report,0100,a1,-,,two_reads_agree
 SCC_MSR_0724,23,SCC,scc_activation_report,0100,d1,-,,two_reads_agree
 SCC_MSR_0724,23,SCC,scc_activation_report,0100,a2,-,,two_reads_agree
@@ -24418,7 +24418,7 @@ SCC_MSR_0724,24,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0724,24,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,24,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0724,24,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0724,24,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0724,24,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0724,24,SCC,scc_activation_report,page,captain,sig ; 8.2.24,,dispute_decided
 SCC_MSR_0724,24,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,two_reads_agree
 SCC_MSR_0724,24,SCC,scc_activation_report,page,comment,Stage II still active. STAGE I & III ACTIVE AS OF 0000 HRS -> 7/24/2024,,dispute_decided
@@ -24716,7 +24716,7 @@ SCC_MSR_0724,25,SCC,scc_activation_report,page,signatures,0100-2400,,two_reads_a
 SCC_MSR_0724,25,SCC,scc_activation_report,page,captain,sig ; 8.2.24,,dispute_decided
 SCC_MSR_0724,25,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,two_reads_agree
 SCC_MSR_0724,25,SCC,scc_activation_report,page,comment,STAGE III STILL ACTIVE -> 7/25/2024,,two_reads_agree
-SCC_MSR_0724,26,SCC,scc_activation_report,page,date,JUL 25 2024,JUL 26 2024 (faint stamp; day digits barely visible),dispute_decided_unsure
+SCC_MSR_0724,26,SCC,scc_activation_report,page,date,JUL 25 2024,JUL 26 2024 (faint stamp; day digits barely visible),dispute_decided
 SCC_MSR_0724,26,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
 SCC_MSR_0724,26,SCC,scc_activation_report,0100,temp,86,,two_reads_agree
 SCC_MSR_0724,26,SCC,scc_activation_report,0100,a1,-,,two_reads_agree
@@ -25006,7 +25006,7 @@ SCC_MSR_0724,26,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0724,26,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,26,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0724,26,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0724,26,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0724,26,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0724,26,SCC,scc_activation_report,page,captain,sig ; 8.2.24,,dispute_decided
 SCC_MSR_0724,26,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,two_reads_agree
 SCC_MSR_0724,26,SCC,scc_activation_report,page,comment,STILL ON STAGE III,,two_reads_agree
@@ -25596,7 +25596,7 @@ SCC_MSR_0724,28,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,28,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0724,28,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0724,28,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
-SCC_MSR_0724,28,SCC,scc_activation_report,page,captain,sig ; 8.2.24,sig ; 8.2:24,dispute_decided_unsure
+SCC_MSR_0724,28,SCC,scc_activation_report,page,captain,sig ; 8.2.24,sig ; 8.2:24,dispute_decided
 SCC_MSR_0724,28,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,dispute_decided
 SCC_MSR_0724,28,SCC,scc_activation_report,page,comment,STILL ON STAGE II,,two_reads_agree
 SCC_MSR_0724,29,SCC,scc_activation_report,page,date,7/28/24,,two_reads_agree
@@ -25769,7 +25769,7 @@ SCC_MSR_0724,29,SCC,scc_activation_report,1400,cme,—,,dispute_decided
 SCC_MSR_0724,29,SCC,scc_activation_report,1400,unit_lt,—,,dispute_decided
 SCC_MSR_0724,29,SCC,scc_activation_report,1400,yard,—,,dispute_decided
 SCC_MSR_0724,29,SCC,scc_activation_report,1400,clinic,—,,dispute_decided
-SCC_MSR_0724,29,SCC,scc_activation_report,1500,temp,91,71,dispute_decided_unsure
+SCC_MSR_0724,29,SCC,scc_activation_report,1500,temp,91,71,dispute_decided
 SCC_MSR_0724,29,SCC,scc_activation_report,1500,a1,-,,two_reads_agree
 SCC_MSR_0724,29,SCC,scc_activation_report,1500,d1,-,,two_reads_agree
 SCC_MSR_0724,29,SCC,scc_activation_report,1500,a2,-,,two_reads_agree
@@ -26183,8 +26183,8 @@ SCC_MSR_0724,30,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0724,30,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,30,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0724,30,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0724,30,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
-SCC_MSR_0724,30,SCC,scc_activation_report,page,captain,sig ; 6-2.24,sig ; 8-2.24,dispute_decided_unsure
+SCC_MSR_0724,30,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
+SCC_MSR_0724,30,SCC,scc_activation_report,page,captain,sig ; 6-2.24,sig ; 8-2.24,dispute_decided
 SCC_MSR_0724,30,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,two_reads_agree
 SCC_MSR_0724,30,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_0724,31,SCC,scc_activation_report,page,date,7/30/2024,,two_reads_agree
@@ -26477,7 +26477,7 @@ SCC_MSR_0724,31,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0724,31,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0724,31,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0724,31,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0724,31,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0724,31,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0724,31,SCC,scc_activation_report,page,captain,sig ; 8-2-24,,two_reads_agree_after_doubt
 SCC_MSR_0724,31,SCC,scc_activation_report,page,assoc_warden,sig ; 8/12/24,,dispute_decided
 SCC_MSR_0724,31,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -27180,8 +27180,8 @@ SCC_MSR_0824,34,SCC,scc_activation_report,0900,cme,-,,two_reads_agree
 SCC_MSR_0824,34,SCC,scc_activation_report,0900,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,34,SCC,scc_activation_report,0900,yard,-,,two_reads_agree
 SCC_MSR_0824,34,SCC,scc_activation_report,0900,clinic,-,,two_reads_agree
-SCC_MSR_0824,34,SCC,scc_activation_report,1000,temp,98,88,dispute_decided_unsure
-SCC_MSR_0824,34,SCC,scc_activation_report,1000,a1,X,x,dispute_decided_unsure
+SCC_MSR_0824,34,SCC,scc_activation_report,1000,temp,98,88,dispute_decided
+SCC_MSR_0824,34,SCC,scc_activation_report,1000,a1,X,x,dispute_decided
 SCC_MSR_0824,34,SCC,scc_activation_report,1000,d1,-,,two_reads_agree
 SCC_MSR_0824,34,SCC,scc_activation_report,1000,a2,-,,two_reads_agree
 SCC_MSR_0824,34,SCC,scc_activation_report,1000,d2,-,,two_reads_agree
@@ -27655,7 +27655,7 @@ SCC_MSR_0824,35,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0824,35,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,35,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0824,35,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0824,35,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0824,35,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0824,35,SCC,scc_activation_report,page,captain,sig ; 9-3-24,,two_reads_agree
 SCC_MSR_0824,35,SCC,scc_activation_report,page,assoc_warden,sig ; 9/4/24,,two_reads_agree
 SCC_MSR_0824,35,SCC,scc_activation_report,page,comment,Stage II - inside temp. 90 @ 1100 hrs,,two_reads_agree
@@ -27949,7 +27949,7 @@ SCC_MSR_0824,36,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0824,36,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,36,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0824,36,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0824,36,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0824,36,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0824,36,SCC,scc_activation_report,page,captain,sig ; 9-3-24,,two_reads_agree
 SCC_MSR_0824,36,SCC,scc_activation_report,page,assoc_warden,sig ; 9/4/24,,two_reads_agree
 SCC_MSR_0824,36,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -27983,7 +27983,7 @@ SCC_MSR_0824,37,SCC,scc_activation_report,0200,clinic,-,,two_reads_agree
 SCC_MSR_0824,37,SCC,scc_activation_report,0300,temp,-90,,two_reads_agree
 SCC_MSR_0824,37,SCC,scc_activation_report,0300,a1,-,,two_reads_agree
 SCC_MSR_0824,37,SCC,scc_activation_report,0300,d1,-,,two_reads_agree
-SCC_MSR_0824,37,SCC,scc_activation_report,0300,a2,.,- (small dot may be a speck),dispute_decided_unsure
+SCC_MSR_0824,37,SCC,scc_activation_report,0300,a2,.,- (small dot may be a speck),dispute_decided
 SCC_MSR_0824,37,SCC,scc_activation_report,0300,d2,-,,two_reads_agree
 SCC_MSR_0824,37,SCC,scc_activation_report,0300,a3,-,,two_reads_agree
 SCC_MSR_0824,37,SCC,scc_activation_report,0300,d3,X,,two_reads_agree
@@ -28353,7 +28353,7 @@ SCC_MSR_0824,38,SCC,scc_activation_report,0900,d1,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,0900,a2,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,0900,d2,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,0900,a3,-,,two_reads_agree
-SCC_MSR_0824,38,SCC,scc_activation_report,0900,d3,X,x,dispute_decided_unsure
+SCC_MSR_0824,38,SCC,scc_activation_report,0900,d3,X,x,dispute_decided
 SCC_MSR_0824,38,SCC,scc_activation_report,0900,warden,X,,dispute_decided
 SCC_MSR_0824,38,SCC,scc_activation_report,0900,cme,X,,dispute_decided
 SCC_MSR_0824,38,SCC,scc_activation_report,0900,unit_lt,X,,dispute_decided
@@ -28419,7 +28419,7 @@ SCC_MSR_0824,38,SCC,scc_activation_report,1400,cme,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,1400,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,1400,yard,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,1400,clinic,-,,two_reads_agree
-SCC_MSR_0824,38,SCC,scc_activation_report,1500,temp,109,107,dispute_decided_unsure
+SCC_MSR_0824,38,SCC,scc_activation_report,1500,temp,109,107,dispute_decided
 SCC_MSR_0824,38,SCC,scc_activation_report,1500,a1,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,1500,d1,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,1500,a2,-,,two_reads_agree
@@ -28455,7 +28455,7 @@ SCC_MSR_0824,38,SCC,scc_activation_report,1700,cme,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,1700,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,1700,yard,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,1700,clinic,-,,two_reads_agree
-SCC_MSR_0824,38,SCC,scc_activation_report,1800,temp,103,93,dispute_decided_unsure
+SCC_MSR_0824,38,SCC,scc_activation_report,1800,temp,103,93,dispute_decided
 SCC_MSR_0824,38,SCC,scc_activation_report,1800,a1,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,1800,d1,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,1800,a2,-,,two_reads_agree
@@ -28467,7 +28467,7 @@ SCC_MSR_0824,38,SCC,scc_activation_report,1800,cme,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,1800,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,1800,yard,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,1800,clinic,-,,two_reads_agree
-SCC_MSR_0824,38,SCC,scc_activation_report,1900,temp,92,98,dispute_decided_unsure
+SCC_MSR_0824,38,SCC,scc_activation_report,1900,temp,92,98,dispute_decided
 SCC_MSR_0824,38,SCC,scc_activation_report,1900,a1,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,1900,d1,-,,two_reads_agree
 SCC_MSR_0824,38,SCC,scc_activation_report,1900,a2,-,,two_reads_agree
@@ -28816,7 +28816,7 @@ SCC_MSR_0824,39,SCC,scc_activation_report,2300,d1,X,,two_reads_agree
 SCC_MSR_0824,39,SCC,scc_activation_report,2300,a2,-,,two_reads_agree
 SCC_MSR_0824,39,SCC,scc_activation_report,2300,d2,-,,two_reads_agree
 SCC_MSR_0824,39,SCC,scc_activation_report,2300,a3,-,,two_reads_agree
-SCC_MSR_0824,39,SCC,scc_activation_report,2300,d3,X,x,dispute_decided_unsure
+SCC_MSR_0824,39,SCC,scc_activation_report,2300,d3,X,x,dispute_decided
 SCC_MSR_0824,39,SCC,scc_activation_report,2300,warden,X,,dispute_decided
 SCC_MSR_0824,39,SCC,scc_activation_report,2300,cme,X,,dispute_decided
 SCC_MSR_0824,39,SCC,scc_activation_report,2300,unit_lt,X,,dispute_decided
@@ -29571,8 +29571,8 @@ SCC_MSR_0824,42,SCC,scc_activation_report,1200,d3,-,,two_reads_agree
 SCC_MSR_0824,42,SCC,scc_activation_report,1200,warden,X,,dispute_decided
 SCC_MSR_0824,42,SCC,scc_activation_report,1200,cme,X,,dispute_decided
 SCC_MSR_0824,42,SCC,scc_activation_report,1200,unit_lt,X,,dispute_decided
-SCC_MSR_0824,42,SCC,scc_activation_report,1200,yard,X,v,dispute_decided_unsure
-SCC_MSR_0824,42,SCC,scc_activation_report,1200,clinic,X,v,dispute_decided_unsure
+SCC_MSR_0824,42,SCC,scc_activation_report,1200,yard,X,v,dispute_decided
+SCC_MSR_0824,42,SCC,scc_activation_report,1200,clinic,X,v,dispute_decided
 SCC_MSR_0824,42,SCC,scc_activation_report,1300,temp,96,,two_reads_agree
 SCC_MSR_0824,42,SCC,scc_activation_report,1300,a1,-,,two_reads_agree
 SCC_MSR_0824,42,SCC,scc_activation_report,1300,d1,-,,two_reads_agree
@@ -29646,9 +29646,9 @@ SCC_MSR_0824,42,SCC,scc_activation_report,1800,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,42,SCC,scc_activation_report,1800,yard,-,,two_reads_agree
 SCC_MSR_0824,42,SCC,scc_activation_report,1800,clinic,-,,two_reads_agree
 SCC_MSR_0824,42,SCC,scc_activation_report,1900,temp,95,,two_reads_agree
-SCC_MSR_0824,42,SCC,scc_activation_report,1900,a1,X,x,dispute_decided_unsure
+SCC_MSR_0824,42,SCC,scc_activation_report,1900,a1,X,x,dispute_decided
 SCC_MSR_0824,42,SCC,scc_activation_report,1900,d1,x,,two_reads_agree_after_doubt
-SCC_MSR_0824,42,SCC,scc_activation_report,1900,a2,X,x,dispute_decided_unsure
+SCC_MSR_0824,42,SCC,scc_activation_report,1900,a2,X,x,dispute_decided
 SCC_MSR_0824,42,SCC,scc_activation_report,1900,d2,-,,two_reads_agree
 SCC_MSR_0824,42,SCC,scc_activation_report,1900,a3,X,,dispute_decided
 SCC_MSR_0824,42,SCC,scc_activation_report,1900,d3,-,,two_reads_agree
@@ -29717,7 +29717,7 @@ SCC_MSR_0824,42,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0824,42,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,42,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0824,42,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0824,42,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0824,42,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0824,42,SCC,scc_activation_report,page,captain,sig ; 9-3-24,,two_reads_agree
 SCC_MSR_0824,42,SCC,scc_activation_report,page,assoc_warden,sig ; 9/4/24,,two_reads_agree
 SCC_MSR_0824,42,SCC,scc_activation_report,page,comment,Stage II is still activated.,,two_reads_agree
@@ -29812,7 +29812,7 @@ SCC_MSR_0824,43,SCC,scc_activation_report,0800,temp,-90,,two_reads_agree
 SCC_MSR_0824,43,SCC,scc_activation_report,0800,a1,X,,two_reads_agree
 SCC_MSR_0824,43,SCC,scc_activation_report,0800,d1,-,,two_reads_agree
 SCC_MSR_0824,43,SCC,scc_activation_report,0800,a2,-,,two_reads_agree
-SCC_MSR_0824,43,SCC,scc_activation_report,0800,d2,x,X,dispute_decided_unsure
+SCC_MSR_0824,43,SCC,scc_activation_report,0800,d2,x,X,dispute_decided
 SCC_MSR_0824,43,SCC,scc_activation_report,0800,a3,-,,two_reads_agree
 SCC_MSR_0824,43,SCC,scc_activation_report,0800,d3,-,,two_reads_agree
 SCC_MSR_0824,43,SCC,scc_activation_report,0800,warden,—,,dispute_decided
@@ -30012,7 +30012,7 @@ SCC_MSR_0824,43,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0824,43,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,43,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0824,43,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0824,43,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0824,43,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0824,43,SCC,scc_activation_report,page,captain,sig ; 9-3-24,,two_reads_agree
 SCC_MSR_0824,43,SCC,scc_activation_report,page,assoc_warden,sig ; 9/4/24,,two_reads_agree
 SCC_MSR_0824,43,SCC,scc_activation_report,page,comment,Stage II still active,,two_reads_agree
@@ -30307,12 +30307,12 @@ SCC_MSR_0824,44,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0824,44,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,44,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0824,44,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0824,44,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0824,44,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0824,44,SCC,scc_activation_report,page,captain,sig ; 9-3-24,,two_reads_agree
 SCC_MSR_0824,44,SCC,scc_activation_report,page,assoc_warden,sig ; 9/4/24,,two_reads_agree
-SCC_MSR_0824,44,SCC,scc_activation_report,page,comment,Stage II still active. - through 2400 8/13/2024,word before 2400 may be scribbled out rather than written small,dispute_decided_unsure
+SCC_MSR_0824,44,SCC,scc_activation_report,page,comment,Stage II still active. - through 2400 8/13/2024,word before 2400 may be scribbled out rather than written small,dispute_decided
 SCC_MSR_0824,44,SCC,scc_activation_report,page,note,x beside STAGES heading,,dispute_decided
-SCC_MSR_0824,45,SCC,scc_activation_report,page,date,AUG 13 2024,AUG 10 2024,dispute_decided_unsure
+SCC_MSR_0824,45,SCC,scc_activation_report,page,date,AUG 13 2024,AUG 10 2024,dispute_decided
 SCC_MSR_0824,45,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
 SCC_MSR_0824,45,SCC,scc_activation_report,0100,temp,69,,two_reads_agree
 SCC_MSR_0824,45,SCC,scc_activation_report,0100,a1,-,,two_reads_agree
@@ -30454,10 +30454,10 @@ SCC_MSR_0824,45,SCC,scc_activation_report,1200,d2,-,,two_reads_agree
 SCC_MSR_0824,45,SCC,scc_activation_report,1200,a3,-,,two_reads_agree
 SCC_MSR_0824,45,SCC,scc_activation_report,1200,d3,-,,two_reads_agree
 SCC_MSR_0824,45,SCC,scc_activation_report,1200,warden,-,,two_reads_agree_after_doubt
-SCC_MSR_0824,45,SCC,scc_activation_report,1200,cme,JC,row 1300,dispute_decided_unsure
-SCC_MSR_0824,45,SCC,scc_activation_report,1200,unit_lt,JC,row 1300,dispute_decided_unsure
-SCC_MSR_0824,45,SCC,scc_activation_report,1200,yard,JC,row 1300,dispute_decided_unsure
-SCC_MSR_0824,45,SCC,scc_activation_report,1200,clinic,JC,row 1300,dispute_decided_unsure
+SCC_MSR_0824,45,SCC,scc_activation_report,1200,cme,JC,row 1300,dispute_decided
+SCC_MSR_0824,45,SCC,scc_activation_report,1200,unit_lt,JC,row 1300,dispute_decided
+SCC_MSR_0824,45,SCC,scc_activation_report,1200,yard,JC,row 1300,dispute_decided
+SCC_MSR_0824,45,SCC,scc_activation_report,1200,clinic,JC,row 1300,dispute_decided
 SCC_MSR_0824,45,SCC,scc_activation_report,1300,temp,92,,two_reads_agree
 SCC_MSR_0824,45,SCC,scc_activation_report,1300,a1,X,,dispute_decided
 SCC_MSR_0824,45,SCC,scc_activation_report,1300,d1,-,,two_reads_agree
@@ -30538,10 +30538,10 @@ SCC_MSR_0824,45,SCC,scc_activation_report,1900,d2,-,,two_reads_agree
 SCC_MSR_0824,45,SCC,scc_activation_report,1900,a3,-,,two_reads_agree
 SCC_MSR_0824,45,SCC,scc_activation_report,1900,d3,-,,two_reads_agree
 SCC_MSR_0824,45,SCC,scc_activation_report,1900,warden,v,,two_reads_agree_after_doubt
-SCC_MSR_0824,45,SCC,scc_activation_report,1900,cme,+,X,dispute_decided_unsure
-SCC_MSR_0824,45,SCC,scc_activation_report,1900,unit_lt,+,X,dispute_decided_unsure
-SCC_MSR_0824,45,SCC,scc_activation_report,1900,yard,+,X,dispute_decided_unsure
-SCC_MSR_0824,45,SCC,scc_activation_report,1900,clinic,+,X,dispute_decided_unsure
+SCC_MSR_0824,45,SCC,scc_activation_report,1900,cme,+,X,dispute_decided
+SCC_MSR_0824,45,SCC,scc_activation_report,1900,unit_lt,+,X,dispute_decided
+SCC_MSR_0824,45,SCC,scc_activation_report,1900,yard,+,X,dispute_decided
+SCC_MSR_0824,45,SCC,scc_activation_report,1900,clinic,+,X,dispute_decided
 SCC_MSR_0824,45,SCC,scc_activation_report,2000,temp,83,,two_reads_agree
 SCC_MSR_0824,45,SCC,scc_activation_report,2000,a1,-,,two_reads_agree
 SCC_MSR_0824,45,SCC,scc_activation_report,2000,d1,X,,two_reads_agree
@@ -30602,7 +30602,7 @@ SCC_MSR_0824,45,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0824,45,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,45,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0824,45,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0824,45,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0824,45,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0824,45,SCC,scc_activation_report,page,captain,sig ; 9-3-24,,two_reads_agree
 SCC_MSR_0824,45,SCC,scc_activation_report,page,assoc_warden,sig ; 9/4/24,,two_reads_agree
 SCC_MSR_0824,45,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -30800,7 +30800,7 @@ SCC_MSR_0824,46,SCC,scc_activation_report,1600,cme,-,,two_reads_agree
 SCC_MSR_0824,46,SCC,scc_activation_report,1600,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,46,SCC,scc_activation_report,1600,yard,-,,two_reads_agree
 SCC_MSR_0824,46,SCC,scc_activation_report,1600,clinic,-,,two_reads_agree
-SCC_MSR_0824,46,SCC,scc_activation_report,1700,temp,93,95,dispute_decided_unsure
+SCC_MSR_0824,46,SCC,scc_activation_report,1700,temp,93,95,dispute_decided
 SCC_MSR_0824,46,SCC,scc_activation_report,1700,a1,-,,two_reads_agree
 SCC_MSR_0824,46,SCC,scc_activation_report,1700,d1,-,,two_reads_agree
 SCC_MSR_0824,46,SCC,scc_activation_report,1700,a2,-,,two_reads_agree
@@ -30896,7 +30896,7 @@ SCC_MSR_0824,46,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0824,46,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,46,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0824,46,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0824,46,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0824,46,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0824,46,SCC,scc_activation_report,page,captain,sig ; 9-3-24,,two_reads_agree
 SCC_MSR_0824,46,SCC,scc_activation_report,page,assoc_warden,sig ; 9/4/24,,two_reads_agree
 SCC_MSR_0824,46,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -31119,7 +31119,7 @@ SCC_MSR_0824,47,SCC,scc_activation_report,1800,cme,-,,two_reads_agree
 SCC_MSR_0824,47,SCC,scc_activation_report,1800,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,47,SCC,scc_activation_report,1800,yard,-,,two_reads_agree
 SCC_MSR_0824,47,SCC,scc_activation_report,1800,clinic,-,,two_reads_agree
-SCC_MSR_0824,47,SCC,scc_activation_report,1900,temp,88,85,dispute_decided_unsure
+SCC_MSR_0824,47,SCC,scc_activation_report,1900,temp,88,85,dispute_decided
 SCC_MSR_0824,47,SCC,scc_activation_report,1900,a1,-,,two_reads_agree
 SCC_MSR_0824,47,SCC,scc_activation_report,1900,d1,-,,two_reads_agree
 SCC_MSR_0824,47,SCC,scc_activation_report,1900,a2,-,,two_reads_agree
@@ -31413,7 +31413,7 @@ SCC_MSR_0824,48,SCC,scc_activation_report,1800,cme,-,,two_reads_agree
 SCC_MSR_0824,48,SCC,scc_activation_report,1800,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,48,SCC,scc_activation_report,1800,yard,-,,two_reads_agree
 SCC_MSR_0824,48,SCC,scc_activation_report,1800,clinic,-,,two_reads_agree
-SCC_MSR_0824,48,SCC,scc_activation_report,1900,temp,86,89,dispute_decided_unsure
+SCC_MSR_0824,48,SCC,scc_activation_report,1900,temp,86,89,dispute_decided
 SCC_MSR_0824,48,SCC,scc_activation_report,1900,a1,-,,two_reads_agree
 SCC_MSR_0824,48,SCC,scc_activation_report,1900,d1,-,,two_reads_agree
 SCC_MSR_0824,48,SCC,scc_activation_report,1900,a2,-,,two_reads_agree
@@ -31906,7 +31906,7 @@ SCC_MSR_0824,50,SCC,scc_activation_report,1000,cme,-,,two_reads_agree
 SCC_MSR_0824,50,SCC,scc_activation_report,1000,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,50,SCC,scc_activation_report,1000,yard,-,,two_reads_agree
 SCC_MSR_0824,50,SCC,scc_activation_report,1000,clinic,-,,two_reads_agree
-SCC_MSR_0824,50,SCC,scc_activation_report,1100,temp,-80,-90,dispute_decided_unsure
+SCC_MSR_0824,50,SCC,scc_activation_report,1100,temp,-80,-90,dispute_decided
 SCC_MSR_0824,50,SCC,scc_activation_report,1100,a1,-,,two_reads_agree
 SCC_MSR_0824,50,SCC,scc_activation_report,1100,d1,-,,two_reads_agree
 SCC_MSR_0824,50,SCC,scc_activation_report,1100,a2,-,,two_reads_agree
@@ -32248,7 +32248,7 @@ SCC_MSR_0824,51,SCC,scc_activation_report,1400,cme,X,,dispute_decided
 SCC_MSR_0824,51,SCC,scc_activation_report,1400,unit_lt,X,,dispute_decided
 SCC_MSR_0824,51,SCC,scc_activation_report,1400,yard,X,,dispute_decided
 SCC_MSR_0824,51,SCC,scc_activation_report,1400,clinic,X,,dispute_decided
-SCC_MSR_0824,51,SCC,scc_activation_report,1500,temp,93,98,dispute_decided_unsure
+SCC_MSR_0824,51,SCC,scc_activation_report,1500,temp,93,98,dispute_decided
 SCC_MSR_0824,51,SCC,scc_activation_report,1500,a1,-,,two_reads_agree
 SCC_MSR_0824,51,SCC,scc_activation_report,1500,d1,-,,two_reads_agree
 SCC_MSR_0824,51,SCC,scc_activation_report,1500,a2,-,,two_reads_agree
@@ -32368,7 +32368,7 @@ SCC_MSR_0824,51,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0824,51,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,51,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0824,51,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0824,51,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0824,51,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0824,51,SCC,scc_activation_report,page,captain,sig ; 9-3-24,,two_reads_agree
 SCC_MSR_0824,51,SCC,scc_activation_report,page,assoc_warden,sig ; 9/4/24,,two_reads_agree
 SCC_MSR_0824,51,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -33544,7 +33544,7 @@ SCC_MSR_0824,55,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0824,55,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,55,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0824,55,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0824,55,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0824,55,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0824,55,SCC,scc_activation_report,page,captain,sig ; 9-3-24,,two_reads_agree
 SCC_MSR_0824,55,SCC,scc_activation_report,page,assoc_warden,sig ; 9/4/24,,two_reads_agree
 SCC_MSR_0824,55,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -34318,7 +34318,7 @@ SCC_MSR_0824,58,SCC,scc_activation_report,1500,cme,-,,two_reads_agree
 SCC_MSR_0824,58,SCC,scc_activation_report,1500,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,58,SCC,scc_activation_report,1500,yard,-,,two_reads_agree
 SCC_MSR_0824,58,SCC,scc_activation_report,1500,clinic,-,,two_reads_agree
-SCC_MSR_0824,58,SCC,scc_activation_report,1600,temp,96,95,dispute_decided_unsure
+SCC_MSR_0824,58,SCC,scc_activation_report,1600,temp,96,95,dispute_decided
 SCC_MSR_0824,58,SCC,scc_activation_report,1600,a1,-,,two_reads_agree
 SCC_MSR_0824,58,SCC,scc_activation_report,1600,d1,-,,two_reads_agree
 SCC_MSR_0824,58,SCC,scc_activation_report,1600,a2,-,,two_reads_agree
@@ -34613,7 +34613,7 @@ SCC_MSR_0824,59,SCC,scc_activation_report,1500,cme,-,,two_reads_agree
 SCC_MSR_0824,59,SCC,scc_activation_report,1500,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,59,SCC,scc_activation_report,1500,yard,-,,two_reads_agree
 SCC_MSR_0824,59,SCC,scc_activation_report,1500,clinic,-,,two_reads_agree
-SCC_MSR_0824,59,SCC,scc_activation_report,1600,temp,99,98,dispute_decided_unsure
+SCC_MSR_0824,59,SCC,scc_activation_report,1600,temp,99,98,dispute_decided
 SCC_MSR_0824,59,SCC,scc_activation_report,1600,a1,-,,two_reads_agree
 SCC_MSR_0824,59,SCC,scc_activation_report,1600,d1,-,,two_reads_agree
 SCC_MSR_0824,59,SCC,scc_activation_report,1600,a2,-,,two_reads_agree
@@ -34625,7 +34625,7 @@ SCC_MSR_0824,59,SCC,scc_activation_report,1600,cme,-,,two_reads_agree
 SCC_MSR_0824,59,SCC,scc_activation_report,1600,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,59,SCC,scc_activation_report,1600,yard,-,,two_reads_agree
 SCC_MSR_0824,59,SCC,scc_activation_report,1600,clinic,-,,two_reads_agree
-SCC_MSR_0824,59,SCC,scc_activation_report,1700,temp,98,988,dispute_decided_unsure
+SCC_MSR_0824,59,SCC,scc_activation_report,1700,temp,98,988,dispute_decided
 SCC_MSR_0824,59,SCC,scc_activation_report,1700,a1,-,,two_reads_agree
 SCC_MSR_0824,59,SCC,scc_activation_report,1700,d1,-,,two_reads_agree
 SCC_MSR_0824,59,SCC,scc_activation_report,1700,a2,-,,two_reads_agree
@@ -34967,7 +34967,7 @@ SCC_MSR_0824,60,SCC,scc_activation_report,2000,cme,-,,two_reads_agree
 SCC_MSR_0824,60,SCC,scc_activation_report,2000,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,60,SCC,scc_activation_report,2000,yard,-,,two_reads_agree
 SCC_MSR_0824,60,SCC,scc_activation_report,2000,clinic,-,,two_reads_agree
-SCC_MSR_0824,60,SCC,scc_activation_report,2100,temp,-90,-96,dispute_decided_unsure
+SCC_MSR_0824,60,SCC,scc_activation_report,2100,temp,-90,-96,dispute_decided
 SCC_MSR_0824,60,SCC,scc_activation_report,2100,a1,-,,two_reads_agree
 SCC_MSR_0824,60,SCC,scc_activation_report,2100,d1,X,,two_reads_agree
 SCC_MSR_0824,60,SCC,scc_activation_report,2100,a2,-,,two_reads_agree
@@ -35202,7 +35202,7 @@ SCC_MSR_0824,61,SCC,scc_activation_report,1500,cme,-,,two_reads_agree
 SCC_MSR_0824,61,SCC,scc_activation_report,1500,unit_lt,-,,two_reads_agree
 SCC_MSR_0824,61,SCC,scc_activation_report,1500,yard,-,,two_reads_agree
 SCC_MSR_0824,61,SCC,scc_activation_report,1500,clinic,-,,two_reads_agree
-SCC_MSR_0824,61,SCC,scc_activation_report,1600,temp,97,87,dispute_decided_unsure
+SCC_MSR_0824,61,SCC,scc_activation_report,1600,temp,97,87,dispute_decided
 SCC_MSR_0824,61,SCC,scc_activation_report,1600,a1,-,,two_reads_agree
 SCC_MSR_0824,61,SCC,scc_activation_report,1600,d1,-,,two_reads_agree
 SCC_MSR_0824,61,SCC,scc_activation_report,1600,a2,-,,two_reads_agree
@@ -35273,7 +35273,7 @@ SCC_MSR_0824,61,SCC,scc_activation_report,2100,warden,X,,dispute_decided
 SCC_MSR_0824,61,SCC,scc_activation_report,2100,cme,X,,dispute_decided
 SCC_MSR_0824,61,SCC,scc_activation_report,2100,unit_lt,X,,dispute_decided
 SCC_MSR_0824,61,SCC,scc_activation_report,2100,yard,X,,dispute_decided
-SCC_MSR_0824,61,SCC,scc_activation_report,2100,clinic,X,x (flat scribbled mark),dispute_decided_unsure
+SCC_MSR_0824,61,SCC,scc_activation_report,2100,clinic,X,x (flat scribbled mark),dispute_decided
 SCC_MSR_0824,61,SCC,scc_activation_report,2200,temp,80,,two_reads_agree
 SCC_MSR_0824,61,SCC,scc_activation_report,2200,a1,-,,two_reads_agree
 SCC_MSR_0824,61,SCC,scc_activation_report,2200,d1,-,,two_reads_agree
@@ -36552,7 +36552,7 @@ SCC_MSR_0924,34,SCC,scc_activation_report,0500,cme,-,,two_reads_agree
 SCC_MSR_0924,34,SCC,scc_activation_report,0500,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,34,SCC,scc_activation_report,0500,yard,-,,two_reads_agree
 SCC_MSR_0924,34,SCC,scc_activation_report,0500,clinic,-,,two_reads_agree
-SCC_MSR_0924,34,SCC,scc_activation_report,0600,temp,-90,-70,dispute_decided_unsure
+SCC_MSR_0924,34,SCC,scc_activation_report,0600,temp,-90,-70,dispute_decided
 SCC_MSR_0924,34,SCC,scc_activation_report,0600,a1,-,,two_reads_agree
 SCC_MSR_0924,34,SCC,scc_activation_report,0600,d1,-,,two_reads_agree
 SCC_MSR_0924,34,SCC,scc_activation_report,0600,a2,-,,two_reads_agree
@@ -36648,7 +36648,7 @@ SCC_MSR_0924,34,SCC,scc_activation_report,1300,cme,-,,two_reads_agree
 SCC_MSR_0924,34,SCC,scc_activation_report,1300,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,34,SCC,scc_activation_report,1300,yard,-,,two_reads_agree
 SCC_MSR_0924,34,SCC,scc_activation_report,1300,clinic,-,,two_reads_agree
-SCC_MSR_0924,34,SCC,scc_activation_report,1400,temp,95,98,dispute_decided_unsure
+SCC_MSR_0924,34,SCC,scc_activation_report,1400,temp,95,98,dispute_decided
 SCC_MSR_0924,34,SCC,scc_activation_report,1400,a1,-,,two_reads_agree
 SCC_MSR_0924,34,SCC,scc_activation_report,1400,d1,-,,two_reads_agree
 SCC_MSR_0924,34,SCC,scc_activation_report,1400,a2,-,,two_reads_agree
@@ -36782,7 +36782,7 @@ SCC_MSR_0924,34,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0924,34,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0924,34,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0924,34,SCC,scc_activation_report,page,captain,sig ; 10-9-24,,two_reads_agree
-SCC_MSR_0924,34,SCC,scc_activation_report,page,assoc_warden,sig ; 09 OCT 24,sig ; 09 26 24,dispute_decided_unsure
+SCC_MSR_0924,34,SCC,scc_activation_report,page,assoc_warden,sig ; 09 OCT 24,sig ; 09 26 24,dispute_decided
 SCC_MSR_0924,34,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_0924,35,SCC,scc_activation_report,page,date,9/4/24,,two_reads_agree
 SCC_MSR_0924,35,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
@@ -36846,7 +36846,7 @@ SCC_MSR_0924,35,SCC,scc_activation_report,0500,cme,-,,two_reads_agree
 SCC_MSR_0924,35,SCC,scc_activation_report,0500,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,35,SCC,scc_activation_report,0500,yard,-,,two_reads_agree
 SCC_MSR_0924,35,SCC,scc_activation_report,0500,clinic,-,,two_reads_agree
-SCC_MSR_0924,35,SCC,scc_activation_report,0600,temp,-90,-96,dispute_decided_unsure
+SCC_MSR_0924,35,SCC,scc_activation_report,0600,temp,-90,-96,dispute_decided
 SCC_MSR_0924,35,SCC,scc_activation_report,0600,a1,-,,two_reads_agree
 SCC_MSR_0924,35,SCC,scc_activation_report,0600,d1,-,,two_reads_agree
 SCC_MSR_0924,35,SCC,scc_activation_report,0600,a2,-,,two_reads_agree
@@ -37370,7 +37370,7 @@ SCC_MSR_0924,36,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,36,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0924,36,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0924,36,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
-SCC_MSR_0924,36,SCC,scc_activation_report,page,captain,sig ; 10-9-24,sig ; 10.9-24,dispute_decided_unsure
+SCC_MSR_0924,36,SCC,scc_activation_report,page,captain,sig ; 10-9-24,sig ; 10.9-24,dispute_decided
 SCC_MSR_0924,36,SCC,scc_activation_report,page,assoc_warden,sig ; 09 OCT 24,,dispute_decided
 SCC_MSR_0924,36,SCC,scc_activation_report,page,comment,Stage II is still active.,,two_reads_agree
 SCC_MSR_0924,36,SCC,scc_activation_report,page,note,X in the A II stage heading above the 0100 row,,dispute_decided
@@ -37666,7 +37666,7 @@ SCC_MSR_0924,37,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0924,37,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0924,37,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0924,37,SCC,scc_activation_report,page,captain,sig ; 10-9-24,,dispute_decided
-SCC_MSR_0924,37,SCC,scc_activation_report,page,assoc_warden,sig ; 09 OCT 24,sig ; 09 05 24,dispute_decided_unsure
+SCC_MSR_0924,37,SCC,scc_activation_report,page,assoc_warden,sig ; 09 OCT 24,sig ; 09 05 24,dispute_decided
 SCC_MSR_0924,37,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_0924,37,SCC,scc_activation_report,page,note,"X in the A II heading cell, under the II",,dispute_decided
 SCC_MSR_0924,38,SCC,scc_activation_report,page,date,9/7/24,,two_reads_agree
@@ -38194,7 +38194,7 @@ SCC_MSR_0924,39,SCC,scc_activation_report,1900,cme,-,,two_reads_agree
 SCC_MSR_0924,39,SCC,scc_activation_report,1900,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,39,SCC,scc_activation_report,1900,yard,-,,two_reads_agree
 SCC_MSR_0924,39,SCC,scc_activation_report,1900,clinic,-,,two_reads_agree
-SCC_MSR_0924,39,SCC,scc_activation_report,2000,temp,86,88,dispute_decided_unsure
+SCC_MSR_0924,39,SCC,scc_activation_report,2000,temp,86,88,dispute_decided
 SCC_MSR_0924,39,SCC,scc_activation_report,2000,a1,-,,two_reads_agree
 SCC_MSR_0924,39,SCC,scc_activation_report,2000,d1,-,,two_reads_agree
 SCC_MSR_0924,39,SCC,scc_activation_report,2000,a2,-,,two_reads_agree
@@ -38218,7 +38218,7 @@ SCC_MSR_0924,39,SCC,scc_activation_report,2100,cme,—,,dispute_decided
 SCC_MSR_0924,39,SCC,scc_activation_report,2100,unit_lt,—,,dispute_decided
 SCC_MSR_0924,39,SCC,scc_activation_report,2100,yard,—,,dispute_decided
 SCC_MSR_0924,39,SCC,scc_activation_report,2100,clinic,—,,dispute_decided
-SCC_MSR_0924,39,SCC,scc_activation_report,2200,temp,61,81,dispute_decided_unsure
+SCC_MSR_0924,39,SCC,scc_activation_report,2200,temp,61,81,dispute_decided
 SCC_MSR_0924,39,SCC,scc_activation_report,2200,a1,-,,two_reads_agree
 SCC_MSR_0924,39,SCC,scc_activation_report,2200,d1,-,,two_reads_agree
 SCC_MSR_0924,39,SCC,scc_activation_report,2200,a2,-,,two_reads_agree
@@ -38548,7 +38548,7 @@ SCC_MSR_0924,40,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_0924,40,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,40,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0924,40,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_0924,40,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_0924,40,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_0924,40,SCC,scc_activation_report,page,captain,sig ; 10-9-24,,two_reads_agree
 SCC_MSR_0924,40,SCC,scc_activation_report,page,assoc_warden,sig ; 09 OCT 24,,two_reads_agree_after_doubt
 SCC_MSR_0924,40,SCC,scc_activation_report,page,comment,STAGE II,,two_reads_agree
@@ -38898,7 +38898,7 @@ SCC_MSR_0924,42,SCC,scc_activation_report,0400,cme,-,,two_reads_agree
 SCC_MSR_0924,42,SCC,scc_activation_report,0400,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,42,SCC,scc_activation_report,0400,yard,-,,two_reads_agree
 SCC_MSR_0924,42,SCC,scc_activation_report,0400,clinic,-,,two_reads_agree
-SCC_MSR_0924,42,SCC,scc_activation_report,0500,temp,-96,-90,dispute_decided_unsure
+SCC_MSR_0924,42,SCC,scc_activation_report,0500,temp,-96,-90,dispute_decided
 SCC_MSR_0924,42,SCC,scc_activation_report,0500,a1,-,,two_reads_agree
 SCC_MSR_0924,42,SCC,scc_activation_report,0500,d1,-,,two_reads_agree
 SCC_MSR_0924,42,SCC,scc_activation_report,0500,a2,-,,two_reads_agree
@@ -38970,7 +38970,7 @@ SCC_MSR_0924,42,SCC,scc_activation_report,1000,cme,-,,two_reads_agree
 SCC_MSR_0924,42,SCC,scc_activation_report,1000,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,42,SCC,scc_activation_report,1000,yard,-,,two_reads_agree
 SCC_MSR_0924,42,SCC,scc_activation_report,1000,clinic,-,,two_reads_agree
-SCC_MSR_0924,42,SCC,scc_activation_report,1100,temp,-90,-96,dispute_decided_unsure
+SCC_MSR_0924,42,SCC,scc_activation_report,1100,temp,-90,-96,dispute_decided
 SCC_MSR_0924,42,SCC,scc_activation_report,1100,a1,-,,two_reads_agree
 SCC_MSR_0924,42,SCC,scc_activation_report,1100,d1,-,,two_reads_agree
 SCC_MSR_0924,42,SCC,scc_activation_report,1100,a2,-,,two_reads_agree
@@ -39139,7 +39139,7 @@ SCC_MSR_0924,42,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,42,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0924,42,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0924,42,SCC,scc_activation_report,page,signatures,0100-2400,,two_reads_agree
-SCC_MSR_0924,42,SCC,scc_activation_report,page,captain,sig ; 10-9-24,sig ; 10-4-24,dispute_decided_unsure
+SCC_MSR_0924,42,SCC,scc_activation_report,page,captain,sig ; 10-9-24,sig ; 10-4-24,dispute_decided
 SCC_MSR_0924,42,SCC,scc_activation_report,page,assoc_warden,sig ; 09 OCT 24,,dispute_decided
 SCC_MSR_0924,42,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_0924,42,SCC,scc_activation_report,page,note,X in the A II stage heading above the 0100 row,,dispute_decided
@@ -39265,7 +39265,7 @@ SCC_MSR_0924,43,SCC,scc_activation_report,1000,cme,-,,two_reads_agree
 SCC_MSR_0924,43,SCC,scc_activation_report,1000,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,43,SCC,scc_activation_report,1000,yard,-,,two_reads_agree
 SCC_MSR_0924,43,SCC,scc_activation_report,1000,clinic,-,,two_reads_agree
-SCC_MSR_0924,43,SCC,scc_activation_report,1100,temp,-90,-96,dispute_decided_unsure
+SCC_MSR_0924,43,SCC,scc_activation_report,1100,temp,-90,-96,dispute_decided
 SCC_MSR_0924,43,SCC,scc_activation_report,1100,a1,-,,two_reads_agree
 SCC_MSR_0924,43,SCC,scc_activation_report,1100,d1,-,,two_reads_agree
 SCC_MSR_0924,43,SCC,scc_activation_report,1100,a2,-,,two_reads_agree
@@ -39793,7 +39793,7 @@ SCC_MSR_0924,45,SCC,scc_activation_report,0500,cme,-,,two_reads_agree
 SCC_MSR_0924,45,SCC,scc_activation_report,0500,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,45,SCC,scc_activation_report,0500,yard,-,,two_reads_agree
 SCC_MSR_0924,45,SCC,scc_activation_report,0500,clinic,-,,two_reads_agree
-SCC_MSR_0924,45,SCC,scc_activation_report,0600,temp,-90,-98,dispute_decided_unsure
+SCC_MSR_0924,45,SCC,scc_activation_report,0600,temp,-90,-98,dispute_decided
 SCC_MSR_0924,45,SCC,scc_activation_report,0600,a1,-,,two_reads_agree
 SCC_MSR_0924,45,SCC,scc_activation_report,0600,d1,-,,two_reads_agree
 SCC_MSR_0924,45,SCC,scc_activation_report,0600,a2,-,,two_reads_agree
@@ -40907,7 +40907,7 @@ SCC_MSR_0924,48,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_dec
 SCC_MSR_0924,48,SCC,scc_activation_report,page,captain,sig ; 10-9-24,,two_reads_agree_after_doubt
 SCC_MSR_0924,48,SCC,scc_activation_report,page,assoc_warden,sig ; 09 OCT 24,,dispute_decided
 SCC_MSR_0924,48,SCC,scc_activation_report,page,comment,-,,two_reads_agree
-SCC_MSR_0924,49,SCC,scc_activation_report,page,date,9/18/24,9/19/24,dispute_decided_unsure
+SCC_MSR_0924,49,SCC,scc_activation_report,page,date,9/18/24,9/19/24,dispute_decided
 SCC_MSR_0924,49,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
 SCC_MSR_0924,49,SCC,scc_activation_report,0100,temp,-90,,two_reads_agree
 SCC_MSR_0924,49,SCC,scc_activation_report,0100,a1,-,,two_reads_agree
@@ -41149,7 +41149,7 @@ SCC_MSR_0924,49,SCC,scc_activation_report,2000,cme,-,,two_reads_agree
 SCC_MSR_0924,49,SCC,scc_activation_report,2000,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,49,SCC,scc_activation_report,2000,yard,-,,two_reads_agree
 SCC_MSR_0924,49,SCC,scc_activation_report,2000,clinic,-,,two_reads_agree
-SCC_MSR_0924,49,SCC,scc_activation_report,2100,temp,-96,-90,dispute_decided_unsure
+SCC_MSR_0924,49,SCC,scc_activation_report,2100,temp,-96,-90,dispute_decided
 SCC_MSR_0924,49,SCC,scc_activation_report,2100,a1,-,,two_reads_agree
 SCC_MSR_0924,49,SCC,scc_activation_report,2100,d1,-,,two_reads_agree
 SCC_MSR_0924,49,SCC,scc_activation_report,2100,a2,-,,two_reads_agree
@@ -41199,7 +41199,7 @@ SCC_MSR_0924,49,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0924,49,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0924,49,SCC,scc_activation_report,page,signatures,0100-2400,,two_reads_agree
 SCC_MSR_0924,49,SCC,scc_activation_report,page,captain,sig ; 10-9-24,,two_reads_agree
-SCC_MSR_0924,49,SCC,scc_activation_report,page,assoc_warden,sig ; 09 OCT 24,sig ; 09 05 24,dispute_decided_unsure
+SCC_MSR_0924,49,SCC,scc_activation_report,page,assoc_warden,sig ; 09 OCT 24,sig ; 09 05 24,dispute_decided
 SCC_MSR_0924,49,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_0924,50,SCC,scc_activation_report,page,date,9/19/24,,two_reads_agree
 SCC_MSR_0924,50,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
@@ -42080,8 +42080,8 @@ SCC_MSR_0924,52,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,52,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0924,52,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0924,52,SCC,scc_activation_report,page,signatures,0100-2400,,two_reads_agree
-SCC_MSR_0924,52,SCC,scc_activation_report,page,captain,sig ; 10-9-24,sig ; 10-5-24,dispute_decided_unsure
-SCC_MSR_0924,52,SCC,scc_activation_report,page,assoc_warden,sig ; 09 OCT 24,sig ; 09 04 24,dispute_decided_unsure
+SCC_MSR_0924,52,SCC,scc_activation_report,page,captain,sig ; 10-9-24,sig ; 10-5-24,dispute_decided
+SCC_MSR_0924,52,SCC,scc_activation_report,page,assoc_warden,sig ; 09 OCT 24,sig ; 09 04 24,dispute_decided
 SCC_MSR_0924,52,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_0924,53,SCC,scc_activation_report,page,date,9/22/24,,two_reads_agree
 SCC_MSR_0924,53,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
@@ -42583,7 +42583,7 @@ SCC_MSR_0924,54,SCC,scc_activation_report,1700,cme,-,,two_reads_agree
 SCC_MSR_0924,54,SCC,scc_activation_report,1700,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,54,SCC,scc_activation_report,1700,yard,-,,two_reads_agree
 SCC_MSR_0924,54,SCC,scc_activation_report,1700,clinic,-,,two_reads_agree
-SCC_MSR_0924,54,SCC,scc_activation_report,1800,temp,94,91,dispute_decided_unsure
+SCC_MSR_0924,54,SCC,scc_activation_report,1800,temp,94,91,dispute_decided
 SCC_MSR_0924,54,SCC,scc_activation_report,1800,a1,-,,two_reads_agree
 SCC_MSR_0924,54,SCC,scc_activation_report,1800,d1,-,,two_reads_agree
 SCC_MSR_0924,54,SCC,scc_activation_report,1800,a2,-,,two_reads_agree
@@ -42607,7 +42607,7 @@ SCC_MSR_0924,54,SCC,scc_activation_report,1900,cme,-,,two_reads_agree
 SCC_MSR_0924,54,SCC,scc_activation_report,1900,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,54,SCC,scc_activation_report,1900,yard,-,,two_reads_agree
 SCC_MSR_0924,54,SCC,scc_activation_report,1900,clinic,-,,two_reads_agree
-SCC_MSR_0924,54,SCC,scc_activation_report,2000,temp,83,93,dispute_decided_unsure
+SCC_MSR_0924,54,SCC,scc_activation_report,2000,temp,83,93,dispute_decided
 SCC_MSR_0924,54,SCC,scc_activation_report,2000,a1,-,,two_reads_agree
 SCC_MSR_0924,54,SCC,scc_activation_report,2000,d1,X,,two_reads_agree
 SCC_MSR_0924,54,SCC,scc_activation_report,2000,a2,-,,two_reads_agree
@@ -43123,7 +43123,7 @@ SCC_MSR_0924,56,SCC,scc_activation_report,1300,cme,-,,two_reads_agree
 SCC_MSR_0924,56,SCC,scc_activation_report,1300,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,56,SCC,scc_activation_report,1300,yard,-,,two_reads_agree
 SCC_MSR_0924,56,SCC,scc_activation_report,1300,clinic,-,,two_reads_agree
-SCC_MSR_0924,56,SCC,scc_activation_report,1400,temp,90,-90,dispute_decided_unsure
+SCC_MSR_0924,56,SCC,scc_activation_report,1400,temp,90,-90,dispute_decided
 SCC_MSR_0924,56,SCC,scc_activation_report,1400,a1,X,,two_reads_agree
 SCC_MSR_0924,56,SCC,scc_activation_report,1400,d1,-,,two_reads_agree
 SCC_MSR_0924,56,SCC,scc_activation_report,1400,a2,-,,two_reads_agree
@@ -43256,8 +43256,8 @@ SCC_MSR_0924,56,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,56,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_0924,56,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_0924,56,SCC,scc_activation_report,page,signatures,0100-2400,,two_reads_agree
-SCC_MSR_0924,56,SCC,scc_activation_report,page,captain,sig ; 10-9-24,sig ; 10-8-24,dispute_decided_unsure
-SCC_MSR_0924,56,SCC,scc_activation_report,page,assoc_warden,sig ; 09 OCT 24,sig ; 09 05 24,dispute_decided_unsure
+SCC_MSR_0924,56,SCC,scc_activation_report,page,captain,sig ; 10-9-24,sig ; 10-8-24,dispute_decided
+SCC_MSR_0924,56,SCC,scc_activation_report,page,assoc_warden,sig ; 09 OCT 24,sig ; 09 05 24,dispute_decided
 SCC_MSR_0924,56,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_0924,57,SCC,scc_activation_report,page,date,9/26/2024,,two_reads_agree
 SCC_MSR_0924,57,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
@@ -44053,7 +44053,7 @@ SCC_MSR_0924,59,SCC,scc_activation_report,1700,cme,-,,two_reads_agree
 SCC_MSR_0924,59,SCC,scc_activation_report,1700,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,59,SCC,scc_activation_report,1700,yard,-,,two_reads_agree
 SCC_MSR_0924,59,SCC,scc_activation_report,1700,clinic,-,,two_reads_agree
-SCC_MSR_0924,59,SCC,scc_activation_report,1800,temp,88,88-,dispute_decided_unsure
+SCC_MSR_0924,59,SCC,scc_activation_report,1800,temp,88,88-,dispute_decided
 SCC_MSR_0924,59,SCC,scc_activation_report,1800,a1,-,,two_reads_agree
 SCC_MSR_0924,59,SCC,scc_activation_report,1800,d1,-,,two_reads_agree
 SCC_MSR_0924,59,SCC,scc_activation_report,1800,a2,-,,two_reads_agree
@@ -44653,7 +44653,7 @@ SCC_MSR_0924,61,SCC,scc_activation_report,1800,cme,-,,two_reads_agree
 SCC_MSR_0924,61,SCC,scc_activation_report,1800,unit_lt,-,,two_reads_agree
 SCC_MSR_0924,61,SCC,scc_activation_report,1800,yard,-,,two_reads_agree
 SCC_MSR_0924,61,SCC,scc_activation_report,1800,clinic,-,,two_reads_agree
-SCC_MSR_0924,61,SCC,scc_activation_report,1900,temp,83,87,dispute_decided_unsure
+SCC_MSR_0924,61,SCC,scc_activation_report,1900,temp,83,87,dispute_decided
 SCC_MSR_0924,61,SCC,scc_activation_report,1900,a1,-,,two_reads_agree
 SCC_MSR_0924,61,SCC,scc_activation_report,1900,d1,X,,two_reads_agree_after_doubt
 SCC_MSR_0924,61,SCC,scc_activation_report,1900,a2,-,,two_reads_agree
@@ -45021,7 +45021,7 @@ SCC_MSR_1024,2,SCC,scc_activation_report,2400,unit_lt,D,,two_reads_agree
 SCC_MSR_1024,2,SCC,scc_activation_report,2400,yard,D,,two_reads_agree
 SCC_MSR_1024,2,SCC,scc_activation_report,2400,clinic,D,,two_reads_agree
 SCC_MSR_1024,2,SCC,scc_activation_report,page,signatures,0100-2400,,two_reads_agree
-SCC_MSR_1024,2,SCC,scc_activation_report,page,captain,sig ; 11-6-24,sig ; 11-4-24,dispute_decided_unsure
+SCC_MSR_1024,2,SCC,scc_activation_report,page,captain,sig ; 11-6-24,sig ; 11-4-24,dispute_decided
 SCC_MSR_1024,2,SCC,scc_activation_report,page,assoc_warden,sig ; 06 Nov 24,,dispute_decided
 SCC_MSR_1024,2,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_1024,3,SCC,scc_activation_report,page,date,10/2/24,,two_reads_agree
@@ -45098,7 +45098,7 @@ SCC_MSR_1024,3,SCC,scc_activation_report,0600,cme,-,,two_reads_agree
 SCC_MSR_1024,3,SCC,scc_activation_report,0600,unit_lt,-,,two_reads_agree
 SCC_MSR_1024,3,SCC,scc_activation_report,0600,yard,-,,two_reads_agree
 SCC_MSR_1024,3,SCC,scc_activation_report,0600,clinic,-,,two_reads_agree
-SCC_MSR_1024,3,SCC,scc_activation_report,0700,temp,-90,<90,dispute_decided_unsure
+SCC_MSR_1024,3,SCC,scc_activation_report,0700,temp,-90,<90,dispute_decided
 SCC_MSR_1024,3,SCC,scc_activation_report,0700,a1,-,,two_reads_agree
 SCC_MSR_1024,3,SCC,scc_activation_report,0700,d1,-,,two_reads_agree
 SCC_MSR_1024,3,SCC,scc_activation_report,0700,a2,-,,two_reads_agree
@@ -46136,7 +46136,7 @@ SCC_MSR_1024,6,SCC,scc_activation_report,1900,cme,-,,two_reads_agree
 SCC_MSR_1024,6,SCC,scc_activation_report,1900,unit_lt,-,,two_reads_agree
 SCC_MSR_1024,6,SCC,scc_activation_report,1900,yard,-,,two_reads_agree
 SCC_MSR_1024,6,SCC,scc_activation_report,1900,clinic,-,,two_reads_agree
-SCC_MSR_1024,6,SCC,scc_activation_report,2000,temp,-96,-90,dispute_decided_unsure
+SCC_MSR_1024,6,SCC,scc_activation_report,2000,temp,-96,-90,dispute_decided
 SCC_MSR_1024,6,SCC,scc_activation_report,2000,a1,-,,two_reads_agree
 SCC_MSR_1024,6,SCC,scc_activation_report,2000,d1,X,,two_reads_agree
 SCC_MSR_1024,6,SCC,scc_activation_report,2000,a2,-,,two_reads_agree
@@ -46196,7 +46196,7 @@ SCC_MSR_1024,6,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_1024,6,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_1024,6,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_1024,6,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_1024,6,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_1024,6,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_1024,6,SCC,scc_activation_report,page,captain,sig ; 11-6-24,,dispute_decided
 SCC_MSR_1024,6,SCC,scc_activation_report,page,assoc_warden,sig ; 06 Nov 24,,two_reads_agree
 SCC_MSR_1024,6,SCC,scc_activation_report,page,comment,2W STILL ON STAGE II,,two_reads_agree
@@ -46430,7 +46430,7 @@ SCC_MSR_1024,7,SCC,scc_activation_report,1900,cme,-,,two_reads_agree
 SCC_MSR_1024,7,SCC,scc_activation_report,1900,unit_lt,-,,two_reads_agree
 SCC_MSR_1024,7,SCC,scc_activation_report,1900,yard,-,,two_reads_agree
 SCC_MSR_1024,7,SCC,scc_activation_report,1900,clinic,-,,two_reads_agree
-SCC_MSR_1024,7,SCC,scc_activation_report,2000,temp,-90,-91,dispute_decided_unsure
+SCC_MSR_1024,7,SCC,scc_activation_report,2000,temp,-90,-91,dispute_decided
 SCC_MSR_1024,7,SCC,scc_activation_report,2000,a1,-,,two_reads_agree
 SCC_MSR_1024,7,SCC,scc_activation_report,2000,d1,X,,two_reads_agree
 SCC_MSR_1024,7,SCC,scc_activation_report,2000,a2,-,,two_reads_agree
@@ -46493,7 +46493,7 @@ SCC_MSR_1024,7,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_1024,7,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_1024,7,SCC,scc_activation_report,page,captain,sig ; 11-6-24,,two_reads_agree
 SCC_MSR_1024,7,SCC,scc_activation_report,page,assoc_warden,sig ; 06 Nov 24,,two_reads_agree
-SCC_MSR_1024,7,SCC,scc_activation_report,page,comment,STAGE II ACTIVE SINCE 10/3/24,STAGE II ACTIVE SINCE 10/4/24,dispute_decided_unsure
+SCC_MSR_1024,7,SCC,scc_activation_report,page,comment,STAGE II ACTIVE SINCE 10/3/24,STAGE II ACTIVE SINCE 10/4/24,dispute_decided
 SCC_MSR_1024,8,SCC,scc_activation_report,page,date,10/7/2024,,two_reads_agree
 SCC_MSR_1024,8,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
 SCC_MSR_1024,8,SCC,scc_activation_report,0100,temp,-90,,two_reads_agree
@@ -47962,7 +47962,7 @@ SCC_MSR_1024,12,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_1024,12,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_1024,12,SCC,scc_activation_report,page,signatures,0100-2400,,two_reads_agree
 SCC_MSR_1024,12,SCC,scc_activation_report,page,captain,sig ; 11-6-24,,two_reads_agree_after_doubt
-SCC_MSR_1024,12,SCC,scc_activation_report,page,assoc_warden,sig ; 06 Nov 24,sig ; 26 Nov 24,dispute_decided_unsure
+SCC_MSR_1024,12,SCC,scc_activation_report,page,assoc_warden,sig ; 06 Nov 24,sig ; 26 Nov 24,dispute_decided
 SCC_MSR_1024,12,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_1024,13,SCC,scc_activation_report,page,date,10/12/24,,two_reads_agree
 SCC_MSR_1024,13,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
@@ -50901,7 +50901,7 @@ SCC_MSR_1024,22,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_1024,22,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_1024,22,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_1024,22,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
-SCC_MSR_1024,22,SCC,scc_activation_report,page,captain,sig ; 11-6-24,sig ; 11-10-24,dispute_decided_unsure
+SCC_MSR_1024,22,SCC,scc_activation_report,page,captain,sig ; 11-6-24,sig ; 11-10-24,dispute_decided
 SCC_MSR_1024,22,SCC,scc_activation_report,page,assoc_warden,sig ; 06 Nov 24,,dispute_decided
 SCC_MSR_1024,22,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_1024,23,SCC,scc_activation_report,page,date,10/22/24,,two_reads_agree
@@ -51194,7 +51194,7 @@ SCC_MSR_1024,23,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_1024,23,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_1024,23,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_1024,23,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_1024,23,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_1024,23,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_1024,23,SCC,scc_activation_report,page,captain,sig ; 11-6-24,,two_reads_agree_after_doubt
 SCC_MSR_1024,23,SCC,scc_activation_report,page,assoc_warden,sig ; 06 Nov 24,,two_reads_agree
 SCC_MSR_1024,23,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -51490,7 +51490,7 @@ SCC_MSR_1024,24,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_1024,24,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
 SCC_MSR_1024,24,SCC,scc_activation_report,page,signatures,0100-2400,,two_reads_agree
 SCC_MSR_1024,24,SCC,scc_activation_report,page,captain,sig ; 11-6-24,,two_reads_agree_after_doubt
-SCC_MSR_1024,24,SCC,scc_activation_report,page,assoc_warden,sig ; 06 Nov 24,sig ; 26 Nov 24,dispute_decided_unsure
+SCC_MSR_1024,24,SCC,scc_activation_report,page,assoc_warden,sig ; 06 Nov 24,sig ; 26 Nov 24,dispute_decided
 SCC_MSR_1024,24,SCC,scc_activation_report,page,comment,-,,two_reads_agree
 SCC_MSR_1024,25,SCC,scc_activation_report,page,date,10/24/24,,two_reads_agree
 SCC_MSR_1024,25,SCC,scc_activation_report,page,rotated,yes,,two_reads_agree
@@ -53450,7 +53450,7 @@ SCC_MSR_1024,31,SCC,scc_activation_report,1600,cme,-,,two_reads_agree
 SCC_MSR_1024,31,SCC,scc_activation_report,1600,unit_lt,-,,two_reads_agree
 SCC_MSR_1024,31,SCC,scc_activation_report,1600,yard,-,,two_reads_agree
 SCC_MSR_1024,31,SCC,scc_activation_report,1600,clinic,-,,two_reads_agree
-SCC_MSR_1024,31,SCC,scc_activation_report,1700,temp,-90,-80,dispute_decided_unsure
+SCC_MSR_1024,31,SCC,scc_activation_report,1700,temp,-90,-80,dispute_decided
 SCC_MSR_1024,31,SCC,scc_activation_report,1700,a1,-,,two_reads_agree
 SCC_MSR_1024,31,SCC,scc_activation_report,1700,d1,-,,two_reads_agree
 SCC_MSR_1024,31,SCC,scc_activation_report,1700,a2,-,,two_reads_agree
@@ -53546,7 +53546,7 @@ SCC_MSR_1024,31,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_1024,31,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_1024,31,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_1024,31,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_1024,31,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_1024,31,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_1024,31,SCC,scc_activation_report,page,captain,sig ; 11-6-24,,dispute_decided
 SCC_MSR_1024,31,SCC,scc_activation_report,page,assoc_warden,sig ; 06 Nov 24,,two_reads_agree
 SCC_MSR_1024,31,SCC,scc_activation_report,page,comment,-,,two_reads_agree
@@ -53816,7 +53816,7 @@ SCC_MSR_1024,32,SCC,scc_activation_report,2200,cme,-,,two_reads_agree
 SCC_MSR_1024,32,SCC,scc_activation_report,2200,unit_lt,-,,two_reads_agree
 SCC_MSR_1024,32,SCC,scc_activation_report,2200,yard,-,,two_reads_agree
 SCC_MSR_1024,32,SCC,scc_activation_report,2200,clinic,-,,two_reads_agree
-SCC_MSR_1024,32,SCC,scc_activation_report,2300,temp,-90,<90,dispute_decided_unsure
+SCC_MSR_1024,32,SCC,scc_activation_report,2300,temp,-90,<90,dispute_decided
 SCC_MSR_1024,32,SCC,scc_activation_report,2300,a1,-,,two_reads_agree
 SCC_MSR_1024,32,SCC,scc_activation_report,2300,d1,-,,two_reads_agree
 SCC_MSR_1024,32,SCC,scc_activation_report,2300,a2,-,,two_reads_agree
@@ -53840,7 +53840,7 @@ SCC_MSR_1024,32,SCC,scc_activation_report,2400,cme,-,,two_reads_agree
 SCC_MSR_1024,32,SCC,scc_activation_report,2400,unit_lt,-,,two_reads_agree
 SCC_MSR_1024,32,SCC,scc_activation_report,2400,yard,-,,two_reads_agree
 SCC_MSR_1024,32,SCC,scc_activation_report,2400,clinic,-,,two_reads_agree
-SCC_MSR_1024,32,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided_unsure
+SCC_MSR_1024,32,SCC,scc_activation_report,page,signatures,0100-2400,,dispute_decided
 SCC_MSR_1024,32,SCC,scc_activation_report,page,captain,sig ; 11-6-24,,two_reads_agree
 SCC_MSR_1024,32,SCC,scc_activation_report,page,assoc_warden,sig ; 06 Nov 24,,two_reads_agree
 SCC_MSR_1024,32,SCC,scc_activation_report,page,comment,-,,two_reads_agree

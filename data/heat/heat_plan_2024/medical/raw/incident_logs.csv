@@ -646,7 +646,7 @@ CAL_MSR_0824,2,CAL,mh_7711_2,E3,treatment_rendered,"VS, Assess, educate",,two_re
 CAL_MSR_0824,2,CAL,mh_7711_2,E3,medication_changes,None,,two_reads_agree
 CAL_MSR_0824,2,CAL,mh_7711_2,E3,disposition,Returned to housing,,two_reads_agree
 CAL_MSR_0824,2,CAL,mh_7711_2,E3,clinician,[name] / RN,,two_reads_agree
-CAL_MSR_0824,2,CAL,mh_7711_2,page,note,Digitally signed Date: 2024.09.04 14:00:26 -07'00' ; RECEIVED SEP 04 2024 LITIGATION'S OFFICE,14:00:29,dispute_decided_unsure
+CAL_MSR_0824,2,CAL,mh_7711_2,page,note,Digitally signed Date: 2024.09.04 14:00:26 -07'00' ; RECEIVED SEP 04 2024 LITIGATION'S OFFICE,14:00:29,dispute_decided
 CAL_MSR_0824,3,CAL,mh_7711_2,page,kind,A,,two_reads_agree
 CAL_MSR_0824,3,CAL,mh_7711_2,page,form,CDCR MH-7711-2 (01/23),,two_reads_agree
 CAL_MSR_0824,3,CAL,mh_7711_2,page,page_of,Page 2 of 4,,two_reads_agree
@@ -898,7 +898,7 @@ CAL_MSR_1024,3,CAL,mh_7711_2,E3,treatment_rendered,-,,two_reads_agree
 CAL_MSR_1024,3,CAL,mh_7711_2,E3,medication_changes,-,,two_reads_agree
 CAL_MSR_1024,3,CAL,mh_7711_2,E3,disposition,-,,two_reads_agree
 CAL_MSR_1024,3,CAL,mh_7711_2,E3,clinician,-,,two_reads_agree
-CAL_MSR_1024,3,CAL,mh_7711_2,page,note,Digitally signed Date: 2024.11.05 11:42:52 -08'00',,single_read_unsure
+CAL_MSR_1024,3,CAL,mh_7711_2,page,note,Digitally signed Date: 2024.11.05 11:42:52 -08'00',,single_read
 CAL_MSR_1024,4,CAL,mh_7711_2,page,kind,A,,two_reads_agree
 CAL_MSR_1024,4,CAL,mh_7711_2,page,form,CDCR MH-7711-2 (01/23),,two_reads_agree
 CAL_MSR_1024,4,CAL,mh_7711_2,page,page_of,Page 2 of 4,,two_reads_agree
@@ -1198,7 +1198,7 @@ CCWF_MSR_0824,103,CCWF,mh_7711_2,E3,treatment_rendered,-,,two_reads_agree
 CCWF_MSR_0824,103,CCWF,mh_7711_2,E3,medication_changes,-,,two_reads_agree
 CCWF_MSR_0824,103,CCWF,mh_7711_2,E3,disposition,-,,two_reads_agree
 CCWF_MSR_0824,103,CCWF,mh_7711_2,E3,clinician,-,,two_reads_agree
-CCWF_MSR_0824,103,CCWF,mh_7711_2,page,note,DocuSign Envelope ID: 8F758C1E-775E-46B7-85F3-7298803C504D,46B1,dispute_decided_unsure
+CCWF_MSR_0824,103,CCWF,mh_7711_2,page,note,DocuSign Envelope ID: 8F758C1E-775E-46B7-85F3-7298803C504D,46B1,dispute_decided
 CEN_MSR_0524,2,CEN,mh_7711_2,page,kind,A,,two_reads_agree
 CEN_MSR_0524,2,CEN,mh_7711_2,page,form,CDCR MH-7711-2 (02/17),,two_reads_agree
 CEN_MSR_0524,2,CEN,mh_7711_2,page,page_of,Page 1 of 4,,two_reads_agree
@@ -1342,7 +1342,7 @@ CEN_MSR_0724,2,CEN,mh_7711_2,E3,cdcr_number,#,,two_reads_agree
 CEN_MSR_0724,2,CEN,mh_7711_2,E3,housing,#,,two_reads_agree
 CEN_MSR_0724,2,CEN,mh_7711_2,E3,mhsds_designation,FIREHOUSE,,two_reads_agree
 CEN_MSR_0724,2,CEN,mh_7711_2,E3,level_of_care,GP,,two_reads_agree
-CEN_MSR_0724,2,CEN,mh_7711_2,E3,date_of_heat_incident,07/14/2024,07/13/2024,dispute_decided_unsure
+CEN_MSR_0724,2,CEN,mh_7711_2,E3,date_of_heat_incident,07/14/2024,07/13/2024,dispute_decided
 CEN_MSR_0724,2,CEN,mh_7711_2,E3,location_of_incident,#,,two_reads_agree
 CEN_MSR_0724,2,CEN,mh_7711_2,E3,change_in_level_of_care,NO,,two_reads_agree
 CEN_MSR_0724,2,CEN,mh_7711_2,E3,heat_risk_medications,NONE,,two_reads_agree
@@ -1422,8 +1422,8 @@ COR_MSR_0724,25,COR,mh_7711_2,E1,chief_medical_complaint,"ALOC, AMS, Heat exposu
 COR_MSR_0724,25,COR,mh_7711_2,E1,diagnosis,"Confused, unsteady, diaphoretic",,two_reads_agree
 COR_MSR_0724,25,COR,mh_7711_2,E1,treatment_rendered,"IV fluids, cooling measures, stat transfer",,two_reads_agree
 COR_MSR_0724,25,COR,mh_7711_2,E1,medication_changes,None,,two_reads_agree
-COR_MSR_0724,25,COR,mh_7711_2,E1,disposition,Adventist Health Hanford -> return to 3B01,3801,dispute_decided_unsure
-COR_MSR_0724,25,COR,mh_7711_2,E1,clinician,RN NSG. protocol,[name],dispute_decided_unsure
+COR_MSR_0724,25,COR,mh_7711_2,E1,disposition,Adventist Health Hanford -> return to 3B01,3801,dispute_decided
+COR_MSR_0724,25,COR,mh_7711_2,E1,clinician,RN NSG. protocol,[name],dispute_decided
 COR_MSR_0724,25,COR,mh_7711_2,E2,patient_name,-,,two_reads_agree
 COR_MSR_0724,25,COR,mh_7711_2,E2,cdcr_number,-,,two_reads_agree
 COR_MSR_0724,25,COR,mh_7711_2,E2,housing,-,,two_reads_agree
@@ -8662,14 +8662,14 @@ SAC_MSR_0724,167,SAC,mh_7711_2,page,kind,A,,two_reads_agree
 SAC_MSR_0724,167,SAC,mh_7711_2,page,form,CDCR MH-7711-2 (02/17),,two_reads_agree
 SAC_MSR_0724,167,SAC,mh_7711_2,page,page_of,Page 1 of 4,,two_reads_agree
 SAC_MSR_0724,167,SAC,mh_7711_2,header,institution,CSP SAC,,two_reads_agree
-SAC_MSR_0724,167,SAC,mh_7711_2,header,date,7/13/24,7/12/24,dispute_decided_unsure
+SAC_MSR_0724,167,SAC,mh_7711_2,header,date,7/13/24,7/12/24,dispute_decided
 SAC_MSR_0724,167,SAC,mh_7711_2,header,number_of_heat_incidents,1.,,two_reads_agree
 SAC_MSR_0724,167,SAC,mh_7711_2,E1,patient_name,#,,two_reads_agree
 SAC_MSR_0724,167,SAC,mh_7711_2,E1,cdcr_number,#,,two_reads_agree
 SAC_MSR_0724,167,SAC,mh_7711_2,E1,housing,#,,two_reads_agree
 SAC_MSR_0724,167,SAC,mh_7711_2,E1,mhsds_designation,EOP,,dispute_decided
 SAC_MSR_0724,167,SAC,mh_7711_2,E1,level_of_care,Outpatient,,two_reads_agree
-SAC_MSR_0724,167,SAC,mh_7711_2,E1,date_of_heat_incident,7/13/24,7/12/24,dispute_decided_unsure
+SAC_MSR_0724,167,SAC,mh_7711_2,E1,date_of_heat_incident,7/13/24,7/12/24,dispute_decided
 SAC_MSR_0724,167,SAC,mh_7711_2,E1,location_of_incident,#,,two_reads_agree
 SAC_MSR_0724,167,SAC,mh_7711_2,E1,change_in_level_of_care,N/A,,two_reads_agree
 SAC_MSR_0724,167,SAC,mh_7711_2,E1,heat_risk_medications,Not on heat med. list.,,two_reads_agree
@@ -8769,7 +8769,7 @@ SAC_MSR_0724,169,SAC,mh_7711_2,header,number_of_heat_incidents,1.,,two_reads_agr
 SAC_MSR_0724,169,SAC,mh_7711_2,E1,patient_name,#,,two_reads_agree
 SAC_MSR_0724,169,SAC,mh_7711_2,E1,cdcr_number,#,,two_reads_agree
 SAC_MSR_0724,169,SAC,mh_7711_2,E1,housing,#,,two_reads_agree
-SAC_MSR_0724,169,SAC,mh_7711_2,E1,mhsds_designation,EOP,,dispute_decided_unsure
+SAC_MSR_0724,169,SAC,mh_7711_2,E1,mhsds_designation,EOP,,dispute_decided
 SAC_MSR_0724,169,SAC,mh_7711_2,E1,level_of_care,Outpatient,,two_reads_agree
 SAC_MSR_0724,169,SAC,mh_7711_2,E1,date_of_heat_incident,7/15/24,,dispute_decided
 SAC_MSR_0724,169,SAC,mh_7711_2,E1,location_of_incident,#,,two_reads_agree
@@ -8780,7 +8780,7 @@ SAC_MSR_0724,169,SAC,mh_7711_2,E1,diagnosis,"Dizziness, fatigue.",,two_reads_agr
 SAC_MSR_0724,169,SAC,mh_7711_2,E1,treatment_rendered,"VS/assessment, cold packs, oral rehydration",,dispute_decided
 SAC_MSR_0724,169,SAC,mh_7711_2,E1,medication_changes,N/A,,two_reads_agree
 SAC_MSR_0724,169,SAC,mh_7711_2,E1,disposition,Return to custody,,two_reads_agree
-SAC_MSR_0724,169,SAC,mh_7711_2,E1,clinician,(SRN II) signature 8/13/24,8/12/24,dispute_decided_unsure
+SAC_MSR_0724,169,SAC,mh_7711_2,E1,clinician,(SRN II) signature 8/13/24,8/12/24,dispute_decided
 SAC_MSR_0724,169,SAC,mh_7711_2,E2,patient_name,-,,dispute_decided
 SAC_MSR_0724,169,SAC,mh_7711_2,E2,cdcr_number,-,,dispute_decided
 SAC_MSR_0724,169,SAC,mh_7711_2,E2,housing,-,,two_reads_agree

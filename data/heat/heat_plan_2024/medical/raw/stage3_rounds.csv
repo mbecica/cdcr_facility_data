@@ -79,7 +79,7 @@ ASP_MSR_0624,123,ASP,mh_7711_3,R1,incident2,-,,two_reads_agree
 ASP_MSR_0624,123,ASP,mh_7711_3,R1,incident3,-,,two_reads_agree
 ASP_MSR_0624,123,ASP,mh_7711_3,R1,incident4,-,,two_reads_agree
 ASP_MSR_0624,123,ASP,mh_7711_3,R2,date,6/25/24,,two_reads_agree
-ASP_MSR_0624,123,ASP,mh_7711_3,R2,time,1627,1527,dispute_decided_unsure
+ASP_MSR_0624,123,ASP,mh_7711_3,R2,time,1627,1527,dispute_decided
 ASP_MSR_0624,123,ASP,mh_7711_3,R2,housing_unit,430,,two_reads_agree
 ASP_MSR_0624,123,ASP,mh_7711_3,R2,staff,[name],,two_reads_agree
 ASP_MSR_0624,123,ASP,mh_7711_3,R2,illness_identified,no,,two_reads_agree
@@ -292,9 +292,9 @@ ASP_MSR_0724,58,ASP,mh_7711_3,page,form,CDCR MH-7711-3 (02/17),,two_reads_agree
 ASP_MSR_0724,58,ASP,mh_7711_3,page,page_of,Page 1 of 1,,two_reads_agree
 ASP_MSR_0724,58,ASP,mh_7711_3,header,institution,ASP,,two_reads_agree
 ASP_MSR_0724,58,ASP,mh_7711_3,R1,date,7/9/2024,,two_reads_agree
-ASP_MSR_0724,58,ASP,mh_7711_3,R1,time,1500,2500,dispute_decided_unsure
+ASP_MSR_0724,58,ASP,mh_7711_3,R1,time,1500,2500,dispute_decided
 ASP_MSR_0724,58,ASP,mh_7711_3,R1,housing_unit,140,,two_reads_agree
-ASP_MSR_0724,58,ASP,mh_7711_3,R1,staff,NA,[name],dispute_decided_unsure
+ASP_MSR_0724,58,ASP,mh_7711_3,R1,staff,NA,[name],dispute_decided
 ASP_MSR_0724,58,ASP,mh_7711_3,R1,illness_identified,no,,two_reads_agree
 ASP_MSR_0724,58,ASP,mh_7711_3,R1,incident1,No I/PS identified with heat related meds,,dispute_decided
 ASP_MSR_0724,58,ASP,mh_7711_3,R1,incident2,-,,two_reads_agree
@@ -1200,7 +1200,7 @@ SATF_MSR_0824,89,SATF,mh_7711_3,header,institution,SATF E-3,,two_reads_agree
 SATF_MSR_0824,89,SATF,mh_7711_3,R1,date,8/17/24,,two_reads_agree
 SATF_MSR_0824,89,SATF,mh_7711_3,R1,time,1830,,two_reads_agree
 SATF_MSR_0824,89,SATF,mh_7711_3,R1,housing_unit,E-3,,two_reads_agree
-SATF_MSR_0824,89,SATF,mh_7711_3,R1,staff,SRNII,[name],dispute_decided_unsure
+SATF_MSR_0824,89,SATF,mh_7711_3,R1,staff,SRNII,[name],dispute_decided
 SATF_MSR_0824,89,SATF,mh_7711_3,R1,illness_identified,no,,two_reads_agree
 SATF_MSR_0824,89,SATF,mh_7711_3,R1,incident1,-,,two_reads_agree
 SATF_MSR_0824,89,SATF,mh_7711_3,R1,incident2,-,,two_reads_agree
