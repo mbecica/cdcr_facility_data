@@ -743,8 +743,8 @@ CIW_MSR_0524,99,CIW,cdcr_2030,TOWER 1,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi1
 CIW_MSR_0524,99,CIW,cdcr_2030,TOWER 1,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-31,2200,62,no
 CIW_MSR_0524,99,CIW,cdcr_2030,TOWER 1,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-31,2300,61,no
 CIW_MSR_0524,99,CIW,cdcr_2030,TOWER 1,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-31,2400,60,no
-CIW_MSR_0524,100,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-04-30,2300,59,no
-CIW_MSR_0524,100,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-04-30,2400,59,no
+CIW_MSR_0524,100,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-04-30,2300,59,yes
+CIW_MSR_0524,100,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-04-30,2400,59,yes
 CIW_MSR_0524,100,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-01,0100,56,no
 CIW_MSR_0524,100,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-01,0200,57,no
 CIW_MSR_0524,100,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-01,0300,57,no
@@ -797,7 +797,7 @@ CIW_MSR_0524,102,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER
 CIW_MSR_0524,102,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-03,0200,55,no
 CIW_MSR_0524,102,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-03,0300,55,no
 CIW_MSR_0524,102,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-03,0400,55,no
-CIW_MSR_0524,102,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-03,0500,58,no
+CIW_MSR_0524,102,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-03,0500,58,yes
 CIW_MSR_0524,102,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-03,0600,56,no
 CIW_MSR_0524,102,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-03,0700,58,no
 CIW_MSR_0524,102,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-03,0800,60,no
@@ -871,10 +871,10 @@ CIW_MSR_0524,105,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER
 CIW_MSR_0524,105,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-06,0400,49,no
 CIW_MSR_0524,105,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-06,0500,48,no
 CIW_MSR_0524,105,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-06,0600,49,no
-CIW_MSR_0524,105,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-06,0700,63,no
+CIW_MSR_0524,105,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-06,0700,63,yes
 CIW_MSR_0524,105,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-06,0800,56,no
 CIW_MSR_0524,105,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-06,0900,60,no
-CIW_MSR_0524,105,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-06,1000,64,no
+CIW_MSR_0524,105,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-06,1000,64,yes
 CIW_MSR_0524,105,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-06,1100,67,no
 CIW_MSR_0524,105,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-06,1200,70,no
 CIW_MSR_0524,105,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-06,1300,72,no
@@ -896,7 +896,7 @@ CIW_MSR_0524,106,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER
 CIW_MSR_0524,106,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-07,0500,52,no
 CIW_MSR_0524,106,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-07,0600,50,no
 CIW_MSR_0524,106,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-07,0700,54,no
-CIW_MSR_0524,106,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-07,0800,58,no
+CIW_MSR_0524,106,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-07,0800,58,yes
 CIW_MSR_0524,106,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-07,0900,61,no
 CIW_MSR_0524,106,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-07,1000,65,no
 CIW_MSR_0524,106,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-07,1100,69,no
@@ -1390,8 +1390,8 @@ CIW_MSR_0524,126,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER
 CIW_MSR_0524,126,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-28,2000,67,no
 CIW_MSR_0524,126,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-28,2100,63,no
 CIW_MSR_0524,126,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-28,2200,62,no
-CIW_MSR_0524,127,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-26,2300,66,no
-CIW_MSR_0524,127,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-26,2400,55,no
+CIW_MSR_0524,127,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-26,2300,66,yes
+CIW_MSR_0524,127,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-26,2400,55,yes
 CIW_MSR_0524,127,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-27,0100,58,no
 CIW_MSR_0524,127,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-27,0200,57,no
 CIW_MSR_0524,127,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-27,0300,56,no
@@ -1475,7 +1475,7 @@ CIW_MSR_0524,130,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER
 CIW_MSR_0524,130,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-31,0900,62,no
 CIW_MSR_0524,130,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-31,1000,66,no
 CIW_MSR_0524,130,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-31,1100,71,no
-CIW_MSR_0524,130,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-31,1200,75,no
+CIW_MSR_0524,130,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-31,1200,75,yes
 CIW_MSR_0524,130,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-31,1300,78,no
 CIW_MSR_0524,130,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-31,1400,78,no
 CIW_MSR_0524,130,CIW,ciw_watch_commander_checklist,TOWER I,Tower 1,CIW-OUT-TOWER-1,written,,,CIW-spi14575,at building,written,includes Watch Commander checklists (Tower I temperatures),2024-05-31,1500,79,no

@@ -2,7 +2,7 @@
 
 Tables from CDCR's 2024 Heat Plan monthly packages, May–October, were released under the California Public Records Act to Reuters and published with "[Scorching cells](https://www.reuters.com/graphics/USA-TEMPERATURE/PRISONS/jnpwbejwlvw/)" (July 2025, [Reuters methodology](https://talkingbiznews.com/media-news/how-reuters-collected-data-for-a-story/)). There are 189 packages and 28,651 scanned pages. Reuters counted 20,326 pages as indoor temperature records, extracted them with Gemini 2.5 Pro, cleaned them by hand and kept June–August 2024 ([prison-heat-records](https://github.com/reuters-graphics/prison-heat-records)). The story used them to chart daily indoor temperatures at 29 California prisons that summer, many regularly above 80°F.
 
-The data files published here cover more of the release: all packages and every month of CDCR's monthly heat day summary reports, the handwritten indoor and outdoor temperature readings transcribed from the inside and outside temperature logs (the standard CDCR 2031 and 2030 forms and institutions' own forms), readings and A/C down and back-up times from the logs kept during air-conditioning outages, heat alert checklists and activation reports, heat stage activation events from various form and page types, Heat Incident Logs (MH-7711-2) and Stage III rounds logs (MH-7711-3), and an index of every page. This data set also records where each reading was taken, so indoor temperatures can be mapped to buildings. The indoor tables have 1,096,822 cells from 22,525 pages at 30 institutions, 971,854 of them with a reading. The outdoor tables have 143,554 cells from 3,212 pages at 32 institutions, 135,663 of them with a reading, and 3,403 activation entries.
+The data files published here cover more of the release: all packages and every month of CDCR's monthly heat day summary reports, the handwritten indoor and outdoor temperature readings transcribed from the inside and outside temperature logs (the standard CDCR 2031 and 2030 forms and institutions' own forms), readings and A/C down and back-up times from the logs kept during air-conditioning outages, heat alert checklists and activation reports, heat stage activation events from various form and page types, Heat Incident Logs (MH-7711-2) and Stage III rounds logs (MH-7711-3), and an index of every page. This data set also records where each reading was taken, so indoor temperatures can be mapped to buildings. The indoor tables have 1,096,822 cells from 22,525 pages at 30 institutions, 971,854 of them with a reading. The outdoor tables have 143,626 cells from 3,214 pages at 32 institutions, 135,733 of them with a reading, and 3,403 activation entries.
 
 The temperature logs are published at two levels:
 
@@ -56,18 +56,18 @@ CMF (12 pages, July 2024) and CIW (one page, August 2024) filed hourly logs kept
 
 ### Read basis
 
-The `read_basis` column records how each cell's value was decided. The counts below are for the indoor logs in `indoor/raw/` (1,096,822 cells, 971,854 with a reading) and the outdoor logs in `outdoor/raw/` (143,554 cells, 135,663 with a reading).
+The `read_basis` column records how each cell's value was decided. The counts below are for the indoor logs in `indoor/raw/` (1,096,822 cells, 971,854 with a reading) and the outdoor logs in `outdoor/raw/` (143,626 cells, 135,733 with a reading).
 
 | Value | Meaning | Indoor rows | Outdoor rows |
 | :-- | :-- | --: | --: |
-| `two_reads_agree` | Two independent reads gave the same value | 842,791 | 121,889 |
-| `two_reads_agree_after_doubt` | Two reads gave the same value, but a reader marked it unsure (indoor: below 88°F) | 37,437 | 6,663 |
-| `dispute_decided` | The first two readers differed; decided by Claude Opus from the image | 26,981 | 4,099 |
-| `adjudicated` | A first and second read differed; decided by Claude Opus from a zoomed image | 16,218 | 2,741 |
+| `two_reads_agree` | Two independent reads gave the same value | 842,791 | 121,926 |
+| `two_reads_agree_after_doubt` | Two reads gave the same value, but a reader marked it unsure (indoor: below 88°F) | 37,437 | 6,673 |
+| `dispute_decided` | The first two readers differed; decided by Claude Opus from the image | 26,981 | 4,102 |
+| `adjudicated` | A first and second read differed; decided by Claude Opus from a zoomed image | 16,218 | 2,758 |
 | `single_read` | Read by one reader only: indoor, mostly the calibration packages, read before the two-reader method; outdoor, cells where the other reader took a line on the form for a strike | 46,337 | 100 |
 | `adjudicated_by_context` | Strokes couldn't decide; settled by the neighboring readings | 559 | 101 |
-| `researcher_review` | Decided by the researcher from the image | 1,531 | 70 |
-| blank | No reading in the cell | 124,968 | 7,891 |
+| `researcher_review` | Decided by the researcher from the image | 1,531 | 73 |
+| blank | No reading in the cell | 124,968 | 7,893 |
 
 ![Example day-blocks for four read_basis values](figures/read_basis_examples.png)
 
@@ -145,7 +145,7 @@ Figure 7. The location data model for indoor readings. Each box is a field a rea
 
 ### Outdoor readings
 
-The cleaned tables in `outdoor/clean/` follow the same rules as the indoor ones: days repeated across packages or sheets are kept once, values with a missing digit are left out, and readings a reader marked unsure or ambiguous are `doubtful` = `yes`. They keep 132,629 of the 135,663 raw outdoor readings at 32 institutions, 2,005 (1.5%) of them doubtful, each joined to its location in `outdoor/locations.csv`.
+The cleaned tables in `outdoor/clean/` follow the same rules as the indoor ones: days repeated across packages or sheets are kept once, values with a missing digit are left out, and readings a reader marked unsure or ambiguous are `doubtful` = `yes`. They keep 132,699 of the 135,733 raw outdoor readings at 32 institutions, 2,024 (1.5%) of them doubtful, each joined to its location in `outdoor/locations.csv`.
 
 The thermometer locations written on each page were cleaned and grouped into 36 outside thermometer sites, and each site is linked to a building or facility in `data/buildings/locations/`. Outdoor links are looser than indoor ones: the goal was to place each thermometer in the general area of the prison where it was read, not at a specific building.
 

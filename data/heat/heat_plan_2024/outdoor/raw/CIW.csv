@@ -767,8 +767,8 @@ CIW_MSR_0524,99,CIW,TOWER 1,cdcr_2030,,"SATURDAY JUNE 1, 2024",2024-06-01,writte
 CIW_MSR_0524,99,CIW,TOWER 1,cdcr_2030,,"SATURDAY JUNE 1, 2024",2024-06-01,written,2200,,61,61,clear,,two_reads_agree
 CIW_MSR_0524,99,CIW,TOWER 1,cdcr_2030,,"SATURDAY JUNE 1, 2024",2024-06-01,written,2300,,60,60,clear,,two_reads_agree
 CIW_MSR_0524,99,CIW,TOWER 1,cdcr_2030,,"SATURDAY JUNE 1, 2024",2024-06-01,written,2400,,59,59,clear,,two_reads_agree
-CIW_MSR_0524,100,CIW,TOWER I,ciw_watch_commander_checklist,,5-1-24,2024-05-01,written,2300,,59,59,clear,,dispute_decided
-CIW_MSR_0524,100,CIW,TOWER I,ciw_watch_commander_checklist,,5-1-24,2024-05-01,written,2400,,59,59,clear,,two_reads_agree_after_doubt
+CIW_MSR_0524,100,CIW,TOWER I,ciw_watch_commander_checklist,,5-1-24,2024-05-01,written,2300,,59,59,ambiguous,57,dispute_decided
+CIW_MSR_0524,100,CIW,TOWER I,ciw_watch_commander_checklist,,5-1-24,2024-05-01,written,2400,,59,59,ambiguous,57,two_reads_agree_after_doubt
 CIW_MSR_0524,100,CIW,TOWER I,ciw_watch_commander_checklist,,5-1-24,2024-05-01,written,0100,,56,56,clear,,two_reads_agree
 CIW_MSR_0524,100,CIW,TOWER I,ciw_watch_commander_checklist,,5-1-24,2024-05-01,written,0200,,57,57,clear,,two_reads_agree
 CIW_MSR_0524,100,CIW,TOWER I,ciw_watch_commander_checklist,,5-1-24,2024-05-01,written,0300,,57,57,clear,,two_reads_agree
@@ -821,7 +821,7 @@ CIW_MSR_0524,102,CIW,TOWER I,ciw_watch_commander_checklist,,5-3-24,2024-05-03,wr
 CIW_MSR_0524,102,CIW,TOWER I,ciw_watch_commander_checklist,,5-3-24,2024-05-03,written,0200,,55,55,clear,,dispute_decided
 CIW_MSR_0524,102,CIW,TOWER I,ciw_watch_commander_checklist,,5-3-24,2024-05-03,written,0300,,55,55,clear,,two_reads_agree
 CIW_MSR_0524,102,CIW,TOWER I,ciw_watch_commander_checklist,,5-3-24,2024-05-03,written,0400,,55,55,clear,,two_reads_agree
-CIW_MSR_0524,102,CIW,TOWER I,ciw_watch_commander_checklist,,5-3-24,2024-05-03,written,0500,,58,58,clear,,adjudicated
+CIW_MSR_0524,102,CIW,TOWER I,ciw_watch_commander_checklist,,5-3-24,2024-05-03,written,0500,,58,58,ambiguous,55,adjudicated
 CIW_MSR_0524,102,CIW,TOWER I,ciw_watch_commander_checklist,,5-3-24,2024-05-03,written,0600,,56,56,clear,,two_reads_agree
 CIW_MSR_0524,102,CIW,TOWER I,ciw_watch_commander_checklist,,5-3-24,2024-05-03,written,0700,,58,58,clear,,two_reads_agree
 CIW_MSR_0524,102,CIW,TOWER I,ciw_watch_commander_checklist,,5-3-24,2024-05-03,written,0800,,60,60,clear,,two_reads_agree
@@ -895,10 +895,10 @@ CIW_MSR_0524,105,CIW,TOWER I,ciw_watch_commander_checklist,,5-6-24,2024-05-06,wr
 CIW_MSR_0524,105,CIW,TOWER I,ciw_watch_commander_checklist,,5-6-24,2024-05-06,written,0400,,49,49,clear,,two_reads_agree
 CIW_MSR_0524,105,CIW,TOWER I,ciw_watch_commander_checklist,,5-6-24,2024-05-06,written,0500,,48,48,clear,,two_reads_agree
 CIW_MSR_0524,105,CIW,TOWER I,ciw_watch_commander_checklist,,5-6-24,2024-05-06,written,0600,,49,49,clear,,two_reads_agree
-CIW_MSR_0524,105,CIW,TOWER I,ciw_watch_commander_checklist,,5-6-24,2024-05-06,written,0700,,63,63,clear,,dispute_decided
+CIW_MSR_0524,105,CIW,TOWER I,ciw_watch_commander_checklist,,5-6-24,2024-05-06,written,0700,,63,63,ambiguous,53,dispute_decided
 CIW_MSR_0524,105,CIW,TOWER I,ciw_watch_commander_checklist,,5-6-24,2024-05-06,written,0800,,56,56,clear,,two_reads_agree
 CIW_MSR_0524,105,CIW,TOWER I,ciw_watch_commander_checklist,,5-6-24,2024-05-06,written,0900,,60,60,clear,,two_reads_agree
-CIW_MSR_0524,105,CIW,TOWER I,ciw_watch_commander_checklist,,5-6-24,2024-05-06,written,1000,,64,64,clear,,two_reads_agree_after_doubt
+CIW_MSR_0524,105,CIW,TOWER I,ciw_watch_commander_checklist,,5-6-24,2024-05-06,written,1000,,64,64,ambiguous,94,two_reads_agree_after_doubt
 CIW_MSR_0524,105,CIW,TOWER I,ciw_watch_commander_checklist,,5-6-24,2024-05-06,written,1100,,67,67,clear,,two_reads_agree
 CIW_MSR_0524,105,CIW,TOWER I,ciw_watch_commander_checklist,,5-6-24,2024-05-06,written,1200,,70,70,clear,,two_reads_agree
 CIW_MSR_0524,105,CIW,TOWER I,ciw_watch_commander_checklist,,5-6-24,2024-05-06,written,1300,,72,72,clear,,two_reads_agree_after_doubt
@@ -920,7 +920,7 @@ CIW_MSR_0524,106,CIW,TOWER I,ciw_watch_commander_checklist,,5-7-2024,2024-05-07,
 CIW_MSR_0524,106,CIW,TOWER I,ciw_watch_commander_checklist,,5-7-2024,2024-05-07,written,0500,,52,52,clear,,two_reads_agree
 CIW_MSR_0524,106,CIW,TOWER I,ciw_watch_commander_checklist,,5-7-2024,2024-05-07,written,0600,,50,50,clear,,two_reads_agree
 CIW_MSR_0524,106,CIW,TOWER I,ciw_watch_commander_checklist,,5-7-2024,2024-05-07,written,0700,,54,54,clear,,two_reads_agree_after_doubt
-CIW_MSR_0524,106,CIW,TOWER I,ciw_watch_commander_checklist,,5-7-2024,2024-05-07,written,0800,,58,58,clear,,dispute_decided
+CIW_MSR_0524,106,CIW,TOWER I,ciw_watch_commander_checklist,,5-7-2024,2024-05-07,written,0800,,58,58,ambiguous,56,dispute_decided
 CIW_MSR_0524,106,CIW,TOWER I,ciw_watch_commander_checklist,,5-7-2024,2024-05-07,written,0900,,61,61,clear,,two_reads_agree
 CIW_MSR_0524,106,CIW,TOWER I,ciw_watch_commander_checklist,,5-7-2024,2024-05-07,written,1000,,65,65,clear,,two_reads_agree
 CIW_MSR_0524,106,CIW,TOWER I,ciw_watch_commander_checklist,,5-7-2024,2024-05-07,written,1100,,69,69,clear,,two_reads_agree
@@ -1415,8 +1415,8 @@ CIW_MSR_0524,126,CIW,TOWER I,ciw_watch_commander_checklist,,05/28/2024,2024-05-2
 CIW_MSR_0524,126,CIW,TOWER I,ciw_watch_commander_checklist,,05/28/2024,2024-05-28,written,2000,,67,67,clear,,two_reads_agree
 CIW_MSR_0524,126,CIW,TOWER I,ciw_watch_commander_checklist,,05/28/2024,2024-05-28,written,2100,,63,63,clear,,two_reads_agree
 CIW_MSR_0524,126,CIW,TOWER I,ciw_watch_commander_checklist,,05/28/2024,2024-05-28,written,2200,,62,62,clear,,two_reads_agree_after_doubt
-CIW_MSR_0524,127,CIW,TOWER I,ciw_watch_commander_checklist,,5/27/24,2024-05-27,written,2300,,66,66,clear,,dispute_decided
-CIW_MSR_0524,127,CIW,TOWER I,ciw_watch_commander_checklist,,5/27/24,2024-05-27,written,2400,,55,55,clear,,dispute_decided
+CIW_MSR_0524,127,CIW,TOWER I,ciw_watch_commander_checklist,,5/27/24,2024-05-27,written,2300,,66,66,ambiguous,60,dispute_decided
+CIW_MSR_0524,127,CIW,TOWER I,ciw_watch_commander_checklist,,5/27/24,2024-05-27,written,2400,,55,55,ambiguous,59,dispute_decided
 CIW_MSR_0524,127,CIW,TOWER I,ciw_watch_commander_checklist,,5/27/24,2024-05-27,written,0100,,58,58,clear,,two_reads_agree
 CIW_MSR_0524,127,CIW,TOWER I,ciw_watch_commander_checklist,,5/27/24,2024-05-27,written,0200,,57,57,clear,,two_reads_agree
 CIW_MSR_0524,127,CIW,TOWER I,ciw_watch_commander_checklist,,5/27/24,2024-05-27,written,0300,,56,56,clear,,two_reads_agree
@@ -1500,7 +1500,7 @@ CIW_MSR_0524,130,CIW,TOWER I,ciw_watch_commander_checklist,,5.31.24,2024-05-31,w
 CIW_MSR_0524,130,CIW,TOWER I,ciw_watch_commander_checklist,,5.31.24,2024-05-31,written,0900,,62,62,clear,,two_reads_agree
 CIW_MSR_0524,130,CIW,TOWER I,ciw_watch_commander_checklist,,5.31.24,2024-05-31,written,1000,,66,66,clear,,two_reads_agree
 CIW_MSR_0524,130,CIW,TOWER I,ciw_watch_commander_checklist,,5.31.24,2024-05-31,written,1100,,71,71,clear,,two_reads_agree
-CIW_MSR_0524,130,CIW,TOWER I,ciw_watch_commander_checklist,,5.31.24,2024-05-31,written,1200,,75,75,clear,,two_reads_agree_after_doubt
+CIW_MSR_0524,130,CIW,TOWER I,ciw_watch_commander_checklist,,5.31.24,2024-05-31,written,1200,,75,75,ambiguous,78,two_reads_agree_after_doubt
 CIW_MSR_0524,130,CIW,TOWER I,ciw_watch_commander_checklist,,5.31.24,2024-05-31,written,1300,,78,78,clear,,two_reads_agree
 CIW_MSR_0524,130,CIW,TOWER I,ciw_watch_commander_checklist,,5.31.24,2024-05-31,written,1400,,78,78,clear,,two_reads_agree
 CIW_MSR_0524,130,CIW,TOWER I,ciw_watch_commander_checklist,,5.31.24,2024-05-31,written,1500,,79,79,clear,,two_reads_agree

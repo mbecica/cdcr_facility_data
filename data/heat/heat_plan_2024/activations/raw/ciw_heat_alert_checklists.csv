@@ -625,7 +625,7 @@ CIW_MSR_0524,110,CIW,ciw_checklist,date,value,5-11-24,,two_reads_agree
 CIW_MSR_0524,110,CIW,ciw_checklist,w1_2300,value,58,,two_reads_agree
 CIW_MSR_0524,110,CIW,ciw_checklist,w1_2400,value,58,,two_reads_agree
 CIW_MSR_0524,110,CIW,ciw_checklist,w1_0100,value,59,,two_reads_agree
-CIW_MSR_0524,110,CIW,ciw_checklist,w1_0200,value,59,,two_reads_agree
+CIW_MSR_0524,110,CIW,ciw_checklist,w1_0200,value,59,57,two_reads_agree
 CIW_MSR_0524,110,CIW,ciw_checklist,w1_0300,value,59,,two_reads_agree
 CIW_MSR_0524,110,CIW,ciw_checklist,w1_0400,value,60,,two_reads_agree
 CIW_MSR_0524,110,CIW,ciw_checklist,w1_0500,value,60,,two_reads_agree
@@ -749,7 +749,7 @@ CIW_MSR_0524,112,CIW,ciw_checklist,date,value,5-13-24,,two_reads_agree
 CIW_MSR_0524,112,CIW,ciw_checklist,w1_2300,value,62,,two_reads_agree
 CIW_MSR_0524,112,CIW,ciw_checklist,w1_2400,value,60,,two_reads_agree
 CIW_MSR_0524,112,CIW,ciw_checklist,w1_0100,value,59,,two_reads_agree
-CIW_MSR_0524,112,CIW,ciw_checklist,w1_0200,value,56,,dispute_decided
+CIW_MSR_0524,112,CIW,ciw_checklist,w1_0200,value,56,58,dispute_decided
 CIW_MSR_0524,112,CIW,ciw_checklist,w1_0300,value,58,,two_reads_agree
 CIW_MSR_0524,112,CIW,ciw_checklist,w1_0400,value,58,,two_reads_agree
 CIW_MSR_0524,112,CIW,ciw_checklist,w1_0500,value,59,,two_reads_agree
@@ -1430,7 +1430,7 @@ CIW_MSR_0524,123,CIW,ciw_checklist,page,form,ciw_wc,,two_reads_agree
 CIW_MSR_0524,123,CIW,ciw_checklist,day,value,Friday,,two_reads_agree
 CIW_MSR_0524,123,CIW,ciw_checklist,date,value,5-24-24,,two_reads_agree
 CIW_MSR_0524,123,CIW,ciw_checklist,w1_2300,value,58,,two_reads_agree
-CIW_MSR_0524,123,CIW,ciw_checklist,w1_2400,value,55,,two_reads_agree
+CIW_MSR_0524,123,CIW,ciw_checklist,w1_2400,value,55,57,two_reads_agree
 CIW_MSR_0524,123,CIW,ciw_checklist,w1_0100,value,55,,two_reads_agree
 CIW_MSR_0524,123,CIW,ciw_checklist,w1_0200,value,54,,two_reads_agree
 CIW_MSR_0524,123,CIW,ciw_checklist,w1_0300,value,54,,two_reads_agree
