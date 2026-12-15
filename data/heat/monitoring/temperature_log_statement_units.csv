@@ -177,3 +177,14 @@ TLS-244,LAC,B-2,,LAC-B2,housing_units,named,written,2023-08-14,2023-08-18,inferr
 TLS-248,SCC,Facility B,,SCC-B,facilities,named,written,2023-11-07,2023-11-09,inferred_site_visit,
 TLS-265,LAC,RHU,,LAC-ASU,housing_units,named,written,2022-08-01,2023-10-31,inferred_report_period,
 TLS-313,PVSP,D-4,second floor,PVSP-D4,housing_units,named,written,2025-05-01,2025-08-31,inferred_season,summer 2025
+TLS-318,SATF,E yard,,SATF-E,facilities,named,written,2024-07-08,2024-07-11,inferred_site_visit,tour week before the Jul 15 2024 email
+TLS-318,SATF,G yard,,SATF-G,facilities,named,written,2024-07-08,2024-07-11,inferred_site_visit,tour week before the Jul 15 2024 email
+TLS-319,SATF,E4,cell 131,SATF-E4,housing_units,named,written,2024-07-10,2024-07-10,written,
+TLS-319,SATF,E5,cell 142,SATF-E5,housing_units,named,written,2024-07-10,2024-07-10,written,
+TLS-319,SATF,G1,pod 3-3L,SATF-G1,housing_units,named,written,2024-07-11,2024-07-11,written,
+TLS-319,SATF,E1,cell 142,SATF-E1,housing_units,named,written,2024-07-11,2024-07-11,written,
+TLS-320,SATF,G1,,SATF-G1,housing_units,named,written,2024-07-04,2024-07-08,inferred_report_period,602 filed Jul 8 2024; the passage before the reading is about Jul 4
+TLS-322,SATF,C yard,,SATF-C,facilities,named,written,2024-07-08,2024-07-11,inferred_site_visit,tour week before the Jul 15 2024 email
+TLS-323,SATF,E4,cell 131,SATF-E4,housing_units,named,written,2024-07-10,2024-07-10,written,"""the tour yesterday"" in the Jul 11 2024 email"
+TLS-323,SATF,E5,cell 142,SATF-E5,housing_units,named,written,2024-07-10,2024-07-10,written,"""the tour yesterday"" in the Jul 11 2024 email"
+TLS-324,SATF,G-Yard,,SATF-G,facilities,named,written,2024-07-08,2024-07-08,written,"""yesterday"" in the Jul 9 2024 email"

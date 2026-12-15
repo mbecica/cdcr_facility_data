@@ -1,0 +1,29 @@
+report,page,statement_id,cdcr_code,housing_unit_as_written,spot_as_written,date_as_written,date_from,date_to,date_basis,time_as_written,time,value_label,temp_as_written,temp_f,alt_f,taken_by,reported_by,instrument
+coleman_ecf8558_31st_round_heat_report_2025-02-28,47,TLS-003,CCI,A5,"dayroom thermometers, all three sections",,2024-07-23,2024-07-24,inferred_site_visit,,,wall,80,80,,court_monitor,court_monitor,wall_thermometer
+coleman_ecf8558_31st_round_heat_report_2025-02-28,47,TLS-003,CCI,A5,"thermometer surface, all three sections",,2024-07-23,2024-07-24,inferred_site_visit,,,hand,89,89,,not_stated,court_monitor,thermo_gun
+coleman_ecf8558_31st_round_heat_report_2025-02-28,47,TLS-005,CCI,B5B,,,2024-07-23,2024-07-24,inferred_site_visit,,,hand,91,91,,not_stated,court_monitor,thermo_gun
+coleman_ecf8558_31st_round_heat_report_2025-02-28,47,TLS-005,CCI,B5C,,,2024-07-23,2024-07-24,inferred_site_visit,,,hand,90.1,90.1,,not_stated,court_monitor,thermo_gun
+coleman_ecf8558_31st_round_heat_report_2025-02-28,97,TLS-047,LAC,satellite kitchen,air temperature,,2024-08-27,2024-08-27,inferred_site_visit,,,,79.4,79.4,,court_monitor,court_monitor,not_stated
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,49,TLS-034,SATF,D1-142,in-cell,,2024-07-08,2024-07-11,inferred_site_visit,,,,94,94,,not_stated,class_member,not_stated
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-320,SATF,G1,on the wall downstairs,,2024-07-04,2024-07-08,inferred_report_period,945 pm,2145,wall,87.9,87.9,,class_member,class_member,wall_thermometer
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-320,SATF,G1,upstairs,,2024-07-04,2024-07-08,inferred_report_period,945 pm,2145,,93,93,,class_member,class_member,not_stated
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-320,SATF,G1,dayroom,,2024-07-04,2024-07-08,inferred_report_period,,,,87.8,87.8,,class_member,class_member,not_stated
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-319,SATF,E4,"Cell Temp, cell/pod 131",7/10,2024-07-10,2024-07-10,written,1749,1749,hand,90.2,90.2,,plaintiffs_counsel,plaintiffs_counsel,handheld
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-319,SATF,E4,"Cell Temp, cell/pod 131",7/10,2024-07-10,2024-07-10,written,1749,1749,hand_2,90.3,90.3,,plaintiffs_counsel,plaintiffs_counsel,handheld
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-319,SATF,E4,Dayroom Temp,7/10,2024-07-10,2024-07-10,written,1749,1749,wall,84 or 85,84,85,not_stated,plaintiffs_counsel,wall_thermometer
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-319,SATF,E4,Outdoor Temp* (timeanddate.com),7/10,2024-07-10,2024-07-10,written,1749,1749,,105,105,,not_stated,plaintiffs_counsel,weather_website
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-319,SATF,E5,"Cell Temp, cell/pod 142",7/10,2024-07-10,2024-07-10,written,1515,1515,hand,83,83,,plaintiffs_counsel,plaintiffs_counsel,handheld
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-319,SATF,E5,Dayroom Temp,7/10,2024-07-10,2024-07-10,written,1515,1515,wall,70,70,,plaintiffs_counsel,plaintiffs_counsel,wall_thermometer
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-319,SATF,E5,Outdoor Temp* (timeanddate.com),7/10,2024-07-10,2024-07-10,written,1515,1515,,103-105,,,not_stated,plaintiffs_counsel,weather_website
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-319,SATF,G1,"Cell Temp, cell/pod 3-3L",7/11,2024-07-11,2024-07-11,written,0926,0926,hand,81.3,81.3,,plaintiffs_counsel,plaintiffs_counsel,handheld
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-319,SATF,G1,Dayroom Temp,7/11,2024-07-11,2024-07-11,written,0926,0926,wall,84,84,,plaintiffs_counsel,plaintiffs_counsel,wall_thermometer
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-319,SATF,G1,Outdoor Temp* (timeanddate.com),7/11,2024-07-11,2024-07-11,written,0926,0926,,83-87,,,not_stated,plaintiffs_counsel,weather_website
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-319,SATF,E1,"Cell Temp, cell/pod 142",7/11,2024-07-11,2024-07-11,written,1802,1802,hand,91.9,91.9,,plaintiffs_counsel,plaintiffs_counsel,handheld
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-319,SATF,E1,Dayroom Temp,7/11,2024-07-11,2024-07-11,written,1802,1802,hand,76,76,,plaintiffs_counsel,plaintiffs_counsel,handheld
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-319,SATF,E1,Dayroom Temp,7/11,2024-07-11,2024-07-11,written,1802,1802,wall,80,80,,plaintiffs_counsel,plaintiffs_counsel,wall_thermometer
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,47,TLS-319,SATF,E1,Outdoor Temp* (timeanddate.com),7/11,2024-07-11,2024-07-11,written,1802,1802,,108,108,,not_stated,plaintiffs_counsel,weather_website
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,53,TLS-323,SATF,E4,"bed area, cell 131",,2024-07-10,2024-07-10,written,5.49 pm,1749,hand,90.2,90.2,,plaintiffs_counsel,plaintiffs_counsel,not_stated
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,53,TLS-323,SATF,E4,"bed area, cell 131",,2024-07-10,2024-07-10,written,5.49 pm,1749,hand_2,90.3,90.3,,plaintiffs_counsel,plaintiffs_counsel,not_stated
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,54,TLS-323,SATF,E4,ambient dayroom,,2024-07-10,2024-07-10,written,,,wall,84 or 85,84,85,not_stated,plaintiffs_counsel,wall_thermometer
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,54,TLS-323,SATF,E5,"cell 142, by the bed",,2024-07-10,2024-07-10,written,3.15 pm,1515,hand,83,83,,plaintiffs_counsel,plaintiffs_counsel,not_stated
+coleman_ecf8558-1_heat_report_exhibits_2025-02-28,54,TLS-323,SATF,E5,thermometer on the bannister outside in the dayroom,,2024-07-10,2024-07-10,written,3.15 pm,1515,wall,70,70,,plaintiffs_counsel,plaintiffs_counsel,wall_thermometer

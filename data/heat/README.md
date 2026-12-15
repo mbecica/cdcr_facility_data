@@ -43,7 +43,7 @@ The Air Cooling report tables are transcribed as printed; `../verification_flags
 | | `log_type` | `indoor`, `outdoor`, `both`, `summary` (monthly Summary Reports and alert records) or `sensor` (electronic sensors). |
 | | `category` | `method` (how logs are kept, or a check that found no problem); a problem with the `thermometer`, its `placement` or which reading is logged, `missing_entries`, `not_read_at_time` (entries or signatures not made when the reading was taken) or `records_disagree` (logs, Summary Reports and alert records); or `policy_response` (CDCR objections, recommendations, electronic sensors). Every category but `method` and `policy_response` reports a problem. |
 | | `subcategories` | Topic tags joined with `;`, such as `thermometer_location`, `thermometer_count`, `reading_selection`, `signoff` (the signature, not the temperature) or `batch_filled` (readings written in one sitting). Blank for `policy_response`. |
-| | `restates` | The `statement_id`s of earlier statements this one quotes, cites or disputes. Leave these rows out to count each finding once. |
+| | `restates` | The `statement_id`s of other statements this one repeats, quotes, cites or disputes; a shorter or earlier account points at the fuller one. Leave these rows out to count each finding once. |
 | | `statement` | The statement in plain words; `quote` is the source's text, with `...` where words are left out. |
 | | `period_as_stated` | The time the statement covers, as the source gives it. |
 | | `cdcr_code` | `ALL` for statewide statements; several codes are joined with `;`; blank where the source doesn't name the prison. `unit_as_stated` keeps the source's code. |
@@ -51,7 +51,7 @@ The Air Cooling report tables are transcribed as printed; `../verification_flags
 | | `target_key`, `target_table` | The place in `data/buildings/locations/`: `housing_units`, `places` (a building) or `facilities`. |
 | | `relation` | `named` (the statement is about this place), `one_of_these` (about one of the statement's rows with this relation, not all of them) or `all_of_these` (a group of units, such as a program's units). |
 | | `unit_basis` | `written` (the source names the place), or `inferred_program`, `inferred_name` or `inferred_only_record` when another source or record supplies the match. |
-| | `date_from`, `date_to`, `date_basis` | The dates the statement covers. `written` when the source gives them; `inferred_site_visit` for what monitors saw on a visit, dated with the visit days, or from an earlier date the same passage gives (for a log, when it was seen, not the day an entry was missed); `inferred_report_period` for findings over a review period; `inferred_season` for a season (summer = May 1 to Aug 31). Days that aren't consecutive are separate rows. |
+| | `date_from`, `date_to`, `date_basis` | The dates the statement covers. `written` when the source gives them; `inferred_site_visit` for what monitors saw on a visit, dated with the visit days, or from an earlier date the same passage gives (for a log, when it was seen, not the day an entry was missed); `inferred_report_period` for findings over a review period, or bounded by the date of the document that reports them (such as a grievance's filing date); `inferred_season` for a season (summer = May 1 to Aug 31). Days that aren't consecutive are separate rows. |
 | All three `monitoring/` files | `report`, `page`, `quote` | The report, its PDF page, and the text each value comes from, checked against the PDF. `cdcr_code` is `ALL` for statewide rows. |
 
 ## Provenance
