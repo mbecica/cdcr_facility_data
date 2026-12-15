@@ -11,7 +11,7 @@ The temperature logs are published at two levels:
 
 ## Methods: transcription
 
-The page images were first transcribed by two AI models from different families, Gemini and Claude Sonnet, working independently; a third model, Claude Opus, settled the cells where the two scans differed (Figure 1). Then a random 5% sample of pages plus every reading near the Heat Plan's 90°F and 95°F thresholds were tested by Claude Opus (Figure 2). A person then manually reviewed disputed or priority readings: cells near a stage threshold that the context of surrounding temperatures couldn't determine, dates that didn't fit the calendar or the page's week, and location strings that didn't match the pattern of pages around them. In all, 95% of readings were read by at least two readers. The researcher decided 1,531 temperature readings (0.16%), 3,380 dates (0.35%) and 7,827 locations (0.81%). Dates and locations had their own checks, described below. The transcription ran from October to December 2026.
+The page images were first transcribed by two AI models from different families, Gemini and Claude Sonnet, working independently; a third model, Claude Opus, settled the cells where the two scans differed (Figure 1). Then a random 5% sample of pages plus every reading near the Heat Plan's 90°F and 95°F thresholds were tested by Claude Opus (Figure 2). A person then manually reviewed disputed or priority readings: cells near a stage threshold that the context of surrounding temperatures couldn't determine, dates that didn't fit the calendar or the page's week, and location strings that didn't match the pattern of pages around them. In all, 95% of readings were read by at least two readers. The researcher decided 1,532 temperature readings (0.16%), 3,380 dates (0.35%) and 7,827 locations (0.81%). Dates and locations had their own checks, described below. The transcription ran from October to December 2026.
 
 ![Transcription of the heat-log pages, by reader](figures/methods_transcription.png)
 
@@ -63,10 +63,10 @@ The `read_basis` column records how each cell's value was decided. The counts be
 | `two_reads_agree` | Two independent reads gave the same value | 842,791 | 121,926 |
 | `two_reads_agree_after_doubt` | Two reads gave the same value, but a reader marked it unsure (indoor: below 88°F) | 37,437 | 6,673 |
 | `dispute_decided` | The first two readers differed; decided by Claude Opus from the image | 26,981 | 4,102 |
-| `adjudicated` | A first and second read differed; decided by Claude Opus from a zoomed image | 16,218 | 2,758 |
+| `adjudicated` | A first and second read differed; decided by Claude Opus from a zoomed image | 16,217 | 2,758 |
 | `single_read` | Read by one reader only: indoor, mostly the calibration packages, read before the two-reader method; outdoor, cells where the other reader took a line on the form for a strike | 46,337 | 100 |
 | `adjudicated_by_context` | Strokes couldn't decide; settled by the neighboring readings | 559 | 101 |
-| `researcher_review` | Decided by the researcher from the image | 1,531 | 73 |
+| `researcher_review` | Decided by the researcher from the image | 1,532 | 73 |
 | blank | No reading in the cell | 124,968 | 7,893 |
 
 ![Example day-blocks for four read_basis values](figures/read_basis_examples.png)
