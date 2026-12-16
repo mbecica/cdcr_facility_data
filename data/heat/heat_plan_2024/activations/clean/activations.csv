@@ -1623,12 +1623,11 @@ KVSP,2024-06-20,outdoor,deactivated,written,,2100,,no,,,,margin_note,KVSP_MSR_06
 KVSP,2024-06-21,outdoor,activated,written,,,,no,,,,margin_note,KVSP_MSR_0624,87,B2
 KVSP,2024-06-26,outdoor,activated,written,heat_alert,1215,,no,,,,margin_note,KVSP_MSR_0624,90,B1
 KVSP,2024-07-04,outdoor,activated,written,heat_alert,1115,,no,,,,margin_note,KVSP_MSR_0724,117,B1
+KVSP,2024-07-06,outdoor,deactivated,written,heat_alert,2245,,no,,,,margin_note,KVSP_MSR_0724,118,B2
+KVSP,2024-07-06,outdoor,activated,written,heat_alert,,,no,,,,margin_note,KVSP_MSR_0724,118,B1
 KVSP,2024-07-06,outdoor,reading,,,,102,no,,,,margin_note,KVSP_MSR_0724,118,B1
-KVSP,2024-07-07,outdoor,deactivated,written,heat_alert,2245,,no,,,,margin_note,KVSP_MSR_0724,118,B2
-KVSP,2024-07-07,outdoor,activated,written,heat_alert,,,no,,,,margin_note,KVSP_MSR_0724,118,B2
 KVSP,2024-07-10,outdoor,activated,written,heat_alert,1030,,no,,,,margin_note,KVSP_MSR_0724,120,B1
 KVSP,2024-07-11,outdoor,activated,written,heat_alert,0930,,no,,,,margin_note,KVSP_MSR_0724,120,B2
-KVSP,2024-07-15,outdoor,activated,written,heat_alert,,,no,,,,margin_note,KVSP_MSR_0724,122,B2
 KVSP,2024-07-15,outdoor,activated,written,heat_alert,,,no,,,,margin_note,KVSP_MSR_0724,122,B2
 KVSP,2024-07-18,outdoor,activated,written,heat_alert,1200,,no,,,,margin_note,KVSP_MSR_0724,124,B1
 KVSP,2024-07-22,outdoor,activated,inferred_temp_note,,1030,90,no,,,,margin_note,KVSP_MSR_0724,126,B1

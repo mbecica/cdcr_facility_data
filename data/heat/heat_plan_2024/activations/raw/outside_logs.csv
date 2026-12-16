@@ -1643,7 +1643,7 @@ KVSP_MSR_0624,87,KVSP,B2,2024-06-21,margin_note,activated,,,,,,clear,-> ACTIVATE
 KVSP_MSR_0624,90,KVSP,B1,2024-06-28,margin_note,activated,heat_alert,1215,1215,,,clear,1215 UHT,adjudicated
 KVSP_MSR_0724,117,KVSP,B1,2024-07-04,margin_note,activated,heat_alert,1115,1115,,,clear,1115 UHT,adjudicated
 KVSP_MSR_0724,118,KVSP,B1,2024-07-06,margin_note,reading,,,,102,102,clear,102 (margin beside 1300 row),adjudicated
-KVSP_MSR_0724,118,KVSP,B2,2024-07-07,margin_note,activated,heat_alert,,,,,clear,UHT (beside 1000 row),adjudicated
+KVSP_MSR_0724,118,KVSP,B1,2024-07-06,margin_note,activated,heat_alert,,,,,clear,UHT (beside 1000 row),adjudicated
 KVSP_MSR_0724,118,KVSP,B2,2024-07-07,margin_note,deactivated,heat_alert,2245,2245,,,clear,UHT D. 2245 (page top right),adjudicated
 KVSP_MSR_0724,120,KVSP,B1,2024-07-10,margin_note,activated,heat_alert,1030,1030,,,clear,1030 / 1115 (struck) UHT,adjudicated
 KVSP_MSR_0724,120,KVSP,B2,2024-07-11,margin_note,activated,heat_alert,0930,0930,,,clear,0930 UHT 1000 (struck),adjudicated

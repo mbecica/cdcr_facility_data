@@ -50,6 +50,8 @@ output OUT/ac_outage/clean/events.csv, one row per location, event (ac_down, ac_
 Outdoor activations (outdoor_activations(), part of the activations layer; input activations/raw/outside_logs.csv):
 - Left out: thermometer calibration notes (32 F ice-water checks) and the rows listed in
   outdoor_activation_drops.csv (time_cell_overwrite: a time written over the printed hour, already a raw reading).
+- Evening rows: an event timed at or after the first hour of a day-column printed from the evening before (KVSP
+  2200, 2300, 2400, then 0100) moves to the day before, as the readings do (KVSP Jul p118 "UHT D. 2245" is 7/6).
 - Midnight: a deactivation before 0600 written in the same note or Stage 1 line as a later activation or reading
   moves to the next date (e.g. "on 0715 | off 0030", "89@2320 Deact@0020"). Separate notes keep their date.
 - event_basis: written, or inferred_temp_note for a note that is only a temperature and time ("90° @ 1430").
@@ -58,7 +60,8 @@ Outdoor activations (outdoor_activations(), part of the activations layer; input
   becomes an activation. Other readings stay event = reading.
 - One row per event: other_month_package (the day is also in the package for its own month, which is kept),
   same_event_two_sources (Stage 1 line and a note give the same event and time: one row, source joined, temp
-  from whichever has it), repeated_event (same prison, date, event and time). Differing times are all kept.
+  from whichever has it), repeated_event (same prison, date, event and time), repeated_untimed_note (two notes
+  with no time for the same event, alert and temperature in one day-column, e.g. KVSP Jul p122 "UHT" twice on 7/15). Differing times are all kept.
 - doubtful = yes where raw status is unsure or ambiguous.
 
 Activations (layer activations; output OUT/activations/clean/activations.csv, which replaced outdoor/clean/activations.csv on Dec 11):
@@ -353,10 +356,25 @@ def outdoor_activations():
     # the day-column's date as settled for the readings (date_slip_page_order)
     _, _, raw, blocks = _outdoor_blocks(Counter(), quiet=True)
     redate = {(k[0], k[1], bn, k[3]): b[0]['date'] for bl in blocks.values() for k, b, bn in bl if b[0]['date'] != k[3]}
+    col = {id(r): (r['package'], r['page'], r['block'], r['date']) for r in keep}  # the day-column, as published
     for r in keep:
         d = redate.get((r['package'], r['page'], r['block'], r['date']))
         if d:
             r['date'] = d; n['dated with its day-column (page order)'] += 1
+
+    # evening rows, as in the readings: in a day-column printed from the evening before (KVSP 2200, 2300, 2400,
+    # then 0100), an event timed at or after the column's first hour is on the day before
+    evening = {}
+    for bl in blocks.values():
+        for k, b, bn in bl:
+            times = [c['time'] for c in b]
+            if times[0] >= '2200' and '0100' in times:
+                evening[(k[0], k[1], bn, k[3])] = times[0]
+    for r in keep:
+        first = evening.get(col[id(r)])
+        if first and r['time'] and r['time'] >= first:
+            r['date'] = (date.fromisoformat(r['date']) - timedelta(days=1)).isoformat()
+            n['evening event moved to the day before'] += 1
 
     # another month's package: dropped when that month's own package has readings that day (run on the
     # date as written, before the midnight shift, so a deactivation moved into next month is not dropped)
@@ -390,8 +408,13 @@ def outdoor_activations():
     # one row per event
     keep, seen = [], {}
     for r in sorted(keep_all, key=lambda r: (r['source'] != 'stage1_line', r['doubtful'] == 'yes', r['package'], int(r['page']), r['block'])):
-        if r['event'] == 'reading' or not r['time']:
+        if r['event'] == 'reading':
             keep.append(r); continue
+        if not r['time']:  # two untimed notes of one event in one day-column are one event
+            k = (r['package'], r['page'], r['block'], r['date'], r['event'], r['alert'], r['temp_f'])
+            if k in seen:
+                n['dropped: repeated_untimed_note'] += 1; continue
+            seen[k] = r; keep.append(r); continue
         k = (r['cdcr_code'], r['date'], r['event'], r['time'])
         if k in seen:
             first = seen[k]
