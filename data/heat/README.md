@@ -15,6 +15,9 @@ This folder has data on heat and cooling in CDCR prisons, gathered from several 
 | `monitoring/coleman_heat_plan_counts.csv` | Counts of heat alerts, illnesses and training. One row is a report, institution, period and measure. | Oct 2015–May 2026 | *Coleman* monitoring reports, CDCR and *Plata* ECF 4013 |
 | `monitoring/temperature_log_statements.csv` | Statements about how temperatures were measured or recorded: how logs are kept, and problems found with thermometers, their placement and the entries. One row is a statement in one document; a finding repeated in a later filing is a second row. | 2018–2026 reports, mostly on the 2024 heat season | *Coleman* monitoring reports and filings, Receiver CQIT audits, *Plata* filings, OIG audit 24-02 |
 | `monitoring/temperature_log_statement_units.csv` | The housing units, buildings and facilities each statement names, and the dates it covers. One row is a statement, place and date span. | 2016–2025, mostly 2024 | `temperature_log_statements.csv`, `data/buildings/locations/` |
+| `monitoring/spot_readings/raw.csv` | Temperatures taken or reported outside CDCR's logs, by court monitors, plaintiffs' counsel or class members, as the filings behind `temperature_log_statements.csv` quote them. One row is a reading as a filing gives it. | Jul–Aug 2024 | *Coleman* ECF 8558 and 8558-1 |
+| `monitoring/spot_readings/locations.csv` | The housing unit or building each reading's place links to. One row is a report, page and place as written. | Jul–Aug 2024 | `spot_readings/raw.csv`, `data/buildings/locations/` |
+| `monitoring/spot_readings/clean.csv` | The readings in the columns of the indoor heat-plan log's clean tables, to set beside CDCR's log for the same unit, date and time. One row is a reading. | Jul–Aug 2024 | `spot_readings/raw.csv` and `locations.csv` |
 | `heat_plan_2024/` | CDCR's 2024 Heat Plan records; see its README. | May–Oct 2024 | Reuters packages of CDCR's 2024 Heat Plan records |
 
 The Air Cooling report tables are transcribed as printed; `../verification_flags.csv` lists values that conflict with the report's totals or other sources.
@@ -44,7 +47,7 @@ The Air Cooling report tables are transcribed as printed; `../verification_flags
 | | `category` | `method` (how logs are kept, or a check that found no problem); a problem with the `thermometer`, its `placement` or which reading is logged, `missing_entries`, `not_read_at_time` (entries or signatures not made when the reading was taken) or `records_disagree` (logs, Summary Reports and alert records); or `policy_response` (CDCR objections, recommendations, electronic sensors). Every category but `method` and `policy_response` reports a problem. |
 | | `subcategories` | Topic tags joined with `;`, such as `thermometer_location`, `thermometer_count`, `reading_selection`, `signoff` (the signature, not the temperature) or `batch_filled` (readings written in one sitting). Blank for `policy_response`. |
 | | `restates` | The `statement_id`s of other statements this one repeats, quotes, cites or disputes; a shorter or earlier account points at the fuller one. Leave these rows out to count each finding once. |
-| | `statement` | The statement in plain words; `quote` is the source's text, with `...` where words are left out. |
+| | `statement` | The statement in plain words, adding context from the surrounding passage when necessary. |
 | | `period_as_stated` | The time the statement covers, as the source gives it. |
 | | `cdcr_code` | `ALL` for statewide statements; several codes are joined with `;`; blank where the source doesn't name the prison. `unit_as_stated` keeps the source's code. |
 | `temperature_log_statement_units.csv` | `unit_as_written`, `section_as_written` | The place as the statement writes it (a unit, building or facility). Not the same as `unit_as_stated` in the statements table, which is the prison. |
@@ -64,6 +67,7 @@ The Air Cooling report tables are transcribed as printed; `../verification_flags
 | `monitoring/coleman_heat_plan_*.csv` | [Coleman docket](https://www.courtlistener.com/docket/4161512/pc-coleman-v-newsom/), [CCHCS reports](https://cchcs.ca.gov/reports/) | `scrapers/extract_coleman_heat.py`; PDFs in `sources/heat_cooling/` | May 2026 |
 | `monitoring/temperature_log_statements.csv` | Coleman and Plata dockets, CCHCS reports, OIG audit 24-02 | Extracted with AI assistance from the PDFs in `sources/heat_cooling/` (Dec 2026); every quote checked against its PDF page, by script and by hand | Sept 2026 |
 | `monitoring/temperature_log_statement_units.csv` | The statements, `data/buildings/locations/` | Linked by hand (Dec 2026); `scrapers/check_temperature_log_statements.py` checks both tables | Sept 2026 |
+| `monitoring/spot_readings/*.csv` | *Coleman* ECF 8558 and 8558-1 | `raw.csv` and `locations.csv` transcribed from the filings (Dec 2026); `scrapers/build_spot_readings.py` builds `clean.csv` | Aug 2024 |
 
 ## References
 
