@@ -35,11 +35,11 @@ Send `X-PowerBI-ResourceKey: {key}` and `Content-Type: application/json`.
 
 ## Running a query
 
-`scrapers/powerbi_query.py` handles the requests and decodes the results. From the repository root, this gets statewide use-of-force incidents by report date from SB 601:
+`scrapers/lib/powerbi_query.py` handles the requests and decodes the results. From the repository root, this gets statewide use-of-force incidents by report date from SB 601:
 
 ```python
 import sys
-sys.path.insert(0, "scrapers")
+sys.path.insert(0, "scrapers/lib")
 from powerbi_query import Report, column, equals, total
 
 report = Report("eyJrIjoiYzlkM2RiNWEtZDRjMi00ODllLTg2YzEtZjYyM2MwMjA5NmQ0IiwidCI6IjA2NjI0NzdkLWZhMGMtNDU1Ni1hOGY1LWMzYmM2MmFhMGQ5YyJ9")

@@ -26,7 +26,7 @@ Inpatient and crisis bed census, waitlists, forecast bed need, and mental health
 
 | Table | Source | Script and inputs | Covered through |
 | :--- | :--- | :--- | :--- |
-| `pip_census`, `pip_coleman_waitlist`, `mhcb_census`, `bed_need_study_actuals` | [CCHCS reports](https://cchcs.ca.gov/reports/) | `extract_specialized_beds.py`; PDFs in `sources/specialized_beds/` with a `YYYY-MM-DD_` prefix | Mar 2026, Jan 2026, Jan 2026, Fall 2025 study |
+| `pip_census`, `pip_coleman_waitlist`, `mhcb_census`, `bed_need_study_actuals` | [CCHCS reports](https://cchcs.ca.gov/reports/) | `scrapers/mental_health_beds/extract_specialized_beds.py`; PDFs in `sources/specialized_beds/` with a `YYYY-MM-DD_` prefix | Mar 2026, Jan 2026, Jan 2026, Fall 2025 study |
 | `mhsds_programs_by_facility` | [MHSDS map](https://www.cdcr.ca.gov/bph/wp-content/uploads/sites/161/2021/10/MHSDS-Map-2021.07.02.pdf) | Transcribed by hand | July 2021 |
 | `iflex_inpatient_beds_2023` | [ECF 7833-1](https://storage.courtlistener.com/recap/gov.uscourts.caed.83056/gov.uscourts.caed.83056.7833.1.pdf) | Transcribed by hand | May 2023 |
 

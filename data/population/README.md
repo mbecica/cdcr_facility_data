@@ -31,11 +31,11 @@ Population counts, capacity, demographics, sentences, and returns to prison.
 
 | Table | Source | Script and inputs | Covered through |
 | :--- | :--- | :--- | :--- |
-| `tpop1_*` | [Population reports](https://www.cdcr.ca.gov/research/population-reports-2/) | `extract_tpop1.py`; monthly PDFs in `sources/cdcr_population_pdfs/`, 2015–2018 weekly in `tpop_weekly/` | Mar 2026; weekly Dec 2018 |
-| `cdcr_population_by_location` | [Population Data Points](https://app.powerbigov.us/view?r=eyJrIjoiN2RjZmFjNzItMzI0Ni00M2IwLWJmZjgtNDgyMjUyMjVhOWMwIiwidCI6IjA2NjI0NzdkLWZhMGMtNDU1Ni1hOGY1LWMzYmM2MmFhMGQ5YyJ9&pageName=6eb2cf1a956ed8b180cb) | `fetch_cdcr_population.js` | Oct 2026 |
-| `cdcr_in-custody-*` | Same | `fetch_cdcr_demographics.js` | Oct 2026 |
-| `cdcr_avg_sentence_by_admission` | Same | `fetch_cdcr_avg_sentence.js` | Oct 2026 |
-| `cdcr_recidivism_los` | [Adult Recidivism dashboard](https://app.powerbigov.us/view?r=eyJrIjoiNmRjOTkwMWEtYmVkMy00MTA1LWIxZDYtYzg4OTIzYjkxNTRlIiwidCI6IjA2NjI0NzdkLWZhMGMtNDU1Ni1hOGY1LWMzYmM2MmFhMGQ5YyJ9) | `fetch_cdcr_recidivism_los.py` | FY 2020-21 cohort |
+| `tpop1_*` | [Population reports](https://www.cdcr.ca.gov/research/population-reports-2/) | `scrapers/population/extract_tpop1.py`; monthly PDFs in `sources/cdcr_population_pdfs/`, 2015–2018 weekly in `tpop_weekly/` | Mar 2026; weekly Dec 2018 |
+| `cdcr_population_by_location` | [Population Data Points](https://app.powerbigov.us/view?r=eyJrIjoiN2RjZmFjNzItMzI0Ni00M2IwLWJmZjgtNDgyMjUyMjVhOWMwIiwidCI6IjA2NjI0NzdkLWZhMGMtNDU1Ni1hOGY1LWMzYmM2MmFhMGQ5YyJ9&pageName=6eb2cf1a956ed8b180cb) | `scrapers/population/fetch_cdcr_population.js` | Oct 2026 |
+| `cdcr_in-custody-*` | Same | `scrapers/population/fetch_cdcr_demographics.js` | Oct 2026 |
+| `cdcr_avg_sentence_by_admission` | Same | `scrapers/population/fetch_cdcr_avg_sentence.js` | Oct 2026 |
+| `cdcr_recidivism_los` | [Adult Recidivism dashboard](https://app.powerbigov.us/view?r=eyJrIjoiNmRjOTkwMWEtYmVkMy00MTA1LWIxZDYtYzg4OTIzYjkxNTRlIiwidCI6IjA2NjI0NzdkLWZhMGMtNDU1Ni1hOGY1LWMzYmM2MmFhMGQ5YyJ9) | `scrapers/population/fetch_cdcr_recidivism_los.py` | FY 2020-21 cohort |
 
 ## References
 

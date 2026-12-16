@@ -104,7 +104,7 @@ Figure 4. A count-matched set at SOL. SPI lists five identical dormitory housing
 
 Figure 5. Building IDs for SOL in CDCR's Aug 2024 cooling table (*Plata* ECF 3952-1, p72). Orange: IDs that are SPI building numbers, the dorms in Figure 4 (Buildings 16–19 and 24). Dashed box: IDs that match no SPI number, linked to buildings as a set.
 
-`scrapers/link_cooling_places.py` applies the three tables and writes the result to `place_cooling_types.csv`: one row per place or housing unit, cooling type and date window, with the table each type came from. It covers 704 places (718 keys, counting parts separately): the 584 above and 120 places in the cooling table that no housing unit links to.
+`scrapers/buildings/link_cooling_places.py` applies the three tables and writes the result to `place_cooling_types.csv`: one row per place or housing unit, cooling type and date window, with the table each type came from. It covers 704 places (718 keys, counting parts separately): the 584 above and 120 places in the cooling table that no housing unit links to.
 
 A place with types from more than one ID, or a set whose IDs differ, is counted as several types. Units with no place get no type.
 
@@ -306,17 +306,17 @@ Keys in `locations/`: `facility_key` is `{cdcr_code}-{facility}`, `unit_key` is 
 
 | Table | Source | Script and inputs | Covered through |
 | :--- | :--- | :--- | :--- |
-| `building_heights`, `building_footprints` | [USGS 3DEP EPT](https://registry.opendata.aws/usgs-lidar/), [FEMA USA Structures](https://disasters.geoplatform.gov/), [Overture Maps](https://overturemaps.org/), [USDA NAIP](https://naip-usdaonline.hub.arcgis.com/) | `scrapers/building_heights/`, with the hand decisions in the same folder; RAPT prison boundaries, SPI cross-checks; downloads (about 2 GB) go to `.cache/building_heights/` | 2023 LiDAR / 2024 NAIP |
-| `mpar_projects` | [Master Plan Annual Reports](https://www.cdcr.ca.gov/fpcm/) | `extract_mpar_projects.py`; PDFs in `sources/cdcr_facilities_planning/` | 2025 report |
+| `building_heights`, `building_footprints` | [USGS 3DEP EPT](https://registry.opendata.aws/usgs-lidar/), [FEMA USA Structures](https://disasters.geoplatform.gov/), [Overture Maps](https://overturemaps.org/), [USDA NAIP](https://naip-usdaonline.hub.arcgis.com/) | `scrapers/buildings/heights/`, with the hand decisions in the same folder; RAPT prison boundaries, SPI cross-checks; downloads (about 2 GB) go to `.cache/building_heights/` | 2023 LiDAR / 2024 NAIP |
+| `mpar_projects` | [Master Plan Annual Reports](https://www.cdcr.ca.gov/fpcm/) | `scrapers/buildings/extract_mpar_projects.py`; PDFs in `sources/cdcr_facilities_planning/` | 2025 report |
 | `mpar_envelope_last_completed` | Same | Transcribed by hand | 2025 report |
 | `infrastructure_plan_profiles_2026`, `condition_assessment_2026`, `condition_assessment_rank_2026` | [Infrastructure Master Plan](https://www.cdcr.ca.gov/fpcm/cdcr-infrastructure-master-plan/) | Transcribed by hand | May 2026 |
-| `spi_cdcr_structures` | [SPI](https://services8.arcgis.com/a4GMqC2tQHvYiVtK/arcgis/rest/services/SPIPublicMapViewer/FeatureServer/1) | `fetch_spi_structures.py` | Oct 6, 2026 |
-| `building_mentions` | The sources under Files; PDFs and saved pages in `sources/prea/`, `sources/cdcr_web/`, `sources/heat_cooling/` | Transcribed by hand, plus equipment rows from `extract_housing_cooling_types.py` | Oct 2026 |
-| `locations/places` | SPI, `building_mentions`, [OpenStreetMap](https://www.openstreetmap.org/) | `build_places.py`; `sources/openstreetmap/osm_cdcr_buildings.csv`. Three places named only in heat-log headers (Dec 2026) come from their `building_mentions` rows | Dec 2026 |
+| `spi_cdcr_structures` | [SPI](https://services8.arcgis.com/a4GMqC2tQHvYiVtK/arcgis/rest/services/SPIPublicMapViewer/FeatureServer/1) | `scrapers/buildings/fetch_spi_structures.py` | Oct 6, 2026 |
+| `building_mentions` | The sources under Files; PDFs and saved pages in `sources/prea/`, `sources/cdcr_web/`, `sources/heat_cooling/` | Transcribed by hand, plus equipment rows from `scrapers/heat/cooling/extract_housing_cooling_types.py` | Oct 2026 |
+| `locations/places` | SPI, `building_mentions`, [OpenStreetMap](https://www.openstreetmap.org/) | `scrapers/buildings/build_places.py`; `sources/openstreetmap/osm_cdcr_buildings.csv`. Three places named only in heat-log headers (Dec 2026) come from their `building_mentions` rows | Dec 2026 |
 | `locations/facilities`, `housing_units`, `place_parts`, `place_sets`, `unit_links` | The sources under Files | Compiled by hand; `place_sets` count-matched sets from `building_heights` | Dec 2026 |
 | `locations/cooling_id_links`, `cooling_types` | The sources under Files | Compiled by hand | Dec 2026 |
-| `locations/place_cooling_types` | `data/heat/cooling/housing_cooling_equipment_2024.csv`, `cooling_id_links`, `cooling_types` | `scrapers/link_cooling_places.py` (also adds `place_key` to the cooling table) | Dec 2026 |
-| `locations/footprint_places`, `footprint_sets` | OpenStreetMap, `building_heights`, `place_sets` | `building_heights/build_footprint_places.py` | Nov 2026 |
+| `locations/place_cooling_types` | `data/heat/cooling/housing_cooling_equipment_2024.csv`, `cooling_id_links`, `cooling_types` | `scrapers/buildings/link_cooling_places.py` (also adds `place_key` to the cooling table) | Dec 2026 |
+| `locations/footprint_places`, `footprint_sets` | OpenStreetMap, `building_heights`, `place_sets` | `scrapers/buildings/heights/build_footprint_places.py` | Nov 2026 |
 
 ## References
 

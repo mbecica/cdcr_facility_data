@@ -21,8 +21,8 @@ Active state employee counts for CDCR institutions from the State Controller's O
 
 | Table | Source | Script and inputs | Covered through |
 | :--- | :--- | :--- | :--- |
-| `sco_staffing` | SCO reports, through the Wayback Machine | `extract_sco_staffing.py`; PDFs in `sources/cdcr_staffing/` | Feb 2026 |
-| `sco_staffing_avg` | `sco_staffing.csv` | `build_sco_staffing_avg.py` | 2025 |
+| `sco_staffing` | SCO reports, through the Wayback Machine | `scrapers/staffing/extract_sco_staffing.py`; PDFs in `sources/cdcr_staffing/` | Feb 2026 |
+| `sco_staffing_avg` | `sco_staffing.csv` | `scrapers/staffing/build_sco_staffing_avg.py` | 2025 |
 
 ## References
 

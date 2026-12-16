@@ -13,7 +13,7 @@ Each folder covers one topic and has its own README with file coverage, field de
 
 ## How data is joined
 
-- [`facilities_summary/`](facilities_summary/) summarizes the other folders, one row per institution, and is built by `build_cdcr_facilities.py`.
+- [`facilities_summary/`](facilities_summary/) summarizes the other folders, one row per institution, and is built by `scrapers/facilities_summary/build_cdcr_facilities.py`.
 - Tables with a `cdcr_code` or `institution` column join on institution code.
 - [`buildings/locations/`](buildings/locations/) links facilities (`facility_key`), housing units (`unit_key`), buildings (`place_key`), parts of buildings (`part_key`) and sets of identical buildings (`set_key`). `unit_links.csv` joins units to buildings; `footprint_places.csv` and `footprint_sets.csv` join buildings to `footprint_id` in `buildings/building_heights.csv`.
 - `heat/cooling/housing_cooling_equipment_2024.csv` joins buildings on `place_key`; `buildings/locations/place_cooling_types.csv` gives one cooling type per `place_key`, with dates where the type changed, or per `unit_key` for a housing unit typed on its own: join on `unit_key` first, then on `place_key` where it is not blank. Condition ratings join on `cdcr_code` and `system`.

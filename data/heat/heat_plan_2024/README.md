@@ -131,9 +131,9 @@ High and outlying readings were checked again. Unsure readings of 88°F and abov
 
 ### Indoor readings
 
-The cleaned tables in `indoor/clean/` keep 961,392 of the 971,854 raw readings, one row per reading with its location joined from `indoor/locations.csv`. Blank, illegible and redacted cells are left out, and so are 10,460 readings on the page-days listed in `scrapers/heat_log_clean/drops.csv`, where the same day appears twice in the packages. Most of these (10,253) are days at the edge of a month that also appear in the package for the date's own month (`other_month_package`); the rest are days on two consecutive sheets, where the sheet whose printed week includes the day is kept (`sheet_change_day`, 147), readings repeated on a later sheet (`repeated_day`, 51), and days where two sheets for one unit cover the same week (`overlapping_sheet`, 9). A cell repeated on the same page is kept once.
+The cleaned tables in `indoor/clean/` keep 961,392 of the 971,854 raw readings, one row per reading with its location joined from `indoor/locations.csv`. Blank, illegible and redacted cells are left out, and so are 10,460 readings on the page-days listed in `scrapers/heat/heat_plan_2024/clean_rules/drops.csv`, where the same day appears twice in the packages. Most of these (10,253) are days at the edge of a month that also appear in the package for the date's own month (`other_month_package`); the rest are days on two consecutive sheets, where the sheet whose printed week includes the day is kept (`sheet_change_day`, 147), readings repeated on a later sheet (`repeated_day`, 51), and days where two sheets for one unit cover the same week (`overlapping_sheet`, 9). A cell repeated on the same page is kept once.
 
-Values are the raw values except where the written value is a clear writing slip, such as digits written in reverse order; each fix is listed in `scrapers/heat_log_clean/value_fixes.csv` (one reading so far). Readings a reader marked unsure, or that could be read two ways, keep their value and are marked `doubtful` = `yes` (28,650 readings, 3.0%); their `status`, `alt_f` and `read_basis` stay in `indoor/raw/`.
+Values are the raw values except where the written value is a clear writing slip, such as digits written in reverse order; each fix is listed in `scrapers/heat/heat_plan_2024/clean_rules/value_fixes.csv` (one reading so far). Readings a reader marked unsure, or that could be read two ways, keep their value and are marked `doubtful` = `yes` (28,650 readings, 3.0%); their `status`, `alt_f` and `read_basis` stay in `indoor/raw/`.
 
 Of the cleaned readings, 936,407 (97.4%) are linked to a housing unit and 951,504 (99.0%) to a building, a part of a building or a set of buildings (Figure 7). Within a building, 296,762 (30.9%) have a section, side or wing, 707,983 (73.6%) a floor or tier, and 197,038 (20.5%) the kind of room the reading was taken in, such as a dayroom, control booth, hallway or cell. The room type is written on the page for 184,002 readings and follows from the institution's room numbering for 12,981. 66,119 readings (6.9%) also name the spot in the room, such as "above dayroom TV" or "podium".
 
@@ -286,7 +286,7 @@ The raw files in `indoor/raw/`, `ac_outage/raw/` and `outdoor/raw/` have the sam
 | :-- | :-- |
 | `package`, `page`, `cdcr_code`, `form`, `housing_unit_as_written` or `location_as_written`, `date`, `time` | As in the raw files. |
 | `day`, `value_label` | `indoor/clean/` only; as in `indoor/raw/`. |
-| `temp_f` | The reading in °F, with the fixes in `scrapers/heat_log_clean/value_fixes.csv`. |
+| `temp_f` | The reading in °F, with the fixes in `scrapers/heat/heat_plan_2024/clean_rules/value_fixes.csv`. |
 | `doubtful` | `yes` where the raw `status` is `unsure` or `ambiguous`, else `no`. |
 
 ### A/C events
@@ -372,18 +372,18 @@ The cleaned medical tables in `medical/clean/` have one column per field of the 
 
 | File | Source | Script and inputs | Covered through |
 | :-- | :-- | :-- | :-- |
-| `heat_plan_log_pages_2024.csv` | [Reuters prison-heat-records](https://github.com/reuters-graphics/prison-heat-records) | `scrapers/index_reuters_heat_pages.py`, needs `tesseract`; units read from page images | Oct 2024 |
-| `heat_plan_monthly_summaries_2024.csv` | Reuters prison-heat-records | `scrapers/extract_reuters_msr.py`, needs `tesseract`; PDFs in `sources/reuters_heat_records/california/responses/` | Oct 2024 |
-| `indoor/raw/`, `indoor/pages.csv`, `indoor/coverage.csv`, `ac_outage/raw/`, `ac_outage/pages.csv`, `ac_outage/coverage.csv`, `ac_outage/events.csv`, `outdoor/raw/`, `outdoor/pages.csv`, `outdoor/coverage.csv` | Reuters prison-heat-records | `scrapers/build_heat_log_raw.py`, from the transcription's working files (not in the repo) | Oct 2024 |
-| `indoor/locations.csv`, `ac_outage/locations.csv` | `indoor/raw/`, `ac_outage/raw/` and `data/buildings/locations/` | `scrapers/heat_log_locations/` (`build_lookup.py`, `build_locations.py`); rule files in the same folder | Oct 2024 |
-| `indoor/clean/` | `indoor/raw/` and `indoor/locations.csv` | `scrapers/build_heat_log_clean.py indoor`; `scrapers/heat_log_clean/drops.csv` and `value_fixes.csv` | Oct 2024 |
-| `outdoor/locations.csv` | `outdoor/raw/`, `indoor/locations.csv` and `data/buildings/locations/` | `scrapers/build_heat_log_clean.py outdoor-locations`; `scrapers/heat_log_clean/outdoor_location_names.csv` and `outdoor_sites.csv` | Oct 2024 |
-| `outdoor/clean/{cdcr_code}.csv` | `outdoor/raw/` and `outdoor/locations.csv` | `scrapers/build_heat_log_clean.py outdoor-readings`; `scrapers/heat_log_clean/outdoor_drops.csv` | Oct 2024 |
-| `ac_outage/clean/` | `ac_outage/raw/`, `ac_outage/events.csv` and `ac_outage/locations.csv` | `scrapers/build_heat_log_clean.py ac-outage`; same rule files as `indoor/clean/` | Oct 2024 |
-| `activations/raw/outside_logs.csv` | Reuters prison-heat-records | `scrapers/build_heat_log_raw.py`, from the transcription's working files (not in the repo) | Oct 2024 |
+| `heat_plan_log_pages_2024.csv` | [Reuters prison-heat-records](https://github.com/reuters-graphics/prison-heat-records) | `scrapers/heat/heat_plan_2024/index_reuters_heat_pages.py`, needs `tesseract`; units read from page images | Oct 2024 |
+| `heat_plan_monthly_summaries_2024.csv` | Reuters prison-heat-records | `scrapers/heat/heat_plan_2024/extract_reuters_msr.py`, needs `tesseract`; PDFs in `sources/reuters_heat_records/california/responses/` | Oct 2024 |
+| `indoor/raw/`, `indoor/pages.csv`, `indoor/coverage.csv`, `ac_outage/raw/`, `ac_outage/pages.csv`, `ac_outage/coverage.csv`, `ac_outage/events.csv`, `outdoor/raw/`, `outdoor/pages.csv`, `outdoor/coverage.csv` | Reuters prison-heat-records | `scrapers/heat/heat_plan_2024/build_heat_log_raw.py`, from the transcription's working files (not in the repo) | Oct 2024 |
+| `indoor/locations.csv`, `ac_outage/locations.csv` | `indoor/raw/`, `ac_outage/raw/` and `data/buildings/locations/` | `scrapers/heat/heat_plan_2024/locations/` (`build_lookup.py`, `build_locations.py`); rule files in the same folder | Oct 2024 |
+| `indoor/clean/` | `indoor/raw/` and `indoor/locations.csv` | `scrapers/heat/heat_plan_2024/build_heat_log_clean.py indoor`; `scrapers/heat/heat_plan_2024/clean_rules/drops.csv` and `value_fixes.csv` | Oct 2024 |
+| `outdoor/locations.csv` | `outdoor/raw/`, `indoor/locations.csv` and `data/buildings/locations/` | `scrapers/heat/heat_plan_2024/build_heat_log_clean.py outdoor-locations`; `scrapers/heat/heat_plan_2024/clean_rules/outdoor_location_names.csv` and `outdoor_sites.csv` | Oct 2024 |
+| `outdoor/clean/{cdcr_code}.csv` | `outdoor/raw/` and `outdoor/locations.csv` | `scrapers/heat/heat_plan_2024/build_heat_log_clean.py outdoor-readings`; `scrapers/heat/heat_plan_2024/clean_rules/outdoor_drops.csv` | Oct 2024 |
+| `ac_outage/clean/` | `ac_outage/raw/`, `ac_outage/events.csv` and `ac_outage/locations.csv` | `scrapers/heat/heat_plan_2024/build_heat_log_clean.py ac-outage`; same rule files as `indoor/clean/` | Oct 2024 |
+| `activations/raw/outside_logs.csv` | Reuters prison-heat-records | `scrapers/heat/heat_plan_2024/build_heat_log_raw.py`, from the transcription's working files (not in the repo) | Oct 2024 |
 | `activations/raw/` (the other tables), `medical/raw/` | Reuters prison-heat-records | The transcription's working files (not in the repo) | Oct 2024 |
-| `activations/clean/activations.csv` | `activations/raw/` | `scrapers/build_heat_log_clean.py activations`; `scrapers/heat_log_clean/outdoor_activation_drops.csv`, `heat_form_units.csv`, `cor_heat_events.csv`, `activation_form_fixes.csv`, `form_event_drops.csv` | Oct 2024 |
-| `medical/clean/` | `medical/raw/` | `scrapers/build_heat_log_clean.py medical`; `scrapers/heat_log_clean/heat_form_units.csv` | Oct 2024 |
+| `activations/clean/activations.csv` | `activations/raw/` | `scrapers/heat/heat_plan_2024/build_heat_log_clean.py activations`; `scrapers/heat/heat_plan_2024/clean_rules/outdoor_activation_drops.csv`, `heat_form_units.csv`, `cor_heat_events.csv`, `activation_form_fixes.csv`, `form_event_drops.csv` | Oct 2024 |
+| `medical/clean/` | `medical/raw/` | `scrapers/heat/heat_plan_2024/build_heat_log_clean.py medical`; `scrapers/heat/heat_plan_2024/clean_rules/heat_form_units.csv` | Oct 2024 |
 
 ## References
 

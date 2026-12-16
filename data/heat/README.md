@@ -62,12 +62,12 @@ The Air Cooling report tables are transcribed as printed; `../verification_flags
 | File | Source | Script and inputs | Covered through |
 | :--- | :--- | :--- | :--- |
 | `cooling/air_cooling_*.csv`, `cooling/CDCR_indoor_78f_days_2025.csv` | [Air Cooling report](https://www.cdcr.ca.gov/fpcm/wp-content/uploads/sites/184/2026/02/Air_Cooling_Document_for_Legislature.pdf) | Transcribed by hand | Dec 2025 |
-| `cooling/housing_cooling_equipment_2024.csv` | [Plata ECF 3952-1](https://storage.courtlistener.com/recap/gov.uscourts.cand.76/gov.uscourts.cand.76.3952.1.pdf) | `scrapers/extract_housing_cooling_types.py`, needs `tesseract`; PDF in `sources/heat_cooling/`; `scrapers/link_cooling_places.py` adds `place_key` | Aug 2024 |
+| `cooling/housing_cooling_equipment_2024.csv` | [Plata ECF 3952-1](https://storage.courtlistener.com/recap/gov.uscourts.cand.76/gov.uscourts.cand.76.3952.1.pdf) | `scrapers/heat/cooling/extract_housing_cooling_types.py`, needs `tesseract`; PDF in `sources/heat_cooling/`; `scrapers/buildings/link_cooling_places.py` adds `place_key` | Aug 2024 |
 | `cooling/cooling_observations.csv` | *Coleman* ECF 8558, *Plata* ECF 4013 | Transcribed by hand | May 2026 |
-| `monitoring/coleman_heat_plan_*.csv` | [Coleman docket](https://www.courtlistener.com/docket/4161512/pc-coleman-v-newsom/), [CCHCS reports](https://cchcs.ca.gov/reports/) | `scrapers/extract_coleman_heat.py`; PDFs in `sources/heat_cooling/` | May 2026 |
+| `monitoring/coleman_heat_plan_*.csv` | [Coleman docket](https://www.courtlistener.com/docket/4161512/pc-coleman-v-newsom/), [CCHCS reports](https://cchcs.ca.gov/reports/) | `scrapers/heat/monitoring/extract_coleman_heat.py`; PDFs in `sources/heat_cooling/` | May 2026 |
 | `monitoring/temperature_log_statements.csv` | Coleman and Plata dockets, CCHCS reports, OIG audit 24-02 | Extracted with AI assistance from the PDFs in `sources/heat_cooling/` (Dec 2026); every quote checked against its PDF page, by script and by hand | Sept 2026 |
-| `monitoring/temperature_log_statement_units.csv` | The statements, `data/buildings/locations/` | Linked by hand (Dec 2026); `scrapers/check_temperature_log_statements.py` checks both tables | Sept 2026 |
-| `monitoring/spot_readings/*.csv` | *Coleman* ECF 8558 and 8558-1 | `raw.csv` and `locations.csv` transcribed from the filings (Dec 2026); `scrapers/build_spot_readings.py` builds `clean.csv` | Aug 2024 |
+| `monitoring/temperature_log_statement_units.csv` | The statements, `data/buildings/locations/` | Linked by hand (Dec 2026); `scrapers/heat/monitoring/check_temperature_log_statements.py` checks both tables | Sept 2026 |
+| `monitoring/spot_readings/*.csv` | *Coleman* ECF 8558 and 8558-1 | `raw.csv` and `locations.csv` transcribed from the filings (Dec 2026); `scrapers/heat/monitoring/build_spot_readings.py` builds `clean.csv` | Aug 2024 |
 
 ## References
 

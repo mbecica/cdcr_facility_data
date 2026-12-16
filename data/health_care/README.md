@@ -35,8 +35,8 @@ Risk tiers in `cchcs_ipc.csv`, as CCHCS defines them:
 
 | Table | Source | Script and inputs | Covered through |
 | :--- | :--- | :--- | :--- |
-| `cchcs_ipc` | [CCHCS dashboard](https://cchcs.ca.gov/dashboard/) | `fetch_cchcs_tables.py` | Aug 2026 |
-| `cchcs_measures` | Same | `fetch_cchcs_tables.py` | Aug 2026 |
+| `cchcs_ipc` | [CCHCS dashboard](https://cchcs.ca.gov/dashboard/) | `scrapers/health_care/fetch_cchcs_tables.py` | Aug 2026 |
+| `cchcs_measures` | Same | `scrapers/health_care/fetch_cchcs_tables.py` | Aug 2026 |
 | `cchcs_mortality_2006-2024` | Same | Transcribed by hand | 2024 |
 
 ## References

@@ -6,7 +6,7 @@ One row for each of the 34 adult institutions, summarizing the other topic folde
 
 | File | One row is | Coverage | Source |
 | :--- | :--- | :--- | :--- |
-| `facilities_summary.csv` | An institution | `data_year` 2025 | Built from the tables below by `build_cdcr_facilities.py` |
+| `facilities_summary.csv` | An institution | `data_year` 2025 | Built from the tables below by `scrapers/facilities_summary/build_cdcr_facilities.py` |
 | `cdcr_manual_data.csv` | An institution: year opened, planned closure, program participation | As of 2026 | LAO (2020) and online documentation, transcribed by hand |
 
 ## Fields
@@ -56,7 +56,7 @@ One row for each of the 34 adult institutions, summarizing the other topic folde
 | Staffing | `staffing/sco_staffing_avg.csv` | Data year |
 | Violent incidents, restricted housing | `operations/cdcr_violent_incidents_by_facility.csv`, `restricted_housing.csv` | Data year |
 
-To rebuild: `python3 build_cdcr_facilities.py`. `YEAR` at the top of the script sets `data_year`.
+To rebuild: `python3 scrapers/facilities_summary/build_cdcr_facilities.py`. `YEAR` at the top of the script sets `data_year`.
 
 ## References
 

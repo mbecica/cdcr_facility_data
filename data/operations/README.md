@@ -28,11 +28,11 @@ SB 601 reporting, grievances, violent incidents, and restricted housing.
 
 | Table | Source | Script and inputs | Covered through |
 | :--- | :--- | :--- | :--- |
-| `sb601_operations` | [SB 601 dashboard](https://app.powerbigov.us/view?r=eyJrIjoiYzlkM2RiNWEtZDRjMi00ODllLTg2YzEtZjYyM2MwMjA5NmQ0IiwidCI6IjA2NjI0NzdkLWZhMGMtNDU1Ni1hOGY1LWMzYmM2MmFhMGQ5YyJ9&pageName=5a926528bbf7e48d60c2) | `fetch_sb601_tables.py` | Jun 2026 |
-| `sb601_programs` | Same | `fetch_sb601_tables.py` | Jun 2026 |
-| `sb601_grievances` | Same, and [SB 601 open data](https://data.ca.gov/dataset/sb601-reporting) | `fetch_sb601_grievances.py`; download in `sources/sb601_open_data/` | Jun 2026 |
-| `cdcr_violent_incidents_by_facility` | CompStat and public incident reports | `extract_violent_incidents.py`; PDFs in `sources/cdcr_incidents/` | Dec 2025 |
-| `restricted_housing` | STA429 monthly reports | `extract_restricted_housing.py`; PDFs in `sources/restricted_housing/` | Feb 2026 |
+| `sb601_operations` | [SB 601 dashboard](https://app.powerbigov.us/view?r=eyJrIjoiYzlkM2RiNWEtZDRjMi00ODllLTg2YzEtZjYyM2MwMjA5NmQ0IiwidCI6IjA2NjI0NzdkLWZhMGMtNDU1Ni1hOGY1LWMzYmM2MmFhMGQ5YyJ9&pageName=5a926528bbf7e48d60c2) | `scrapers/operations/fetch_sb601_tables.py` | Jun 2026 |
+| `sb601_programs` | Same | `scrapers/operations/fetch_sb601_tables.py` | Jun 2026 |
+| `sb601_grievances` | Same, and [SB 601 open data](https://data.ca.gov/dataset/sb601-reporting) | `scrapers/operations/fetch_sb601_grievances.py`; download in `sources/sb601_open_data/` | Jun 2026 |
+| `cdcr_violent_incidents_by_facility` | CompStat and public incident reports | `scrapers/operations/extract_violent_incidents.py`; PDFs in `sources/cdcr_incidents/` | Dec 2025 |
+| `restricted_housing` | STA429 monthly reports | `scrapers/operations/extract_restricted_housing.py`; PDFs in `sources/restricted_housing/` | Feb 2026 |
 
 ## References
 
