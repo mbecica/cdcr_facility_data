@@ -38,7 +38,7 @@ CMC_MSR_0724,263,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
 CMC_MSR_0724,300,CMC,?,,,CALPIA / M&R (Machine & Repair),,work/industry,,written
 CMC_MSR_0824,14,CMC,?,,,H-E / Gym Corridor East Education - GED Classroom,CMC-spi14932,education,,written
 CMC_MSR_0824,49,CMC,?,,,,CMC-spi14963,work/industry,,inferred_page_order
-CMC_MSR_0824,64,CMC,?,,,Clothing Dist.,,work/industry,,written
+CMC_MSR_0824,64,CMC,?,,,Clothing Dist.,CMC-spi14936,work/industry,,inferred_name
 CMC_MSR_0824,95,CMC,?,,,H-E / Gym Corridor East Education - GED Classroom,CMC-spi14932,education,,written
 CMC_MSR_0824,101,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
 CMC_MSR_0824,102,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
@@ -53,11 +53,11 @@ CMC_MSR_0824,215,CMC,?,,,H-E / Gym Corridor East Education - GED Classroom,CMC-s
 CMC_MSR_0924,25,CMC,?,,,B-1?? (faint),CMC-spi14924,dining,,written
 CMC_MSR_0924,30,CMC,?,,,H-E (Institution box),CMC-spi14932,education,,written
 CMC_MSR_0924,41,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
-CMC_MSR_0924,80,CMC,?,,,Clothing Dist.,,work/industry,,written
+CMC_MSR_0924,80,CMC,?,,,Clothing Dist.,CMC-spi14936,work/industry,,inferred_name
 CMC_MSR_0924,94,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
 CMC_MSR_0924,99,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
 CMC_MSR_0924,131,CMC,?,,,CALPIA / M&R (Machine & Repair),,work/industry,,written
-CMC_MSR_0924,140,CMC,?,,,Clothing Dist.,,work/industry,,written
+CMC_MSR_0924,140,CMC,?,,,Clothing Dist.,CMC-spi14936,work/industry,,inferred_name
 CMC_MSR_0924,148,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
 CMC_MSR_0924,150,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
 CMC_MSR_0924,276,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
@@ -67,9 +67,9 @@ CMC_MSR_1024,86,CMC,?,,,Z-231,CMC-spi14963,work/industry,,written
 CMC_MSR_1024,98,CMC,?,,,H-F (Housing Unit box),CMC-spi14932,education,,written
 CMC_MSR_1024,100,CMC,?,,,"VOCATIONAL WELDING, Z-103",CMC-spi14963,education,,written
 CMC_MSR_1024,105,CMC,?,,,Bldg. Z-109,CMC-spi14963,work/industry,,written
-CMC_MSR_1024,113,CMC,?,,,Clothing Dist.,,work/industry,,written
-CMC_MSR_1024,114,CMC,?,,,Clothing Dist.,,work/industry,,written
-CMC_MSR_1024,115,CMC,?,,,Clothing Dist.,,work/industry,,written
+CMC_MSR_1024,113,CMC,?,,,Clothing Dist.,CMC-spi14936,work/industry,,inferred_name
+CMC_MSR_1024,114,CMC,?,,,Clothing Dist.,CMC-spi14936,work/industry,,inferred_name
+CMC_MSR_1024,115,CMC,?,,,Clothing Dist.,CMC-spi14936,work/industry,,inferred_name
 CRC_MSR_0724,75,CRC,FACILITY-,CRC-DORM-214,,DORM: 214,,,,written
 CRC_MSR_0724,77,CRC,FACILITY-,CRC-DORM-214,,DORM: 214,,,,written
 CRC_MSR_0924,47,CRC,FACILITY-,CRC-DORM-206,,DORM: 206,,,,written
