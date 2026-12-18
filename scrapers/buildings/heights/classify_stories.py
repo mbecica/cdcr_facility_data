@@ -23,6 +23,7 @@ from shapely.geometry import shape
 
 from common import (
     FEATURES_CSV,
+    in_layer,
     SUMMARY_CSV,
     DATA_BUILDINGS,
     HOUSING_OVERRIDES_PATH,
@@ -203,7 +204,7 @@ def classify_standard_building(code: str, r: dict[str, str], feat_row: dict[str,
     sol = fnum(feat_row.get("solidity"), 1.0)
     sub_modes_str = feat_row.get("sub_tier_heights_ft", "")
 
-    if r["in_rapt_boundary"] != "yes":
+    if not in_layer(r):
         cat = "adjacent_prison_rapt" if r.get("other_rapt_code") else "buffer_300m_outside"
         return _classification_dict("", cat, "", sub_modes_str, sol)
 
@@ -294,7 +295,7 @@ def render_housing_qa(
     for ft in feats:
         fid = ft["properties"]["footprint_id"]
         r = by_id.get(fid)
-        if not r or r["in_rapt_boundary"] != "yes":
+        if not r or not in_layer(r):
             continue
         geom = shape(ft["geometry"])
         is_h = r["is_housing"] == "yes"
@@ -416,7 +417,7 @@ def run_classify(qa_png: bool = False, codes: list[str] | None = None) -> None:
             merged.update(res)
             out_rows.append(merged)
 
-            if merged["in_rapt_boundary"] == "yes" and merged["triage_status"] in ("valid_standing", "new_post_lidar_bldg"):
+            if in_layer(merged) and merged["triage_status"] in ("valid_standing", "new_post_lidar_bldg"):
                 if merged["is_housing"] == "yes":
                     h_standing += 1
                     story_hist[merged["stories"] or "blank"] += 1

@@ -34,7 +34,7 @@ from shapely.ops import transform as shp_transform, unary_union
 
 from common import (
     FEATURES_CSV, FP_DIR, GROUND_RING_M, HT_DIR, M_TO_FT, ROOF_WINDOW_M, TO_3857, edited_geojson, ground_and_roof,
-    load_local_laz_points,
+    in_layer, load_local_laz_points,
 )
 
 FEATURE_COLS = [
@@ -112,7 +112,7 @@ def build_features() -> None:
         code = tri_path.name.split("_")[0]
         with open(tri_path, newline="") as f:
             tri = list(csv.DictReader(f))
-        rows = [r for r in tri if r.get("in_rapt_boundary") == "yes" and r.get("triage_status") not in EXCLUDED_TRIAGE]
+        rows = [r for r in tri if in_layer(r) and r.get("triage_status") not in EXCLUDED_TRIAGE]
         if not rows:
             continue
         geo = {ft["properties"]["footprint_id"]: ft

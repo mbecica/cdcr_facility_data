@@ -180,6 +180,7 @@
     "ASP-fp-024": {"exclude_from_output": true, "exclude_reason": "non_occupied_utility_apron"},
     "CAC-fp-007": {"is_housing": "no", "building_category": "canopy", "housing_prototype": "non_housing", "stories": "", "stories_range": "", "story_confidence": "indeterminate", "story_method": "naip_visual_canopy"},
     "KVSP-fp-049": {"is_housing": "no", "building_category": "canopy", "housing_prototype": "non_housing", "stories": "", "stories_range": "", "story_confidence": "indeterminate", "story_method": "naip_visual_canopy"},
+    "COR-fp-065": {"is_housing": "no", "building_category": "guard_tower_utility", "housing_prototype": "non_housing", "evidence": "user, Dec 18 2026: Boiler Plant (OSM way 299953364; SPI 210R, structure type UTILITY); size rule gave program_admin_medical."},
     "VSP-fp-023": {"is_housing": "no", "building_category": "program_admin_medical", "housing_prototype": "non_housing", "stories": "1", "stories_range": "1", "story_confidence": "medium", "story_method": "spi_43778_and_naip_visual"}
   }
 }

@@ -70,6 +70,16 @@ LIDAR_COLLECTIONS_PATH = SCRIPTS_DIR / "lidar_collections.csv"
 OVERTURE_RELEASE = "2026-10-21.0"
 
 
+# Buildings outside the prison boundary kept in the published layer because a temperature log was taken there.
+LOG_KEEPS_PATH = SCRIPTS_DIR / "log_location_footprints.csv"
+LOG_KEEP_STATUS = "outside_log_location"   # perimeter_status of a kept outside building
+
+
+def in_layer(r: dict[str, str]) -> bool:
+    """A footprint that belongs in the published layer: inside the boundary, or kept for a log location."""
+    return r.get("in_rapt_boundary") == "yes" or r.get("perimeter_status") == LOG_KEEP_STATUS
+
+
 def edited_geojson(code: str) -> Path:
     """Outlines after the hand merges and redraws (written by apply_footprint_edits)."""
     return FP_DIR / f"{code}_edited.geojson"

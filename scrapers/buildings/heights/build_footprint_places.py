@@ -24,6 +24,8 @@ BRIDGE = ROOT / '.cache' / 'building_heights' / 'osm_bridge'
 SQ = {'Adjustment Center / Death Row Unit 2': 'SQ-20', 'East Cell Block': 'SQ-24',
       'North Cell Block / Death Row Unit 1': 'SQ-23', 'South Cell Block': 'SQ-28', 'West Cell Block': 'SQ-30',
       'Gymnasium': 'SQ-33', 'Mattress Manufacturing': 'SQ-39', 'Dining Halls': 'SQ-26'}
+# COR OSM names that are SPI names, not building codes (COR's only SPI "Boiler Plant" is 210R).
+COR_NAMES = {'Boiler Plant': 'COR-210R'}
 # Names CDCR wrote on a drawn site plan, matched to footprints by shape and position (the plan is not to scale or north-up).
 # (cdcr_code, footprint_id, place_key, name as written, source)
 KEY_PLAN_SRC = 'Cal eProcure 0000001035 Plan Sheet M2.51 Facility Key Plan (2014)'
@@ -102,6 +104,9 @@ def osm_links(fp, places):
             k = m and f'COR-{m.group(1)}0{m.group(2)}'
             key = {k} if k in places else set()
             basis = 'written'  # OSM name is the SPI building code
+            if not key and n in COR_NAMES:
+                key = {COR_NAMES[n]}
+                basis = 'inferred_name'  # OSM name and SPI name match
         else:
             k = SQ.get(n)
             key = {k} if k else set()

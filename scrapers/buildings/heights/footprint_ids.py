@@ -8,6 +8,8 @@ maps each ID to the source record it stands for:
   source          source_key
   usa_structures  FEMA USA Structures BUILD_ID                        ({CODE}-fp-NNN)
   overture        Overture building id                                ({CODE}-ovt-NNN)
+  usa_structures_outside  BUILD_ID of a building outside the boundary kept for a log location
+                  (log_location_footprints.csv)                       ({CODE}-fp-NNN)
   lidar_scan      centroid "lat,lon" of an accepted LiDAR+NAIP scan   ({CODE}-lid-NNN); only listed candidates are added
   redraw          footprint_redraws.geojson                           (IDs drawn by hand; reserved here)
 
@@ -24,7 +26,7 @@ from typing import Any, Iterable
 
 PIN_PATH = Path(__file__).with_name("footprint_ids.csv")
 PIN_COLS = ["cdcr_code", "footprint_id", "source", "source_key"]
-KIND_BY_SOURCE = {"usa_structures": "fp", "overture": "ovt", "lidar_scan": "lid"}
+KIND_BY_SOURCE = {"usa_structures": "fp", "usa_structures_outside": "fp", "overture": "ovt", "lidar_scan": "lid"}
 
 
 def read_pins() -> list[dict[str, str]]:

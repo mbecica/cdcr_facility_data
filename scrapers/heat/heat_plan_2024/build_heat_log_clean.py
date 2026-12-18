@@ -109,7 +109,7 @@ indoor/locations.csv):
   runs). CEN keeps two logs, Central Control and Complex Control (same hours, different readings).
 - place_key, facility_key, place_relation, place_basis: where the site is in the prison, one row per site in
   scrapers/heat/heat_plan_2024/clean_rules/outdoor_sites.csv (outdoor readings are not joined to building attributes, so the region
-  of the prison is enough). place_relation: at building, on roof of building, near building (the building
+  of the prison is enough). place_relation: at building, on roof of building, on wall of building, near building (the building
   the site is likely in or beside, by its kind; the region, not the spot), at one of group (a record covering
   several towers), in facility (no building record; the facility the name gives), near facility (no
   building record; the facility the site likely serves, by the prison's plan). place_basis:

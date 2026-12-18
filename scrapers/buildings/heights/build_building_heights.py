@@ -33,10 +33,12 @@ from shapely.ops import transform as shp_transform, unary_union
 from building_features import build_features, features_stale
 from classify_stories import run_classify
 from common import (
-    DATA_BUILDINGS, FP_DIR, HT_DIR, ROOT, SQM_TO_SQFT, SUMMARY_CSV, TO_3857, TO_4326,
-    compute_footprint_height_rows, edited_csv, edited_geojson, load_local_laz_points, require_cache,
+    DATA_BUILDINGS, FP_DIR, HT_DIR, LOG_KEEP_STATUS, LOG_KEEPS_PATH, ROOT, SQM_TO_SQFT, SUMMARY_CSV, TO_3857,
+    TO_4326, compute_footprint_height_rows, edited_csv, edited_geojson, in_layer, load_local_laz_points,
+    require_cache,
 )
 from fetch_sources import run_fetch
+from footprint_ids import assign_ids
 from reconcile_footprints import commit_lidar_candidates, reconcile_overture, scan_lidar_residuals, triage_zero_roof
 
 OUT_CSV = DATA_BUILDINGS / "building_heights.csv"
@@ -188,6 +190,32 @@ def apply_footprint_redraws(code: str, gj: dict[str, Any], cols: list[str], rows
     return rows
 
 
+def apply_log_keeps(code: str, gj: dict[str, Any], rows: list[dict[str, str]]) -> None:
+    """Keep the outside-boundary buildings listed in log_location_footprints.csv, under pinned {CODE}-fp-NNN IDs.
+
+    Outside footprints are numbered {CODE}-buf-NNN by distance at each fetch, so a kept one is pinned by its
+    USA Structures BUILD_ID. in_rapt_boundary stays "no"; perimeter_status marks the row as kept.
+    """
+    with open(LOG_KEEPS_PATH, newline="") as f:
+        want = [r["usa_structures_build_id"] for r in csv.DictReader(f) if r["cdcr_code"] == code]
+    if not want:
+        return
+    outside = {r["usa_structures_build_id"]: r for r in rows if r["in_rapt_boundary"] == "no" and not r["other_rapt_code"]}
+    missing = [k for k in want if k not in outside]
+    if missing:
+        raise SystemExit(f"{LOG_KEEPS_PATH.name}: {code} BUILD_ID(s) {', '.join(missing)} not among its outside footprints")
+    ids = assign_ids(code, "usa_structures_outside", want)
+    renamed = {}
+    for k in want:
+        r = outside[k]
+        renamed[r["footprint_id"]] = ids[k]
+        r.update(footprint_id=ids[k], perimeter_status=LOG_KEEP_STATUS)
+    for ft in gj["features"]:
+        old = ft["properties"]["footprint_id"]
+        if old in renamed:
+            ft["properties"]["footprint_id"] = renamed[old]
+
+
 def apply_footprint_edits() -> None:
     """Write {CODE}_edited.geojson/.csv: the reconciled outlines and triaged rows with the hand merges and redraws.
 
@@ -199,6 +227,7 @@ def apply_footprint_edits() -> None:
         with open(tri_path) as f:
             reader = csv.DictReader(f)
             cols, rows = list(reader.fieldnames or []), list(reader)
+        apply_log_keeps(code, gj, rows)
         rows = apply_footprint_merges(code, gj, cols, rows)
         rows = apply_footprint_redraws(code, gj, cols, rows)
         buf = io.StringIO(newline="")
@@ -213,7 +242,8 @@ def apply_footprint_edits() -> None:
 
 
 def export_deliverables() -> None:
-    """Export final standing buildings and shade canopies into data/buildings/."""
+    """Export final standing buildings and shade canopies into data/buildings/: those inside the boundaries,
+    plus the outside buildings kept for log locations (log_location_footprints.csv)."""
     with open(ROOT / "data" / "institutions.csv") as f:
         codes = sorted(r["cdcr_code"] for r in csv.DictReader(f))
     with open(SUMMARY_CSV) as f:
@@ -230,7 +260,7 @@ def export_deliverables() -> None:
             standing_rows = [
                 r
                 for r in csv.DictReader(f)
-                if r["in_rapt_boundary"] == "yes"
+                if in_layer(r)
                 and r["triage_status"] in ("valid_standing", "new_post_lidar_bldg")
             ]
 
